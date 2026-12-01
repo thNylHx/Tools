@@ -35,7 +35,6 @@ DOMAIN-SUFFIX,sofire.baidu.com,REJECT
 DOMAIN,abyss.cyapi.cn,REJECT
 DOMAIN,ad.cyapi.cn,REJECT
 DOMAIN,gather.colorfulclouds.net,REJECT
-
 # 财新
 DOMAIN,dolphin.caixin.com,REJECT
 DOMAIN,gg.caixin.com,REJECT
@@ -183,7 +182,6 @@ DOMAIN,ab.seeyouyima.com,REJECT
 DOMAIN,adui.tg.meitu.com,REJECT
 # 美颜相机
 DOMAIN,adui.tg.meitu.com,REJECT
-
 # 美团
 DOMAIN,shark-mt.meituan.com,REJECT
 DOMAIN,shark-default.meituan.com,REJECT
@@ -339,7 +337,6 @@ DOMAIN,iadmat.nosdn.127.net,REJECT
 DOMAIN,iadmatapk.nosdn.127.net,REJECT
 DOMAIN,iadmusicmat.music.126.net,REJECT
 DOMAIN,iadmusicmatvideo.music.126.net,REJECT
-
 # 微博
 URL-REGEX,"^https?:\/\/m?api\.weibo\.c(n|om)\/2\/(push\/active|client\/addlog_batch|ad\/preload)",REJECT-DROP
 URL-REGEX,"^https?:\/\/api-cloudim\.api\.weibo\.com\/v1\/log\/",REJECT-DROP
@@ -397,7 +394,6 @@ DOMAIN,sdk.ad.sfys365.com,REJECT
 # 航旅纵横
 DOMAIN,sensors.umetrip.com.cn,REJECT
 DOMAIN,analytics.umetrip.com,REJECT
-
 # 中国联通
 DOMAIN,m1.ad.10010.com,REJECT
 
@@ -2151,6 +2147,7 @@ http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([[
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_web_accs_err_guide_config"]])'
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_link_search_direct"]])'
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qks_ab_paisou_sc_entry"]])'
+
 # ======= R ======= #
 # Reddit
 http-response-jq (?i)^https?:\/\/gql(-fed)?\.reddit\.com 'jq-path=https://kelee.one/Resource/JQLang/Reddit/Reddit_remove_ads.jq'
@@ -2226,7 +2223,6 @@ http-response-jq (?i)^https:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/page\/
 http-response-jq (?i)^https:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/page\/v2\/conf\.do$ 'delpaths([["data","memberOperator"]])'
 http-response-jq (?i)^https:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/page\/v2\/conf\.do$ 'delpaths([["data","activityTabInfoList"]])'
 http-response-jq (?i)^https:\/\/appconf\.mail\.163\.com\/mailmaster\/api\/config\/function\.do$ '.data.config[] |= if .result.tools then .result.tools |= map(select(.name == "邮件追踪" or .name == "替身邮箱")) else . end | del(.data.config[] | select(.functionName == "Function-AD"))'
-
 # 微博
 http-response-jq (?i)^https:\/\/m?api\.weibo\.c(n|om)\/2\/cardlist\? 'del(.items[] | select(.category == "group"))'
 
@@ -2295,7 +2291,6 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getfee
 http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmymoretools$ 'walk(if type == "object" and .name == "免流量特权" then empty else . end) | del(.respData.groupList[] | select(.groupName == "活动参与" or .groupName == "金融工具"))'
 http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3$ 'delpaths([["respData","bmNewInfo"]])'
 http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3$ 'del(.respData.itemGroupList[].itemList[] | select(.name == "天天赚钱" or .name == "借钱")) | del(.respData.itemGroupList[] | select(.groupType == 15))'
-
 # 中国联通
 http-response-jq (?i)^https:\/\/m\.client\.10010\.com\/search_service\/tyfbSearch\/searchDiscoverListExpress '.data = []'
 http-response-jq (?i)^https:\/\/m\.client\.10010\.com\/search_service\/search\/searchScrollWord '.["113000004"] = []'
@@ -2398,7 +2393,6 @@ http-response-jq (?i)^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/
 # 彩云天气
 (?i)^https:\/\/biz\.cyapi\.cn\/(p\/v1\/entries|p\/v1\/trial_card\/info|v2\/product) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/starplucker\.cyapi\.cn\/v3\/(config\/cypage\/\w+\/conditions|notification\/message_center|operation\/homefeatures) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-
 # 财新
 (?i)^https:\/\/cxdata\.caixin\.com\/api\/dataplus\/stkData\/list data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/entities\.caixin\.com\/api\/public\/push\/appIndex\?(?:[^#?&]+&)*target=index data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -2452,7 +2446,6 @@ http-response-jq (?i)^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/
 (?i)^https?:\/\/gw\.api\.ddxq\.mobi\/vip-app-service\/vip\/my\/page\/advertising data-type=text data="" status-code=404
 (?i)^https:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/queryMyPagePopup data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https?:\/\/maicai\.api\.ddxq\.mobi\/cart\/vipGuide data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-
 
 # ======= E ======= #
 # e充电
@@ -2553,7 +2546,6 @@ http-response-jq (?i)^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/
 # 美颜相机
 (?i)^https:\/\/api\.meiyan\.com\/operation\/home_banner\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/api\.meiyan\.com\/vip\/permission_update_popup\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-
 # 美团
 (?i)^https?:\/\/(httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\/ data-type=text data="" status-code=200
 
@@ -2701,7 +2693,6 @@ http-response-jq (?i)^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/
 (?i)^https?:\/\/interface\d?\.music\.163.com\/[wx]?e?api\/(?:search\/(chart|rcmd\/keyword|specialkeyword)|resource-exposure\/|activity\/bonus\/playpage\/time\/query) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https?:\/\/interface\d?\.music\.163.com\/x?eapi\/(?:mlivestream\/entrance\/playpage|link\/(position\/show\/strategy|scene\/show)|ios\/version|v\d\/content\/exposure\/comment\/banner) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https?:\/\/interface\d?\.music\.163\.com\/store\/x?e?api\/(webconfig|entryconfig) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-
 # 微博
 (?i)^https?:\/\/m?api\.weibo\.c(n|om)\/2\/logservice\/service\? data-type=text data="" status-code=404
 (?i)^https:\/\/m?api\.weibo\.c(n|om)\/2\/(?:ug\/checkin\/list|push\/daily|push\/info) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -2806,12 +2797,10 @@ http-response-jq (?i)^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/
 (?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ypmall\/listData$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzusercenter\/myprofilevariouscards$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoodsinfos\? data-type=text data="{\"respCode\":0,\"respData\":{},\"errorMsg\":\"\",\"errMsg\":\"\"}" status-code=200 header="Content-Type:application/json"
-
 # 中国联通
 (?i)^https?:\/\/m\.client\.10010\.com\/mobileserviceimportant\/customer\/querySmartServicekhd.htm data-type=text data="" status-code=404
 (?i)^https?:\/\/m\.client\.10010\.com\/clientIndex\/api\/v1\/index\/queryIndexExclusiveOffers data-type=text data="" status-code=404
 (?i)^https?:\/\/img\.client\.10010\.com\/homejingxuan12\/js\/(pubuliu|1homeView) data-type=text data="" status-code=404
-
 # 中国移动
 (?i)^https?:\/\/(?:client\.app\.coc|app)\.10086\.cn\/biz-orange\/DN\/(?:explorePage\/getAdverList|init\/startInit|emotionMarket)(?:\?.*)?$ data-type=text data="" status-code=200
 (?i)^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(?:DN\/(?:dropsAdverService\/getDropsAdverNew|homepagePopup\/getSortInfo|toast\/getToastRule)|DH\/toast\/august\/getToast|DA\/liveSuspension\/getPageCode)(?:\?.*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -2879,7 +2868,6 @@ IT之家 = type=http-response, pattern=(?i)^https:\/\/napi\.ithome\.com\/api\/(n
 # ======= M ======= #
 # 美颜相机
 美颜相机 = type=http-response, pattern=(?i)^https:\/\/api\.meiyan\.com\/operation\/home\.json\?, script-path=https://kelee.one/Resource/JavaScript/MeituMYXJ/MeituMYXJ_remove_ads.js, requires-body=true
-
 # 美团
 美团 = type=http-response, pattern=(?i)^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab, script-path=https://loon.103516.xyz/Script/MeiTuan/MeiTuan.js, requires-body=true, timeout=60
 美团 = type=http-response, pattern=(?i)^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(gwc_feed1_2265|personalcenter_2154)(\?|$), script-path=https://loon.103516.xyz/Script/MeiTuan/MeiTuan.js, requires-body=true, timeout=60
@@ -2951,7 +2939,6 @@ Soul = type=http-response, pattern=(?i)^https:\/\/api-chat\.soulapp\.cn\/snapcha
 网易云音乐 = type=http-response, pattern=(?i)^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/position\/show\/resource, script-path=https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyyad.js, requires-body=true, binary-body-mode=true, timeout=20
 网易云音乐 = type=http-response, pattern=(?i)^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/user\/follow\/users\/mixed\/get, script-path=https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyyad.js, requires-body=true, binary-body-mode=true, timeout=20
 网易云音乐 = type=http-request, pattern=(?i)^https?:\/\/music\.163\.com\/wyy-settings, script-path=https://raw.githubusercontent.com/Yu9191/NeteasemusicAd/main/wyyad.js, timeout=20
-
 # 微博
 微博 = type=http-response, pattern=(?i)^https:\/\/m?api\.weibo\.c(n|om)\/2\/groups\/allgroups\/v2\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js, requires-body=true, timeout=60
 微博 = type=http-response, pattern=(?i)^https:\/\/m?api\.weibo\.cn\/2\/(?:checkin\/show|client\/publisher_list|push\/active), script-path=https://rucu6.pages.dev/Scripts/weibo.js, requires-body=true
