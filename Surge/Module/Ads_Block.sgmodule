@@ -3,8 +3,8 @@
 #!author = RuCu6 Keywos fmz200 可莉🅥 QingRex
 #!category = Block Ads
 #!tag = 广告拦截规则合集模块
-#!Rule = 12352
-#!updated = 2026-12-02 19:00:19
+#!Rule = 12368
+#!updated = 2026-12-02 22:06:57
 
 
 [Rule]
@@ -20,12 +20,15 @@ DOMAIN,a0.app.xiaomi.com,REJECT,extended-matching,pre-matching
 DOMAIN,aaid.umeng.com,REJECT,extended-matching,pre-matching
 DOMAIN,abema-adx.ameba.jp,REJECT,extended-matching,pre-matching
 DOMAIN,abtest-ch.snssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,abtest3-misc-hl.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,abtest3-misc-lf.zijieapi.com,REJECT,extended-matching,pre-matching
 DOMAIN,abtest3-misc.zijieapi.com,REJECT,extended-matching,pre-matching
 DOMAIN,abyss.cyapi.cn,REJECT,extended-matching,pre-matching
 DOMAIN,access.if.iqiyi.com,REJECT,extended-matching,pre-matching
 DOMAIN,acdn.adnxs.com,REJECT,extended-matching,pre-matching
 DOMAIN,acjs.aliyun.com,REJECT,extended-matching,pre-matching
 DOMAIN,acs4baichuan.m.taobao.com,REJECT,extended-matching,pre-matching
+DOMAIN,activity-ag.awemeughun.com,REJECT,extended-matching,pre-matching
 DOMAIN,ad-analysis.pconline.com.cn,REJECT,extended-matching,pre-matching
 DOMAIN,ad-api.4pyun.com,REJECT,extended-matching,pre-matching
 DOMAIN,ad-cdn.qingting.fm,REJECT,extended-matching,pre-matching
@@ -647,7 +650,6 @@ DOMAIN,e.jparking.cn,REJECT,extended-matching,pre-matching
 DOMAIN,eclick.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN,edge.ads.twitch.tv,REJECT,extended-matching,pre-matching
 DOMAIN,ef-dongfeng.tanx.com,REJECT,extended-matching,pre-matching
-DOMAIN,effect.snssdk.com,REJECT,extended-matching,pre-matching
 DOMAIN,ems.youku.com,REJECT,extended-matching,pre-matching
 DOMAIN,encounter.bz.mgtv.com,REJECT,extended-matching,pre-matching
 DOMAIN,engine.dcad01.com,REJECT,extended-matching,pre-matching
@@ -671,7 +673,6 @@ DOMAIN,extlog.snssdk.com,REJECT,extended-matching,pre-matching
 DOMAIN,fancyapi.com,REJECT,extended-matching,pre-matching
 DOMAIN,fclog.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN,feed-image.baidu.com,REJECT,extended-matching,pre-matching
-DOMAIN,feedback-c.zijieapi.com,REJECT,extended-matching,pre-matching
 DOMAIN,file.daihuo.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,firebaseinappmessaging.googleapis.com,REJECT,extended-matching,pre-matching
 DOMAIN,firebaselogging-pa.googleapis.com,REJECT,extended-matching,pre-matching
@@ -681,6 +682,8 @@ DOMAIN,flurry.com,REJECT,extended-matching,pre-matching
 DOMAIN,fp-it.fengkongcloud.com,REJECT,extended-matching,pre-matching
 DOMAIN,free-aos-cdn-image.amap.com,REJECT,extended-matching,pre-matching
 DOMAIN,frontend-perf-service.e.kuaishou.com,REJECT,extended-matching,pre-matching
+DOMAIN,frontier-aweme.snssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN,frontier100-toutiao-lf.fqnovel.com,REJECT,extended-matching,pre-matching
 DOMAIN,fundingchoicesmessages.google.com,REJECT,extended-matching,pre-matching
 DOMAIN,fxgate.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN,g-adnet.hiaiabc.com,REJECT,extended-matching,pre-matching
@@ -696,8 +699,6 @@ DOMAIN,galaxy.bjcathay.com,REJECT,extended-matching,pre-matching
 DOMAIN,game.loveota.com,REJECT,extended-matching,pre-matching
 DOMAIN,gather.colorfulclouds.net,REJECT,extended-matching,pre-matching
 DOMAIN,gdfp.gifshow.com,REJECT,extended-matching,pre-matching
-DOMAIN,gecko3.zijieapi.com,REJECT,extended-matching,pre-matching
-DOMAIN,gecko5.zijieapi.com,REJECT,extended-matching,pre-matching
 DOMAIN,gemini.yahoo.com,REJECT,extended-matching,pre-matching
 DOMAIN,geo.yahoo.com,REJECT,extended-matching,pre-matching
 DOMAIN,geo2.adobe.com,REJECT,extended-matching,pre-matching
@@ -800,7 +801,6 @@ DOMAIN,hye.comp.360os.com,REJECT,extended-matching,pre-matching
 DOMAIN,hyt.comp.360os.com,REJECT,extended-matching,pre-matching
 DOMAIN,i.l-new.inmobicdn.net,REJECT,extended-matching,pre-matching
 DOMAIN,i.l.inmobicdn.net,REJECT,extended-matching,pre-matching
-DOMAIN,i.snssdk.com,REJECT,extended-matching,pre-matching
 DOMAIN,iad.apple.com,REJECT,extended-matching,pre-matching
 DOMAIN,iad.g.163.com,REJECT,extended-matching,pre-matching
 DOMAIN,iad0ssl.pcauto.com.cn,REJECT,extended-matching,pre-matching
@@ -852,8 +852,6 @@ DOMAIN,ipv4.kkmh.com,REJECT,extended-matching,pre-matching
 DOMAIN,ipv4.music.163.com,REJECT,extended-matching,pre-matching
 DOMAIN,ipv6.music.163.com,REJECT,extended-matching,pre-matching
 DOMAIN,irc.qubiankeji.com,REJECT,extended-matching,pre-matching
-DOMAIN,is-lq.snssdk.com,REJECT,extended-matching,pre-matching
-DOMAIN,is.snssdk.com,REJECT,extended-matching,pre-matching
 DOMAIN,itad.linetv.tw,REJECT,extended-matching,pre-matching
 DOMAIN,ivy.pchouse.com.cn,REJECT,extended-matching,pre-matching
 DOMAIN,ixav-cse.avlyun.com,REJECT,extended-matching,pre-matching
@@ -889,8 +887,7 @@ DOMAIN,launcherimg.smart-tv.cn,REJECT,extended-matching,pre-matching
 DOMAIN,layer.bz.mgtv.com,REJECT,extended-matching,pre-matching
 DOMAIN,lf-ad-ies.bytecdn.cn,REJECT,extended-matching,pre-matching
 DOMAIN,lf-event-manager.oceanengine.com,REJECT,extended-matching,pre-matching
-DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com,REJECT,extended-matching,pre-matching
-DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com,REJECT,extended-matching,pre-matching
+DOMAIN,lf26-cdn-tos.bytegecko.com,REJECT,extended-matching,pre-matching
 DOMAIN,lf3-ad-union-sdk.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
 DOMAIN,lf6-ad-union-sdk.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
 DOMAIN,lftxali.fancyapi.com,REJECT,extended-matching,pre-matching
@@ -967,7 +964,6 @@ DOMAIN,m.atm.youku.com,REJECT,extended-matching,pre-matching
 DOMAIN,m.shenshiads.com,REJECT,extended-matching,pre-matching
 DOMAIN,m1.ad.10010.com,REJECT,extended-matching,pre-matching
 DOMAIN,ma-adx.ctrip.com,REJECT,extended-matching,pre-matching
-DOMAIN,ma.zijieapi.com,REJECT,extended-matching,pre-matching
 DOMAIN,mads.suning.com,REJECT,extended-matching,pre-matching
 DOMAIN,mall-dsp2.qinlinkeji.com,REJECT,extended-matching,pre-matching
 DOMAIN,mallapi2.qinlinkeji.com,REJECT,extended-matching,pre-matching
@@ -1005,8 +1001,6 @@ DOMAIN,micro-xdb.com,REJECT,extended-matching,pre-matching
 DOMAIN,minfo.wps.cn,REJECT,extended-matching,pre-matching
 DOMAIN,mini-prog-drm.vodplayvideo.net,REJECT,extended-matching,pre-matching
 DOMAIN,miniapp-ad.cdn.bcebos.com,REJECT,extended-matching,pre-matching
-DOMAIN,minigame3-normal.zijieapi.com,REJECT,extended-matching,pre-matching
-DOMAIN,minigame5-normal.zijieapi.com,REJECT,extended-matching,pre-matching
 DOMAIN,mission-pub.smart-tv.cn,REJECT,extended-matching,pre-matching
 DOMAIN,miui-fxcse.avlyun.com,REJECT,extended-matching,pre-matching
 DOMAIN,mlog.bigda.com,REJECT,extended-matching,pre-matching
@@ -1024,11 +1018,7 @@ DOMAIN,mobilead.kuwo.cn,REJECT,extended-matching,pre-matching
 DOMAIN,mobileads.msn.com,REJECT,extended-matching,pre-matching
 DOMAIN,mobilelog.kugou.com,REJECT,extended-matching,pre-matching
 DOMAIN,mobilelog.upqzfile.com,REJECT,extended-matching,pre-matching
-DOMAIN,mon.toutiaocloud.com,REJECT,extended-matching,pre-matching
-DOMAIN,mon.toutiaocloud.net,REJECT,extended-matching,pre-matching
-DOMAIN,mon11-misc-lq.fqnovel.com,REJECT,extended-matching,pre-matching
-DOMAIN,mon11-misc.fqnovel.com,REJECT,extended-matching,pre-matching
-DOMAIN,mon3-misc.fqnovel.com,REJECT,extended-matching,pre-matching
+DOMAIN,mon.snssdk.com,REJECT,extended-matching,pre-matching
 DOMAIN,monitor-ads-test.huan.tv,REJECT,extended-matching,pre-matching
 DOMAIN,monitor-uu.play.aiseet.atianqi.com,REJECT,extended-matching,pre-matching
 DOMAIN,monitor.adxsenmeng.com,REJECT,extended-matching,pre-matching
@@ -1048,6 +1038,7 @@ DOMAIN,msdk.voiceads.cn,REJECT,extended-matching,pre-matching
 DOMAIN,msg-cmp.hismarttv.com,REJECT,extended-matching,pre-matching
 DOMAIN,mssdk.volces.com,REJECT,extended-matching,pre-matching
 DOMAIN,mssdk.zijieapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,mssdk3-normal-lf.zijieapi.com,REJECT,extended-matching,pre-matching
 DOMAIN,mtj.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN,music.httpdns.c.163.com,REJECT,extended-matching,pre-matching
 DOMAIN,n.3g.163.com,REJECT,extended-matching,pre-matching
@@ -1095,7 +1086,6 @@ DOMAIN,p.l.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,p.s.360.cn,REJECT,extended-matching,pre-matching
 DOMAIN,p1-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
 DOMAIN,p1-lm.adkwai.com,REJECT,extended-matching,pre-matching
-DOMAIN,p11-webcast-sign.douyinpic.com,REJECT,extended-matching,pre-matching
 DOMAIN,p2-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
 DOMAIN,p2-lm.adkwai.com,REJECT,extended-matching,pre-matching
 DOMAIN,p2pchunk-table.douyucdn.cn,REJECT,extended-matching,pre-matching
@@ -1104,9 +1094,7 @@ DOMAIN,p2pupdate.gamedl.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,p2pupgrade.gamedl.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,p3-ad-sign.byteimg.com,REJECT,extended-matching,pre-matching
 DOMAIN,p3-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
-DOMAIN,p3-developer.bytemaimg.com,REJECT,extended-matching,pre-matching
 DOMAIN,p3-lm.adkwai.com,REJECT,extended-matching,pre-matching
-DOMAIN,p3-webcast-sign.douyinpic.com,REJECT,extended-matching,pre-matching
 DOMAIN,p4-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
 DOMAIN,p5-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
 DOMAIN,p6-ad-sign.byteimg.com,REJECT,extended-matching,pre-matching
@@ -1272,7 +1260,6 @@ DOMAIN,search5-search-hl.ixigua.com,REJECT,extended-matching,pre-matching
 DOMAIN,search5-search.ixigua.com,REJECT,extended-matching,pre-matching
 DOMAIN,securemetrics.apple.com,REJECT,extended-matching,pre-matching
 DOMAIN,securepubads.g.doubleclick.net,REJECT,extended-matching,pre-matching
-DOMAIN,security.snssdk.com,REJECT,extended-matching,pre-matching
 DOMAIN,sensors-log.dongqiudi.com,REJECT,extended-matching,pre-matching
 DOMAIN,sentry-ng.g.smailru.net,REJECT,extended-matching,pre-matching
 DOMAIN,sentry.dev-my.com,REJECT,extended-matching,pre-matching
@@ -1382,7 +1369,6 @@ DOMAIN,test.e.ad.xiaomi.com,REJECT,extended-matching,pre-matching
 DOMAIN,th-a.pinduoduo.com,REJECT,extended-matching,pre-matching
 DOMAIN,th-b.pinduoduo.com,REJECT,extended-matching,pre-matching
 DOMAIN,th.pinduoduo.com,REJECT,extended-matching,pre-matching
-DOMAIN,timon.zijieapi.com,REJECT,extended-matching,pre-matching
 DOMAIN,titan.pinduoduo.com,REJECT,extended-matching,pre-matching
 DOMAIN,tj.b.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,tj.video.qq.com,REJECT,extended-matching,pre-matching
@@ -1498,9 +1484,7 @@ DOMAIN,v3-ad.video.yximgs.com,REJECT,extended-matching,pre-matching
 DOMAIN,v3.gdt.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,vali-g1.cp31.ott.cibntv.net,REJECT,extended-matching,pre-matching
 DOMAIN,vali-ugc.cp31.ott.cibntv.net,REJECT,extended-matching,pre-matching
-DOMAIN,vas.snssdk.com,REJECT,extended-matching,pre-matching
 DOMAIN,vcardsdkservice.vivo.com.cn,REJECT,extended-matching,pre-matching
-DOMAIN,vcs.zijieapi.com,REJECT,extended-matching,pre-matching
 DOMAIN,vd6.l.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,vdapprecv.app.cntvwb.cn,REJECT,extended-matching,pre-matching
 DOMAIN,vi.l.qq.com,REJECT,extended-matching,pre-matching
@@ -1532,7 +1516,6 @@ DOMAIN,wcp.taobao.com,REJECT,extended-matching,pre-matching
 DOMAIN,weather-analytics-events.apple.com,REJECT,extended-matching,pre-matching
 DOMAIN,weather-community-drcn.weather.dbankcloud.cn,REJECT,extended-matching,pre-matching
 DOMAIN,web-analytics.wildberries.ru,REJECT,extended-matching,pre-matching
-DOMAIN,webcast-open.douyin.com,REJECT,extended-matching,pre-matching
 DOMAIN,webstat.qiumibao.com,REJECT,extended-matching,pre-matching
 DOMAIN,webview.unityads.unity3d.com,REJECT,extended-matching,pre-matching
 DOMAIN,whiteline.mail.ru,REJECT,extended-matching,pre-matching
@@ -3184,6 +3167,7 @@ DOMAIN-SUFFIX,ads.youtube.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ads.zestlink.net,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ads.zhinengxiyifang.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ads.zhios.cn,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,ads.zijieapi.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ads1.msn.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ads2.msn.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ads3-normal-hl.zijieapi.com,REJECT,extended-matching,pre-matching
@@ -3656,12 +3640,14 @@ DOMAIN-SUFFIX,apd-pcdnwxnat.teg.tencent-cloud.net,REJECT,extended-matching,pre-m
 DOMAIN-SUFFIX,apd-pcdnwxstat.teg.tencent-cloud.net,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,apdfmhp.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,api-4know-em.hismarttv.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao-b.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao-b.com.bytedns1.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao-b.com.queniuyk.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao-b.com.w.cdngslb.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao.com.bytedns1.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao.com.queniuyk.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao.com.w.cdngslb.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao1.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao1.com.bytedns1.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao1.com.queniuiq.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao1.com.w.cdngslb.com,REJECT,extended-matching,pre-matching
@@ -5691,6 +5677,7 @@ DOMAIN-SUFFIX,fpb1.jsq886.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,fpbbdx2.bmcx.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,fpgxyjv3h.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,fprrpv.icu,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,fqnovelvod.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,fqwv7k7ex.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,fqxkj.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,fraudmetrix.cn,REJECT,extended-matching,pre-matching
@@ -6022,6 +6009,7 @@ DOMAIN-SUFFIX,gridsumdissector.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,gridsumdissector.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,grimble-furr.shop,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,grituals.shop,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,gromore.pangolin-sdk-toutiao.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,gromore.pangolin-sdk-toutiao.com.230b2a2545cfa773.queniuck.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,gromore.pangolin-sdk-toutiao.com.bytedns1.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,growin.cn,REJECT,extended-matching,pre-matching
@@ -7291,7 +7279,9 @@ DOMAIN-SUFFIX,log-abroad-ups.submitdata.top,REJECT,extended-matching,pre-matchin
 DOMAIN-SUFFIX,log-api-mn.huxiu.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,log-api.cli.im,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,log-api.huxiu.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao-b.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao-b.com.bytedns1.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao.com.bytedns1.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao.com.queniuyk.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao.com.w.cdngslb.com,REJECT,extended-matching,pre-matching
@@ -8171,6 +8161,7 @@ DOMAIN-SUFFIX,ncaudienceexchange.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ncb6t8bn4.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ncnwmwomz.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ndbgngx6m.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,ndcpp.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ndct-data.video.iqiyi.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ndd3wvq0cw.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,neirong.baidu.com,REJECT,extended-matching,pre-matching
@@ -9799,6 +9790,7 @@ DOMAIN-SUFFIX,sjds.net,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,sjh.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,sjoy7rq.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,sjujmxg6d.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,sjxydc.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,sk.fapnado.xxx,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,skarb.club,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,skarb.work,REJECT,extended-matching,pre-matching
@@ -10501,6 +10493,8 @@ DOMAIN-SUFFIX,touclick.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,toushibao.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,toutiao-frontier.snssdk.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,toutiao.xn--fiqs8s,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,toutiaocloud.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,toutiaocloud.net,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,toutiaopage.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,tovppl.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,tp2p.kg.qq.com,REJECT,extended-matching,pre-matching
@@ -11755,6 +11749,7 @@ DOMAIN-SUFFIX,yiliao.hupan.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,yin1.zgpingshu.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,yinghuadongman.hl.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,yingkebao.top,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,yingt.fun,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,yingxiao.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,yingyankantu.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,yinmong.com,REJECT,extended-matching,pre-matching
@@ -12116,10 +12111,14 @@ DOMAIN-SUFFIX,zzz-log-upload-os.hoyoverse.com,REJECT,extended-matching,pre-match
 DOMAIN-SUFFIX,zzz-log-upload.mihoyo.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,-ad.byteoversea.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,-ad.ecombdimg.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,-ad.sm.cn,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,-ad.video.yximgs.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,-ad.wtzw.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,-misc-lf.amemv.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,-open-lf.douyin.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,-open.douyin.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,ad.hunyuan.tencent.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,admarvel,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,admaster,REJECT,extended-matching,pre-matching
@@ -12132,6 +12131,11 @@ DOMAIN-KEYWORD,adsserving,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,adstrategy,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,adsystem,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,adwords,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,applog-hl.fqnovel.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,applog-lf.amemv.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,applog-lf.fqnovel.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,applog-lq.fqnovel.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,applog.zijieapi.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,applovin,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,appsflyer,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,asiad.byteactivity,REJECT,extended-matching,pre-matching
@@ -12139,12 +12143,19 @@ DOMAIN-KEYWORD,bjimp.voiceads.cn,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,domob,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,duomeng,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,dwtrack,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,dy-sourcecdn,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,gr-sourcecdn,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,guanggao,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,hoisin.coocaa.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,hoisin.coocaatv.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,httpdns,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,httpsdns,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,iflyad.bj.openstorage.cn,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,misc-hl.fqnovel.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,misc-lq.fqnovel.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,omgmta,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,omgmtaw,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,omniture,REJECT,extended-matching,pre-matching
@@ -12159,8 +12170,12 @@ DOMAIN-KEYWORD,stsdk.vivoglobal.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,supersonicads,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,trace.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,trace.video.qq.com,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,webcast-cdn-tos,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,webcast-gr-sourcecdn,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,webcastcdn-tos,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,wlmonitor,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,zjtoolbar,REJECT,extended-matching,pre-matching
+DOMAIN-WILDCARD,lf-fe*.fqnovelstatic.com,REJECT,extended-matching,pre-matching
 IP-CIDR,101.124.19.122/32,REJECT,no-resolve,pre-matching
 IP-CIDR,101.227.200.0/24,REJECT,no-resolve,pre-matching
 IP-CIDR,101.227.200.11/32,REJECT,no-resolve,pre-matching
@@ -12340,6 +12355,7 @@ URL-REGEX,"^https:\/\/w\.line\.me\/adp\/api\/ad\/v\d\/",REJECT,extended-matching
 URL-REGEX,"^https:\/\/web-mmap-pay\.line-apps\.com\/tw\/liff\/campaign\/v\d\/aggregate\/ad\/banner\/",REJECT,extended-matching
 USER-AGENT,"Httpdns*",REJECT
 USER-AGENT,"Httpsdns*",REJECT
+USER-AGENT,ttplayer*,REJECT
 AND,((DEST-PORT,18000),(PROTOCOL,STUN)),REJECT,pre-matching
 AND,((DOMAIN,api.pinduoduo.com),(PROTOCOL,QUIC)),REJECT,pre-matching
 AND,((DOMAIN-KEYWORD,-ad-),(DOMAIN-SUFFIX,byteimg.com)),REJECT,pre-matching
@@ -12355,7 +12371,7 @@ AND,((IP-CIDR,111.225.147.191/32),(DEST-PORT,6443)),REJECT,pre-matching
 AND,((IP-CIDR,111.63.61.101/32),(DEST-PORT,6443)),REJECT,pre-matching
 AND,((IP-CIDR,220.243.141.0/32),(DEST-PORT,6443)),REJECT,pre-matching
 AND,((OR,((DOMAIN-SUFFIX,bytegecko.com),(DOMAIN-SUFFIX,byteeffecttos.com))),(DOMAIN-KEYWORD,ncdn)),REJECT,pre-matching
-AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,xiaohongshu.com,extended-matching)),REJECT,pre-matching
+AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,xiaohongshu.com)),REJECT,pre-matching
 AND,((URL-REGEX,"^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/d(\d)?"),(USER-AGENT,"*com.xunmeng.pinduoduo*")),REJECT,pre-matching
 AND,((URL-REGEX,"^http:\/\/119\.28\.28\.90\/d\?"),(USER-AGENT,"%E5%98%80%E5%97%92%E5%87%BA%E8%A1%8C*")),DIRECT,REJECT,pre-matching
 AND,((URL-REGEX,"^http:\/\/119\.29\.29\.90\/d\?"),(USER-AGENT,"%E5%98%80%E5%97%92%E5%87%BA%E8%A1%8C*")),DIRECT,REJECT,pre-matching
