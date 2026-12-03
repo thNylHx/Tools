@@ -1,7 +1,7 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-03 20:32:58
+# date   : 2026-12-03 20:52:54
 # author : ChatGPT JK789
 # ver    : 0.1.10
 # ----------------------------------------
@@ -58,7 +58,13 @@ jobs:
       files: ${{ steps.collect.outputs.files }}
       failures: ${{ steps.collect.outputs.failures }}
       pushed: ${{ steps.collect.outputs.pushed }}
+      elapsed: ${{ steps.collect.outputs.elapsed }}
     steps:
+      # github context 不含 run_started_at，耗时从本 Job 起点自行记录。
+      - name: 记录同步开始时间
+        id: start
+        run: echo "epoch=$(date +%s)" >> "$GITHUB_OUTPUT"
+
       - name: 检出上游仓库
         # 固定完整 Commit SHA，避免 tag 被移动后执行未审查的代码。
         # 行尾版本注释是 Dependabot 识别 SHA 版本的唯一依据，不得删除。
@@ -739,13 +745,22 @@ jobs:
       - name: 汇总同步状态
         id: collect
         if: always()
+        env:
+          START_EPOCH: ${{ steps.start.outputs.epoch }}
         run: |
           set -Eeuo pipefail
+          if [[ -n "${START_EPOCH:-}" ]] && (( START_EPOCH > 0 )); then
+              elapsed=$(( $(date +%s) - START_EPOCH ))
+              if (( elapsed < 0 )); then elapsed=0; fi
+          else
+              elapsed=0
+          fi
           {
               echo "changed=${changed:-unknown}"
               echo "modified=${modified:-0}"
               echo "failures=${failures:-0}"
               echo "pushed=${pushed:-unreached}"
+              echo "elapsed=${elapsed}"
           } >> "$GITHUB_OUTPUT"
           # files 可能含换行，用分隔符写入并保留空值语义。
           {
@@ -767,7 +782,7 @@ jobs:
       - name: 收集时间与变更详情
         id: notice
         env:
-          RUN_STARTED_AT: ${{ github.run_started_at }}
+          ELAPSED: ${{ needs.sync.outputs.elapsed }}
           CHANGED: ${{ needs.sync.outputs.changed }}
           MODIFIED: ${{ needs.sync.outputs.modified }}
           FILES: ${{ needs.sync.outputs.files }}
@@ -775,15 +790,7 @@ jobs:
           set -Eeuo pipefail
 
           echo "time=$(date +'%Y-%m-%d %H:%M:%S')" >> "$GITHUB_OUTPUT"
-          # 耗时从工作流运行开始算起；run_started_at 经 env 传入，避免插值进脚本。
-          start_epoch="$(date -d "$RUN_STARTED_AT" +%s 2>/dev/null || echo "")"
-          if [[ -n "$start_epoch" ]]; then
-              elapsed=$(( $(date +%s) - start_epoch ))
-              if (( elapsed < 0 )); then elapsed=0; fi
-          else
-              elapsed=0
-          fi
-          echo "elapsed=${elapsed}" >> "$GITHUB_OUTPUT"
+          echo "elapsed=${ELAPSED:-0}" >> "$GITHUB_OUTPUT"
 
           # 变更详情含换行，用分隔符写入 GITHUB_OUTPUT。
           if [[ "$CHANGED" == "true" ]]; then
@@ -846,6 +853,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           # 按文件名匹配当前工作流；留空会删除仓库内所有工作流的运行记录。
+          # 该 Action 还会删除已删除工作流遗留的孤儿运行记录，此行为不受本参数限制。
           delete_workflow_pattern: Auto-Update.yml
           # 保留 7 天运行记录用于回溯失败原因；设为 0 会删除全部历史，
           # 只剩 keep_minimum_runs 兜底，排查问题时无据可查。
