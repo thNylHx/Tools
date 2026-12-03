@@ -1,7 +1,7 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-03 20:26:10
+# date   : 2026-12-03 20:32:58
 # author : ChatGPT JK789
 # ver    : 0.1.10
 # ----------------------------------------
@@ -761,6 +761,8 @@ jobs:
     if: always()
     runs-on: ubuntu-24.04
     permissions: {}
+    # 仅调用 Telegram 接口，超时边界用于避免网络异常时长期占用 runner。
+    timeout-minutes: 5
     steps:
       - name: 收集时间与变更详情
         id: notice
@@ -799,6 +801,8 @@ jobs:
           fi
 
       - name: 发送 Telegram 通知
+        # 前置步骤失败时也要发出通知，只保留状态字段的默认值。
+        if: always()
         # 固定到 v1.1.2 的完整 Commit SHA：该 Action 持有 TELEGRAM_TOKEN，
         # 跟随可变分支等于把凭据交给可被上游随时改写的内容。
         # 行尾版本注释供 Dependabot 识别与更新。
@@ -812,13 +816,13 @@ jobs:
 
             ✉️ 标题：Surge 上游规则模块拉取
             📦 仓库：${{ github.repository }}
-            ⏰ 时间：${{ steps.notice.outputs.time }}
-            ⏱️ 耗时：${{ steps.notice.outputs.elapsed }}秒
+            ⏰ 时间：${{ steps.notice.outputs.time || 'N/A' }}
+            ⏱️ 耗时：${{ steps.notice.outputs.elapsed || '0' }}秒
 
             🎯 状态：${{ needs.sync.result == 'success' && '成功' || (needs.sync.result == 'failure' && '失败' || (needs.sync.result == 'cancelled' && '已取消' || '未执行')) }}
             📊 更新：${{ needs.sync.outputs.changed == 'true' && '本次有更新' || (needs.sync.outputs.changed == 'false' && '本次无更新' || '未执行到提交阶段') }}
             🚀 推送：${{ needs.sync.outputs.pushed == 'true' && '推送成功' || (needs.sync.outputs.pushed == 'false' && '推送失败' || (needs.sync.outputs.pushed == 'skip' && '无变更，未推送' || '未执行到推送阶段')) }}
-            ⚠️ 下载失败：${{ needs.sync.outputs.failures }} 个
+            ⚠️ 下载失败：${{ needs.sync.outputs.failures || '0' }} 个
 
             ${{ steps.notice.outputs.diff_text }}
 
@@ -830,6 +834,8 @@ jobs:
     permissions:
       actions: write
       contents: read
+    # 仅调用 GitHub API 清理运行记录，超时边界用于避免接口异常时长期占用 runner。
+    timeout-minutes: 5
     steps:
       - name: 清理本工作流的旧运行记录
         # 固定到 v2.1.0 的完整 Commit SHA：该 Action 持有 actions:write，
