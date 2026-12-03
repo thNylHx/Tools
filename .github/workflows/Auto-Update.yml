@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-03 20:52:54
+# date   : 2026-12-03 20:58:11
 # author : ChatGPT JK789
-# ver    : 0.1.10
+# ver    : 0.1.11
 # ----------------------------------------
 
 name: 拉取上游规则和模块
@@ -60,7 +60,8 @@ jobs:
       pushed: ${{ steps.collect.outputs.pushed }}
       elapsed: ${{ steps.collect.outputs.elapsed }}
     steps:
-      # github context 不含 run_started_at，耗时从本 Job 起点自行记录。
+      # github context 没有 run_started_at。该表达式为空时，date -d "" 会解析为当天 00:00，
+      # 耗时变成“当日已过秒数”。计时起点固定为本 Job 首个步骤，不含排队时间。
       - name: 记录同步开始时间
         id: start
         run: echo "epoch=$(date +%s)" >> "$GITHUB_OUTPUT"
