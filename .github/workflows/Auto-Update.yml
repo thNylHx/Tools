@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-03 19:53:43
+# date   : 2026-12-03 20:26:10
 # author : ChatGPT JK789
-# ver    : 0.1.9
+# ver    : 0.1.10
 # ----------------------------------------
 
 name: 拉取上游规则和模块
@@ -16,10 +16,8 @@ on:
     - cron: '25 */12 * * *'
 
 # ---------- 权限与并发 ----------
-# 显式声明最小权限：push 需要 contents:write，清理历史运行需要 actions:write
-permissions:
-  contents: write
-  actions: write
+# 默认禁用全部权限；每个 Job 仅声明自身需要的权限。
+permissions: {}
 
 # 防止定时任务与手动触发并发导致 push 冲突。
 # concurrency group 只在单个仓库内生效，不提供跨仓库互斥。
@@ -45,13 +43,21 @@ env:
 
 # ---------- 任务 ----------
 jobs:
-  git-surge:
+  # 拉取、清洗并提交规则。仅此 Job 需要写入仓库内容。
+  sync:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     # 95 个文件、并发 8，单文件 curl max-time 90s + retry 3 最坏约 6 分钟，
-    # 12 轮最坏约 74 分钟。timeout 必须大于该最坏值：job 超时被强杀时，
-    # if: always() 的后续步骤不会执行，通知与清理都会丢失。
+    # 12 轮最坏约 74 分钟。timeout 必须大于该最坏值。
+    # 通知与清理已拆为独立 Job，本 Job 超时也不会丢失通知与清理。
     timeout-minutes: 90
-
+    outputs:
+      changed: ${{ steps.collect.outputs.changed }}
+      modified: ${{ steps.collect.outputs.modified }}
+      files: ${{ steps.collect.outputs.files }}
+      failures: ${{ steps.collect.outputs.failures }}
+      pushed: ${{ steps.collect.outputs.pushed }}
     steps:
       - name: 检出上游仓库
         # 固定完整 Commit SHA，避免 tag 被移动后执行未审查的代码。
@@ -217,9 +223,11 @@ jobs:
           # 生成 “目标路径 <TAB> URL” 清单，交给 xargs 并发下载
           workdir="$(mktemp -d)"
           trap 'rm -rf "$workdir"' EXIT
+          # 每个子进程写独立失败记录，避免并发追加同一文件时丢行。
+          fail_dir="$workdir/failures"
+          mkdir -p "$fail_dir"
           fail_log="$workdir/failures.log"
-          : > "$fail_log"
-          export fail_log
+          export fail_dir
 
           manifest="$workdir/manifest.tsv"
           : > "$manifest"
@@ -228,12 +236,15 @@ jobs:
           done
 
           # 单文件下载：失败不落盘（.part 临时文件），成功才 mv
+          # 失败记录写入独立文件（文件名取自目标路径的哈希），避免并发追加竞态。
           fetch_one() {
               local entry="$1"
               local dest="${entry%%$'\t'*}"
               local url="${entry#*$'\t'}"
               local part="${dest}.part"
+              local fail_file
 
+              fail_file="$fail_dir/$(printf '%s' "$dest" | sha256sum | cut -d' ' -f1).log"
               mkdir -p "$(dirname "$dest")"
               if curl -fsSL --compressed \
                         --connect-timeout 15 --max-time 90 \
@@ -245,13 +256,13 @@ jobs:
                   # 不能强制要求某一种规则行，否则会误杀合法文件）。
                   if head -n 5 "$part" | grep -qiE '<(!doctype|html|head|body)|^[[:space:]]*\{"?(message|error)"?:|404: not found'; then
                       rm -f "$part"
-                      printf '%s\t%s\t%s\n' "$dest" "$url" "内容为错误页" >> "$fail_log"
+                      printf '%s\t%s\t%s\n' "$dest" "$url" "内容为错误页" > "$fail_file"
                       return 1
                   fi
                   mv -f "$part" "$dest"
               else
                   rm -f "$part"
-                  printf '%s\t%s\t%s\n' "$dest" "$url" "下载或空文件" >> "$fail_log"
+                  printf '%s\t%s\t%s\n' "$dest" "$url" "下载或空文件" > "$fail_file"
                   return 1
               fi
           }
@@ -272,16 +283,34 @@ jobs:
           )
 
           echo "开始并发下载（并行度 ${DOWNLOAD_PARALLEL}）……"
-          # xargs 在有失败项时返回 123，这里用 || true 吞掉，改为按日志统计。
           # 单引号是必要的：$1 由子 bash 自行展开，外层 shell 不得提前插值。
+          xargs_rc=0
           # shellcheck disable=SC2016
           xargs -r -d '\n' -P "${DOWNLOAD_PARALLEL}" -n 1 \
-              bash -c 'fetch_one "$1"' _ < "$manifest" || true
+              bash -c 'fetch_one "$1"' _ < "$manifest" || xargs_rc=$?
+
+          # 下载完成后汇总各子进程的失败记录。
+          : > "$fail_log"
+          while IFS= read -r -d '' f; do
+              cat "$f" >> "$fail_log"
+          done < <(find "$fail_dir" -type f -name '*.log' -print0 | sort -z)
 
           failures=$(wc -l < "$fail_log" | tr -d ' ')
           total=$(wc -l < "$manifest" | tr -d ' ')
           # 必须在可能的 exit 之前写入：否则中止时通知只能拿到默认值 0，掩盖真实失败数。
           echo "failures=${failures}" >> "$GITHUB_ENV"
+
+          # xargs 退出码：0=全部成功，123=部分子进程失败（按日志统计），
+          # 其他码=xargs 自身或命令启动故障，必须中止。
+          if (( xargs_rc != 0 && xargs_rc != 123 )); then
+              echo "::error::下载任务执行故障，xargs 退出码 ${xargs_rc}"
+              exit 1
+          fi
+          # 交叉校验：xargs 报告失败但日志无记录，说明失败记录机制失效。
+          if (( xargs_rc == 123 )) && (( failures == 0 )); then
+              echo "::error::xargs 报告下载失败，但失败日志为空"
+              exit 1
+          fi
           if [[ "$failures" -gt 0 ]]; then
               echo "::warning::共有 ${failures}/${total} 个上游文件下载失败"
               awk -F'\t' '{printf "  - %s (%s)\n", $1, $3}' "$fail_log"
@@ -655,6 +684,7 @@ jobs:
                   echo "modified=0"
                   echo "deleted=0"
                   echo "files="
+                  echo "pushed=skip"
               } >> "$GITHUB_ENV"
               exit 0
           fi
@@ -695,44 +725,80 @@ jobs:
               sleep $((attempt * 5))
           done
 
-          if [[ "$pushed" -ne 1 ]]; then
+          # 推送状态必须在可能的 exit 之前写入，供独立通知 Job 读取。
+          if [[ "$pushed" -eq 1 ]]; then
+              echo "pushed=true" >> "$GITHUB_ENV"
+          else
+              echo "pushed=false" >> "$GITHUB_ENV"
               echo "::error::推送失败，请检查仓库权限或分支保护规则"
               exit 1
           fi
           echo "规则同步并推送成功"
 
-      - name: 设置时间与变更信息
+      # 失败路径也必须汇总：通知 Job 依赖这些输出判断结果。
+      - name: 汇总同步状态
+        id: collect
+        if: always()
+        run: |
+          set -Eeuo pipefail
+          {
+              echo "changed=${changed:-unknown}"
+              echo "modified=${modified:-0}"
+              echo "failures=${failures:-0}"
+              echo "pushed=${pushed:-unreached}"
+          } >> "$GITHUB_OUTPUT"
+          # files 可能含换行，用分隔符写入并保留空值语义。
+          {
+              echo 'files<<__FILES_EOF_9f3a__'
+              echo "${files:-}"
+              echo '__FILES_EOF_9f3a__'
+          } >> "$GITHUB_OUTPUT"
+
+  # 通知独立运行：只使用 Telegram 凭据，不访问仓库，无需 GITHUB_TOKEN 权限。
+  # needs.sync 使同步失败或取消时仍可读取 sync 的结果与输出。
+  notify:
+    needs: sync
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: 收集时间与变更详情
+        id: notice
+        env:
+          RUN_STARTED_AT: ${{ github.run_started_at }}
+          CHANGED: ${{ needs.sync.outputs.changed }}
+          MODIFIED: ${{ needs.sync.outputs.modified }}
+          FILES: ${{ needs.sync.outputs.files }}
         run: |
           set -Eeuo pipefail
 
-          echo "time=$(date +'%Y-%m-%d %H:%M:%S')" >> "$GITHUB_ENV"
-
-          # 计算运行耗时（秒）：从运行开始到当前，含排队时间；epoch 相减与时区无关，解析异常时兜底为 0
-          start_epoch="$(date -d "${{ github.run_started_at }}" +%s 2>/dev/null || echo "")"
-          if [[ -n "${start_epoch}" ]]; then
+          echo "time=$(date +'%Y-%m-%d %H:%M:%S')" >> "$GITHUB_OUTPUT"
+          # 耗时从工作流运行开始算起；run_started_at 经 env 传入，避免插值进脚本。
+          start_epoch="$(date -d "$RUN_STARTED_AT" +%s 2>/dev/null || echo "")"
+          if [[ -n "$start_epoch" ]]; then
               elapsed=$(( $(date +%s) - start_epoch ))
               if (( elapsed < 0 )); then elapsed=0; fi
           else
               elapsed=0
           fi
-          echo "elapsed=${elapsed}" >> "$GITHUB_ENV"
+          echo "elapsed=${elapsed}" >> "$GITHUB_OUTPUT"
 
-          if [[ "${changed:-false}" == "true" ]]; then
+          # 变更详情含换行，用分隔符写入 GITHUB_OUTPUT。
+          if [[ "$CHANGED" == "true" ]]; then
               {
-                  echo "diff_text<<__EOF__"
-                  echo "📈 <b>变更详细</b>"
-                  echo "✏️ 更新：${modified:-0}"
+                  echo 'diff_text<<__DIFF_EOF_9f3a__'
+                  echo '📈 <b>变更详细</b>'
+                  echo "✏️ 更新：${MODIFIED}"
                   echo ""
-                  echo "📂 <b>变更文件</b>"
-                  echo "<pre>${files:-}</pre>"
-                  echo "__EOF__"
-              } >> "$GITHUB_ENV"
+                  echo '📂 <b>变更文件</b>'
+                  echo "<pre>${FILES}</pre>"
+                  echo '__DIFF_EOF_9f3a__'
+              } >> "$GITHUB_OUTPUT"
           else
-              echo "diff_text=" >> "$GITHUB_ENV"
+              echo "diff_text=" >> "$GITHUB_OUTPUT"
           fi
 
       - name: 发送 Telegram 通知
-        if: always()
         # 固定到 v1.1.2 的完整 Commit SHA：该 Action 持有 TELEGRAM_TOKEN，
         # 跟随可变分支等于把凭据交给可被上游随时改写的内容。
         # 行尾版本注释供 Dependabot 识别与更新。
@@ -746,22 +812,35 @@ jobs:
 
             ✉️ 标题：Surge 上游规则模块拉取
             📦 仓库：${{ github.repository }}
-            ⏰ 时间：${{ env.time || 'N/A' }}
-            ⏱️ 耗时：${{ env.elapsed || '0' }}秒
+            ⏰ 时间：${{ steps.notice.outputs.time }}
+            ⏱️ 耗时：${{ steps.notice.outputs.elapsed }}秒
 
-            🎯 状态：${{ job.status == 'success' && '恭喜你！任务成功' || '很遗憾！任务失败' }}
-            📊 更新：${{ env.changed == 'true' && '本次有更新' || (env.changed == 'false' && '本次无更新' || '未执行到提交阶段') }}
-            ⚠️ 下载失败：${{ env.failures || '0' }} 个
+            🎯 状态：${{ needs.sync.result == 'success' && '成功' || (needs.sync.result == 'failure' && '失败' || (needs.sync.result == 'cancelled' && '已取消' || '未执行')) }}
+            📊 更新：${{ needs.sync.outputs.changed == 'true' && '本次有更新' || (needs.sync.outputs.changed == 'false' && '本次无更新' || '未执行到提交阶段') }}
+            🚀 推送：${{ needs.sync.outputs.pushed == 'true' && '推送成功' || (needs.sync.outputs.pushed == 'false' && '推送失败' || (needs.sync.outputs.pushed == 'skip' && '无变更，未推送' || '未执行到推送阶段')) }}
+            ⚠️ 下载失败：${{ needs.sync.outputs.failures }} 个
 
-            ${{ env.diff_text }}
+            ${{ steps.notice.outputs.diff_text }}
 
-      - name: 清理旧工作流运行记录
-        if: always()
+  # 清理独立运行：只需 actions:write；限定本工作流，避免删除其他工作流的记录。
+  cleanup:
+    needs: sync
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: 清理本工作流的旧运行记录
         # 固定到 v2.1.0 的完整 Commit SHA：该 Action 持有 actions:write，
         # 跟随可变分支等于把删除权限交给可被上游随时改写的内容。
         # 行尾版本注释供 Dependabot 识别与更新。
         uses: Mattraks/delete-workflow-runs@b3018382ca039b53d238908238bd35d1fb14f8ee # v2.1.0
         with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          # 按文件名匹配当前工作流；留空会删除仓库内所有工作流的运行记录。
+          delete_workflow_pattern: Auto-Update.yml
           # 保留 7 天运行记录用于回溯失败原因；设为 0 会删除全部历史，
           # 只剩 keep_minimum_runs 兜底，排查问题时无据可查。
           retain_days: 7
