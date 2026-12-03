@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-03 21:24:06
+# date   : 2026-12-03 21:31:42
 # author : ChatGPT JK789
-# ver    : 0.1.12
+# ver    : 0.1.13
 # ----------------------------------------
 
 name: 拉取上游规则和模块
@@ -54,7 +54,9 @@ jobs:
     timeout-minutes: 90
     outputs:
       changed: ${{ steps.collect.outputs.changed }}
+      added: ${{ steps.collect.outputs.added }}
       modified: ${{ steps.collect.outputs.modified }}
+      deleted: ${{ steps.collect.outputs.deleted }}
       files: ${{ steps.collect.outputs.files }}
       failures: ${{ steps.collect.outputs.failures }}
       pushed: ${{ steps.collect.outputs.pushed }}
@@ -760,7 +762,9 @@ jobs:
           fi
           {
               echo "changed=${changed:-unknown}"
+              echo "added=${added:-0}"
               echo "modified=${modified:-0}"
+              echo "deleted=${deleted:-0}"
               echo "failures=${failures:-0}"
               echo "pushed=${pushed:-unreached}"
               echo "elapsed=${elapsed}"
@@ -787,7 +791,9 @@ jobs:
         env:
           ELAPSED: ${{ needs.sync.outputs.elapsed }}
           CHANGED: ${{ needs.sync.outputs.changed }}
+          ADDED: ${{ needs.sync.outputs.added }}
           MODIFIED: ${{ needs.sync.outputs.modified }}
+          DELETED: ${{ needs.sync.outputs.deleted }}
           FILES: ${{ needs.sync.outputs.files }}
         run: |
           set -Eeuo pipefail
@@ -799,8 +805,8 @@ jobs:
           if [[ "$CHANGED" == "true" ]]; then
               {
                   echo 'diff_text<<__DIFF_EOF_9f3a__'
-                  echo '📈 <b>变更详细</b>'
-                  echo "✏️ 更新：${MODIFIED}"
+                  echo '📈 <b>变更统计</b>'
+                  echo "新增 ${ADDED:-0} / 修改 ${MODIFIED:-0} / 删除 ${DELETED:-0}"
                   echo ""
                   echo '📂 <b>变更文件</b>'
                   echo "<pre>${FILES}</pre>"
