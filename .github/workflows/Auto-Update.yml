@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-11-26 20:17:36
+# date   : 2026-12-03 19:53:43
 # author : ChatGPT JK789
-# ver    : 0.1.8
+# ver    : 0.1.9
 # ----------------------------------------
 
 name: 拉取上游规则和模块
@@ -21,9 +21,8 @@ permissions:
   contents: write
   actions: write
 
-# 防止同一仓库内定时任务与手动触发并发导致 push 冲突。
-# 注意：concurrency group 只在单个仓库内生效。Fork.yml 位于另一账户的另一仓库，
-# 两者的 ruleset-sync 互不影响，不能依赖它做跨账户互斥；跨写冲突由推送重试兜底。
+# 防止定时任务与手动触发并发导致 push 冲突。
+# concurrency group 只在单个仓库内生效，不提供跨仓库互斥。
 concurrency:
   group: ruleset-sync
   cancel-in-progress: false
@@ -418,7 +417,7 @@ jobs:
 
           # 本次运行统一时间戳：同一轮所有文件共用，避免相互相差几秒
           run_ts="$(date +'%Y-%m-%d %H:%M:%S')"
-          # 上一步生成的基线快照（路径 -> 旧时间戳 / 旧正文指纹）
+          # 上一步生成的基线快照（路径 -> 旧时间戳 / 旧正文指纹 / 旧行数）
           snapshot="${SNAPSHOT:?未找到快照文件，请检查上一步是否执行}"
           echo "本次运行时间戳：${run_ts}"
 
@@ -453,7 +452,7 @@ jobs:
               # 2. 丢弃段头行（[Rule] / [Script] 等），避免被下方兜底规则污染
               sed -i -E '/^[[:space:]]*\[/d' "$file"
 
-              # 3. 删除指定域名
+              # 3. 删除 ad.12306.cn 域名
               sed -i -e '/DOMAIN,ad\.12306\.cn/d' "$file"
 
               # 4. 删除 IP 规则尾部多余的 ,no-resolve（下方会统一补回）
@@ -681,7 +680,7 @@ jobs:
 
           git commit -m "Auto Update Ruleset $(date +'%Y-%m-%d %H:%M:%S')"
 
-          # 先提交再 rebase：工作区已干净，无需 --autostash，冲突概率大幅降低
+          # 先提交再 rebase：工作区已干净，无需 --autostash，也避免未提交改动与 rebase 冲突
           pushed=0
           for attempt in 1 2 3; do
               # 上一次 pull --rebase 若因冲突中断，仓库会停在 rebase 中间态，
@@ -734,7 +733,7 @@ jobs:
 
       - name: 发送 Telegram 通知
         if: always()
-        # 固定到 v1.1.1 的完整 Commit SHA：该 Action 持有 TELEGRAM_TOKEN，
+        # 固定到 v1.1.2 的完整 Commit SHA：该 Action 持有 TELEGRAM_TOKEN，
         # 跟随可变分支等于把凭据交给可被上游随时改写的内容。
         # 行尾版本注释供 Dependabot 识别与更新。
         uses: appleboy/telegram-action@68ac04bda0e0f4755e24649161566b4b6732cc83 # v1.1.2
