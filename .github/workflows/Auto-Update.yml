@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-03 20:58:11
+# date   : 2026-12-03 21:24:06
 # author : ChatGPT JK789
-# ver    : 0.1.11
+# ver    : 0.1.12
 # ----------------------------------------
 
 name: 拉取上游规则和模块
@@ -48,8 +48,8 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
-    # 95 个文件、并发 8，单文件 curl max-time 90s + retry 3 最坏约 6 分钟，
-    # 12 轮最坏约 74 分钟。timeout 必须大于该最坏值。
+    # 97 个文件、并发 8，单文件 curl max-time 90s + retry 3 最坏约 6 分钟，
+    # 13 轮最坏约 80 分钟。timeout 必须大于该最坏值。
     # 通知与清理已拆为独立 Job，本 Job 超时也不会丢失通知与清理。
     timeout-minutes: 90
     outputs:
@@ -202,6 +202,8 @@ jobs:
               ["Ruleset/Surge/Temporary/Talkatone_1.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/talkatone.list"
               ["Ruleset/Surge/Temporary/Openai_0.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/openai.list"
               ["Ruleset/Surge/Temporary/Openai_1.list"]="https://raw.githubusercontent.com/EAlyce/conf/refs/heads/main/Rule/OpenAI.list"
+              ["Ruleset/Surge/Temporary/China_0.list"]="https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/China.list"
+              ["Ruleset/Surge/Temporary/China_1.list"]="https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt"
 
               # ---------- Surge / Media ----------
               ["Ruleset/Surge/Media/GlobalMedia.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list"
