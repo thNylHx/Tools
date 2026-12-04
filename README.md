@@ -11,7 +11,7 @@
 
 ## 使用方式
 
-以下入口仅供个人学习与研究使用；再分发规则或模块前，请先确认对应上游的许可。
+本仓库提供的规则、模块与配置仅供个人学习与研究使用，不得用于商业目的。该限制针对本仓库的整理与分发行为；第三方内容的使用范围以其上游许可为准，部分上游允许更广的用途。
 
 所有文件均通过 GitHub Raw 提供，把目录与文件名拼接在地址末尾即可：
 
@@ -84,17 +84,25 @@ rules:
 
 | 目录 | 内容 |
 |---|---|
-| `Ruleset/Surge/Block` | 合并去重后的广告拦截规则：`Ads_Block.list` |
-| `Ruleset/Surge/Media` | 流媒体分流规则：`YouTube`、`Netflix`、`Disney`、`Spotify`、`Telegram`、`Bilibili` 等 |
-| `Ruleset/Surge/Other` | 常用分流与地区规则：`China`、`Global`、`Apple`、`Google`、`Microsoft`、`GitHub`、`Openai`、`Steam` 等 |
-| `Ruleset/Surge/Temporary` | 上游原始分片，仅用于合并生成上述规则，请勿直接引用 |
-| `Ruleset/mihomo/geosite` | geosite 域名规则（`.mrs`）：`Global`、`China`、`YouTube`、`Netflix` 等 |
-| `Ruleset/mihomo/geoip` | geoip IP 规则（`.mrs`）：`China`、`Google`、`Telegram` 等 |
-| `Ruleset/mihomo/Block` | mihomo 广告拦截规则（classical 文本格式）：`Ads_Block.list` |
-| `Surge` | Surge 基础配置：`surge.conf`（策略组图标引用本库 `icon`） |
-| `Surge/Module` | 去广告模块：`Ads_Block.sgmodule`（自动生成）、`Blockads.sgmodule`、`Video.sgmodule`、`youjia.sgmodule` |
-| `Loon`、`Shadowrocket` | 客户端基础配置：`loon.conf`、`Shadowrocket.conf` |
-| `icon` | 图标资源：`Alpha`、`Color`、`Dark`、`mini` 等配色 |
+| [`Ruleset/Surge/Block`](https://github.com/thNylHx/Tools/tree/main/Ruleset/Surge/Block) | 合并去重后的广告拦截规则：`Ads_Block.list` |
+| [`Ruleset/Surge/Media`](https://github.com/thNylHx/Tools/tree/main/Ruleset/Surge/Media) | 流媒体分流规则：`YouTube`、`Netflix`、`Disney`、`Spotify`、`Telegram`、`Bilibili` 等 |
+| [`Ruleset/Surge/Other`](https://github.com/thNylHx/Tools/tree/main/Ruleset/Surge/Other) | 常用分流与地区规则：`China`、`Global`、`Apple`、`Google`、`Microsoft`、`GitHub`、`Openai`、`Steam` 等 |
+| [`Ruleset/Surge/Temporary`](https://github.com/thNylHx/Tools/tree/main/Ruleset/Surge/Temporary) | 上游原始分片，仅用于合并生成上述规则，请勿直接引用 |
+| [`Ruleset/mihomo/geosite`](https://github.com/thNylHx/Tools/tree/main/Ruleset/mihomo/geosite) | geosite 域名规则（`.mrs`）：`Global`、`China`、`YouTube`、`Netflix` 等 |
+| [`Ruleset/mihomo/geoip`](https://github.com/thNylHx/Tools/tree/main/Ruleset/mihomo/geoip) | geoip IP 规则（`.mrs`）：`China`、`Google`、`Telegram` 等 |
+| [`Ruleset/mihomo/Block`](https://github.com/thNylHx/Tools/tree/main/Ruleset/mihomo/Block) | mihomo 广告拦截规则（classical 文本格式）：`Ads_Block.list` |
+| [`Surge`](https://github.com/thNylHx/Tools/tree/main/Surge) | Surge 基础配置：`surge.conf`（策略组图标引用本库 `icon`） |
+| [`Surge/Module`](https://github.com/thNylHx/Tools/tree/main/Surge/Module) | 去广告模块：`Ads_Block.sgmodule`（自动生成）、`Blockads.sgmodule`、`Video.sgmodule`、`youjia.sgmodule` |
+| [`Loon`](https://github.com/thNylHx/Tools/tree/main/Loon)、[`Shadowrocket`](https://github.com/thNylHx/Tools/tree/main/Shadowrocket) | 客户端基础配置：`loon.conf`、`Shadowrocket.conf` |
+| [`icon`](https://github.com/thNylHx/Tools/tree/main/icon) | 图标资源：`Alpha`、`Color`、`Dark`、`mini` 等配色 |
+
+**自动生成说明**
+
+- `Ruleset/Surge/Block/Ads_Block.list`：由 `Ruleset/Surge/Temporary` 的广告分片合并、清洗、去重生成，分片来自 MetaCubeX/meta-rules-dat、ACL4SSR、ConnersHua/RuleGo、TG-Twilight、217heidai、limbopro、dler-io、geekdada 等上游。
+- `Ruleset/Surge/Media`、`Other`：`YouTube`、`Netflix`、`Google`、`Global`、`Apple`、`Openai`、`Telegram`、`Twitter`、`Facebook`、`Talkatone` 同样由分片合并生成；`China`、`Microsoft`、`GitHub`、`Steam`、`Disney`、`Spotify`、`TikTok` 等为上游直取后清洗。
+- `Ruleset/mihomo/geosite`、`geoip`：直接取自 MetaCubeX/meta-rules-dat 的 `.mrs` 规则。
+- `Ruleset/mihomo/Block/Ads_Block.list`：由 Surge 广告规则转换，剔除 mihomo 不支持的类型。
+- `Surge/Module/Ads_Block.sgmodule`：由 `Ruleset/Surge/Block/Ads_Block.list` 生成；`Blockads`、`Video`、`youjia` 三个模块为手动维护。
 
 ## 自动更新
 
@@ -171,7 +179,3 @@ rules:
 - [geekdada/surge-list](https://github.com/geekdada/surge-list)（未声明许可证）
 - [dler-io/Rules](https://github.com/dler-io/Rules)（未声明许可证）
 - [Rabbit-Spec/Surge](https://github.com/Rabbit-Spec/Surge)（未声明许可证）
-
-### 其他
-
-- [@massgravel](https://github.com/massgravel/Microsoft-Activation-Scripts)
