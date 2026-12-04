@@ -1,15 +1,13 @@
 # Tools
 
-> 代理规则与去广告模块合集，适配 Surge / Loon / Shadowrocket / mihomo 等客户端。
+> 代理客户端规则集与去广告模块的同步整理仓库。
 >
 > **致敬开源精神 净化网络环境**
 
-> [!CAUTION]
-> **禁止 FORK，禁止任何形式的转载或发布至国内平台。**
+> [!IMPORTANT]
+> 本项目不是开源项目：原创部分保留所有权利，第三方内容遵循各自原始许可。
 >
-> 任何以任何方式查看此项目的人或直接或间接使用该项目的使用者都应仔细阅读此声明。
-> 保留随时更改或补充此免责声明的权利。
-> 一旦使用并复制了该项目的任何文件，则视为您已接受此免责声明。
+> GitHub 允许公开仓库被 Fork，本仓库无法阻止；维护者请求不要 Fork、镜像或转载至国内平台。详见[版权与授权](#版权与授权)。
 
 ## 目录
 
@@ -17,13 +15,20 @@
 - [目录结构](#目录结构)
 - [使用方式](#使用方式)
 - [自动更新](#自动更新)
-- [特别说明](#特别说明)
-- [许可](#许可)
-- [特别鸣谢](#特别鸣谢)
+- [版权与授权](#版权与授权)
+- [免责声明](#免责声明)
+- [致谢](#致谢)
 
 ## 项目简介
 
-本项目汇总 Surge、Loon、Shadowrocket、mihomo 等客户端的规则集与去广告模块，内容收集于互联网开源项目。规则由 GitHub Actions 定时从上游拉取，经合并、清洗、排序去重后提交，可直接通过 Raw 地址引用。
+本仓库汇总 Surge、Loon、Shadowrocket、mihomo 的规则集与去广告模块，由 GitHub Actions 定时从上游拉取，经合并、清洗、排序去重后提交。仓库只做整理与格式转换，不生产原始规则，内容版权归各上游作者。
+
+- **规则**：`Ruleset/` 下的 Surge 规则集与 mihomo 规则（`.mrs`、classical 文本）
+- **模块**：`Surge/Module` 下的去广告 `.sgmodule`
+- **配置**：`Surge/surge.conf`、`Loon/loon.conf`、`Shadowrocket/Shadowrocket.conf`
+- **图标**：`icon/` 下的第三方图标资源
+
+本项目仅供个人学习与研究使用。
 
 ## 目录结构
 
@@ -69,21 +74,32 @@ https://raw.githubusercontent.com/thNylHx/Tools/main/<路径>
 
 仓库通过 `.github/workflows/Auto-Update.yml` 定时同步上游规则与模块：香港时间每天 08:25、20:25 自动运行，也可手动触发。流程为下载上游 → 合并规则分片 → 规范化、排序、去重 → 生成 Surge 广告模块 → 提交并推送，完成后发送 Telegram 通知。
 
-## 特别说明
+## 版权与授权
 
-- 本库中内容均收集于互联网开源项目，在此对原作者表示衷心的感谢。同时，我们谴责将他人内容标注为自己原创的行为。
-- 本项目涉及的脚本仅用于资源共享和学习研究，不能保证其合法性、准确性、完整性和有效性，请根据情况自行判断。
-- 间接使用该项目的任何用户，包括但不限于建立 VPS 或在某些行为违反国家/地区法律或相关法规的情况下进行传播，本项目对于由此引起的任何隐私泄漏或其他后果概不负责。
-- 请勿将本项目的任何内容用于商业或非法目的，否则后果自负。
-- 如果任何单位或个人认为该项目的脚本可能涉嫌侵犯其权利，则应及时通知并提供身份证明、所有权证明，我将在收到认证文件后删除相关脚本。
-- 对任何脚本问题概不负责，包括但不限于由任何脚本错误导致的任何损失或损害。
-- 您必须在下载后的 24 小时内从计算机或手机中完全删除以上内容。
+仓库内容分两类，授权条件不同：
 
-## 许可
+| 范围 | 内容 | 授权 |
+|---|---|---|
+| 第三方内容 | 上游规则、模块、配置与图标 | 版权归各原作者，按其原始许可使用；本项目不改变、不扩大其授权条件 |
+| 本项目原创 | 同步工作流、目录组织与合并清洗流程、本文档 | 保留所有权利，见 [LICENSE](LICENSE) |
 
-本项目采用权利保留声明，不是 MIT、Apache、GPL 等开源许可证：禁止 Fork、禁止转载或发布至国内平台、禁止任何商业或非法用途。完整条款见 [LICENSE](LICENSE)。
+- **非开源许可**：本项目的原创部分未采用 MIT、Apache、GPL 等开源许可证，也不授予这些许可证项下的使用、修改与再分发权利。
+- **上游许可**：自动同步的上游包括 GPL-3.0、MIT 及未声明许可证的项目，各按其仓库声明执行；未声明许可证的，版权默认归原作者，再分发需另行获得许可。
+- **Fork 与转载**：依据 [GitHub 服务条款](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)，公开仓库默认允许他人查看和 Fork，本仓库无法阻止该操作。维护者的立场是不要 Fork、不要将内容镜像或转载至国内平台；对原创部分，未经许可的复制与再分发不在授权范围内，第三方内容则以其上游许可为准。
+- **商业使用**：原创部分不允许；第三方内容是否允许以其上游许可为准。
 
-## 特别鸣谢
+## 免责声明
+
+- 本仓库内容按「现状」提供，不保证准确性、完整性、及时性与适用性。
+- 规则与模块可能误拦截正常请求、影响应用功能或导致网络异常，使用前请自行测试，风险自担。
+- 请在所在地法律法规允许的范围内使用；是否合法合规由使用者自行判断。因使用或无法使用本项目内容造成的损失，在适用法律允许的范围内，维护者不承担赔偿责任。
+- 如权利人认为本仓库内容侵犯其权利，请提供权属证明与具体文件，核实后将删除或调整相应内容。
+
+使用本项目内容即视为已阅读并同意本页说明。本页说明可随时更新，以仓库当前版本为准。
+
+## 致谢
+
+内容均来自下列作者与项目，使用或引用时请保留原始署名。
 
 ### 排名不分先后
 
@@ -111,6 +127,21 @@ https://raw.githubusercontent.com/thNylHx/Tools/main/<路径>
 - [@Repcz](https://github.com/Repcz/Tool)
 - [@fmz200](https://github.com/fmz200/wool_scripts)
 - [@limbopro](https://github.com/limbopro/Adblock4limbo)
+
+### 自动同步上游
+
+以下仓库为工作流直接引用、上方名单未覆盖的来源：
+
+- [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)（GPL-3.0）
+- [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules)（GPL-3.0）
+- [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters)（GPL-3.0）
+- [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（GPL-3.0）
+- [EAlyce/conf](https://github.com/EAlyce/conf)（MIT）
+- [missuo/ASN-China](https://github.com/missuo/ASN-China)（MIT）
+- [geekdada/surge-list](https://github.com/geekdada/surge-list)（未声明许可证）
+- [dler-io/Rules](https://github.com/dler-io/Rules)（未声明许可证）
+- [Rabbit-Spec/Surge](https://github.com/Rabbit-Spec/Surge)（未声明许可证）
+- [Abcd789JK/Tools](https://github.com/Abcd789JK/Tools)（同作者仓库）
 
 ### 其他
 
