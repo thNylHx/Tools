@@ -1,8 +1,8 @@
 # Tools
 
 > 代理规则与去广告模块合集，适配 Surge / Loon / Shadowrocket / mihomo 等客户端。
-
-## 致敬开源精神 净化网络环境
+>
+> **致敬开源精神 净化网络环境**
 
 > [!CAUTION]
 > **禁止 FORK，禁止任何形式的转载或发布至国内平台。**
@@ -15,28 +15,58 @@
 
 - [项目简介](#项目简介)
 - [目录结构](#目录结构)
+- [使用方式](#使用方式)
 - [自动更新](#自动更新)
 - [特别说明](#特别说明)
+- [许可](#许可)
 - [特别鸣谢](#特别鸣谢)
 
 ## 项目简介
 
-本项目汇总 Surge、Loon、Shadowrocket、mihomo 等客户端的规则集与去广告模块，内容收集于互联网开源项目。规则由 GitHub Actions 定时从上游同步、清洗后提交。
+本项目汇总 Surge、Loon、Shadowrocket、mihomo 等客户端的规则集与去广告模块，内容收集于互联网开源项目。规则由 GitHub Actions 定时从上游拉取，经合并、清洗、排序去重后提交，可直接通过 Raw 地址引用。
 
 ## 目录结构
 
 | 目录 | 内容 |
 |---|---|
-| `Ruleset/Surge` | Surge 规则集：广告拦截、媒体解锁等 |
-| `Ruleset/mihomo` | mihomo 规则集：Block / geoip / geosite |
-| `Surge/Module` | Surge 去广告模块，含 `Blockads.sgmodule` |
-| `Surge/loonlab`、`Surge/ikelee` | 去广告模块上游来源 |
-| `Loon`、`Shadowrocket` | 客户端基础配置 |
-| `icon` | 图标资源 |
+| `Ruleset/Surge/Block` | 合并去重后的广告拦截规则：`Ads_Block.list` |
+| `Ruleset/Surge/Media` | 流媒体分流规则：`YouTube`、`Netflix`、`Disney`、`Spotify`、`Telegram`、`Bilibili` 等 |
+| `Ruleset/Surge/Other` | 常用分流与地区规则：`China`、`Global`、`Apple`、`Google`、`Microsoft`、`GitHub`、`Openai`、`Steam` 等 |
+| `Ruleset/Surge/Temporary` | 上游原始分片，仅用于合并生成上述规则，请勿直接引用 |
+| `Ruleset/mihomo/geosite` | geosite 域名规则（`.mrs`）：`Global`、`China`、`YouTube`、`Netflix` 等 |
+| `Ruleset/mihomo/geoip` | geoip IP 规则（`.mrs`）：`China`、`Google`、`Telegram` 等 |
+| `Ruleset/mihomo/Block` | mihomo 广告拦截规则（classical 文本格式）：`Ads_Block.list` |
+| `Surge/Module` | 去广告模块：`Ads_Block.sgmodule`（自动生成）、`Blockads.sgmodule`、`Video.sgmodule`、`youjia.sgmodule` |
+| `Surge/loonlab`、`Surge/ikelee` | 按应用去广告模块的上游来源 |
+| `Loon`、`Shadowrocket` | 客户端基础配置：`loon.conf`、`Shadowrocket.conf` |
+| `icon` | 图标资源：`Alpha`、`Color`、`Dark`、`mini` 等配色 |
+
+## 使用方式
+
+所有文件均通过 GitHub Raw 引用，把「目录结构」中的目录与文件名按顺序拼接即可：
+
+```text
+https://raw.githubusercontent.com/thNylHx/Tools/main/<路径>
+```
+
+- **Surge**：规则集写入配置，模块在「模块」页按 URL 添加。
+
+  ```text
+  # 规则集
+  RULE-SET,https://raw.githubusercontent.com/thNylHx/Tools/main/Ruleset/Surge/Block/Ads_Block.list,REJECT
+
+  # 模块
+  https://raw.githubusercontent.com/thNylHx/Tools/main/Surge/Module/Ads_Block.sgmodule
+  ```
+
+- **Loon / Shadowrocket**：以 `Loon/loon.conf`、`Shadowrocket/Shadowrocket.conf` 为基础配置，规则集按各自语法引用同一 Raw 地址。
+- **mihomo**：`rule-providers` 引用 `geosite/*.mrs`（`behavior: domain`）与 `geoip/*.mrs`（`behavior: ipcidr`），格式为 `mrs`；`Block/Ads_Block.list` 为 classical 文本规则（`behavior: classical`，`format: text`）。
+
+> `Ruleset/Surge/Temporary` 与 `Surge/Module/Ads_Block.sgmodule` 由定时任务生成，手工修改会在下次同步时被覆盖。
 
 ## 自动更新
 
-仓库通过 `.github/workflows/Auto-Update.yml` 定时同步上游规则与模块：香港时间每天 08:25、20:25 自动运行，也可手动触发。拉取后经清洗、提交并推送。
+仓库通过 `.github/workflows/Auto-Update.yml` 定时同步上游规则与模块：香港时间每天 08:25、20:25 自动运行，也可手动触发。流程为下载上游 → 合并规则分片 → 规范化、排序、去重 → 生成 Surge 广告模块 → 提交并推送，完成后发送 Telegram 通知。
 
 ## 特别说明
 
@@ -47,6 +77,10 @@
 - 如果任何单位或个人认为该项目的脚本可能涉嫌侵犯其权利，则应及时通知并提供身份证明、所有权证明，我将在收到认证文件后删除相关脚本。
 - 对任何脚本问题概不负责，包括但不限于由任何脚本错误导致的任何损失或损害。
 - 您必须在下载后的 24 小时内从计算机或手机中完全删除以上内容。
+
+## 许可
+
+本项目为权利保留声明，不是 MIT、Apache、GPL 等开源许可证：禁止 Fork、禁止转载或发布至国内平台、禁止任何商业或非法用途。完整条款见 [LICENSE](LICENSE)。
 
 ## 特别鸣谢
 
