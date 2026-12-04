@@ -140,7 +140,6 @@ https://raw.githubusercontent.com/thNylHx/Tools/main/<路径>
 - [geekdada/surge-list](https://github.com/geekdada/surge-list)（未声明许可证）
 - [dler-io/Rules](https://github.com/dler-io/Rules)（未声明许可证）
 - [Rabbit-Spec/Surge](https://github.com/Rabbit-Spec/Surge)（未声明许可证）
-- [Abcd789JK/Tools](https://github.com/Abcd789JK/Tools)（同作者仓库）
 
 ### 其他
 
