@@ -36,6 +36,7 @@
 | `Ruleset/mihomo/geosite` | geosite 域名规则（`.mrs`）：`Global`、`China`、`YouTube`、`Netflix` 等 |
 | `Ruleset/mihomo/geoip` | geoip IP 规则（`.mrs`）：`China`、`Google`、`Telegram` 等 |
 | `Ruleset/mihomo/Block` | mihomo 广告拦截规则（classical 文本格式）：`Ads_Block.list` |
+| `Surge` | Surge 基础配置：`surge.conf`（策略组图标引用本库 `icon`） |
 | `Surge/Module` | 去广告模块：`Ads_Block.sgmodule`（自动生成）、`Blockads.sgmodule`、`Video.sgmodule`、`youjia.sgmodule` |
 | `Surge/loonlab`、`Surge/ikelee` | 按应用去广告模块的上游来源 |
 | `Loon`、`Shadowrocket` | 客户端基础配置：`loon.conf`、`Shadowrocket.conf` |
@@ -80,7 +81,7 @@ https://raw.githubusercontent.com/thNylHx/Tools/main/<路径>
 
 ## 许可
 
-本项目为权利保留声明，不是 MIT、Apache、GPL 等开源许可证：禁止 Fork、禁止转载或发布至国内平台、禁止任何商业或非法用途。完整条款见 [LICENSE](LICENSE)。
+本项目采用权利保留声明，不是 MIT、Apache、GPL 等开源许可证：禁止 Fork、禁止转载或发布至国内平台、禁止任何商业或非法用途。完整条款见 [LICENSE](LICENSE)。
 
 ## 特别鸣谢
 
