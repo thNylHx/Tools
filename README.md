@@ -2,14 +2,83 @@
 
 ## 项目简介
 
-本仓库汇总 Surge、Loon、Shadowrocket、mihomo 的规则集与去广告模块，由 GitHub Actions 定时从上游拉取，经合并、清洗、排序去重后提交。仓库只做整理与格式转换，不生产原始规则，内容版权归各上游作者。
+本仓库汇总 Surge、Loon、Shadowrocket、mihomo 的规则集与去广告模块，由 GitHub Actions 定时从上游拉取，经合并、清洗、排序去重后提交。仓库只做整理与格式转换，不生产原始规则，规则内容版权归各上游作者。
 
-- **规则**：`Ruleset/` 下的 Surge 规则集与 mihomo 规则（`.mrs`、classical 文本）
-- **模块**：`Surge/Module` 下的去广告 `.sgmodule`
+- **规则**：`Ruleset/` 下的 Surge 规则集、mihomo 规则（`.mrs` 与 classical 文本）
+- **模块**：`Surge/Module` 下的去广告 `.sgmodule`，其中 `Ads_Block.sgmodule` 由工作流生成
 - **配置**：`Surge/surge.conf`、`Loon/loon.conf`、`Shadowrocket/Shadowrocket.conf`
 - **图标**：`icon/` 下的第三方图标资源
 
-本项目仅供个人学习与研究使用。
+## 使用方式
+
+以下入口仅供个人学习与研究使用；再分发规则或模块前，请先确认对应上游的许可。
+
+所有文件均通过 GitHub Raw 提供，把目录与文件名拼接在地址末尾即可：
+
+```text
+https://raw.githubusercontent.com/thNylHx/Tools/main/<路径>
+```
+
+### Surge
+
+```text
+# 完整配置
+https://raw.githubusercontent.com/thNylHx/Tools/main/Surge/surge.conf
+
+# 规则集（写入 [Rule]）
+RULE-SET,https://raw.githubusercontent.com/thNylHx/Tools/main/Ruleset/Surge/Block/Ads_Block.list,REJECT
+
+# 模块（在「模块」页添加）
+https://raw.githubusercontent.com/thNylHx/Tools/main/Surge/Module/Ads_Block.sgmodule
+```
+
+### Loon
+
+```text
+# 完整配置
+https://raw.githubusercontent.com/thNylHx/Tools/main/Loon/loon.conf
+
+# 远程规则（[Remote Rule]）
+https://raw.githubusercontent.com/thNylHx/Tools/main/Ruleset/Surge/Block/Ads_Block.list, policy=REJECT, tag=Ads_Block, enabled=true
+```
+
+### Shadowrocket
+
+```text
+# 完整配置
+https://raw.githubusercontent.com/thNylHx/Tools/main/Shadowrocket/Shadowrocket.conf
+
+# 规则集（[Rule]）
+RULE-SET,https://raw.githubusercontent.com/thNylHx/Tools/main/Ruleset/Surge/Block/Ads_Block.list,REJECT
+```
+
+### mihomo
+
+`geosite` 用 `behavior: domain`，`geoip` 用 `behavior: ipcidr`，`Block/Ads_Block.list` 为 classical 文本：
+
+```yaml
+rule-providers:
+  ads:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://raw.githubusercontent.com/thNylHx/Tools/main/Ruleset/mihomo/Block/Ads_Block.list
+    path: ./rules/ads.yaml
+  geosite-global:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/thNylHx/Tools/main/Ruleset/mihomo/geosite/Global.mrs
+    path: ./rules/geosite-global.mrs
+
+rules:
+  - RULE-SET,ads,REJECT
+  - RULE-SET,geosite-global,PROXY
+```
+
+> `Ruleset/Surge/Temporary` 与 `Surge/Module/Ads_Block.sgmodule` 由定时任务生成，手工修改会在下次同步时被覆盖。
 
 ## 目录结构
 
@@ -27,32 +96,13 @@
 | `Loon`、`Shadowrocket` | 客户端基础配置：`loon.conf`、`Shadowrocket.conf` |
 | `icon` | 图标资源：`Alpha`、`Color`、`Dark`、`mini` 等配色 |
 
-## 使用方式
-
-所有文件均通过 GitHub Raw 引用，把「目录结构」中的目录与文件名按顺序拼接即可：
-
-```text
-https://raw.githubusercontent.com/thNylHx/Tools/main/<路径>
-```
-
-- **Surge**：规则集写入配置，模块在「模块」页按 URL 添加。
-
-  ```text
-  # 规则集
-  RULE-SET,https://raw.githubusercontent.com/thNylHx/Tools/main/Ruleset/Surge/Block/Ads_Block.list,REJECT
-
-  # 模块
-  https://raw.githubusercontent.com/thNylHx/Tools/main/Surge/Module/Ads_Block.sgmodule
-  ```
-
-- **Loon / Shadowrocket**：以 `Loon/loon.conf`、`Shadowrocket/Shadowrocket.conf` 为基础配置，规则集按各自语法引用同一 Raw 地址。
-- **mihomo**：`rule-providers` 引用 `geosite/*.mrs`（`behavior: domain`）与 `geoip/*.mrs`（`behavior: ipcidr`），格式为 `mrs`；`Block/Ads_Block.list` 为 classical 文本规则（`behavior: classical`，`format: text`）。
-
-> `Ruleset/Surge/Temporary` 与 `Surge/Module/Ads_Block.sgmodule` 由定时任务生成，手工修改会在下次同步时被覆盖。
-
 ## 自动更新
 
-仓库通过 `.github/workflows/Auto-Update.yml` 定时同步上游规则与模块：香港时间每天 08:25、20:25 自动运行，也可手动触发。流程为下载上游 → 合并规则分片 → 规范化、排序、去重 → 生成 Surge 广告模块 → 提交并推送，完成后发送 Telegram 通知。
+`.github/workflows/Auto-Update.yml` 每天 08:25 与 20:25（香港时间 UTC+8，对应 UTC 00:25 / 12:25）自动运行，也可手动触发。流程为下载上游 → 合并规则分片 → 规范化、排序、去重 → 生成 Surge 广告模块 → 提交并推送 → 发送 Telegram 通知。
+
+## 反馈
+
+发现问题或有改进建议，请提交 [Issue](https://github.com/thNylHx/Tools/issues)。涉及具体规则时，请附上规则文件路径和命中条目，便于定位。
 
 ## 版权与授权
 
@@ -79,9 +129,9 @@ https://raw.githubusercontent.com/thNylHx/Tools/main/<路径>
 
 ## 致谢
 
-内容均来自下列作者与项目，使用或引用时请保留原始署名。
+以下作者与项目提供了本仓库的规则、模块与图标；引用时请保留原始署名，再分发请遵循各自的原始许可。
 
-### 排名不分先后
+### 作者（排名不分先后）
 
 - [@28413761](https://github.com/28413761)（张军本人）
 - [@kissyouhunter](https://github.com/kissyouhunter)
@@ -108,7 +158,7 @@ https://raw.githubusercontent.com/thNylHx/Tools/main/<路径>
 - [@fmz200](https://github.com/fmz200/wool_scripts)
 - [@limbopro](https://github.com/limbopro/Adblock4limbo)
 
-### 自动同步上游
+### 规则上游
 
 以下仓库为工作流直接引用、上方名单未覆盖的来源：
 
