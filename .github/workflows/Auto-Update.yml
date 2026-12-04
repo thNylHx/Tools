@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-03 21:31:42
+# date   : 2026-12-04 10:47:35
 # author : ChatGPT JK789
-# ver    : 0.1.13
+# ver    : 0.1.14
 # ----------------------------------------
 
 name: 拉取上游规则和模块
@@ -702,10 +702,12 @@ jobs:
 
           echo "changed=true" >> "$GITHUB_ENV"
 
-          # 用 awk 统计，避免 grep 无匹配时返回 1 触发 pipefail
-          added="$(git diff --cached --name-status | awk '$1=="A"' | wc -l | tr -d ' ')"
-          modified="$(git diff --cached --name-status | awk '$1=="M"' | wc -l | tr -d ' ')"
-          deleted="$(git diff --cached --name-status | awk '$1=="D"' | wc -l | tr -d ' ')"
+          # 用 --no-renames 把重命名拆为 D + A，避免 R100 状态落入统计盲区。
+          # 用 awk 统计，避免 grep 无匹配时返回 1 触发 pipefail。
+          name_status="$(git diff --cached --name-status --no-renames)"
+          added="$(awk -F'\t' '$1=="A"' <<< "$name_status" | wc -l | tr -d ' ')"
+          modified="$(awk -F'\t' '$1=="M"' <<< "$name_status" | wc -l | tr -d ' ')"
+          deleted="$(awk -F'\t' '$1=="D"' <<< "$name_status" | wc -l | tr -d ' ')"
           {
               echo "added=${added}"
               echo "modified=${modified}"
