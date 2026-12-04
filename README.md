@@ -104,10 +104,6 @@ rules:
 - `Ruleset/mihomo/Block/Ads_Block.list`：由 Surge 广告规则转换，剔除 mihomo 不支持的类型。
 - `Surge/Module/Ads_Block.sgmodule`：由 `Ruleset/Surge/Block/Ads_Block.list` 生成；`Blockads`、`Video`、`youjia` 三个模块为手动维护。
 
-## 自动更新
-
-`.github/workflows/Auto-Update.yml` 每天 08:25 与 20:25（香港时间 UTC+8，对应 UTC 00:25 / 12:25）自动运行，也可手动触发。流程为下载上游 → 合并规则分片 → 规范化、排序、去重 → 生成 Surge 广告模块 → 提交并推送 → 发送 Telegram 通知。
-
 ## 反馈
 
 发现问题或有改进建议，请提交 [Issue](https://github.com/thNylHx/Tools/issues)。涉及具体规则时，请附上规则文件路径和命中条目，便于定位。
