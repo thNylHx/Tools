@@ -104,7 +104,6 @@ rules:
 | [`Ruleset/Surge/Block`](https://github.com/thNylHx/Tools/tree/main/Ruleset/Surge/Block) | 合并去重后的广告拦截规则：`Ads_Block.list` |
 | [`Ruleset/Surge/Media`](https://github.com/thNylHx/Tools/tree/main/Ruleset/Surge/Media) | 流媒体分流规则：`YouTube`、`Netflix`、`Disney`、`Spotify`、`Telegram`、`Bilibili` 等 |
 | [`Ruleset/Surge/Other`](https://github.com/thNylHx/Tools/tree/main/Ruleset/Surge/Other) | 常用分流与地区规则：`China`、`Global`、`Apple`、`Google`、`Microsoft`、`GitHub`、`Openai`、`Steam` 等 |
-| [`Ruleset/Surge/Temporary`](https://github.com/thNylHx/Tools/tree/main/Ruleset/Surge/Temporary) | 上游原始分片，仅用于合并生成上述规则，请勿直接引用 |
 | [`Ruleset/mihomo/geosite`](https://github.com/thNylHx/Tools/tree/main/Ruleset/mihomo/geosite) | geosite 域名规则（`.mrs`）：`Global`、`China`、`YouTube`、`Netflix` 等 |
 | [`Ruleset/mihomo/geoip`](https://github.com/thNylHx/Tools/tree/main/Ruleset/mihomo/geoip) | geoip IP 规则（`.mrs`）：`China`、`Google`、`Telegram` 等 |
 | [`Ruleset/mihomo/Block`](https://github.com/thNylHx/Tools/tree/main/Ruleset/mihomo/Block) | mihomo 广告拦截规则（classical 文本格式）：`Ads_Block.list` |
@@ -116,7 +115,7 @@ rules:
 
 ### 自动生成说明
 
-- `Ruleset/Surge/Block/Ads_Block.list`：由 `Ruleset/Surge/Temporary` 的广告分片合并、清洗、去重生成，分片来自 MetaCubeX/meta-rules-dat、ACL4SSR、ConnersHua/RuleGo、TG-Twilight、217heidai、limbopro、dler-io、geekdada 等上游。
+- `Ruleset/Surge/Block/Ads_Block.list`：由 `Ruleset/Surge/Temporary` 的广告分片合并、清洗、去重生成（分片在同步时下载，不纳入仓库），分片来自 MetaCubeX/meta-rules-dat、ACL4SSR、ConnersHua/RuleGo、TG-Twilight、217heidai、limbopro、dler-io、geekdada 等上游。
 - `Ruleset/Surge/Media`、`Other`：`YouTube`、`Netflix`、`Google`、`Global`、`Apple`、`Openai`、`Telegram`、`Twitter`、`Facebook`、`Talkatone` 同样由分片合并生成；`China`、`Microsoft`、`GitHub`、`Steam`、`Disney`、`Spotify`、`TikTok` 等为上游直取后清洗。
 - `Ruleset/mihomo/geosite`、`geoip`：直接取自 MetaCubeX/meta-rules-dat 的 `.mrs` 规则。
 - `Ruleset/mihomo/Block/Ads_Block.list`：由 Surge 广告规则转换，剔除 mihomo 不支持的类型。

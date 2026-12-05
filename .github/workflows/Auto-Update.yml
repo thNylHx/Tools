@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-05 14:18:45
+# date   : 2026-12-05 14:25:29
 # author : ChatGPT JK789
-# ver    : 0.1.18
+# ver    : 0.1.19
 # ----------------------------------------
 
 name: 拉取上游规则和模块
@@ -704,6 +704,7 @@ jobs:
 
           copied=0
           skipped=0
+          kept_ts=0
           while IFS= read -r dest; do
               [[ -n "$dest" ]] || continue
               src="Ruleset/Surge/Temporary/$(basename "$dest")"
@@ -714,11 +715,21 @@ jobs:
                   continue
               fi
               mkdir -p "$(dirname "$dest")"
+              # Temporary 分片不入库，每次运行都必须重新下载，头部时间戳会随本次运行刷新。
+              # 目标正文未变时沿用旧时间戳，避免仅因头部时间变化产生无意义的提交。
+              old_ts=""
+              if [[ -f "$dest" ]] && diff -q <(awk 'NR>6' "$dest") <(awk 'NR>6' "$src") >/dev/null 2>&1; then
+                  old_ts="$(sed -nE 's/^# 更新时间:[[:space:]]*//p' "$dest" | head -n 1)"
+              fi
               cp -f "$src" "$dest"
+              if [[ -n "$old_ts" ]]; then
+                  sed -i -E "s|^# 更新时间:.*|# 更新时间: ${old_ts}|" "$dest"
+                  kept_ts=$((kept_ts + 1))
+              fi
               echo "复制：${src} -> ${dest}"
               copied=$((copied + 1))
           done < "$copy_map"
-          echo "已复制 ${copied} 个文件；因分片缺失跳过 ${skipped} 个"
+          echo "已复制 ${copied} 个文件（沿用旧时间戳 ${kept_ts} 个）；因分片缺失跳过 ${skipped} 个"
 
       - name: 生成 Surge 广告模块
         working-directory: ${{ github.workspace }}/Tools-repo
