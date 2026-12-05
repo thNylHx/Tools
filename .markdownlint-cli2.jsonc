@@ -1,0 +1,13 @@
+{
+  // 只检查本地维护的文档；上游同步的附属说明文件不纳入。
+  "globs": ["README.md"],
+  "ignores": ["Surge/README.md", "icon/Color/README.md"],
+  "config": {
+    // 中文文档 + 不可断行的订阅 URL + 表格行，行长度限制不适用。
+    "MD013": false,
+    // GitHub 折叠块（授权细节、作者名单、规则上游）为刻意使用。
+    "MD033": {
+      "allowed_elements": ["details", "summary"]
+    }
+  }
+}
