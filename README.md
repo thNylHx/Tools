@@ -1,5 +1,26 @@
 # Tools
 
+[![同步状态](https://github.com/thNylHx/Tools/actions/workflows/Auto-Update.yml/badge.svg)](https://github.com/thNylHx/Tools/actions/workflows/Auto-Update.yml)
+
+Surge、Loon、Shadowrocket、mihomo 规则集与去广告模块。
+
+## 目录
+
+- [项目简介](#项目简介)
+- [使用方式](#使用方式)
+  - [Surge](#surge)
+  - [Loon](#loon)
+  - [Shadowrocket](#shadowrocket)
+  - [mihomo](#mihomo)
+- [目录结构](#目录结构)
+  - [自动生成说明](#自动生成说明)
+- [反馈](#反馈)
+- [版权与授权](#版权与授权)
+- [免责声明](#免责声明)
+- [致谢](#致谢)
+  - [作者（排名不分先后）](#作者排名不分先后)
+  - [规则上游](#规则上游)
+
 ## 项目简介
 
 本仓库汇总 Surge、Loon、Shadowrocket、mihomo 的规则集与去广告模块，由 GitHub Actions 定时从上游拉取，经合并、清洗、排序去重后提交。仓库只做整理与格式转换，不生产原始规则，规则内容版权归各上游作者。
@@ -11,9 +32,7 @@
 
 ## 使用方式
 
-本项目原创部分（同步工作流、目录组织与合并清洗流程及本文档）仅供个人学习与研究使用，不得用于商业目的。规则、模块与配置属于第三方内容，本仓库不对其使用范围另设限制；是否允许商业使用以各自上游许可为准。
-
-所有文件均通过 GitHub Raw 提供，把目录与文件名拼接在地址末尾即可：
+使用前请先阅读[版权与授权](#版权与授权)。所有文件均通过 GitHub Raw 提供，把目录与文件名拼接在地址末尾即可：
 
 ```text
 https://raw.githubusercontent.com/thNylHx/Tools/main/<路径>
@@ -78,12 +97,10 @@ rules:
   - RULE-SET,geosite-global,PROXY
 ```
 
-> `Ruleset/Surge/Temporary` 与 `Surge/Module/Ads_Block.sgmodule` 由定时任务生成，手工修改会在下次同步时被覆盖。
-
 ## 目录结构
 
 | 目录 | 内容 |
-|---|---|
+| --- | --- |
 | [`Ruleset/Surge/Block`](https://github.com/thNylHx/Tools/tree/main/Ruleset/Surge/Block) | 合并去重后的广告拦截规则：`Ads_Block.list` |
 | [`Ruleset/Surge/Media`](https://github.com/thNylHx/Tools/tree/main/Ruleset/Surge/Media) | 流媒体分流规则：`YouTube`、`Netflix`、`Disney`、`Spotify`、`Telegram`、`Bilibili` 等 |
 | [`Ruleset/Surge/Other`](https://github.com/thNylHx/Tools/tree/main/Ruleset/Surge/Other) | 常用分流与地区规则：`China`、`Global`、`Apple`、`Google`、`Microsoft`、`GitHub`、`Openai`、`Steam` 等 |
@@ -95,8 +112,9 @@ rules:
 | [`Surge/Module`](https://github.com/thNylHx/Tools/tree/main/Surge/Module) | 去广告模块：`Ads_Block.sgmodule`（自动生成）、`Blockads.sgmodule`、`Video.sgmodule`、`youjia.sgmodule` |
 | [`Loon`](https://github.com/thNylHx/Tools/tree/main/Loon)、[`Shadowrocket`](https://github.com/thNylHx/Tools/tree/main/Shadowrocket) | 客户端基础配置：`loon.conf`、`Shadowrocket.conf` |
 | [`icon`](https://github.com/thNylHx/Tools/tree/main/icon) | 图标资源：`Alpha`、`Color`、`Dark`、`mini` 等配色 |
+| [`.github/workflows`](https://github.com/thNylHx/Tools/tree/main/.github/workflows) | 定时同步工作流：`Auto-Update.yml` |
 
-**自动生成说明**
+### 自动生成说明
 
 - `Ruleset/Surge/Block/Ads_Block.list`：由 `Ruleset/Surge/Temporary` 的广告分片合并、清洗、去重生成，分片来自 MetaCubeX/meta-rules-dat、ACL4SSR、ConnersHua/RuleGo、TG-Twilight、217heidai、limbopro、dler-io、geekdada 等上游。
 - `Ruleset/Surge/Media`、`Other`：`YouTube`、`Netflix`、`Google`、`Global`、`Apple`、`Openai`、`Telegram`、`Twitter`、`Facebook`、`Talkatone` 同样由分片合并生成；`China`、`Microsoft`、`GitHub`、`Steam`、`Disney`、`Spotify`、`TikTok` 等为上游直取后清洗。
@@ -104,16 +122,20 @@ rules:
 - `Ruleset/mihomo/Block/Ads_Block.list`：由 Surge 广告规则转换，剔除 mihomo 不支持的类型。
 - `Surge/Module/Ads_Block.sgmodule`：由 `Ruleset/Surge/Block/Ads_Block.list` 生成；`Blockads`、`Video`、`youjia` 三个模块为手动维护。
 
+> `Ruleset/Surge/Temporary` 与 `Surge/Module/Ads_Block.sgmodule` 由定时任务生成，手工修改会在下次同步时被覆盖。
+
 ## 反馈
 
 发现问题或有改进建议，请提交 [Issue](https://github.com/thNylHx/Tools/issues)。涉及具体规则时，请附上规则文件路径和命中条目，便于定位。
 
 ## 版权与授权
 
+本项目原创部分（同步工作流、目录组织与合并清洗流程及本文档）仅供个人学习与研究使用，不得用于商业目的。规则、模块与配置属于第三方内容，本仓库不对其使用范围另设限制；是否允许商业使用以各自上游许可为准。
+
 仓库内容分两类，授权条件不同：
 
 | 范围 | 内容 | 授权 |
-|---|---|---|
+| --- | --- | --- |
 | 第三方内容 | 上游规则、模块、配置与图标 | 版权归各原作者，按其原始许可使用；本项目不改变、不扩大其授权条件 |
 | 本项目原创 | 同步工作流、目录组织与合并清洗流程、本文档 | 保留所有权利，见 [LICENSE](LICENSE) |
 
