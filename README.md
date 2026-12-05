@@ -116,13 +116,13 @@ rules:
 
 ### 自动生成说明
 
-- `Ruleset/Surge/Block/Ads_Block.list`：由 `Ruleset/Surge/Temporary` 的广告分片合并、清洗、去重生成，分片来自 MetaCubeX/meta-rules-dat、ACL4SSR、ConnersHua/RuleGo、TG-Twilight、217heidai、limbopro、dler-io、geekdada 等上游。
+- `Ruleset/Surge/Block/Ads_Block.list`：由 `Ruleset/Surge/Temporary` 的广告分片合并、清洗、去重生成，分片来自 MetaCubeX/meta-rules-dat、ACL4SSR、ConnersHua/RuleGo、TG-Twilight、217heidai、limbopro 等上游。
 - `Ruleset/Surge/Media`、`Other`：`YouTube`、`Netflix`、`Google`、`Global`、`Apple`、`Openai`、`Telegram`、`Twitter`、`Facebook`、`Talkatone` 同样由分片合并生成；`China`、`Microsoft`、`GitHub`、`Steam`、`Disney`、`Spotify`、`TikTok` 等为上游直取后清洗。
 - `Ruleset/mihomo/geosite`、`geoip`：直接取自 MetaCubeX/meta-rules-dat 的 `.mrs` 规则。
 - `Ruleset/mihomo/Block/Ads_Block.list`：由 Surge 广告规则转换，剔除 mihomo 不支持的类型。
 - `Surge/Module/Ads_Block.sgmodule`：由 `Ruleset/Surge/Block/Ads_Block.list` 生成；`Blockads`、`Video`、`youjia` 三个模块为手动维护。
 
-> `Ruleset/Surge/Temporary` 与 `Surge/Module/Ads_Block.sgmodule` 由定时任务生成，手工修改会在下次同步时被覆盖。
+> 工作流自动同步、合并或转换生成的文件，手工修改可能在下次同步时被覆盖。具体生成范围见上方自动生成说明。
 
 ## 反馈
 
@@ -130,7 +130,7 @@ rules:
 
 ## 版权与授权
 
-本项目原创部分（同步工作流、目录组织与合并清洗流程及本文档）仅供个人学习与研究使用，不得用于商业目的。规则、模块与配置属于第三方内容，本仓库不对其使用范围另设限制；是否允许商业使用以各自上游许可为准。
+本项目原创部分（同步工作流、目录组织与合并清洗流程及本文档）仅限个人学习与研究使用，不得用于商业目的；第三方规则、模块与配置不在该限制范围内，其使用条件以各自上游许可为准。
 
 仓库内容分两类，授权条件不同：
 
@@ -141,9 +141,8 @@ rules:
 
 - **自动生成内容**：`Ruleset/Surge/Block`、`Ruleset/Surge/Media`、`Ruleset/Surge/Other` 中的合并文件、`Ruleset/mihomo/Block/Ads_Block.list` 与 `Surge/Module/Ads_Block.sgmodule` 由工作流从上游内容合并、清洗或转换生成，仍属第三方内容，版权与许可按其所含上游内容执行，不因自动处理转为本项目原创；文件头部的仓库字段仅标识整理来源，不构成版权声明。
 - **非开源许可**：本项目的原创部分未采用 MIT、Apache、GPL 等开源许可证，也不授予这些许可证项下的使用、修改与再分发权利。
-- **上游许可**：自动同步的上游包括 GPL-3.0、MIT 及未声明许可证的项目，各按其仓库声明执行；未声明许可证的，版权默认归原作者，再分发需另行获得许可。
-- **Fork 与转载**：依据 [GitHub 服务条款](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)，公开仓库默认允许他人查看和 Fork，本仓库无法阻止该操作。维护者的立场是不要 Fork、不要将内容镜像或转载至国内平台；对原创部分，未经许可的复制与再分发不在授权范围内，第三方内容则以其上游许可为准。
-- **商业使用**：原创部分不允许；第三方内容是否允许以其上游许可为准。
+- **上游许可**：自动同步的上游包括 GPL-3.0、MIT、CC-BY-SA-4.0、自定义声明及未声明许可证的项目，各按其仓库声明执行；未声明许可证的，版权归原作者，再分发需另行获得许可。
+- **Fork 与转载**：依据 [GitHub 服务条款](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)，公开仓库默认允许他人查看和 Fork，本仓库无法阻止该操作；维护者的立场是不要 Fork、不要将内容镜像或转载至国内平台。第三方内容能否转载以其上游许可为准。
 
 ## 免责声明
 
@@ -152,7 +151,7 @@ rules:
 - 请在所在地法律法规允许的范围内使用；是否合法合规由使用者自行判断。因使用或无法使用本项目内容造成的损失，在适用法律允许的范围内，维护者不承担赔偿责任。
 - 如权利人认为本仓库内容侵犯其权利，请提供权属证明与具体文件，核实后将删除或调整相应内容。
 
-使用本项目内容即视为已阅读并同意本页说明。本页说明可随时更新，以仓库当前版本为准。
+使用本仓库内容前，请阅读并遵守本页所述授权与使用说明。本页说明可随时更新，以仓库当前版本为准。
 
 ## 致谢
 
@@ -195,7 +194,6 @@ rules:
 - [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（GPL-3.0）
 - [EAlyce/conf](https://github.com/EAlyce/conf)（MIT）
 - [missuo/ASN-China](https://github.com/missuo/ASN-China)（MIT）
-- [geekdada/surge-list](https://github.com/geekdada/surge-list)（未声明许可证）
-- [dler-io/Rules](https://github.com/dler-io/Rules)（未声明许可证）
-- [Rabbit-Spec/Surge](https://github.com/Rabbit-Spec/Surge)（未声明许可证）
 - [Abcd789JK/Tools](https://github.com/Abcd789JK/Tools)（自定义声明；原创内容仅限个人学习研究，Ruleset 按原上游许可）
+
+> 早期版本曾引用 [geekdada/surge-list](https://github.com/geekdada/surge-list)、[dler-io/Rules](https://github.com/dler-io/Rules)、[Rabbit-Spec/Surge](https://github.com/Rabbit-Spec/Surge)；因未声明再分发许可，相关来源已停止同步并从当前目录移除；历史提交中的旧副本不再更新。如后续需要使用，须先取得权利人许可。
