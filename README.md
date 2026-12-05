@@ -194,7 +194,3 @@ rules:
 - [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（GPL-3.0）
 - [EAlyce/conf](https://github.com/EAlyce/conf)（MIT）
 - [missuo/ASN-China](https://github.com/missuo/ASN-China)（MIT）
-- [geekdada/surge-list](https://github.com/geekdada/surge-list)（未声明许可证）
-- [dler-io/Rules](https://github.com/dler-io/Rules)（未声明许可证）
-- [Rabbit-Spec/Surge](https://github.com/Rabbit-Spec/Surge)（未声明许可证）
-- [Abcd789JK/Tools](https://github.com/Abcd789JK/Tools)（自定义声明；原创内容仅限个人学习研究，Ruleset 按原上游许可）
