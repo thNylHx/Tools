@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-05 13:36:05
+# date   : 2026-12-05 14:18:45
 # author : ChatGPT JK789
-# ver    : 0.1.17
+# ver    : 0.1.18
 # ----------------------------------------
 
 name: 拉取上游规则和模块
@@ -43,7 +43,9 @@ env:
   # 单文件容错名单（空格分隔，路径不得包含空格）。
   # 名单内文件正文行数骤降时，恢复下载前的旧版并跳过该文件，不中止整个工作流；
   # 名单外文件仍按 MIN_KEEP_RATIO 中止，全局安全阈值不放宽。需要容错更多文件时在此追加路径。
-  TOLERATE_FILES: 'Ruleset/Surge/Other/China_ip.list'
+  # Media/Other 的直连规则改为先落 Temporary 再复制到目标目录：分片与目标文件同源同内容，
+  # 两处都登记，避免分片被恢复后目标文件仍带着缩水正文。
+  TOLERATE_FILES: 'Ruleset/Surge/Temporary/China_ip.list Ruleset/Surge/Other/China_ip.list'
 
 # ---------- 任务 ----------
 jobs:
@@ -240,29 +242,71 @@ jobs:
               ["Ruleset/Surge/Temporary/China_1.list"]="https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt"
               ["Ruleset/Surge/Temporary/China_2.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/cn.list"
 
-              # ---------- Surge / Media ----------
-              ["Ruleset/Surge/Media/GlobalMedia.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list"
-              ["Ruleset/Surge/Media/BilibiliHMT.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list"
-              ["Ruleset/Surge/Media/Disney.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/disney.list"
-              ["Ruleset/Surge/Media/Spotify.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/spotify.list"
-              ["Ruleset/Surge/Media/TikTok.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/tiktok.list"
-              ["Ruleset/Surge/Media/ChinaMedia.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaMedia.list"
-              ["Ruleset/Surge/Media/Bilibili.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/bilibili.list"
+              ## 媒体（原直连，先下载到 Temporary 再复制到 Media）
+              ["Ruleset/Surge/Temporary/GlobalMedia.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list"
+              ["Ruleset/Surge/Temporary/BilibiliHMT.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list"
+              ["Ruleset/Surge/Temporary/Disney.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/disney.list"
+              ["Ruleset/Surge/Temporary/Spotify.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/spotify.list"
+              ["Ruleset/Surge/Temporary/TikTok.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/tiktok.list"
+              ["Ruleset/Surge/Temporary/ChinaMedia.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaMedia.list"
+              ["Ruleset/Surge/Temporary/Bilibili.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/bilibili.list"
 
+              ## 其他（原直连，先下载到 Temporary 再复制到 Other）
+              ["Ruleset/Surge/Temporary/Line.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/line.list"
+              ["Ruleset/Surge/Temporary/GitHub.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/github.list"
+              ["Ruleset/Surge/Temporary/OneDrive.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/onedrive.list"
+              ["Ruleset/Surge/Temporary/Microsoft.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/microsoft.list"
+              ["Ruleset/Surge/Temporary/Steam.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/steam.list"
+              ["Ruleset/Surge/Temporary/Epic.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/epicgames.list"
+              ["Ruleset/Surge/Temporary/PayPal.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/paypal.list"
+              ["Ruleset/Surge/Temporary/ChinaASN.list"]="https://raw.githubusercontent.com/missuo/ASN-China/main/ASN.China.list"
+              ["Ruleset/Surge/Temporary/China_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list"
+              ["Ruleset/Surge/Temporary/China.list"]="https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/China.list"
+              ["Ruleset/Surge/Temporary/Private_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.list"
+
+              # ---------- Surge / Media ----------
+              # 目标文件由 Ruleset/Surge/Temporary 的同名分片复制生成，见下方 copy_targets。
               # ---------- Surge / Other ----------
-              ["Ruleset/Surge/Other/Line.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/line.list"
-              ["Ruleset/Surge/Other/GitHub.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/github.list"
-              ["Ruleset/Surge/Other/OneDrive.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/onedrive.list"
-              ["Ruleset/Surge/Other/Microsoft.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/microsoft.list"
-              ["Ruleset/Surge/Other/Steam.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/steam.list"
-              ["Ruleset/Surge/Other/Epic.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/epicgames.list"
-              ["Ruleset/Surge/Other/PayPal.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/paypal.list"
-              ["Ruleset/Surge/Other/Gemini.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/google-gemini.list"
-              ["Ruleset/Surge/Other/ChinaASN.list"]="https://raw.githubusercontent.com/missuo/ASN-China/main/ASN.China.list"
-              ["Ruleset/Surge/Other/China_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list"
-              ["Ruleset/Surge/Other/China.list"]="https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/China.list"
-              ["Ruleset/Surge/Other/Private_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.list"
+              # 同上；Gemini 复用“媒体”分组已下载的 Temporary/Gemini.list。
           )
+
+          # ---------- 由 Temporary 分片复制生成的目标文件 ----------
+          # 下载清单已统一收敛到 Temporary：原先直连 Media/Other 的规则先下载为
+          # Ruleset/Surge/Temporary/<同名>.list，规范化完成后原样复制到目标目录，
+          # 使同一上游地址只下载一次，目标文件与分片正文保持一致。
+          # 新增此类规则时：在上方 Temporary 分节加下载地址，再在此登记目标路径。
+          copy_targets=(
+              Ruleset/Surge/Media/GlobalMedia.list
+              Ruleset/Surge/Media/BilibiliHMT.list
+              Ruleset/Surge/Media/Disney.list
+              Ruleset/Surge/Media/Spotify.list
+              Ruleset/Surge/Media/TikTok.list
+              Ruleset/Surge/Media/ChinaMedia.list
+              Ruleset/Surge/Media/Bilibili.list
+              Ruleset/Surge/Other/Line.list
+              Ruleset/Surge/Other/GitHub.list
+              Ruleset/Surge/Other/OneDrive.list
+              Ruleset/Surge/Other/Microsoft.list
+              Ruleset/Surge/Other/Steam.list
+              Ruleset/Surge/Other/Epic.list
+              Ruleset/Surge/Other/PayPal.list
+              Ruleset/Surge/Other/Gemini.list
+              Ruleset/Surge/Other/ChinaASN.list
+              Ruleset/Surge/Other/China_ip.list
+              Ruleset/Surge/Other/China.list
+              Ruleset/Surge/Other/Private_ip.list
+          )
+          # 复制清单要跨步骤使用，落盘到 RUNNER_TEMP 供复制步骤读取。
+          printf '%s\n' "${copy_targets[@]}" > "${RUNNER_TEMP}/surge-copy-targets.txt"
+
+          # 每个目标都必须在下载清单里有同名分片，否则复制步骤只会反复告警。
+          for dest in "${copy_targets[@]}"; do
+              copy_src="Ruleset/Surge/Temporary/$(basename "$dest")"
+              if [[ -z "${files[$copy_src]:-}" ]]; then
+                  echo "::error::复制目标缺少同名下载分片：${copy_src}"
+                  exit 1
+              fi
+          done
 
           # 生成 “目标路径 <TAB> URL” 清单，交给 xargs 并发下载
           workdir="$(mktemp -d)"
@@ -649,6 +693,32 @@ jobs:
               awk -F'\t' '{print "- "$1"："$2}' "$skipped_log"
               echo "__SKIPPED_FILES_EOF_9f3a__"
           } >> "$GITHUB_ENV"
+
+      - name: 把 Temporary 分片复制到目标目录
+        working-directory: ${{ github.workspace }}/Tools-repo
+        run: |
+          set -Eeuo pipefail
+
+          copy_map="${RUNNER_TEMP}/surge-copy-targets.txt"
+          [[ -s "$copy_map" ]] || { echo "::error::复制清单缺失：${copy_map}"; exit 1; }
+
+          copied=0
+          skipped=0
+          while IFS= read -r dest; do
+              [[ -n "$dest" ]] || continue
+              src="Ruleset/Surge/Temporary/$(basename "$dest")"
+              if [[ ! -s "$src" ]]; then
+                  # 分片下载失败时保留目标目录中的旧版，与原先直连下载失败的语义一致。
+                  echo "::warning::分片缺失，保留旧版：${dest}"
+                  skipped=$((skipped + 1))
+                  continue
+              fi
+              mkdir -p "$(dirname "$dest")"
+              cp -f "$src" "$dest"
+              echo "复制：${src} -> ${dest}"
+              copied=$((copied + 1))
+          done < "$copy_map"
+          echo "已复制 ${copied} 个文件；因分片缺失跳过 ${skipped} 个"
 
       - name: 生成 Surge 广告模块
         working-directory: ${{ github.workspace }}/Tools-repo
