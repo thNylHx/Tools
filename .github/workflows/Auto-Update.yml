@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-05 09:42:52
+# date   : 2026-12-05 13:33:24
 # author : ChatGPT JK789
-# ver    : 0.1.15
+# ver    : 0.1.16
 # ----------------------------------------
 
 name: 拉取上游规则和模块
@@ -40,6 +40,10 @@ env:
   # 清洗后单个规则文件正文行数的最低保留比例（百分比）。
   # 低于此值判定为上游格式变化导致规则被误清空，中止推送。设为 0 关闭该检查。
   MIN_KEEP_RATIO: '60'
+  # 单文件容错名单（空格分隔，路径不得包含空格）。
+  # 名单内文件正文行数骤降时，恢复下载前的旧版并跳过该文件，不中止整个工作流；
+  # 名单外文件仍按 MIN_KEEP_RATIO 中止，全局安全阈值不放宽。需要容错更多文件时在此追加路径。
+  TOLERATE_FILES: 'Ruleset/Surge/Other/China_ip.list'
 
 # ---------- 任务 ----------
 jobs:
@@ -59,6 +63,8 @@ jobs:
       deleted: ${{ steps.collect.outputs.deleted }}
       files: ${{ steps.collect.outputs.files }}
       failures: ${{ steps.collect.outputs.failures }}
+      skipped: ${{ steps.collect.outputs.skipped }}
+      skipped_files: ${{ steps.collect.outputs.skipped_files }}
       pushed: ${{ steps.collect.outputs.pushed }}
       elapsed: ${{ steps.collect.outputs.elapsed }}
     steps:
@@ -104,6 +110,21 @@ jobs:
 
           echo "已快照 ${count} 个规则文件的基线"
           echo "SNAPSHOT=${snapshot}" >> "$GITHUB_ENV"
+
+          # 单文件容错：下载步骤会直接覆盖目标路径，因此必须在下载前另存旧版。
+          # 仅备份容错名单内的文件；旧版缺失时不备份，后续仍按全局规则中止。
+          backup_dir="${RUNNER_TEMP}/ruleset-tolerate-backup"
+          mkdir -p "$backup_dir"
+          if [[ -n "${TOLERATE_FILES:-}" ]]; then
+              read -r -a tolerate_files <<< "${TOLERATE_FILES:-}"
+              for f in "${tolerate_files[@]}"; do
+                  [[ -f "$f" ]] || continue
+                  mkdir -p "$backup_dir/$(dirname "$f")"
+                  cp -f "$f" "$backup_dir/$f"
+                  echo "已备份旧版：$f"
+              done
+          fi
+          echo "TOLERATE_BACKUP_DIR=${backup_dir}" >> "$GITHUB_ENV"
 
       - name: 下载上游规则（mihomo + Surge，并行）
         working-directory: ${{ github.workspace }}/Tools-repo
@@ -458,6 +479,25 @@ jobs:
           snapshot="${SNAPSHOT:?未找到快照文件，请检查上一步是否执行}"
           echo "本次运行时间戳：${run_ts}"
 
+          # 单文件容错：名单内文件正文骤降时恢复旧版并跳过，名单外文件仍按原有逻辑中止。
+          backup_dir="${TOLERATE_BACKUP_DIR:?未找到容错备份目录，请检查快照步骤是否执行}"
+          # 显式从环境变量同步一次，避免静态检查把 env 变量误判为拼写错误。
+          TOLERATE_FILES="${TOLERATE_FILES:-}"
+          skipped_log="${RUNNER_TEMP}/ruleset-skipped.tsv"
+          : > "$skipped_log"
+          read -r -a tolerate_files <<< "${TOLERATE_FILES}"
+
+          # 仅当文件在容错名单内、且旧版备份可用时才允许跳过；
+          # 没有可恢复的旧版就必须保留原有的全局中止保护。
+          tolerate_backup() {
+              local file="$1" f
+              [[ -s "${backup_dir}/${file}" ]] || return 1
+              for f in "${tolerate_files[@]}"; do
+                  [[ "$f" == "$file" ]] && return 0
+              done
+              return 1
+          }
+
           for file in Ruleset/Surge/**/*.list Ruleset/mihomo/Block/*.list; do
               [[ -f "$file" ]] || continue
 
@@ -552,6 +592,15 @@ jobs:
                     && "$old_hash" != "$new_hash" ]]; then
                   # 用整数运算比较，避免引入 bc/float：new*100 < old*ratio
                   if (( line_count * 100 < old_lines * MIN_KEEP_RATIO )); then
+                      if tolerate_backup "$file"; then
+                          # 必须恢复旧版后再 continue：下载步骤已覆盖旧文件，
+                          # 只跳过不恢复仍会把缩水后的正文提交并推送。
+                          cp -f "${backup_dir}/${file}" "$file"
+                          note="正文行数从 ${old_lines} 骤降至 ${line_count}（低于 ${MIN_KEEP_RATIO}%），已恢复旧版并跳过"
+                          echo "::warning::${file} ${note}"
+                          printf '%s\t%s\n' "$file" "$note" >> "$skipped_log"
+                          continue
+                      fi
                       echo "::error::${file} 正文行数从 ${old_lines} 骤降至 ${line_count}（低于 ${MIN_KEEP_RATIO}%），疑似上游格式变化，中止以避免规则丢失"
                       exit 1
                   fi
@@ -576,6 +625,15 @@ jobs:
 
               echo "完成：$file（${line_count} 条，更新于 ${updated}）"
           done
+
+          # 跳过结果写入环境变量，供汇总与通知步骤使用；即使为空也显式写出。
+          skipped_count="$(wc -l < "$skipped_log" | tr -d ' ')"
+          {
+              echo "skipped_count=${skipped_count}"
+              echo "skipped_files<<__SKIPPED_FILES_EOF_9f3a__"
+              awk -F'\t' '{print "- "$1"："$2}' "$skipped_log"
+              echo "__SKIPPED_FILES_EOF_9f3a__"
+          } >> "$GITHUB_ENV"
 
       - name: 生成 Surge 广告模块
         working-directory: ${{ github.workspace }}/Tools-repo
@@ -765,14 +823,18 @@ jobs:
               echo "modified=${modified:-0}"
               echo "deleted=${deleted:-0}"
               echo "failures=${failures:-0}"
+              echo "skipped=${skipped_count:-0}"
               echo "pushed=${pushed:-unreached}"
               echo "elapsed=${elapsed}"
           } >> "$GITHUB_OUTPUT"
-          # files 可能含换行，用分隔符写入并保留空值语义。
+          # files / skipped_files 可能含换行，统一用分隔符写入并保留空值语义。
           {
               echo 'files<<__FILES_EOF_9f3a__'
               echo "${files:-}"
               echo '__FILES_EOF_9f3a__'
+              echo 'skipped_files<<__SKIPPED_EOF_9f3a__'
+              echo "${skipped_files:-}"
+              echo '__SKIPPED_EOF_9f3a__'
           } >> "$GITHUB_OUTPUT"
 
   # 通知独立运行：只使用 Telegram 凭据，不访问仓库，无需 GITHUB_TOKEN 权限。
@@ -794,6 +856,8 @@ jobs:
           MODIFIED: ${{ needs.sync.outputs.modified }}
           DELETED: ${{ needs.sync.outputs.deleted }}
           FILES: ${{ needs.sync.outputs.files }}
+          SKIPPED: ${{ needs.sync.outputs.skipped }}
+          SKIPPED_FILES: ${{ needs.sync.outputs.skipped_files }}
         run: |
           set -Eeuo pipefail
 
@@ -813,6 +877,21 @@ jobs:
               } >> "$GITHUB_OUTPUT"
           else
               echo "diff_text=" >> "$GITHUB_OUTPUT"
+          fi
+
+          # 跳过文件来自单文件容错名单；无跳过时不输出空区块。
+          # 上游输出缺失或非数字时按 0 处理，避免通知步骤因算术展开失败。
+          skipped_num="${SKIPPED:-0}"
+          [[ "$skipped_num" =~ ^[0-9]+$ ]] || skipped_num=0
+          if (( skipped_num > 0 )); then
+              {
+                  echo 'skip_text<<__SKIP_EOF_9f3a__'
+                  echo "⚠️ <b>跳过文件：${skipped_num} 个（正文骤降，已保留旧版）</b>"
+                  echo "<pre>${SKIPPED_FILES}</pre>"
+                  echo '__SKIP_EOF_9f3a__'
+              } >> "$GITHUB_OUTPUT"
+          else
+              echo "skip_text=" >> "$GITHUB_OUTPUT"
           fi
 
       - name: 发送 Telegram 通知
@@ -838,8 +917,11 @@ jobs:
             📊 更新：${{ needs.sync.outputs.changed == 'true' && '本次有更新' || (needs.sync.outputs.changed == 'false' && '本次无更新' || '未执行到提交阶段') }}
             🚀 推送：${{ needs.sync.outputs.pushed == 'true' && '推送成功' || (needs.sync.outputs.pushed == 'false' && '推送失败' || (needs.sync.outputs.pushed == 'skip' && '无变更，未推送' || '未执行到推送阶段')) }}
             ⚠️ 下载失败：${{ needs.sync.outputs.failures || '0' }} 个
+            🩹 跳过文件：${{ needs.sync.outputs.skipped || '0' }} 个
 
             ${{ steps.notice.outputs.diff_text }}
+
+            ${{ steps.notice.outputs.skip_text }}
 
   # 清理独立运行：只需 actions:write；限定本工作流，避免删除其他工作流的记录。
   cleanup:
