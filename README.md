@@ -141,7 +141,7 @@ rules:
 
 - **自动生成内容**：`Ruleset/Surge/Block`、`Ruleset/Surge/Media`、`Ruleset/Surge/Other` 中的合并文件、`Ruleset/mihomo/Block/Ads_Block.list` 与 `Surge/Module/Ads_Block.sgmodule` 由工作流从上游内容合并、清洗或转换生成，仍属第三方内容，版权与许可按其所含上游内容执行，不因自动处理转为本项目原创；文件头部的仓库字段仅标识整理来源，不构成版权声明。
 - **非开源许可**：本项目的原创部分未采用 MIT、Apache、GPL 等开源许可证，也不授予这些许可证项下的使用、修改与再分发权利。
-- **上游许可**：自动同步的上游包括 GPL-3.0、MIT、CC-BY-SA-4.0、自定义声明及未声明许可证的项目，各按其仓库声明执行；未声明许可证的，版权归原作者，再分发需另行获得许可。
+- **上游许可**：自动同步的上游包括 GPL-3.0、MIT、CC-BY-SA-4.0（[ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR)）、自定义声明及未声明许可证的项目，各按其仓库声明执行；未声明许可证的，版权归原作者，再分发需另行获得许可。
 - **Fork 与转载**：依据 [GitHub 服务条款](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)，公开仓库默认允许他人查看和 Fork，本仓库无法阻止该操作；维护者的立场是不要 Fork、不要将内容镜像或转载至国内平台。第三方内容能否转载以其上游许可为准。
 
 ## 免责声明
