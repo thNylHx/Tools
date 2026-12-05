@@ -116,7 +116,7 @@ rules:
 
 ### 自动生成说明
 
-- `Ruleset/Surge/Block/Ads_Block.list`：由 `Ruleset/Surge/Temporary` 的广告分片合并、清洗、去重生成，分片来自 MetaCubeX/meta-rules-dat、ACL4SSR、ConnersHua/RuleGo、TG-Twilight、217heidai、limbopro 等上游。
+- `Ruleset/Surge/Block/Ads_Block.list`：由 `Ruleset/Surge/Temporary` 的广告分片合并、清洗、去重生成，分片来自 MetaCubeX/meta-rules-dat、ACL4SSR、ConnersHua/RuleGo、TG-Twilight、217heidai、limbopro、dler-io、geekdada 等上游。
 - `Ruleset/Surge/Media`、`Other`：`YouTube`、`Netflix`、`Google`、`Global`、`Apple`、`Openai`、`Telegram`、`Twitter`、`Facebook`、`Talkatone` 同样由分片合并生成；`China`、`Microsoft`、`GitHub`、`Steam`、`Disney`、`Spotify`、`TikTok` 等为上游直取后清洗。
 - `Ruleset/mihomo/geosite`、`geoip`：直接取自 MetaCubeX/meta-rules-dat 的 `.mrs` 规则。
 - `Ruleset/mihomo/Block/Ads_Block.list`：由 Surge 广告规则转换，剔除 mihomo 不支持的类型。
@@ -194,6 +194,7 @@ rules:
 - [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（GPL-3.0）
 - [EAlyce/conf](https://github.com/EAlyce/conf)（MIT）
 - [missuo/ASN-China](https://github.com/missuo/ASN-China)（MIT）
+- [geekdada/surge-list](https://github.com/geekdada/surge-list)（未声明许可证）
+- [dler-io/Rules](https://github.com/dler-io/Rules)（未声明许可证）
+- [Rabbit-Spec/Surge](https://github.com/Rabbit-Spec/Surge)（未声明许可证）
 - [Abcd789JK/Tools](https://github.com/Abcd789JK/Tools)（自定义声明；原创内容仅限个人学习研究，Ruleset 按原上游许可）
-
-> 早期版本曾引用 [geekdada/surge-list](https://github.com/geekdada/surge-list)、[dler-io/Rules](https://github.com/dler-io/Rules)、[Rabbit-Spec/Surge](https://github.com/Rabbit-Spec/Surge)；因未声明再分发许可，相关来源已停止同步并从当前目录移除；历史提交中的旧副本不再更新。如后续需要使用，须先取得权利人许可。

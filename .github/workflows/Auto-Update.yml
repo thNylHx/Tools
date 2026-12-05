@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-05 13:33:24
+# date   : 2026-12-05 13:36:05
 # author : ChatGPT JK789
-# ver    : 0.1.16
+# ver    : 0.1.17
 # ----------------------------------------
 
 name: 拉取上游规则和模块
@@ -187,6 +187,8 @@ jobs:
               # ---------- Surge / Temporary（原始分片） ----------
               ["Ruleset/Surge/Temporary/Ads_BanAD.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list"
               ["Ruleset/Surge/Temporary/Ads_BanProgramAD.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list"
+              ["Ruleset/Surge/Temporary/Ads_Dlerio.list"]="https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/AdBlock.list"
+              ["Ruleset/Surge/Temporary/Ads_Chinese.list"]="https://raw.githubusercontent.com/geekdada/surge-list/master/domain-set/chinese-filter.txt"
               ["Ruleset/Surge/Temporary/Ads_Easylistsurge.list"]="https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/rule/Surge/easylist_surge.list"
               ["Ruleset/Surge/Temporary/Ads_Tracking.list"]="https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Reject/Tracking.list"
               ["Ruleset/Surge/Temporary/Ads_AdBlockLoonLite.list"]="https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockloonlite.list"
@@ -223,6 +225,7 @@ jobs:
               ["Ruleset/Surge/Temporary/Talkatone_1.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/talkatone.list"
               ["Ruleset/Surge/Temporary/Openai_0.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/openai.list"
               ["Ruleset/Surge/Temporary/Openai_1.list"]="https://raw.githubusercontent.com/EAlyce/conf/refs/heads/main/Rule/OpenAI.list"
+              ["Ruleset/Surge/Temporary/China_0.list"]="https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/China.list"
               ["Ruleset/Surge/Temporary/China_1.list"]="https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt"
 
               # ---------- Surge / Media ----------
