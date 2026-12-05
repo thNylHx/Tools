@@ -27,7 +27,6 @@
     - [Shadowrocket](#shadowrocket)
     - [mihomo](#mihomo)
   - [目录结构](#目录结构)
-    - [自动生成说明](#自动生成说明)
   - [常见问题](#常见问题)
   - [反馈](#反馈)
   - [版权与授权](#版权与授权)
@@ -143,17 +142,6 @@ rules:
 | [`icon`](https://github.com/thNylHx/Tools/tree/main/icon) | 图标资源：`Alpha`、`Color`、`Dark`、`mini` 等配色 |
 | [`.github/workflows`](https://github.com/thNylHx/Tools/tree/main/.github/workflows) | 定时同步工作流：`Auto-Update.yml` |
 
-### 自动生成说明
-
-- `Ruleset/Surge/Block/Ads_Block.list`：由 `Ruleset/Surge/Temporary` 的广告分片合并、清洗、去重生成（分片在同步时下载，不纳入仓库），分片来自 MetaCubeX/meta-rules-dat、ACL4SSR、ConnersHua/RuleGo、TG-Twilight、217heidai、limbopro、dler-io、geekdada 等上游。
-- `Ruleset/Surge/Media`、`Other`：`YouTube`、`Netflix`、`Google`、`Global`、`Apple`、`Openai`、`Telegram`、`Twitter`、`Facebook`、`Talkatone` 同样由分片合并生成；`China`、`Microsoft`、`GitHub`、`Steam`、`Disney`、`Spotify`、`TikTok` 等为上游直取后清洗。
-- `Ruleset/mihomo/geosite`、`geoip`：直接取自 MetaCubeX/meta-rules-dat 的 `.mrs` 规则。
-- `Ruleset/mihomo/Block/Ads_Block.list`：由 Surge 广告规则转换，剔除 mihomo 不支持的类型。
-- `Surge/Module/Ads_Block.sgmodule`：由 `Ruleset/Surge/Block/Ads_Block.list` 生成；`Blockads`、`Video`、`youjia` 三个模块为手动维护。
-
-> [!WARNING]
-> 工作流自动同步、合并或转换生成的文件，手工修改可能在下次同步时被覆盖。具体生成范围见上方自动生成说明。
-
 ## 常见问题
 
 **规则加了但不生效，怎么办？**
@@ -170,7 +158,7 @@ rules:
 
 **我改了仓库里的规则文件，为什么又变回去了？**
 
-自动生成的文件由工作流同步、合并或转换，手工修改可能在下次同步时被覆盖，见 [自动生成说明](#自动生成说明)。
+自动生成的文件由工作流同步、合并或转换，手工修改可能在下次同步时被覆盖。
 
 **发现某条规则有问题，反馈时要提供什么？**
 
