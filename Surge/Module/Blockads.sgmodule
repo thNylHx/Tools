@@ -3,7 +3,7 @@
 #!author = RuCu6 Keywos fmz200 可莉🅥 QingRex
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2026-12-06 16:21:38
+#!date = 2026-12-06 16:30:57
 
 
 [Rule]
@@ -3898,8 +3898,6 @@ EMS中国邮政物流速递 = type=http-response, pattern=(?i)^https:\/\/ump\.em
 古茗 = type=http-response, pattern=(?i)^https:\/\/newton\.gumingnc\.com\/newton-buyer\/newton\/buyer\/(ump|touch|external\/front), script-path=https://kelee.one/Resource/JavaScript/WexinMiniPrograms/ming/ming.js, requires-body=true
 
 # ======= H ======= #
-# 哈罗
-哈罗 = type=http-response, pattern=(?i)^https:\/\/mobileconfig-gateway\.hellobike\.com\/api$, script-path=https://kelee.one/Resource/JavaScript/EasyBike/mobileconfig-gateway.js, requires-body=true
 # 虎扑
 虎扑 = type=http-response, pattern=(?i)^https:\/\/fairy\.mobileapi\.hupu\.com\/mang\/preview\/banners, script-path=https://kelee.one/Resource/JavaScript/HUPU/HUPU_remove_ads.js, requires-body=true
 虎扑 = type=http-response, pattern=(?i)^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/lego\/data, script-path=https://kelee.one/Resource/JavaScript/HUPU/HUPU_remove_ads.js, requires-body=true
