@@ -3,7 +3,10 @@
 #!author = thNylHx
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2026-12-06 17:54:41
+#!date = 2026-12-06 17:57:09
+
+[General]
+force-http-engine-hosts = %APPEND% sdk.alibaba.com.ailbaba.me
 
 [Rule]
 # 穿山甲广告联盟
