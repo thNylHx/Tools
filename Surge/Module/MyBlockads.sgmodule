@@ -3,7 +3,7 @@
 #!author = thNylHx
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2026-12-06 18:06:18
+#!date = 2026-12-06 18:17:34
 
 [General]
 force-http-engine-hosts = %APPEND% sdk.alibaba.com.ailbaba.me
@@ -2183,9 +2183,6 @@ Soul-移除Soul广告 = type=http-response, pattern=(?i)^https:\/\/(?:api-\w+|ch
 # 淘宝去广告
 淘宝-移除淘宝开屏广告 = type=http-response, pattern=(?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get), script-path=https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js, requires-body=true
 淘宝-移除淘宝开屏广告-2 = type=http-response, pattern=(?i)^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json, script-path=https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js, requires-body=true
-
-# 腾讯视频去广告
-腾讯视频-移除广告 = type=http-request, pattern=(?i)^https?:\/\/vv\.video\.qq\.com\/getvinfo, script-path=https://kelee.one/Resource/JavaScript/CommonScript/replace-body.js, requires-body=true, argument="&sppreviewtype=\\d(.*)&spsrt=\\d->&sppreviewtype=0$1&spsrt=0"
 
 # 网易云音乐去广告
 网易云音乐-评论区、热推、有话想说、分享一下、歌曲下的祝福等小提示 = type=http-response, pattern=(?i)^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:batch|v2\/resource\/comment\/floor\/get), script-path=https://kelee.one/Resource/JavaScript/NeteaseCloudMusic/NeteaseCloudMusic_remove_ads.js, requires-body=true, binary-body-mode=true, timeout=20
