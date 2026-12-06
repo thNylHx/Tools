@@ -233,23 +233,6 @@ DOMAIN,ab.seeyouyima.com,REJECT
 DOMAIN,adui.tg.meitu.com,REJECT
 # 美颜相机
 DOMAIN,adui.tg.meitu.com,REJECT
-# 芒果TV
-DOMAIN,ys.da.mgtv.com,REJECT
-DOMAIN,py.da.mgtv.com,REJECT
-DOMAIN,d.da.mgtv.com,REJECT
-DOMAIN,img.da.mgtv.com,REJECT
-DOMAIN,video.da.mgtv.com,REJECT
-DOMAIN,x.da.hunantv.com,REJECT
-DOMAIN,y.da.hunantv.com,REJECT
-DOMAIN,hunantv-mipdx.cn.miaozhen.com,REJECT
-DOMAIN,hunantv.m.cn.miaozhen.com,REJECT
-DOMAIN,nexoras.datads.cn,REJECT
-DOMAIN,nexorax.datads.cn,REJECT
-DOMAIN,dsp-tos.mongac.com,REJECT
-DOMAIN,v2.reachmax.cn,REJECT
-DOMAIN,pmg.in-neo.cn,REJECT
-DOMAIN,p66-ad.adkwai.com,REJECT
-DOMAIN,p3-lm.adkwai.com,REJECT
 
 # ======= N ======= #
 
@@ -3435,21 +3418,6 @@ IT之家 = type=http-response, pattern=(?i)^https:\/\/napi\.ithome\.com\/api\/(n
 美颜相机 = type=http-response, pattern=(?i)^https:\/\/api\.meiyan\.com\/operation\/home\.json\?, script-path=https://kelee.one/Resource/JavaScript/MeituMYXJ/MeituMYXJ_remove_ads.js, requires-body=true
 # M Stand
 M Stand = type=http-response, pattern=(?i)^https:\/\/api\.prod\.dj\.mstand\.cn\/scrm\/mini\/app\/index\/info, script-path=https://kelee.one/Resource/JavaScript/WexinMiniPrograms/M_Stand/M_Stand.js, requires-body=true
-# 芒果TV
-芒果TV = type=http-response, pattern=(?i)^https?:\/\/mobile\.da\.mgtv\.com\/(json\/app\/bdboot|creative\/list), script-path=https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js, requires-body=true, timeout=20, argument=BOOT="{{{BOOT}}}"&LogLevel="{{{LogLevel}}}"
-芒果TV = type=http-response, pattern=(?i)^https?:\/\/mobile\.da\.mgtv\.com\/(m\/(page|bdpage)|app\/el|channel\/rprain), script-path=https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js, requires-body=true, timeout=20, argument=PAGE="{{{PAGE}}}"&LogLevel="{{{LogLevel}}}"
-芒果TV = type=http-response, pattern=(?i)^https?:\/\/mobile\.da\.mgtv\.com\/app\/(player|barrage|progress), script-path=https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js, requires-body=true, timeout=20, argument=PLAYER="{{{PLAYER}}}"&LogLevel="{{{LogLevel}}}"
-芒果TV = type=http-response, pattern=(?i)^https?:\/\/mobile\.api\.mgtv\.com\/mobile\/(getConfig|config), script-path=https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js, requires-body=true, timeout=20, argument=CONFIG="{{{CONFIG}}}"&AGENT="{{{AGENT}}}"&SHOPTAB="{{{SHOPTAB}}}"&LogLevel="{{{LogLevel}}}"
-芒果TV = type=http-response, pattern=(?i)^https?:\/\/(dc2?\.bz\.mgtv\.com\/dynamic\/v1\/channel\/ads|pianku\.api\.mgtv\.com\/rider\/list\/mobile\/), script-path=https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js, requires-body=true, timeout=20, argument=CHANNEL="{{{CHANNEL}}}"&LogLevel="{{{LogLevel}}}"
-芒果TV = type=http-response, pattern=(?i)^https?:\/\/layer\.bz\.mgtv\.com\/layer\/conf, script-path=https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js, requires-body=true, timeout=20, argument=LAYER="{{{LAYER}}}"&LogLevel="{{{LogLevel}}}"
-芒果TV = type=http-response, pattern=(?i)^https?:\/\/(floor\.bz\.mgtv\.com\/floor\/detail|damang\.api\.mgtv\.com\/drop\/down\/second\/floor), script-path=https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js, requires-body=true, timeout=20, argument=FLOOR="{{{FLOOR}}}"&LogLevel="{{{LogLevel}}}"
-芒果TV = type=http-response, pattern=(?i)^https?:\/\/vip\.bz\.mgtv\.com\/client\/dynamic_entry, script-path=https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js, requires-body=true, timeout=20, argument=VIPENTRY="{{{VIPENTRY}}}"&LogLevel="{{{LogLevel}}}"
-芒果TV = type=http-response, pattern=(?i)^https?:\/\/hb-boom\.api\.mgtv\.com\/release\/pullReleaseInfo, script-path=https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js, requires-body=true, timeout=20, argument=PENDANT="{{{PENDANT}}}"&LogLevel="{{{LogLevel}}}"
-芒果TV = type=http-response, pattern=(?i)^https?:\/\/me\.bz\.mgtv\.com\/v4\/module\/list, script-path=https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js, requires-body=true, timeout=20, argument=MEBANNER="{{{MEBANNER}}}"&ENTRY="{{{ENTRY}}}"&LogLevel="{{{LogLevel}}}"
-芒果TV = type=http-response, pattern=(?i)^https?:\/\/hb-airender\.api\.mgtv\.com\/api\/v1\/ai-app\/vod\/(apps|participants), script-path=https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js, requires-body=true, timeout=20, argument=AIPLAY="{{{AIPLAY}}}"&LogLevel="{{{LogLevel}}}"
-芒果TV = type=http-response, pattern=(?i)^https?:\/\/(mobile-thor\.api\.mgtv\.com\/v1\/vod\/info|recom\.api\.mgtv\.com\/xyt\/banner), script-path=https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js, requires-body=true, timeout=20, argument=SHOPMOD="{{{SHOPMOD}}}"&LogLevel="{{{LogLevel}}}"
-芒果TV = type=http-request, pattern=(?i)^https?:\/\/mobile\.api\.mgtv\.com\/mgtv-ad-settings, script-path=https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js, timeout=20, argument=BOOT="{{{BOOT}}}"&PAGE="{{{PAGE}}}"&PLAYER="{{{PLAYER}}}"&CONFIG="{{{CONFIG}}}"&CHANNEL="{{{CHANNEL}}}"&LAYER="{{{LAYER}}}"&FLOOR="{{{FLOOR}}}"&VIPENTRY="{{{VIPENTRY}}}"&MEBANNER="{{{MEBANNER}}}"&AIPLAY="{{{AIPLAY}}}"&AGENT="{{{AGENT}}}"&SHOPTAB="{{{SHOPTAB}}}"&SHOPMOD="{{{SHOPMOD}}}"&PENDANT="{{{PENDANT}}}"&ENTRY="{{{ENTRY}}}"&LogLevel="{{{LogLevel}}}"
-芒果TV = type=http-request, pattern=(?i)^https?:\/\/mobile-stream\.api\.mgtv\.com\/v1\/video\/source, script-path=https://raw.githubusercontent.com/Yu9191/MgtvAd/main/mgtvad.js, timeout=20
 
 # ======= P ======= #
 # 拼多多
