@@ -3,7 +3,7 @@
 #!author = RuCu6 Keywos fmz200 可莉🅥 QingRex
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2026-12-06 16:19:43
+#!date = 2026-12-06 16:21:38
 
 
 [Rule]
@@ -37,7 +37,7 @@ DOMAIN,ad.cyapi.cn,REJECT
 DOMAIN,gather.colorfulclouds.net,REJECT
 
 # ======= D ======= #
-# 滴滴出行
+# 滴滴
 DOMAIN,as.xiaojukeji.com,REJECT
 DOMAIN,gwp.xiaojukeji.com,REJECT
 DOMAIN,gwpgz.diditaxi.com.cn,REJECT
@@ -1173,7 +1173,7 @@ http-response-jq (?i)^https:\/\/mapi\.chaogejiaoyu\.com\/api\/user\/checkToken(?
 http-response-jq (?i)^https:\/\/forumapi\.yoloho\.com\/index\/recommend\/listV\d\? '.recommendList |= map(select(.voType == 0))'
 http-response-jq (?i)^https:\/\/dataapi\.yoloho\.com\/tool\/bubble\/event\/new\/iconList\? '.data |= map(select(.id == 21 or .id == 23 or .id == 24 or .id == 40))'
 http-response-jq (?i)^https:\/\/dataapi\.yoloho\.com\/tool\/card\/mine\/app\? '.data |= map(select(.type == "1"))'
-# 滴滴出行
+# 滴滴
 http-response-jq (?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v1\/core\? '.data.disorder_cards.bottom_nav_list.data |= map(select(.id == "home_page" or .id == "user_center" or .id == "message_center" or .id == "itinerary")) | .data.order_cards.nav_list_card.data |= map(select(.nav_id == "dache_anycar" or .nav_id == "carmate" or .nav_id == "driverservice" or .nav_id == "bike" or .nav_id == "nav_more_v3"))'
 http-response-jq (?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v1\/other\/fast\? 'delpaths([["data","disorder_cards","communicate_card"]])'
 http-response-jq (?i)^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v1\/other\/fast\? 'delpaths([["data","disorder_cards","not_login_bottom_bar"]])'
@@ -2769,7 +2769,7 @@ http-response-jq (?i)^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/
 (?i)^https:\/\/shop18476221\.m\.youzan\.com\/wscshop\/showcase\/feature\? data-type=text data="" status-code=404
 # 滴答出行
 (?i)^https:\/\/capis\.didapinche\.com\/adbase\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-# 滴滴出行
+# 滴滴
 (?i)^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/getMulti\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/xpget data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/freight\.xiaojukeji\.com\/gateway data-type=text data="{}" status-code=200 header="Content-Type:application/json"
