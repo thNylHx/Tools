@@ -167,54 +167,6 @@ DOMAIN,axxd.xmseeyouyima.com,REJECT
 DOMAIN,adui.tg.meitu.com,REJECT
 # 美颜相机
 DOMAIN,adui.tg.meitu.com,REJECT
-# 美团
-DOMAIN,shark-mt.meituan.com,REJECT
-DOMAIN,shark-default.meituan.com,REJECT
-DOMAIN,shark-dp.meituan.com,REJECT
-DOMAIN,shark-ps.meituan.com,REJECT
-DOMAIN,shark-wm.sankuai.com,REJECT
-DOMAIN,shark.dianping.com,REJECT
-DOMAIN-WILDCARD,mquic-*.meituan.com,REJECT
-DOMAIN,httpdnsmultiapi.meituan.com,REJECT
-DOMAIN,httpdnsmultiapivip.meituan.com,REJECT
-DOMAIN,httpdns.meituan.com,REJECT
-DOMAIN,httpdnsvip.meituan.com,REJECT
-DOMAIN,dnspod.meituan.httpdns.qcloud.com,REJECT
-DOMAIN,dnspod.meituan.httpdns.start.qcloud.com,REJECT
-IP-CIDR,202.90.108.13/32,REJECT,no-resolve
-IP-CIDR,202.90.110.46/32,REJECT,no-resolve
-IP-CIDR,202.90.108.69/32,REJECT,no-resolve
-IP-CIDR,202.90.110.45/32,REJECT,no-resolve
-IP-CIDR,202.90.108.68/32,REJECT,no-resolve
-IP-CIDR,202.90.110.48/32,REJECT,no-resolve
-IP-CIDR,202.90.108.67/32,REJECT,no-resolve
-IP-CIDR,202.90.110.36/32,REJECT,no-resolve
-IP-CIDR,202.90.108.54/32,REJECT,no-resolve
-IP-CIDR,202.90.108.55/32,REJECT,no-resolve
-IP-CIDR,203.76.217.51/32,REJECT,no-resolve
-IP-CIDR,203.76.217.53/32,REJECT,no-resolve
-IP-CIDR,203.76.217.241/32,REJECT,no-resolve
-IP-CIDR,203.76.217.243/32,REJECT,no-resolve
-IP-CIDR,103.202.146.30/32,REJECT,no-resolve
-IP-CIDR,103.202.146.49/32,REJECT,no-resolve
-IP-CIDR,101.50.8.64/32,REJECT,no-resolve
-IP-CIDR,103.63.160.64/32,REJECT,no-resolve
-IP-CIDR,103.63.160.69/32,REJECT,no-resolve
-IP-CIDR,103.37.155.77/32,REJECT,no-resolve
-IP-CIDR,103.37.155.60/32,REJECT,no-resolve
-IP-CIDR,111.230.0.200/32,REJECT,no-resolve
-IP-CIDR,139.9.47.231/32,REJECT,no-resolve
-IP-CIDR,121.37.4.167/32,REJECT,no-resolve
-IP-CIDR,119.29.126.219/32,REJECT,no-resolve
-IP-CIDR,106.55.217.56/32,REJECT,no-resolve
-IP-CIDR,103.37.152.224/32,REJECT,no-resolve
-IP-CIDR,119.29.48.215/32,REJECT,no-resolve
-IP-CIDR,42.193.128.160/32,REJECT,no-resolve
-IP-CIDR6,2405:1480:3000:303b::303b/128,REJECT,no-resolve
-IP-CIDR6,2405:1480:1000:3::1e/128,REJECT,no-resolve
-IP-CIDR6,2405:1480:1000:4::15/128,REJECT,no-resolve
-IP-CIDR6,2402:4e00:40:40::2:373/128,REJECT,no-resolve
-URL-REGEX,"^http:\/\/103\.37\.155\.60\/fetch",REJECT
 
 # ======= N ======= #
 
@@ -2433,8 +2385,6 @@ http-response-jq (?i)^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/
 # 美颜相机
 (?i)^https:\/\/api\.meiyan\.com\/operation\/home_banner\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/api\.meiyan\.com\/vip\/permission_update_popup\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-# 美团
-(?i)^https?:\/\/(httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\/ data-type=text data="" status-code=200
 # 美柚
 (?i)^https:\/\/circle\.(xm)?seeyouyima\.com\/v\d\/article_recommend\? data-type=text data="" status-code=404
 
@@ -2888,15 +2838,6 @@ IT之家 = type=http-response, pattern=(?i)^https:\/\/napi\.ithome\.com\/api\/(n
 # ======= M ======= #
 # 美颜相机
 美颜相机 = type=http-response, pattern=(?i)^https:\/\/api\.meiyan\.com\/operation\/home\.json\?, script-path=https://kelee.one/Resource/JavaScript/MeituMYXJ/MeituMYXJ_remove_ads.js, requires-body=true
-# 美团
-美团 = type=http-response, pattern=(?i)^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab, script-path=https://kelee.one/Resource/JavaScript/CommonScript/replace-body.js, requires-body=true, timeout=60
-美团 = type=http-response, pattern=(?i)^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(gwc_feed1_2265|personalcenter_2154)(\?|$), script-path=https://kelee.one/Resource/JavaScript/CommonScript/replace-body.js, requires-body=true, timeout=60
-美团 = type=http-response, pattern=(?i)^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display, script-path=https://kelee.one/Resource/JavaScript/CommonScript/replace-body.js, requires-body=true, timeout=60
-美团 = type=http-response, pattern=(?i)^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword, script-path=https://kelee.one/Resource/JavaScript/CommonScript/replace-body.js, requires-body=true, timeout=60
-美团 = type=http-response, pattern=(?i)^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\/, script-path=https://kelee.one/Resource/JavaScript/CommonScript/replace-body.js, requires-body=true, timeout=60
-美团 = type=http-response, pattern=(?i)^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig, script-path=https://kelee.one/Resource/JavaScript/CommonScript/replace-body.js, requires-body=true, timeout=60
-美团 = type=http-response, pattern=(?i)^https?:\/\/mop\.meituan\.com\/mop\/entry\/shoppingCartEntry, script-path=https://kelee.one/Resource/JavaScript/CommonScript/replace-body.js, requires-body=true, timeout=60
-美团 = type=http-response, pattern=(?i)^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture, script-path=https://kelee.one/Resource/JavaScript/CommonScript/replace-body.js, requires-body=true, timeout=60
 
 # ======= N ======= #
 
