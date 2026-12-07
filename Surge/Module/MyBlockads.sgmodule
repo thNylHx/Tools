@@ -3,7 +3,9 @@
 #!author = thNylHx
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2026-12-07 09:29:00
+#!date = 2026-12-07 09:31:43
+#!arguments=cut_tabs:0,drop_more:1,顶栏保留特价:1,顶栏保留新品:0,我的保留钱包:0,保留底栏聊天:1,保留底栏分类:0,精简首页顶栏:2,隐藏首页金刚区:1,隐藏大促横幅与补贴栏:1,保留百亿补贴入口:0,精简个人中心:1,去除信息流广告:1,脚本引擎:jsc
+#!arguments-desc=cut_tabs: [腾讯视频]是否精简底部导航栏\n0=保留全部底栏（含短剧与消息），1=仅保留首页/会员专区/个人中心\n\ndrop_more: [腾讯视频]是否隐藏个人中心底部“更多功能”\n1=隐藏，0=保留\n\n顶栏保留特价: [京东]首页顶栏保留“特价”\n1=保留（默认），0=去掉\n\n顶栏保留新品: [京东]首页顶栏显示“新品”\n1=显示，0=不显示（默认）\n\n我的保留钱包: [京东]“我的”页保留钱包栏\n1=保留，0=去掉（默认）\n\n保留底栏聊天: [拼多多]底栏保留“聊天”\n1=首页·聊天·个人中心（默认），0=仅首页·个人中心\n\n保留底栏分类: [拼多多]底栏“分类”入口\n0=不显示（默认），1=显示\n\n精简首页顶栏: [拼多多]首页顶栏精简程度\n2=保留清爽文字分类（默认），1=仅留“推荐”，0=保持原样\n\n隐藏首页金刚区: [拼多多]隐藏首页金刚区\n1=隐藏（默认），0=保留\n\n隐藏大促横幅与补贴栏: [拼多多]隐藏大促横幅、多多买菜横卡与搜索框预填词\n1=隐藏（默认），0=保留\n\n保留百亿补贴入口: [拼多多]首页“百亿补贴”卡片\n0=隐藏（默认），1=保留\n\n精简个人中心: [拼多多]精简个人中心\n1=精简（默认），0=仅去弹窗\n\n去除信息流广告: [拼多多]去除信息流广告\n1=仅剔除带广告角标的卡片（默认），0=原样放行\n\n脚本引擎: [拼多多]脚本引擎\njsc=极速低内存（默认），webview=兼容备用
 
 
 [General]
@@ -572,6 +574,43 @@ URL-REGEX,"^http:\/\/\[[0-9a-fA-F:]+\]:\d+\/httpdns\/",REJECT
 # 京东去广告
 URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com\/diagnose\?",REJECT
 
+# 京东去广告（协议净化）
+AND,((DOMAIN,api.m.jd.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,beta-api.m.jd.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jd.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jddj.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,360buyimg.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,360buy.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,3.cn,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jdcloud.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+DOMAIN,dns.jd.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,httpdns.jdcloud.com,REJECT-NO-DROP,extended-matching,pre-matching
+IP-CIDR,101.124.19.122/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,103.224.222.208/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,106.39.206.21/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,106.39.206.25/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,106.39.206.70/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR6,2402:db40:5100:1011::5/128,REJECT-NO-DROP,no-resolve,pre-matching
+URL-REGEX,^https?:\/\/dns\.jd\.com\/,REJECT-NO-DROP
+DOMAIN-SUFFIX,jzt.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,img-x.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,c-nfa.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,cm.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,ad.3.cn,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,bdsp.x.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,bdsp-x.jd.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,jd.c-ptsp.com.cn,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,jd.com,DIRECT
+DOMAIN-SUFFIX,jddj.com,DIRECT
+DOMAIN-SUFFIX,360buyimg.com,DIRECT
+DOMAIN-SUFFIX,360buy.com,DIRECT
+DOMAIN-SUFFIX,3.cn,DIRECT
+DOMAIN-SUFFIX,jdpay.com,DIRECT
+DOMAIN-SUFFIX,300hu.com,DIRECT
+DOMAIN-SUFFIX,healthjd.com,DIRECT
+DOMAIN-SUFFIX,jkcsjd.com,DIRECT
+DOMAIN-SUFFIX,jingxi.com,DIRECT
+
 # 酷安
 DOMAIN-SUFFIX,ulogs.umengcloud.com,REJECT-DROP
 DOMAIN-SUFFIX,toblog.ctobsnssdk.com,REJECT-NO-DROP
@@ -633,6 +672,22 @@ DOMAIN,ta-a.pinduoduo.com,REJECT
 DOMAIN,meta.pinduoduo.com,REJECT
 DOMAIN,apm-a.pinduoduo.com,REJECT
 
+# 拼多多去广告（协议净化）
+AND,((DOMAIN-SUFFIX,pinduoduo.com,extended-matching),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,yangkeduo.com,extended-matching),(PROTOCOL,QUIC)),REJECT
+DOMAIN,titan-mt.pinduoduo.com,REJECT-NO-DROP,extended-matching
+DOMAIN,titan.yangkeduo.com,REJECT-NO-DROP,extended-matching
+URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+\/ngrtt\/,REJECT-NO-DROP
+IP-CIDR,114.110.96.0/23,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,101.35.204.35/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,101.35.212.35/32,REJECT-NO-DROP,no-resolve,pre-matching
+DOMAIN,abtk.pinduoduo.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,pinduoduo.com,DIRECT
+DOMAIN-SUFFIX,pinduoduo.net,DIRECT
+DOMAIN-SUFFIX,yangkeduo.com,DIRECT
+DOMAIN-SUFFIX,pddpic.com,DIRECT
+DOMAIN-SUFFIX,pddugc.com,DIRECT
+
 # 蜻蜓FM去广告
 DOMAIN,ad.qtfm.cn,REJECT
 DOMAIN,adlaunch.qtfm.cn,REJECT
@@ -676,6 +731,49 @@ DOMAIN,ems.youku.com,REJECT
 DOMAIN,hudong.alicdn.com,REJECT
 DOMAIN,h-adashx.ut.taobao.com,REJECT
 DOMAIN,ut.taobao.com,REJECT
+
+# 淘宝闪购去广告（协议净化）
+AND,((DOMAIN-SUFFIX,ele.me,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,elemecdn.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,taobao.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,alicdn.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,aliyuncs.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,waimai-guide.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,mtop.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,shopping.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,alsc-buy2.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,trade.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,rsc-api.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,alsc-config.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,guide-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+DOMAIN,o2oad.elemecdn.com,REJECT-NO-DROP,pre-matching
+DOMAIN,amdc.m.ele.me,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,amdc.alibabachengdun.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,httpdns.alicdn.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,tunion-api.m.taobao.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,app-monitor.ele.me,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,client-api.ele.me,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,grand.ele.me,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,mobile-pubt.ele.me,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,newton-api.ele.me,REJECT-NO-DROP,pre-matching
+DOMAIN,h-adashx.ut.ele.me,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,ut.ele.me,REJECT-NO-DROP,pre-matching
+DOMAIN,wgo.mmstat.com,REJECT-NO-DROP,pre-matching
+DOMAIN,log.mmstat.com,REJECT-NO-DROP,pre-matching
+DOMAIN,loggw-ex.alipay.com,REJECT-NO-DROP,pre-matching
+DOMAIN,adashxgc.ut.taobao.com,REJECT-NO-DROP,pre-matching
+DOMAIN,m-adash.m.taobao.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,ele.me,DIRECT
+DOMAIN-SUFFIX,elemecdn.com,DIRECT
+DOMAIN-SUFFIX,taobao.com,DIRECT
+DOMAIN-SUFFIX,alicdn.com,DIRECT
+DOMAIN-SUFFIX,aliyuncs.com,DIRECT
+DOMAIN-SUFFIX,aliapp.org,DIRECT
+DOMAIN-SUFFIX,alibabachengdun.com,DIRECT
+DOMAIN-SUFFIX,alipay.com,DIRECT
+DOMAIN-SUFFIX,alipayobjects.com,DIRECT
 
 # 腾讯视频去广告
 DOMAIN,adsmind.gdtimg.com,REJECT
@@ -741,102 +839,6 @@ DOMAIN,youku-acs.m.taobao.com,REJECT
 
 # 中华万年历去广告
 DOMAIN,sdk.ad.sfys365.com,REJECT
-
-# 京东去广告（协议净化）
-AND,((DOMAIN,api.m.jd.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
-AND,((DOMAIN,beta-api.m.jd.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
-AND,((DOMAIN-SUFFIX,jd.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
-AND,((DOMAIN-SUFFIX,jddj.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
-AND,((DOMAIN-SUFFIX,360buyimg.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
-AND,((DOMAIN-SUFFIX,360buy.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
-AND,((DOMAIN-SUFFIX,3.cn,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
-AND,((DOMAIN-SUFFIX,jdcloud.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
-DOMAIN,dns.jd.com,REJECT-NO-DROP,extended-matching,pre-matching
-DOMAIN,httpdns.jdcloud.com,REJECT-NO-DROP,extended-matching,pre-matching
-IP-CIDR,101.124.19.122/32,REJECT-NO-DROP,no-resolve,pre-matching
-IP-CIDR,103.224.222.208/32,REJECT-NO-DROP,no-resolve,pre-matching
-IP-CIDR,106.39.206.21/32,REJECT-NO-DROP,no-resolve,pre-matching
-IP-CIDR,106.39.206.25/32,REJECT-NO-DROP,no-resolve,pre-matching
-IP-CIDR,106.39.206.70/32,REJECT-NO-DROP,no-resolve,pre-matching
-IP-CIDR6,2402:db40:5100:1011::5/128,REJECT-NO-DROP,no-resolve,pre-matching
-URL-REGEX,^https?:\/\/dns\.jd\.com\/,REJECT-NO-DROP
-DOMAIN-SUFFIX,jzt.jd.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,img-x.jd.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,c-nfa.jd.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,cm.jd.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,ad.3.cn,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,bdsp.x.jd.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,bdsp-x.jd.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,jd.c-ptsp.com.cn,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,jd.com,DIRECT
-DOMAIN-SUFFIX,jddj.com,DIRECT
-DOMAIN-SUFFIX,360buyimg.com,DIRECT
-DOMAIN-SUFFIX,360buy.com,DIRECT
-DOMAIN-SUFFIX,3.cn,DIRECT
-DOMAIN-SUFFIX,jdpay.com,DIRECT
-DOMAIN-SUFFIX,300hu.com,DIRECT
-DOMAIN-SUFFIX,healthjd.com,DIRECT
-DOMAIN-SUFFIX,jkcsjd.com,DIRECT
-DOMAIN-SUFFIX,jingxi.com,DIRECT
-
-# 拼多多去广告（协议净化）
-AND,((DOMAIN-SUFFIX,pinduoduo.com,extended-matching),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,yangkeduo.com,extended-matching),(PROTOCOL,QUIC)),REJECT
-DOMAIN,titan-mt.pinduoduo.com,REJECT-NO-DROP,extended-matching
-DOMAIN,titan.yangkeduo.com,REJECT-NO-DROP,extended-matching
-URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+\/ngrtt\/,REJECT-NO-DROP
-IP-CIDR,114.110.96.0/23,REJECT-NO-DROP,no-resolve,pre-matching
-IP-CIDR,101.35.204.35/32,REJECT-NO-DROP,no-resolve,pre-matching
-IP-CIDR,101.35.212.35/32,REJECT-NO-DROP,no-resolve,pre-matching
-DOMAIN,abtk.pinduoduo.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,pinduoduo.com,DIRECT
-DOMAIN-SUFFIX,pinduoduo.net,DIRECT
-DOMAIN-SUFFIX,yangkeduo.com,DIRECT
-DOMAIN-SUFFIX,pddpic.com,DIRECT
-DOMAIN-SUFFIX,pddugc.com,DIRECT
-
-# 淘宝闪购去广告（协议净化）
-AND,((DOMAIN-SUFFIX,ele.me,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
-AND,((DOMAIN-SUFFIX,elemecdn.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
-AND,((DOMAIN-SUFFIX,taobao.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
-AND,((DOMAIN-SUFFIX,alicdn.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
-AND,((DOMAIN-SUFFIX,aliyuncs.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
-AND,((DOMAIN,waimai-guide.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
-AND,((DOMAIN,mtop.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
-AND,((DOMAIN,shopping.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
-AND,((DOMAIN,alsc-buy2.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
-AND,((DOMAIN,trade.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
-AND,((DOMAIN,rsc-api.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
-AND,((DOMAIN,alsc-config.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
-AND,((DOMAIN,guide-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
-AND,((DOMAIN,acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
-DOMAIN,o2oad.elemecdn.com,REJECT-NO-DROP,pre-matching
-DOMAIN,amdc.m.ele.me,REJECT-NO-DROP,extended-matching,pre-matching
-DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP,extended-matching,pre-matching
-DOMAIN,amdc.alibabachengdun.com,REJECT-NO-DROP,extended-matching,pre-matching
-DOMAIN,httpdns.alicdn.com,REJECT-NO-DROP,extended-matching,pre-matching
-DOMAIN,tunion-api.m.taobao.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,app-monitor.ele.me,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,client-api.ele.me,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,grand.ele.me,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,mobile-pubt.ele.me,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,newton-api.ele.me,REJECT-NO-DROP,pre-matching
-DOMAIN,h-adashx.ut.ele.me,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,ut.ele.me,REJECT-NO-DROP,pre-matching
-DOMAIN,wgo.mmstat.com,REJECT-NO-DROP,pre-matching
-DOMAIN,log.mmstat.com,REJECT-NO-DROP,pre-matching
-DOMAIN,loggw-ex.alipay.com,REJECT-NO-DROP,pre-matching
-DOMAIN,adashxgc.ut.taobao.com,REJECT-NO-DROP,pre-matching
-DOMAIN,m-adash.m.taobao.com,REJECT-NO-DROP,pre-matching
-DOMAIN-SUFFIX,ele.me,DIRECT
-DOMAIN-SUFFIX,elemecdn.com,DIRECT
-DOMAIN-SUFFIX,taobao.com,DIRECT
-DOMAIN-SUFFIX,alicdn.com,DIRECT
-DOMAIN-SUFFIX,aliyuncs.com,DIRECT
-DOMAIN-SUFFIX,aliapp.org,DIRECT
-DOMAIN-SUFFIX,alibabachengdun.com,DIRECT
-DOMAIN-SUFFIX,alipay.com,DIRECT
-DOMAIN-SUFFIX,alipayobjects.com,DIRECT
 
 [Header Rewrite]
 # 京东去广告
@@ -1983,8 +1985,20 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofile
 # IT之家去广告
 (?i)^https?:\/\/dat\.ruanmei\.com\/ithome\/money\/acd\.json$ data-type=text data="" status-code=404
 
-# 京东去广告
-# 开屏与信息流改由 JDPure 脚本按协议净化（uniformRecommend 承载 0.01 元红包半屏商详页，不可在此清空）
+# 京东去广告（协议净化）
+# 开屏与信息流由 JDPure 脚本按协议净化（uniformRecommend 承载 0.01 元红包半屏商详页，不可在此清空）
+^https?:\/\/sh\.jd\.com\/j\/ data-type=text data="{\"code\":\"0\",\"state\":\"1\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/ccc-x\.jd\.com\/dsp\/ data-type=text data="{\"state\":\"1\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:mars\.jd\.com\/log\/|uranus\.jd\.com\/log\/|saturn\.jd\.com\/log\/|perf(?:-lite)?\.m\.jd\.com\/app_monitor\/|ex\.m\.jd\.com\/exception_monitor\/|cactus\.jd\.com\/behavior_report|h5speed\.m\.jd\.com\/(?:v\d+|event)\/|cltm\.jd\.com\/event\/|anti-sdk-report\.m\.jd\.com\/|dsap\.jd\.com\/api\/v\d+\/websdk\/report|mllog\.jd\.com\/|policy\.jd\.com\/m\/log\/|sgm-w\.jd\.com\/h5|talos-transfer\.jd\.com\/upload) data-type=text data="{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=cfc_traces(?:&|$) data-type=text data="{\"result\":\"请求成功\",\"resultCode\":\"1\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/pro\.m\.jd\.com\/mall\/active\/3LdUeBmbQLYm1FK7rnv7E2tLuNLS\/ data-type=text data="" status-code=200 header="Content-Type:text/html"
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*)(?:&|$) data-type=text data="{\"code\":\"0\",\"subCode\":\"0\",\"isShow\":\"0\",\"msg\":\"success\",\"result\":{},\"success\":true}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=cornerCarousel(?:&|$) data-type=text data="{\"code\":\"0\",\"bizCode\":\"0\",\"message\":\"success\",\"data\":{\"cornerInfoList\":[]}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=getBubbleInfo(?:&|$) data-type=text data="{\"code\":\"0\",\"result\":[]}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/storage\.360buyimg\.com\/jdpure\/blank\.png data-type=base64 data="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNgYGBgAAAABQABeqhXUAAAAABJRU5ErkJggg==" status-code=200 header="Content-Type:image/png"
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=searchBoxWord(?:&|$) data-type=text data="{\"code\":\"0\",\"data\":[],\"list\":[]}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/storage\.jd\.com\/appcms\/\d+homeLabel\w*\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/storage\.360buyimg\.com\/appcartsoa\/(?:client\/cart_egg_entry|datataro)\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 # 京东外卖去广告
 (?i)^https:\/\/color\.jddj\.com\/client\.action\?(?:[^#?&]+&)*functionId=search_recommendRanking$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -2092,6 +2106,13 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofile
 (?i)^https:\/\/api\.pinduoduo\.com\/api\/buffon\/nasus\/recommend\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v2\/query\/goods_detail_with_tags\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 拼多多去广告（协议净化）
+^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/light\/live_tab\/query\/live_red_dot(?:\?|$) data-type=text data="{\"success\":true,\"error_code\":1000000,\"result\":{\"red_dot_result_list\":[]}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\/ data-type=text data="{\"result\":{\"list\":[]},\"list\":[]}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_express_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
 # 汽车之家去广告
 (?i)^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/carcard\/findEquitysV5 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/carcard\/mycardv6 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -2179,6 +2200,19 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofile
 (?i)^https:\/\/(?:gw|heic)\.alicdn\.com\/imgextra\/i\d\/\d*\/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(volvo\.secondfloor\.getconfig|wireless\.home\.newface\.awesome\.get) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 淘宝闪购去广告（协议净化）
+^https?:\/\/fuss10\.elemecdn\.com\/.+?\.mp4(?:\?|$) data-type=tiny-gif status-code=200
+^https?:\/\/poplayer\.template\.alibaba\.com\/\w+\.json(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bootup\.screen\.data\.get\/ data-type=text data="{\"data\":{\"code\":0,\"data\":{\"fields\":{\"cacheStrategy\":1,\"items\":[],\"ext\":{},\"content\":{\"compareThresholdValue\":0}},\"items\":[]},\"message\":\"SUCCESS\"},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.respond(?:\.v\d+)?\/ data-type=text data="{\"data\":{\"code\":\"500\",\"errorName\":\"TRIGGER_DECISION_EMPTY\",\"isSuccess\":false,\"msg\":\"触点供给决策空\"},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.opportunity\.query\/ data-type=text data="{\"data\":{\"code\":\"200\",\"data\":{\"events\":{},\"features\":[],\"opportunities\":[]},\"errorName\":\"SUCCESS\",\"isSuccess\":true,\"msg\":\"请求成功\"},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.card\.carddatarecallfacade\/.+?(?:%22|\")bizSource(?:%22|\")(?:%3A|:)(?:%22|\")app_popup(?:%22|\") data-type=text data="{\"data\":{\"data\":{},\"resulFlag\":true,\"resultMsg\":\"SUCCESS\"},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.secondfloor\/ data-type=text data="{\"data\":{\"data\":{},\"structure\":{\"root\":[]}},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bottomtab\/ data-type=text data="{\"data\":{\"fields\":{},\"userTracks\":{}},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.cart\.feeds\/ data-type=text data="{\"data\":{\"data\":{},\"structure\":{\"root\":[]}},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:o2o\.ad(?:\.(?:exposure|click)\.get)?|life\.ad\.click\.get|alsc\.kbtcdp\.ele\.(?:feedback|batchfeedback)|alsc\.notify\.marketbanneruserfeedback|alsc\.playgame\.widget\.token\.query|alsc\.eleme\.miniapp\.popup|eleme\.bulletin|taobao\.upp\.service\.gateway)\/ data-type=text data="{\"data\":{},\"ret\":[\"SUCCESS::调用成功\"]}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.(?:o2o\.ad\.gateway\.get|alibaba\.advertisementservice\.getadv|etao\.noah\.query\/.*tao_splash|fliggy\.crm\.screen\.(?:allresource|predict)|alimama\.etao\.config\.query\/.+?etao_advertise|film\.mtopadvertiseapi\.queryadvertise|taobao\.(?:wireless\.home\.splash|cloudvideo\.video\.query)) data-type=text data="{\"data\":{},\"ret\":[\"SUCCESS::调用成功\"]}" status-code=200 header="Content-Type:application/json"
+
 # 淘票票去广告
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.life\.popup\.get\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopindependentadvertiseapi\.queryadvertise\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -2257,40 +2291,6 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofile
 (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzusercenter\/myprofilevariouscards$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoodsinfos\? data-type=text data="{\"respCode\":0,\"respData\":{},\"errorMsg\":\"\",\"errMsg\":\"\"}" status-code=200 header="Content-Type:application/json"
 
-# 京东去广告（协议净化）
-^https?:\/\/sh\.jd\.com\/j\/ data-type=text data="{\"code\":\"0\",\"state\":\"1\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/ccc-x\.jd\.com\/dsp\/ data-type=text data="{\"state\":\"1\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(?:mars\.jd\.com\/log\/|uranus\.jd\.com\/log\/|saturn\.jd\.com\/log\/|perf(?:-lite)?\.m\.jd\.com\/app_monitor\/|ex\.m\.jd\.com\/exception_monitor\/|cactus\.jd\.com\/behavior_report|h5speed\.m\.jd\.com\/(?:v\d+|event)\/|cltm\.jd\.com\/event\/|anti-sdk-report\.m\.jd\.com\/|dsap\.jd\.com\/api\/v\d+\/websdk\/report|mllog\.jd\.com\/|policy\.jd\.com\/m\/log\/|sgm-w\.jd\.com\/h5|talos-transfer\.jd\.com\/upload) data-type=text data="{\"code\":0,\"c\":\"0\",\"errCode\":\"0\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=cfc_traces(?:&|$) data-type=text data="{\"result\":\"请求成功\",\"resultCode\":\"1\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/pro\.m\.jd\.com\/mall\/active\/3LdUeBmbQLYm1FK7rnv7E2tLuNLS\/ data-type=text data="" status-code=200 header="Content-Type:text/html"
-^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*)(?:&|$) data-type=text data="{\"code\":\"0\",\"subCode\":\"0\",\"isShow\":\"0\",\"msg\":\"success\",\"result\":{},\"success\":true}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=cornerCarousel(?:&|$) data-type=text data="{\"code\":\"0\",\"bizCode\":\"0\",\"message\":\"success\",\"data\":{\"cornerInfoList\":[]}}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=getBubbleInfo(?:&|$) data-type=text data="{\"code\":\"0\",\"result\":[]}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/storage\.360buyimg\.com\/jdpure\/blank\.png data-type=base64 data="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNgYGBgAAAABQABeqhXUAAAAABJRU5ErkJggg==" status-code=200 header="Content-Type:image/png"
-^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=searchBoxWord(?:&|$) data-type=text data="{\"code\":\"0\",\"data\":[],\"list\":[]}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/storage\.jd\.com\/appcms\/\d+homeLabel\w*\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/storage\.360buyimg\.com\/appcartsoa\/(?:client\/cart_egg_entry|datataro)\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-
-# 拼多多去广告（协议净化）
-^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/light\/live_tab\/query\/live_red_dot(?:\?|$) data-type=text data="{\"success\":true,\"error_code\":1000000,\"result\":{\"red_dot_result_list\":[]}}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\/ data-type=text data="{\"result\":{\"list\":[]},\"list\":[]}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_express_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-
-# 淘宝闪购去广告（协议净化）
-^https?:\/\/fuss10\.elemecdn\.com\/.+?\.mp4(?:\?|$) data-type=tiny-gif status-code=200
-^https?:\/\/poplayer\.template\.alibaba\.com\/\w+\.json(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bootup\.screen\.data\.get\/ data-type=text data="{\"data\":{\"code\":0,\"data\":{\"fields\":{\"cacheStrategy\":1,\"items\":[],\"ext\":{},\"content\":{\"compareThresholdValue\":0}},\"items\":[]},\"message\":\"SUCCESS\"},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.respond(?:\.v\d+)?\/ data-type=text data="{\"data\":{\"code\":\"500\",\"errorName\":\"TRIGGER_DECISION_EMPTY\",\"isSuccess\":false,\"msg\":\"触点供给决策空\"},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.opportunity\.query\/ data-type=text data="{\"data\":{\"code\":\"200\",\"data\":{\"events\":{},\"features\":[],\"opportunities\":[]},\"errorName\":\"SUCCESS\",\"isSuccess\":true,\"msg\":\"请求成功\"},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.card\.carddatarecallfacade\/.+?(?:%22|\")bizSource(?:%22|\")(?:%3A|:)(?:%22|\")app_popup(?:%22|\") data-type=text data="{\"data\":{\"data\":{},\"resulFlag\":true,\"resultMsg\":\"SUCCESS\"},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.secondfloor\/ data-type=text data="{\"data\":{\"data\":{},\"structure\":{\"root\":[]}},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bottomtab\/ data-type=text data="{\"data\":{\"fields\":{},\"userTracks\":{}},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.cart\.feeds\/ data-type=text data="{\"data\":{\"data\":{},\"structure\":{\"root\":[]}},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:o2o\.ad(?:\.(?:exposure|click)\.get)?|life\.ad\.click\.get|alsc\.kbtcdp\.ele\.(?:feedback|batchfeedback)|alsc\.notify\.marketbanneruserfeedback|alsc\.playgame\.widget\.token\.query|alsc\.eleme\.miniapp\.popup|eleme\.bulletin|taobao\.upp\.service\.gateway)\/ data-type=text data="{\"data\":{},\"ret\":[\"SUCCESS::调用成功\"]}" status-code=200 header="Content-Type:application/json"
-^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.(?:o2o\.ad\.gateway\.get|alibaba\.advertisementservice\.getadv|etao\.noah\.query\/.*tao_splash|fliggy\.crm\.screen\.(?:allresource|predict)|alimama\.etao\.config\.query\/.+?etao_advertise|film\.mtopadvertiseapi\.queryadvertise|taobao\.(?:wireless\.home\.splash|cloudvideo\.video\.query)) data-type=text data="{\"data\":{},\"ret\":[\"SUCCESS::调用成功\"]}" status-code=200 header="Content-Type:application/json"
-
 [Script]
 # 12306去广告
 12306-移除12306应用内广告 = type=http-request, pattern=(?i)^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$, script-path=https://kelee.one/Resource/JavaScript/12306/12306_remove_ads.js
@@ -2323,13 +2323,13 @@ AD_SDKEY = type=http-response,pattern=^https:\/\/api-access\.pangolin-sdk-toutia
 IT之家-IT之家去广告 = type=http-response, pattern=(?i)^https:\/\/napi\.ithome\.com\/api\/(news\/indexv2\/iphone\/\d+|topmenu\/getfeeds\?), script-path=https://kelee.one/Resource/JavaScript/IThome/IThome_remove_ads.js, requires-body=true, argument=removeAllBanners="{{{removeAllBanners}}}"&removePinnedArticles="{{{removePinnedArticles}}}"
 
 # 京东去广告
-京东-协议净化-核心 = type=http-response,pattern=^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf)(?:&|$),requires-body=1,max-size=2097152,timeout=8,engine=jsc,argument="顶栏保留特价=1&顶栏保留新品=0&我的保留钱包=0",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.v17.js,script-update-interval=86400
-京东-协议净化-设置页 = type=http-request,pattern=^https?:\/\/pro\.m\.jd\.com\/jdpure\/,requires-body=1,max-size=65536,timeout=10,engine=webview,argument="顶栏保留特价=1&顶栏保留新品=0&我的保留钱包=0",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.v17.js,script-update-interval=86400
-京东-协议净化-H5 = type=http-response,pattern=^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/,requires-body=1,max-size=2097152,timeout=8,engine=jsc,argument="顶栏保留特价=1&顶栏保留新品=0&我的保留钱包=0",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.v17.js,script-update-interval=86400
+京东-协议净化-核心 = type=http-response,pattern=^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf)(?:&|$),requires-body=1,max-size=2097152,timeout=8,engine=jsc,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.v17.js,script-update-interval=86400
+京东-协议净化-设置页 = type=http-request,pattern=^https?:\/\/pro\.m\.jd\.com\/jdpure\/,requires-body=1,max-size=65536,timeout=10,engine=webview,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.v17.js,script-update-interval=86400
+京东-协议净化-H5 = type=http-response,pattern=^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/,requires-body=1,max-size=2097152,timeout=8,engine=jsc,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.v17.js,script-update-interval=86400
 
 # 拼多多去广告
 拼多多-移除扫码取件页面商品推荐及弹窗 = type=http-response, pattern=(?i)^https:\/\/m\.pinduoduo\.net\/mdkd\/package\?(?:[^#?&]+&)*from_app_scan, script-path=https://kelee.one/Resource/JavaScript/PinDuoDuo/PinDuoDuo_remove_ads.js, requires-body=true
-拼多多-协议净化 = type=http-response,pattern=^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+)|order\/|search(?:\?|$))|mobile\.yangkeduo\.com\/proxy\/api\/api\/express\/post\/waybill\/red_packet\/goods_list)(?:\?|$),requires-body=1,max-size=2097152,timeout=8,engine=jsc,argument="保留底栏聊天=1&保留底栏分类=0&精简首页顶栏=2&隐藏首页金刚区=1&隐藏大促横幅与补贴栏=1&保留百亿补贴入口=0&精简个人中心=1&去除信息流广告=1",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.v2.js,script-update-interval=86400
+拼多多-协议净化 = type=http-response,pattern=^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+)|order\/|search(?:\?|$))|mobile\.yangkeduo\.com\/proxy\/api\/api\/express\/post\/waybill\/red_packet\/goods_list)(?:\?|$),requires-body=1,max-size=2097152,timeout=8,engine={{{脚本引擎}}},argument="保留底栏聊天={{{保留底栏聊天}}}&保留底栏分类={{{保留底栏分类}}}&精简首页顶栏={{{精简首页顶栏}}}&隐藏首页金刚区={{{隐藏首页金刚区}}}&隐藏大促横幅与补贴栏={{{隐藏大促横幅与补贴栏}}}&保留百亿补贴入口={{{保留百亿补贴入口}}}&精简个人中心={{{精简个人中心}}}&去除信息流广告={{{去除信息流广告}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.v2.js,script-update-interval=86400
 
 # 汽车之家去广告
 汽车之家-精简我的页面 = type=http-response, pattern=(?i)^https:\/\/news\.app\.autohome\.com\.cn\/news_v\d+(?:\.\d+){2}\/news\/homenavigation, script-path=https://kelee.one/Resource/JavaScript/AutoHome/AutoHome_remove_ads.js, requires-body=true
@@ -2354,9 +2354,9 @@ Soul-移除Soul广告 = type=http-response, pattern=(?i)^https:\/\/(?:api-\w+|ch
 淘宝闪购-协议净化-核心 = type=http-response,pattern=^https?:\/\/(?:alsc-config\.ele\.me\/api\/config\/app\/route|ele-jarvis\.oss-cn-shanghai\.aliyuncs\.com\/jarvis-config\/client\/eleme\/expired-exp-config\.json|(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:alsc\.(?:eleme\.(?:(?:collection\.)?homepagev\d+(?:\.static)?)|personal\.queryminecenter|homepage\.kingkong\.querykingkongs|waimai\.(?:victoria|jarvis)\.abtest\.app\.query|trade\.query\.bag|upp\.tbet\.send|notify\.(?:querymisthomecenterbyuserid|msgcenter(?:first|second)pageinfo))|hasee\.pizzaservice\.getresourcesdata|ele\.rights\.(?:page|component)\.recall|trade\.query\.bag))(?:\/|\?|$),requires-body=1,max-size=2097152,timeout=8,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlashPure.v7.js,script-update-interval=86400
 
 # 腾讯视频去广告
-腾讯视频-协议净化-请求 = type=http-request, pattern=^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$, requires-body=1, binary-body-mode=1, max-size=524288, timeout=10, argument="cut_tabs=0&drop_more=1", script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.v1.21.js, script-update-interval=86400
-腾讯视频-协议净化-响应 = type=http-response, pattern=^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTabRemoteConfig)(?:\?.*)?$, requires-body=1, binary-body-mode=1, max-size=2097152, timeout=10, argument="cut_tabs=0&drop_more=1", script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.v1.21.js, script-update-interval=86400
-腾讯视频-协议净化-广告配置 = type=http-response, pattern=^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$, requires-body=1, max-size=262144, timeout=10, argument="cut_tabs=0&drop_more=1", script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.v1.21.js, script-update-interval=86400
+腾讯视频-协议净化-请求 = type=http-request, pattern=^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$, requires-body=1, binary-body-mode=1, max-size=524288, timeout=10, argument="cut_tabs={{cut_tabs}}&drop_more={{drop_more}}", script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.v1.21.js, script-update-interval=86400
+腾讯视频-协议净化-响应 = type=http-response, pattern=^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTabRemoteConfig)(?:\?.*)?$, requires-body=1, binary-body-mode=1, max-size=2097152, timeout=10, argument="cut_tabs={{cut_tabs}}&drop_more={{drop_more}}", script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.v1.21.js, script-update-interval=86400
+腾讯视频-协议净化-广告配置 = type=http-response, pattern=^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$, requires-body=1, max-size=262144, timeout=10, argument="cut_tabs={{cut_tabs}}&drop_more={{drop_more}}", script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.v1.21.js, script-update-interval=86400
 
 # 网易云音乐去广告
 网易云音乐-评论区、热推、有话想说、分享一下、歌曲下的祝福等小提示 = type=http-response, pattern=(?i)^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:batch|v2\/resource\/comment\/floor\/get), script-path=https://kelee.one/Resource/JavaScript/NeteaseCloudMusic/NeteaseCloudMusic_remove_ads.js, requires-body=true, binary-body-mode=true, timeout=20
