@@ -3,9 +3,7 @@
 #!author = thNylHx
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2026-12-07 09:08:39
-#!arguments=cut_tabs:0,drop_more:1
-#!arguments-desc=cut_tabs: 是否精简腾讯视频底部导航栏\n0=保留全部底栏（含短剧与消息），1=仅保留首页/会员专区/个人中心\n\ndrop_more: 是否隐藏腾讯视频个人中心底部“更多功能”区域\n1=隐藏，0=保留
+#!date = 2026-12-07 09:11:51
 
 [General]
 force-http-engine-hosts = %APPEND% sdk.alibaba.com.ailbaba.me
@@ -2192,9 +2190,9 @@ Soul-移除Soul广告 = type=http-response, pattern=(?i)^https:\/\/(?:api-\w+|ch
 淘宝-移除淘宝开屏广告-2 = type=http-response, pattern=(?i)^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json, script-path=https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js, requires-body=true
 
 # 腾讯视频去广告
-腾讯视频-协议净化-请求 = type=http-request, pattern=^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$, requires-body=1, binary-body-mode=1, max-size=524288, timeout=10, argument="cut_tabs={{cut_tabs}}&drop_more={{drop_more}}", script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.v1.21.js, script-update-interval=86400
-腾讯视频-协议净化-响应 = type=http-response, pattern=^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTabRemoteConfig)(?:\?.*)?$, requires-body=1, binary-body-mode=1, max-size=2097152, timeout=10, argument="cut_tabs={{cut_tabs}}&drop_more={{drop_more}}", script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.v1.21.js, script-update-interval=86400
-腾讯视频-协议净化-广告配置 = type=http-response, pattern=^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$, requires-body=1, max-size=262144, timeout=10, argument="cut_tabs={{cut_tabs}}&drop_more={{drop_more}}", script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.v1.21.js, script-update-interval=86400
+腾讯视频-协议净化-请求 = type=http-request, pattern=^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$, requires-body=1, binary-body-mode=1, max-size=524288, timeout=10, argument="cut_tabs=0&drop_more=1", script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.v1.21.js, script-update-interval=86400
+腾讯视频-协议净化-响应 = type=http-response, pattern=^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTabRemoteConfig)(?:\?.*)?$, requires-body=1, binary-body-mode=1, max-size=2097152, timeout=10, argument="cut_tabs=0&drop_more=1", script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.v1.21.js, script-update-interval=86400
+腾讯视频-协议净化-广告配置 = type=http-response, pattern=^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$, requires-body=1, max-size=262144, timeout=10, argument="cut_tabs=0&drop_more=1", script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.v1.21.js, script-update-interval=86400
 
 # 网易云音乐去广告
 网易云音乐-评论区、热推、有话想说、分享一下、歌曲下的祝福等小提示 = type=http-response, pattern=(?i)^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(?:batch|v2\/resource\/comment\/floor\/get), script-path=https://kelee.one/Resource/JavaScript/NeteaseCloudMusic/NeteaseCloudMusic_remove_ads.js, requires-body=true, binary-body-mode=true, timeout=20
