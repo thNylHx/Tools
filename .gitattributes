@@ -1,0 +1,8 @@
+# 规则、模块与配置统一使用 LF，避免 Windows 编辑器写入 CRLF
+*.sgmodule text eol=lf
+*.list     text eol=lf
+*.conf     text eol=lf
+*.md       text eol=lf
+*.yml      text eol=lf
+*.json     text eol=lf
+*.jsonc    text eol=lf
