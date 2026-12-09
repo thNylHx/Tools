@@ -3,20 +3,11 @@
 #!author = thNylHx RuCu6 Keywos fmz200 可莉🅥 QingRex Hey-sayiwanna
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2026-12-07 09:52:25
+#!date = 2026-12-09 11:50:20
 #!arguments=腾讯视频_cut_tabs:0,腾讯视频_drop_more:1,京东_顶栏保留特价:1,京东_顶栏保留新品:0,京东_我的保留钱包:0,拼多多_保留底栏聊天:1,拼多多_保留底栏分类:0,拼多多_精简首页顶栏:2,拼多多_隐藏首页金刚区:1,拼多多_隐藏大促横幅与补贴栏:1,拼多多_保留百亿补贴入口:0,拼多多_精简个人中心:1,拼多多_去除信息流广告:1,拼多多_脚本引擎:jsc
 #!arguments-desc=腾讯视频_cut_tabs: 是否精简底部导航栏\n0=保留全部底栏（含短剧与消息），1=仅保留首页/会员专区/个人中心\n\n腾讯视频_drop_more: 是否隐藏个人中心底部“更多功能”\n1=隐藏，0=保留\n\n京东_顶栏保留特价: 首页顶栏保留“特价”\n1=保留（默认），0=去掉\n\n京东_顶栏保留新品: 首页顶栏显示“新品”\n1=显示，0=不显示（默认）\n\n京东_我的保留钱包: “我的”页保留钱包栏\n1=保留，0=去掉（默认）\n\n拼多多_保留底栏聊天: 底栏保留“聊天”\n1=首页·聊天·个人中心（默认），0=仅首页·个人中心\n\n拼多多_保留底栏分类: 底栏“分类”入口\n0=不显示（默认），1=显示\n\n拼多多_精简首页顶栏: 首页顶栏精简程度\n2=保留清爽文字分类（默认），1=仅留“推荐”，0=保持原样\n\n拼多多_隐藏首页金刚区: 隐藏首页金刚区\n1=隐藏（默认），0=保留\n\n拼多多_隐藏大促横幅与补贴栏: 隐藏大促横幅、多多买菜横卡与搜索框预填词\n1=隐藏（默认），0=保留\n\n拼多多_保留百亿补贴入口: 首页“百亿补贴”卡片\n0=隐藏（默认），1=保留\n\n拼多多_精简个人中心: 精简个人中心\n1=精简（默认），0=仅去弹窗\n\n拼多多_去除信息流广告: 去除信息流广告\n1=仅剔除带广告角标的卡片（默认），0=原样放行\n\n拼多多_脚本引擎: 脚本引擎\njsc=极速低内存（默认），webview=兼容备用
 
-
-[General]
-force-http-engine-hosts = %APPEND% sdk.alibaba.com.ailbaba.me
-
 [Rule]
-# 穿山甲广告联盟
-DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao.com,DIRECT
-DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao1.com,DIRECT
-DOMAIN-KEYWORD,pangolin-sdk-toutiao,DIRECT
-
 # 12306去广告
 DOMAIN,ad.12306.cn,DIRECT
 
@@ -611,11 +602,6 @@ DOMAIN-SUFFIX,healthjd.com,DIRECT
 DOMAIN-SUFFIX,jkcsjd.com,DIRECT
 DOMAIN-SUFFIX,jingxi.com,DIRECT
 
-# 酷安
-DOMAIN-SUFFIX,ulogs.umengcloud.com,REJECT-DROP
-DOMAIN-SUFFIX,toblog.ctobsnssdk.com,REJECT-NO-DROP
-DOMAIN-SUFFIX,adashbc.ut.taobao.com,REJECT-NO-DROP
-
 # 酷狗音乐去广告
 DOMAIN,ads.service.kugou.com,REJECT
 DOMAIN,adstats.tencentmusic.com,REJECT
@@ -862,9 +848,6 @@ DOMAIN,sdk.ad.sfys365.com,REJECT
 *.jddebug.com = 0.0.0.0
 
 [URL Rewrite]
-# 爱思
-^https?:\/\/list-app-m\.i4\.cn\/getopfstadinfo\.xhtml - reject
-
 # 淘宝闪购去广告
 ^https?:\/\/elemecdn\.com\/.+\/sitemap - reject
 ^https?:\/\/fuss10\.elemecdn\.com\/.+\/w\/(?:640|750|1080|1125|1170|1179|1206|1290)\/h\/\d{3,4} - reject
@@ -1944,9 +1927,6 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofile
 (?i)^https:\/\/api\.chelaile\.net\.cn\/goocity\/config\/notices\? data-type=text data="**YGKJ{}YGKJ##" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/api\.chelaile\.net\.cn\/encourage\/activity\/control\? data-type=text data="**YGKJ{}YGKJ##" status-code=200 header="Content-Type:application/json"
 
-# 大师兄
-^https?:\/\/sdk\.alibaba\.com\.ailbaba\.me\/(dsx|xgapp)\.php\/v\d\/(top_notice\?|app_config|search_hot|version|advert\?position=[^2]+) data="https://raw.githubusercontent.com/Keywos/rule/main/mocks/reject-dict.json"
-
 # 滴答出行去广告
 (?i)^https:\/\/capis\.didapinche\.com\/adbase\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
@@ -1985,7 +1965,6 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofile
 # IT之家去广告
 (?i)^https?:\/\/dat\.ruanmei\.com\/ithome\/money\/acd\.json$ data-type=text data="" status-code=404
 
-# 京东去广告（协议净化）
 # 开屏与信息流由 JDPure 脚本按协议净化（uniformRecommend 承载 0.01 元红包半屏商详页，不可在此清空）
 ^https?:\/\/sh\.jd\.com\/j\/ data-type=text data="{\"code\":\"0\",\"state\":\"1\"}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/ccc-x\.jd\.com\/dsp\/ data-type=text data="{\"state\":\"1\"}" status-code=200 header="Content-Type:application/json"
@@ -2072,9 +2051,6 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofile
 (?i)^https:\/\/hb-boom\.api\.mgtv\.com\/release\/pullReleaseInfo$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/mobile\.api\.mgtv\.com\/v\d\/mobile\/checkUpdate\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https?:\/\/mobileso\.bz\.mgtv\.com\/mobile\/recommend\/v\d\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-
-# 米家
-^https?:\/\/home\.mi\.com\/cgi-op\/api\/v1\/recommendation\/(banner|carousel\/banners|myTab|openingBanner) data="https://raw.githubusercontent.com/Keywos/rule/main/mocks/reject-dict.json"
 
 # 墨迹天气去广告
 (?i)^https:\/\/fcard\.api\.moji\.com\/flycard\/flyCard\? data-type=text data="" status-code=404
@@ -2230,9 +2206,6 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofile
 (?i)^https?:\/\/interface\d?\.music\.163\.com\/w?eapi\/(?:activity\/bonus\/playpage\/time\/query|resource-exposure\/|search\/(?:chart\/|rcmd\/keyword\/|specialkeyword\/)) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/interface\d\.music\.163\.com\/eapi\/my\/podcast\/tab\/recommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
-# 微信公众号底部
-^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad data="https://raw.githubusercontent.com/Keywos/rule/main/mocks//WeChat.json"
-
 # 闲鱼去广告
 (?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.list\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -2269,9 +2242,6 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofile
 (?i)^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/update\/startupPage\/v1 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/config\/guessYouLike\/v3 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
-# 中国移动开屏
-^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/(explorePage\/getAdverList|init\/startInit) data="https://raw.githubusercontent.com/Keywos/rule/main/mocks//reject-200.txt"
-
 # 中华万年历去广告
 (?i)^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/auth\/voice_room_entrance\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/fortune\/question_spots\/panel\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -2295,9 +2265,6 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofile
 # 12306去广告
 12306-移除12306应用内广告 = type=http-request, pattern=(?i)^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$, script-path=https://kelee.one/Resource/JavaScript/12306/12306_remove_ads.js
 
-# 爱思
-爱思 = type=http-response,pattern=^https?:\/\/(search|list)-app-m\.i4\.cn\/(getHotSearchList|getAppList)\.xhtml,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/Keywos/rule/main/JS/aisi.js
-
 # 阿里云盘去广告
 阿里云盘-移除阿里云盘广告 = type=http-response, pattern=(?i)^https:\/\/(biz)?api\.alipan\.com\/apps\/v\d\/users?\/home\/(news|widgets), script-path=https://kelee.one/Resource/JavaScript/AliYunDrive/AliYunDrive_remove_ads.js, requires-body=true
 阿里云盘-移除阿里云盘广告-2 = type=http-response, pattern=(?i)^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list, script-path=https://kelee.one/Resource/JavaScript/AliYunDrive/AliYunDrive_remove_ads.js, requires-body=true
@@ -2312,9 +2279,6 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofile
 
 # 车来了去广告
 车来了-清洗配置 = type=http-response, pattern=(?i)^https:\/\/api\.chelaile\.net\.cn\/bus-side\/appToggle\/getStatus\?, script-path=https://kelee.one/Resource/JavaScript/Chelaile/Chelaile_remove_ads.js, requires-body=true
-
-# 穿山甲广告联盟
-AD_SDKEY = type=http-response,pattern=^https:\/\/api-access\.pangolin-sdk-toutiao(\d|-\w)??\.com\/api\/ad\/union\/sdk\/settings,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/Keywos/rule/main/JS/adsdk_chj.js
 
 # 航旅纵横去广告
 航旅纵横-移除首页广告 = type=http-response, pattern=(?i)^http?:\/\/(114\.115\.217\.129)|(home\.umetrip\.com)\/gateway\/api\/umetrip\/native$, script-path=https://kelee.one/Resource/JavaScript/Umetrip/Umetrip_remove_ads.js
@@ -2375,6 +2339,4 @@ Soul-移除Soul广告 = type=http-response, pattern=(?i)^https:\/\/(?:api-\w+|ch
 中国移动云盘-移除应用内广告 = type=http-response, pattern=(?i)^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/, script-path=https://kelee.one/Resource/JavaScript/mobileClouds/mobileClouds_remove_ads.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% ad.12306.cn, mobile.12306.cn, www.123pan.com, napi.ithome.com, api.zuihuimai.com, dat.ruanmei.com, app-api.smzdm.com, homepage-api.smzdm.com, h5.smzdm.com, haojia-api.smzdm.com, haojia.m.smzdm.com, user-api.smzdm.com, article-api.smzdm.com, s-api.smzdm.com, haojia-cdn.smzdm.com, post.m.smzdm.com, zgrb.epicc.com.cn, v0-client-lz.rili.cn, client-lz.rili.cn, jzts.cmpassport.com, ad.mcloud.139.com, api.m.jd.com, color.jddj.com, marketing-aibox.v.mitvos.com, api.pinduoduo.com, m.pinduoduo.net, appconf.mail.163.com, msglb.91160.com, ucdc2-upaas.uc.cn, gw-cn.jiaoliuqu.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, open-cms-api.quark.cn, stars.shuqireader.com, netflow-mtop.cainiao.com, nbcps-mtop.cainiao.com, cn-acs.m.cainiao.com, e2e-mtop.cainiao.com, longquan-mtop.cainiao.com, webcast-open.douyin.com, beta-luna.douyin.com, api.qishui.com, api5-lq.qishui.com, tnc*-*.zijieapi.com, a.athm.cn, adproxy.autohome.com.cn, apiautoappusc.che168.com, autoapi.autohome.com.cn, cars.app.autohome.com.cn, clientlive.api.autohome.com.cn, club.app.autohome.com.cn, dealer.m.autohome.com.cn, maam.pingan.com.cn, mobile.app.autohome.com.cn, news.app.autohome.com.cn, pcmx.autohome.com.cn, acs.m.goofish.com, g-acs.m.goofish.com, jad-api.jin10.com, common-open-api.jin10.com, search-open-api.jin10.com, cdn.jin10.com, *.z3c.jin10.com, app.qtfm.cn, entry.qtfm.cn, recpage-c.qtfm.cn, user.qtfm.cn, search.qtfm.cn, woqt2.qtfm.cn, api.chelaile.net.cn, web.chelaile.net.cn, cdn.web.chelaile.net.cn, image3.chelaile.net.cn, app.zhuanzhuan.com, p.kuaidi100.com, api.alipan.com, member.alipan.com, bizapi.alipan.com, api*.soulapp.cn, gateway-mobile-gray.soulapp.cn, post.soulapp.cn, ssp.soulapp.cn, acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, as.xiaojukeji.com, conf.diditaxi.com.cn, common.diditaxi.com.cn, res.xiaojukeji.com, api.udache.com, daijia.kuaidadi.com, htwkop-st.xiaojukeji.com, htwkop.xiaojukeji.com, freight.xiaojukeji.com, poi.map.xiaojukeji.com, capis.didapinche.com, capi.lkcoffee.com, fcard.api.moji.com, vdo.api.moji.com, sns.api.moji.com, mme.api.moji.com, psnlz.api.moji.com, gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, bd-api.kuwo.cn, e*.caixin.com, g*.caixin.com, m*.caixin.com, 114.115.217.129, home.umetrip.com, ccsp-egmas.sf-express.com, ucmp.sf-express.com, ucmp-static.sf-express.com, interface*.music.163.com, api.coolapk.com, aiqicha.baidu.com, appi.kuwo.cn, mc.tencentmusic.com, vip*.kuwo.cn, tingshu.kuwo.cn, gateway.kugou.com, api.ring.kugou.com, fx.service.kugou.com, hwstore.kugou.com, ep.kugou.com, gatewayretry.kugou.com, gzacshow.kugou.com, m1fxgroup.kugou.com, www.kdocs.cn, f-api.kdocs.cn, list-app-m.i4.cn, search-app-m.i4.cn, sdk.alibaba.com.ailbaba.me, home.mi.com, client.app.coc.10086.cn, mp.weixin.qq.com, api-access.pangolin-sdk-toutiao*.com, vv.video.qq.com, -i.vip.iqiyi.com, *.iqiyi.com, dc?.bz.mgtv.com, mobileso.bz.mgtv.com, damang.api.mgtv.com, hb-boom.api.mgtv.com, mobile.api.mgtv.com, mobile.api.hunantv.com, me.bz.mgtv.com, mobile-thor.api.mgtv.com, push.m.youku.com, un-acs.youku.com, app-v1.ecoliving168.com, 852b95d36.xwlpk.cn, i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, beta-api.m.jd.com, api-ai.jd.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, api.yangkeduo.com, mobile.yangkeduo.com, waimai-guide.ele.me, mtop.ele.me, shopping.ele.me, alsc-buy2.ele.me, trade.ele.me, rsc-api.ele.me, alsc-config.ele.me, ele-jarvis.oss-cn-shanghai.aliyuncs.com, cube.elemecdn.com, fuss10.elemecdn.com, nr-op.elemecdn.com, elemecdn.com
-h2 = true
-auto-quic-block = true
+hostname = %APPEND% ad.12306.cn, mobile.12306.cn, www.123pan.com, napi.ithome.com, api.zuihuimai.com, dat.ruanmei.com, app-api.smzdm.com, homepage-api.smzdm.com, h5.smzdm.com, haojia-api.smzdm.com, haojia.m.smzdm.com, user-api.smzdm.com, article-api.smzdm.com, s-api.smzdm.com, haojia-cdn.smzdm.com, post.m.smzdm.com, zgrb.epicc.com.cn, v0-client-lz.rili.cn, client-lz.rili.cn, jzts.cmpassport.com, ad.mcloud.139.com, api.m.jd.com, color.jddj.com, marketing-aibox.v.mitvos.com, api.pinduoduo.com, m.pinduoduo.net, appconf.mail.163.com, msglb.91160.com, ucdc2-upaas.uc.cn, gw-cn.jiaoliuqu.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, open-cms-api.quark.cn, stars.shuqireader.com, netflow-mtop.cainiao.com, nbcps-mtop.cainiao.com, cn-acs.m.cainiao.com, e2e-mtop.cainiao.com, longquan-mtop.cainiao.com, webcast-open.douyin.com, beta-luna.douyin.com, api.qishui.com, api5-lq.qishui.com, tnc*-*.zijieapi.com, a.athm.cn, adproxy.autohome.com.cn, apiautoappusc.che168.com, autoapi.autohome.com.cn, cars.app.autohome.com.cn, clientlive.api.autohome.com.cn, club.app.autohome.com.cn, dealer.m.autohome.com.cn, maam.pingan.com.cn, mobile.app.autohome.com.cn, news.app.autohome.com.cn, pcmx.autohome.com.cn, acs.m.goofish.com, g-acs.m.goofish.com, jad-api.jin10.com, common-open-api.jin10.com, search-open-api.jin10.com, cdn.jin10.com, *.z3c.jin10.com, app.qtfm.cn, entry.qtfm.cn, recpage-c.qtfm.cn, user.qtfm.cn, search.qtfm.cn, woqt2.qtfm.cn, api.chelaile.net.cn, web.chelaile.net.cn, cdn.web.chelaile.net.cn, image3.chelaile.net.cn, app.zhuanzhuan.com, p.kuaidi100.com, api.alipan.com, member.alipan.com, bizapi.alipan.com, api*.soulapp.cn, gateway-mobile-gray.soulapp.cn, post.soulapp.cn, ssp.soulapp.cn, acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, as.xiaojukeji.com, conf.diditaxi.com.cn, common.diditaxi.com.cn, res.xiaojukeji.com, api.udache.com, daijia.kuaidadi.com, htwkop-st.xiaojukeji.com, htwkop.xiaojukeji.com, freight.xiaojukeji.com, poi.map.xiaojukeji.com, capis.didapinche.com, capi.lkcoffee.com, fcard.api.moji.com, vdo.api.moji.com, sns.api.moji.com, mme.api.moji.com, psnlz.api.moji.com, gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, bd-api.kuwo.cn, e*.caixin.com, g*.caixin.com, m*.caixin.com, 114.115.217.129, home.umetrip.com, ccsp-egmas.sf-express.com, ucmp.sf-express.com, ucmp-static.sf-express.com, interface*.music.163.com, api.coolapk.com, aiqicha.baidu.com, appi.kuwo.cn, mc.tencentmusic.com, vip*.kuwo.cn, tingshu.kuwo.cn, gateway.kugou.com, api.ring.kugou.com, fx.service.kugou.com, hwstore.kugou.com, ep.kugou.com, gatewayretry.kugou.com, gzacshow.kugou.com, m1fxgroup.kugou.com, www.kdocs.cn, f-api.kdocs.cn, vv.video.qq.com, -i.vip.iqiyi.com, *.iqiyi.com, dc?.bz.mgtv.com, mobileso.bz.mgtv.com, damang.api.mgtv.com, hb-boom.api.mgtv.com, mobile.api.mgtv.com, mobile.api.hunantv.com, me.bz.mgtv.com, mobile-thor.api.mgtv.com, push.m.youku.com, un-acs.youku.com, app-v1.ecoliving168.com, 852b95d36.xwlpk.cn, i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, beta-api.m.jd.com, api-ai.jd.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, api.yangkeduo.com, mobile.yangkeduo.com, waimai-guide.ele.me, mtop.ele.me, shopping.ele.me, alsc-buy2.ele.me, trade.ele.me, rsc-api.ele.me, alsc-config.ele.me, ele-jarvis.oss-cn-shanghai.aliyuncs.com, cube.elemecdn.com, fuss10.elemecdn.com, nr-op.elemecdn.com, elemecdn.com
