@@ -1,11 +1,11 @@
 #!name = Block Ads | 自用去广告模块
 #!desc = 自用去广告规则合集
-#!author = thNylHx RuCu6 Keywos fmz200 可莉🅥 QingRex Hey-sayiwanna
+#!author = thNylHx RuCu6 Keywos fmz200 可莉🅥 QingRex Hey-sayiwanna 杏九
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2026-12-09 11:58:53
-#!arguments=腾讯视频_cut_tabs:0,腾讯视频_drop_more:1,京东_顶栏保留特价:1,京东_顶栏保留新品:0,京东_我的保留钱包:0,拼多多_保留底栏聊天:1,拼多多_保留底栏分类:0,拼多多_精简首页顶栏:2,拼多多_隐藏首页金刚区:1,拼多多_隐藏大促横幅与补贴栏:1,拼多多_保留百亿补贴入口:0,拼多多_精简个人中心:1,拼多多_去除信息流广告:1,拼多多_隐藏商品页问一问:0,拼多多_脚本引擎:jsc
-#!arguments-desc=腾讯视频_cut_tabs: 是否精简底部导航栏\n0=保留全部底栏（含短剧与消息），1=仅保留首页/会员专区/个人中心\n\n腾讯视频_drop_more: 是否隐藏个人中心底部“更多功能”\n1=隐藏，0=保留\n\n京东_顶栏保留特价: 首页顶栏保留“特价”\n1=保留（默认），0=去掉\n\n京东_顶栏保留新品: 首页顶栏显示“新品”\n1=显示，0=不显示（默认）\n\n京东_我的保留钱包: “我的”页保留钱包栏\n1=保留，0=去掉（默认）\n\n拼多多_保留底栏聊天: 底栏保留“聊天”\n1=首页·聊天·个人中心（默认），0=仅首页·个人中心\n\n拼多多_保留底栏分类: 底栏“分类”入口\n0=不显示（默认），1=显示\n\n拼多多_精简首页顶栏: 首页顶栏精简程度\n2=保留清爽文字分类（默认），1=仅留“推荐”，0=保持原样\n\n拼多多_隐藏首页金刚区: 隐藏首页金刚区\n1=隐藏（默认），0=保留\n\n拼多多_隐藏大促横幅与补贴栏: 隐藏大促横幅、多多买菜横卡与搜索框预填词\n1=隐藏（默认），0=保留\n\n拼多多_保留百亿补贴入口: 首页“百亿补贴”卡片\n0=隐藏（默认），1=保留\n\n拼多多_精简个人中心: 精简个人中心\n1=精简（默认），0=仅去弹窗\n\n拼多多_去除信息流广告: 去除信息流广告\n1=仅剔除带广告角标的卡片（默认），0=原样放行\n\n拼多多_隐藏商品页问一问: 商品页右下角「问一问」AI 助手按钮\n0=保留（默认），1=去除\n\n拼多多_脚本引擎: 脚本引擎\njsc=极速低内存（默认），webview=兼容备用
+#!date = 2026-12-12 16:18:32
+#!arguments=腾讯视频_cut_tabs:0,腾讯视频_drop_more:1,京东_顶栏保留特价:1,京东_顶栏保留新品:0,京东_我的保留钱包:0,拼多多_保留底栏聊天:1,拼多多_保留底栏分类:0,拼多多_精简首页顶栏:2,拼多多_隐藏首页金刚区:1,拼多多_隐藏大促横幅与补贴栏:1,拼多多_保留百亿补贴入口:0,拼多多_精简个人中心:1,拼多多_去除信息流广告:1,拼多多_隐藏商品页问一问:0,拼多多_脚本引擎:jsc,淘宝_hide_home_icon_bar:true,淘宝_tab_hide_shangou:true,淘宝_tab_hide_guobu:true,淘宝_tab_hide_double12:true,淘宝_tab_hide_fliggy:true,淘宝_tab_hide_chuanda:true,淘宝_tab_hide_jujia:true,淘宝_tab_hide_meishi:true,淘宝_tab_hide_shuma:true,淘宝_tab_hide_xinpin:true,淘宝_tab_hide_yundong:true,淘宝_tab_hide_meizhuang:true,淘宝_tab_hide_huwai:true,淘宝_tab_hide_muying:true,淘宝_tab_hide_qiche:true,淘宝_tab_hide_yuanchandi:true,淘宝_mine_hide_coupon_card:true
+#!arguments-desc=腾讯视频_cut_tabs: 是否精简底部导航栏\n0=保留全部底栏（含短剧与消息），1=仅保留首页/会员专区/个人中心\n\n腾讯视频_drop_more: 是否隐藏个人中心底部“更多功能”\n1=隐藏，0=保留\n\n京东_顶栏保留特价: 首页顶栏保留“特价”\n1=保留（默认），0=去掉\n\n京东_顶栏保留新品: 首页顶栏显示“新品”\n1=显示，0=不显示（默认）\n\n京东_我的保留钱包: “我的”页保留钱包栏\n1=保留，0=去掉（默认）\n\n拼多多_保留底栏聊天: 底栏保留“聊天”\n1=首页·聊天·个人中心（默认），0=仅首页·个人中心\n\n拼多多_保留底栏分类: 底栏“分类”入口\n0=不显示（默认），1=显示\n\n拼多多_精简首页顶栏: 首页顶栏精简程度\n2=保留清爽文字分类（默认），1=仅留“推荐”，0=保持原样\n\n拼多多_隐藏首页金刚区: 隐藏首页金刚区\n1=隐藏（默认），0=保留\n\n拼多多_隐藏大促横幅与补贴栏: 隐藏大促横幅、多多买菜横卡与搜索框预填词\n1=隐藏（默认），0=保留\n\n拼多多_保留百亿补贴入口: 首页“百亿补贴”卡片\n0=隐藏（默认），1=保留\n\n拼多多_精简个人中心: 精简个人中心\n1=精简（默认），0=仅去弹窗\n\n拼多多_去除信息流广告: 去除信息流广告\n1=仅剔除带广告角标的卡片（默认），0=原样放行\n\n拼多多_隐藏商品页问一问: 商品页右下角「问一问」AI 助手按钮\n0=保留（默认），1=去除\n\n拼多多_脚本引擎: 脚本引擎\njsc=极速低内存（默认），webview=兼容备用\n\n淘宝_hide_home_icon_bar: 首页隐藏金刚区图标栏（新人特惠 / 淘宝秒杀 / 领淘金币 / 阿里拍卖）\ntrue=隐藏（默认），false=保留\n\n淘宝_tab_hide_shangou: 隐藏首页顶栏“闪购”频道\ntrue=隐藏（默认），false=保留\n\n淘宝_tab_hide_guobu: 隐藏首页顶栏“国补”频道\ntrue=隐藏（默认），false=保留\n\n淘宝_tab_hide_double12: 隐藏首页顶栏“双12 / 大促”频道\ntrue=隐藏（默认），false=保留\n\n淘宝_tab_hide_fliggy: 隐藏首页顶栏“飞猪”频道\ntrue=隐藏（默认），false=保留\n\n淘宝_tab_hide_chuanda: 隐藏首页顶栏“穿搭”频道\ntrue=隐藏（默认），false=保留\n\n淘宝_tab_hide_jujia: 隐藏首页顶栏“居家”频道\ntrue=隐藏（默认），false=保留\n\n淘宝_tab_hide_meishi: 隐藏首页顶栏“美食”频道\ntrue=隐藏（默认），false=保留\n\n淘宝_tab_hide_shuma: 隐藏首页顶栏“数码”频道\ntrue=隐藏（默认），false=保留\n\n淘宝_tab_hide_xinpin: 隐藏首页顶栏“新品”频道\ntrue=隐藏（默认），false=保留\n\n淘宝_tab_hide_yundong: 隐藏首页顶栏“运动”频道\ntrue=隐藏（默认），false=保留\n\n淘宝_tab_hide_meizhuang: 隐藏首页顶栏“美妆”频道\ntrue=隐藏（默认），false=保留\n\n淘宝_tab_hide_huwai: 隐藏首页顶栏“户外”频道\ntrue=隐藏（默认），false=保留\n\n淘宝_tab_hide_muying: 隐藏首页顶栏“母婴”频道\ntrue=隐藏（默认），false=保留\n\n淘宝_tab_hide_qiche: 隐藏首页顶栏“汽车”频道\ntrue=隐藏（默认），false=保留\n\n淘宝_tab_hide_yuanchandi: 隐藏首页顶栏“原产地”频道\ntrue=隐藏（默认），false=保留\n\n淘宝_mine_hide_coupon_card: “我的淘宝”隐藏“领券中心”卡片\ntrue=隐藏（默认），false=保留
 
 [Rule]
 # 12306去广告
@@ -237,9 +237,7 @@ DOMAIN-SUFFIX,umengcloud.com,REJECT
 DOMAIN-SUFFIX,um1.cn,REJECT
 DOMAIN-SUFFIX,adfunlink.com,REJECT
 DOMAIN-SUFFIX,ubixioe.com,REJECT
-DOMAIN,ossgw.alicdn.com,REJECT
 DOMAIN,ems.youku.com,REJECT
-DOMAIN,hudong.alicdn.com,REJECT
 DOMAIN,et.tanx.com,REJECT
 DOMAIN,df.tanx.com,REJECT
 DOMAIN,opehs.tanx.com,REJECT
@@ -247,7 +245,6 @@ DOMAIN,beacon-api.aliyuncs.com,REJECT
 DOMAIN,adash.man.aliyuncs.com,REJECT
 DOMAIN,adashx.m.taobao.com,REJECT
 DOMAIN,applog.uc.cn,REJECT
-DOMAIN,atoken.m.taobao.com,REJECT
 AND,((DOMAIN-KEYWORD,adash),(DOMAIN-SUFFIX,ut.taobao.com)),REJECT
 DOMAIN,baichuan-sdk.alicdn.com,REJECT
 DOMAIN,acs4baichuan.m.taobao.com,REJECT
@@ -774,11 +771,23 @@ IP-CIDR,120.27.235.201/32,REJECT,no-resolve
 IP-CIDR,121.196.197.147/32,REJECT,no-resolve
 
 # 淘宝去广告
+AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,trade-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,trade-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,waimai-guide.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,waimai-guide.ele.me),(PROTOCOL,QUIC)),REJECT
+# atoken、ossgw、hudong 按上游放行，通用广告拦截与淘宝闪购中的同名 REJECT 已删除，否则放行不生效
+DOMAIN,atoken.m.taobao.com,DIRECT
+DOMAIN,ossgw.alicdn.com,DIRECT
+DOMAIN,hudong.alicdn.com,DIRECT
+DOMAIN-SUFFIX,tanx.com,REJECT
 DOMAIN,adashx.m.taobao.com,REJECT
-DOMAIN,ossgw.alicdn.com,REJECT
-DOMAIN,ems.youku.com,REJECT
-DOMAIN,hudong.alicdn.com,REJECT
 DOMAIN,h-adashx.ut.taobao.com,REJECT
+DOMAIN,adashbc.ut.taobao.com,REJECT
+DOMAIN,adashxgc.ut.taobao.com,REJECT
+DOMAIN,mtl.alibaba-inc.com,REJECT
+DOMAIN,ems.youku.com,REJECT
 DOMAIN,ut.taobao.com,REJECT
 
 # 淘宝闪购去广告（协议净化）
@@ -802,9 +811,7 @@ DOMAIN,amdc.m.ele.me,REJECT-NO-DROP,extended-matching,pre-matching
 DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP,extended-matching,pre-matching
 DOMAIN,amdc.alibabachengdun.com,REJECT-NO-DROP,extended-matching,pre-matching
 DOMAIN,httpdns.alicdn.com,REJECT-NO-DROP,extended-matching,pre-matching
-DOMAIN,ossgw.alicdn.com,REJECT-NO-DROP,pre-matching
 DOMAIN,ems.youku.com,REJECT-NO-DROP,pre-matching
-DOMAIN,hudong.alicdn.com,REJECT-NO-DROP,pre-matching
 DOMAIN,tunion-api.m.taobao.com,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,client-api.ele.me,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,grand.ele.me,REJECT-NO-DROP,pre-matching
@@ -903,6 +910,18 @@ DOMAIN,sdk.ad.sfys365.com,REJECT
 ^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del available-dictionary
 ^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del Available-Dictionary
 
+# 淘宝去广告
+^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com|waimai-guide\.ele\.me)\/gw\/ header-replace Accept-Encoding gzip
+^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com|waimai-guide\.ele\.me)\/gw\/ header-del available-dictionary
+^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com|waimai-guide\.ele\.me)\/gw\/ header-del Available-Dictionary
+^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com|waimai-guide\.ele\.me)\/gw\/ header-del x-zstd
+^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com|waimai-guide\.ele\.me)\/gw\/ header-del X-Zstd
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.) header-replace Accept-Encoding gzip
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.) header-del available-dictionary
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.) header-del Available-Dictionary
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.) header-del x-zstd
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.) header-del X-Zstd
+
 # 淘宝闪购去广告
 ^https?:\/\/alsc-config\.ele\.me\/api\/config\/app\/route header-del if-none-match
 ^https?:\/\/alsc-config\.ele\.me\/api\/config\/app\/route header-del If-None-Match
@@ -916,6 +935,9 @@ DOMAIN,sdk.ad.sfys365.com,REJECT
 *.jddebug.com = 0.0.0.0
 
 [URL Rewrite]
+# 淘宝去广告
+^https?:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=21380790 - reject
+
 # 淘宝闪购去广告
 ^https?:\/\/elemecdn\.com\/.+\/sitemap - reject
 ^https?:\/\/fuss10\.elemecdn\.com\/.+\/w\/(?:640|750|1080|1125|1170|1179|1206|1290)\/h\/\d{3,4} - reject
@@ -2245,6 +2267,21 @@ http-response-jq (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofile
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.activity\.querytmsresources data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/(?:gw|heic)\.alicdn\.com\/imgextra\/i\d\/\d*\/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(volvo\.secondfloor\.getconfig|wireless\.home\.newface\.awesome\.get) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/poplayer\.template\.alibaba\.com\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.taobao\.homepage\.miniapp\.secondfloor\.getconfig\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.taobao\.auge\.delivery\.private\.popup\.control\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.taobao\.social\.pop\.get\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.taobao\.detail\.assistant\.float\.get\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.pop\.fatigue\.record\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/waimai-guide\.ele\.me\/gw\/mtop\.alsc\.upp\.tbet\.(?:send|floatrodassetquery)\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.cainiao\.pickup\.xy\.query\.user\.growth\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.cnmd\.pickup\.ads\.show\.queryadvertisement\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.cnmd\.cnt\.netflow\.ads\.show\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.cnmd\.pickup\.ads\.reply\.replyexpose\.batch\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:cnt|cainiao\.nbnetflow)\.reply\.taouser\.expose\.mreply\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.cainiao\.pickup\.(?:identity\.popup\.getnextpopupforidentitycode|popup\.getnextpickuppopup|xiaoyuan\.queryorderawardpopup|xy\.resource\.home\.footer)\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.com\.cainiao\.pickup\.user\.queryusergrowthadvertise\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 # 淘宝闪购去广告（协议净化）
 ^https?:\/\/fuss10\.elemecdn\.com\/.+?\.mp4(?:\?|$) data-type=tiny-gif status-code=200
@@ -2381,6 +2418,14 @@ Soul-移除Soul广告 = type=http-response, pattern=(?i)^https:\/\/(?:api-\w+|ch
 # 淘宝去广告
 淘宝-移除淘宝开屏广告 = type=http-response, pattern=(?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get), script-path=https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js, requires-body=true
 淘宝-移除淘宝开屏广告-2 = type=http-response, pattern=(?i)^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json, script-path=https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js, requires-body=true
+淘宝-非首页推荐流拦截 = type=http-request, pattern=^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.relationrecommend\.newfacerecommend\.recommend\/, requires-body=1, timeout=5, script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js
+淘宝-首页精简 = type=http-response, pattern=^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:taobao\.wireless\.home\.(?:newface\.(?:awesome|stream)\.(?:get|newget)|awesome\.(?:get|recommend|homepage\.recommend|update)|refresh)|relationrecommend\.newfacerecommend\.recommend)\/, requires-body=1, timeout=10, argument="hide_home_icon_bar={{{淘宝_hide_home_icon_bar}}}&tab_hide_shangou={{{淘宝_tab_hide_shangou}}}&tab_hide_guobu={{{淘宝_tab_hide_guobu}}}&tab_hide_double12={{{淘宝_tab_hide_double12}}}&tab_hide_fliggy={{{淘宝_tab_hide_fliggy}}}&tab_hide_chuanda={{{淘宝_tab_hide_chuanda}}}&tab_hide_jujia={{{淘宝_tab_hide_jujia}}}&tab_hide_meishi={{{淘宝_tab_hide_meishi}}}&tab_hide_shuma={{{淘宝_tab_hide_shuma}}}&tab_hide_xinpin={{{淘宝_tab_hide_xinpin}}}&tab_hide_yundong={{{淘宝_tab_hide_yundong}}}&tab_hide_meizhuang={{{淘宝_tab_hide_meizhuang}}}&tab_hide_huwai={{{淘宝_tab_hide_huwai}}}&tab_hide_muying={{{淘宝_tab_hide_muying}}}&tab_hide_qiche={{{淘宝_tab_hide_qiche}}}&tab_hide_yuanchandi={{{淘宝_tab_hide_yuanchandi}}}&tab_hide_shepin=true&mine_hide_coupon_card={{{淘宝_mine_hide_coupon_card}}}", script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js
+淘宝-我的淘宝精简 = type=http-response, pattern=^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:reborn\.mclaren(?:\.(?:async|stream|pageback\.stream))?|mclaren\.menue\.(?:get|general\.view)|volvo\.mytaobao)\/, requires-body=1, timeout=10, argument="hide_home_icon_bar={{{淘宝_hide_home_icon_bar}}}&tab_hide_shangou={{{淘宝_tab_hide_shangou}}}&tab_hide_guobu={{{淘宝_tab_hide_guobu}}}&tab_hide_double12={{{淘宝_tab_hide_double12}}}&tab_hide_fliggy={{{淘宝_tab_hide_fliggy}}}&tab_hide_chuanda={{{淘宝_tab_hide_chuanda}}}&tab_hide_jujia={{{淘宝_tab_hide_jujia}}}&tab_hide_meishi={{{淘宝_tab_hide_meishi}}}&tab_hide_shuma={{{淘宝_tab_hide_shuma}}}&tab_hide_xinpin={{{淘宝_tab_hide_xinpin}}}&tab_hide_yundong={{{淘宝_tab_hide_yundong}}}&tab_hide_meizhuang={{{淘宝_tab_hide_meizhuang}}}&tab_hide_huwai={{{淘宝_tab_hide_huwai}}}&tab_hide_muying={{{淘宝_tab_hide_muying}}}&tab_hide_qiche={{{淘宝_tab_hide_qiche}}}&tab_hide_yuanchandi={{{淘宝_tab_hide_yuanchandi}}}&tab_hide_shepin=true&mine_hide_coupon_card={{{淘宝_mine_hide_coupon_card}}}", script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js
+淘宝-搜索与购物车精简 = type=http-response, pattern=^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:trade\.(?:query|update)\.bag|relationrecommend\.wirelessrecommend\.recommend\/(?:1|2)\.0|taobao\.detail\.data\.get|taobao\.newbuy\.data\.(?:adjust|build)|trade\.order\.build|taobao\.bentley\.plugin\.account\.batch|taobao\.wireless\.amp\.imba\.sync\.rebase|taobao\.alimp\.bentley\.msg\.deliver|taobao\.shot\.resources\.load)\/, requires-body=1, timeout=15, script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js
+淘宝-闪购精简 = type=http-response, pattern=^https?:\/\/waimai-guide\.ele\.me\/gw\/mtop\.alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev1(?:\.meishi)?|channel\.eat\.homepagev1|card\.carddatarecallfacade|newretail\.drug\.channelv1(?:\.collection)?)\/, requires-body=1, timeout=15, script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js
+淘宝-视频角标 = type=http-response, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.guge\.guangguang\.redpoint\/, requires-body=1, binary-body-mode=0, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/TaobaoBadge.js
+淘宝-全球首页修剪 = type=http-response, pattern=^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.(?:newface\.(?:awesome|stream)\.(?:get|newget)|awesome\.(?:get|recommend|homepage\.recommend|update)|refresh)\/, requires-body=1, binary-body-mode=0, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/TaobaoGlobal.js
+淘宝-全球我的淘宝修剪 = type=http-response, pattern=^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:reborn\.mclaren(?:\.(?:async|stream|pageback\.stream))?|mclaren\.menue\.(?:get|general\.view)|volvo\.mytaobao)\/, requires-body=1, binary-body-mode=0, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/TaobaoGlobal.js
 
 # 淘宝闪购去广告
 淘宝闪购-协议净化-设置页 = type=http-request,pattern=^https?:\/\/shopping\.ele\.me\/tbpure\/,requires-body=1,max-size=65536,timeout=8,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v20.js,script-update-interval=86400
@@ -2408,4 +2453,4 @@ Soul-移除Soul广告 = type=http-response, pattern=(?i)^https:\/\/(?:api-\w+|ch
 中国移动云盘-移除应用内广告 = type=http-response, pattern=(?i)^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/, script-path=https://kelee.one/Resource/JavaScript/mobileClouds/mobileClouds_remove_ads.js, requires-body=true
 
 [MITM]
-hostname = %APPEND% ad.12306.cn, mobile.12306.cn, www.123pan.com, napi.ithome.com, api.zuihuimai.com, dat.ruanmei.com, app-api.smzdm.com, homepage-api.smzdm.com, h5.smzdm.com, haojia-api.smzdm.com, haojia.m.smzdm.com, user-api.smzdm.com, article-api.smzdm.com, s-api.smzdm.com, haojia-cdn.smzdm.com, post.m.smzdm.com, zgrb.epicc.com.cn, v0-client-lz.rili.cn, client-lz.rili.cn, jzts.cmpassport.com, ad.mcloud.139.com, api.m.jd.com, color.jddj.com, marketing-aibox.v.mitvos.com, api.pinduoduo.com, m.pinduoduo.net, appconf.mail.163.com, msglb.91160.com, ucdc2-upaas.uc.cn, gw-cn.jiaoliuqu.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, open-cms-api.quark.cn, stars.shuqireader.com, netflow-mtop.cainiao.com, nbcps-mtop.cainiao.com, cn-acs.m.cainiao.com, e2e-mtop.cainiao.com, longquan-mtop.cainiao.com, webcast-open.douyin.com, beta-luna.douyin.com, api.qishui.com, api5-lq.qishui.com, tnc*-*.zijieapi.com, a.athm.cn, adproxy.autohome.com.cn, apiautoappusc.che168.com, autoapi.autohome.com.cn, cars.app.autohome.com.cn, clientlive.api.autohome.com.cn, club.app.autohome.com.cn, dealer.m.autohome.com.cn, maam.pingan.com.cn, mobile.app.autohome.com.cn, news.app.autohome.com.cn, pcmx.autohome.com.cn, acs.m.goofish.com, g-acs.m.goofish.com, jad-api.jin10.com, common-open-api.jin10.com, search-open-api.jin10.com, cdn.jin10.com, *.z3c.jin10.com, app.qtfm.cn, entry.qtfm.cn, recpage-c.qtfm.cn, user.qtfm.cn, search.qtfm.cn, woqt2.qtfm.cn, api.chelaile.net.cn, web.chelaile.net.cn, cdn.web.chelaile.net.cn, image3.chelaile.net.cn, app.zhuanzhuan.com, p.kuaidi100.com, api.alipan.com, member.alipan.com, bizapi.alipan.com, api*.soulapp.cn, gateway-mobile-gray.soulapp.cn, post.soulapp.cn, ssp.soulapp.cn, acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, as.xiaojukeji.com, conf.diditaxi.com.cn, common.diditaxi.com.cn, res.xiaojukeji.com, api.udache.com, daijia.kuaidadi.com, htwkop-st.xiaojukeji.com, htwkop.xiaojukeji.com, freight.xiaojukeji.com, poi.map.xiaojukeji.com, capis.didapinche.com, capi.lkcoffee.com, fcard.api.moji.com, vdo.api.moji.com, sns.api.moji.com, mme.api.moji.com, psnlz.api.moji.com, gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, bd-api.kuwo.cn, e*.caixin.com, g*.caixin.com, m*.caixin.com, 114.115.217.129, home.umetrip.com, ccsp-egmas.sf-express.com, ucmp.sf-express.com, ucmp-static.sf-express.com, interface*.music.163.com, api.coolapk.com, aiqicha.baidu.com, appi.kuwo.cn, mc.tencentmusic.com, vip*.kuwo.cn, tingshu.kuwo.cn, gateway.kugou.com, api.ring.kugou.com, fx.service.kugou.com, hwstore.kugou.com, ep.kugou.com, gatewayretry.kugou.com, gzacshow.kugou.com, m1fxgroup.kugou.com, www.kdocs.cn, f-api.kdocs.cn, vv.video.qq.com, -i.vip.iqiyi.com, *.iqiyi.com, dc?.bz.mgtv.com, mobileso.bz.mgtv.com, damang.api.mgtv.com, hb-boom.api.mgtv.com, mobile.api.mgtv.com, mobile.api.hunantv.com, me.bz.mgtv.com, mobile-thor.api.mgtv.com, push.m.youku.com, un-acs.youku.com, app-v1.ecoliving168.com, 852b95d36.xwlpk.cn, i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, beta-api.m.jd.com, api-ai.jd.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, api.yangkeduo.com, mobile.yangkeduo.com, waimai-guide.ele.me, mtop.ele.me, shopping.ele.me, alsc-buy2.ele.me, trade.ele.me, rsc-api.ele.me, alsc-config.ele.me, ele-jarvis.oss-cn-shanghai.aliyuncs.com, cube.elemecdn.com, fuss10.elemecdn.com, nr-op.elemecdn.com, elemecdn.com, app-monitor.ele.me, *.app-monitor.ele.me
+hostname = %APPEND% ad.12306.cn, mobile.12306.cn, www.123pan.com, napi.ithome.com, api.zuihuimai.com, dat.ruanmei.com, app-api.smzdm.com, homepage-api.smzdm.com, h5.smzdm.com, haojia-api.smzdm.com, haojia.m.smzdm.com, user-api.smzdm.com, article-api.smzdm.com, s-api.smzdm.com, haojia-cdn.smzdm.com, post.m.smzdm.com, zgrb.epicc.com.cn, v0-client-lz.rili.cn, client-lz.rili.cn, jzts.cmpassport.com, ad.mcloud.139.com, api.m.jd.com, color.jddj.com, marketing-aibox.v.mitvos.com, api.pinduoduo.com, m.pinduoduo.net, appconf.mail.163.com, msglb.91160.com, ucdc2-upaas.uc.cn, gw-cn.jiaoliuqu.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, open-cms-api.quark.cn, stars.shuqireader.com, netflow-mtop.cainiao.com, nbcps-mtop.cainiao.com, cn-acs.m.cainiao.com, e2e-mtop.cainiao.com, longquan-mtop.cainiao.com, webcast-open.douyin.com, beta-luna.douyin.com, api.qishui.com, api5-lq.qishui.com, tnc*-*.zijieapi.com, a.athm.cn, adproxy.autohome.com.cn, apiautoappusc.che168.com, autoapi.autohome.com.cn, cars.app.autohome.com.cn, clientlive.api.autohome.com.cn, club.app.autohome.com.cn, dealer.m.autohome.com.cn, maam.pingan.com.cn, mobile.app.autohome.com.cn, news.app.autohome.com.cn, pcmx.autohome.com.cn, acs.m.goofish.com, g-acs.m.goofish.com, jad-api.jin10.com, common-open-api.jin10.com, search-open-api.jin10.com, cdn.jin10.com, *.z3c.jin10.com, app.qtfm.cn, entry.qtfm.cn, recpage-c.qtfm.cn, user.qtfm.cn, search.qtfm.cn, woqt2.qtfm.cn, api.chelaile.net.cn, web.chelaile.net.cn, cdn.web.chelaile.net.cn, image3.chelaile.net.cn, app.zhuanzhuan.com, p.kuaidi100.com, api.alipan.com, member.alipan.com, bizapi.alipan.com, api*.soulapp.cn, gateway-mobile-gray.soulapp.cn, post.soulapp.cn, ssp.soulapp.cn, acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com, poplayer.template.alibaba.com, as.xiaojukeji.com, conf.diditaxi.com.cn, common.diditaxi.com.cn, res.xiaojukeji.com, api.udache.com, daijia.kuaidadi.com, htwkop-st.xiaojukeji.com, htwkop.xiaojukeji.com, freight.xiaojukeji.com, poi.map.xiaojukeji.com, capis.didapinche.com, capi.lkcoffee.com, fcard.api.moji.com, vdo.api.moji.com, sns.api.moji.com, mme.api.moji.com, psnlz.api.moji.com, gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, bd-api.kuwo.cn, e*.caixin.com, g*.caixin.com, m*.caixin.com, 114.115.217.129, home.umetrip.com, ccsp-egmas.sf-express.com, ucmp.sf-express.com, ucmp-static.sf-express.com, interface*.music.163.com, api.coolapk.com, aiqicha.baidu.com, appi.kuwo.cn, mc.tencentmusic.com, vip*.kuwo.cn, tingshu.kuwo.cn, gateway.kugou.com, api.ring.kugou.com, fx.service.kugou.com, hwstore.kugou.com, ep.kugou.com, gatewayretry.kugou.com, gzacshow.kugou.com, m1fxgroup.kugou.com, www.kdocs.cn, f-api.kdocs.cn, vv.video.qq.com, -i.vip.iqiyi.com, *.iqiyi.com, dc?.bz.mgtv.com, mobileso.bz.mgtv.com, damang.api.mgtv.com, hb-boom.api.mgtv.com, mobile.api.mgtv.com, mobile.api.hunantv.com, me.bz.mgtv.com, mobile-thor.api.mgtv.com, push.m.youku.com, un-acs.youku.com, app-v1.ecoliving168.com, 852b95d36.xwlpk.cn, i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, beta-api.m.jd.com, api-ai.jd.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, api.yangkeduo.com, mobile.yangkeduo.com, waimai-guide.ele.me, mtop.ele.me, shopping.ele.me, alsc-buy2.ele.me, trade.ele.me, rsc-api.ele.me, alsc-config.ele.me, ele-jarvis.oss-cn-shanghai.aliyuncs.com, cube.elemecdn.com, fuss10.elemecdn.com, nr-op.elemecdn.com, elemecdn.com, app-monitor.ele.me, *.app-monitor.ele.me
