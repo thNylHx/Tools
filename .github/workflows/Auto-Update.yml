@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-05 16:27:34
+# date   : 2026-12-13
 # author : ChatGPT JK789
-# ver    : 0.1.20
+# ver    : 0.1.21
 # ----------------------------------------
 
 name: 同步上游规则
@@ -38,14 +38,10 @@ env:
   # 环境变量只能是字符串，供 xargs -P 使用，转换为整数由 xargs 自行处理
   DOWNLOAD_PARALLEL: '8'
   # 清洗后单个规则文件正文行数的最低保留比例（百分比）。
-  # 低于此值判定为上游格式变化导致规则被误清空，中止推送。设为 0 关闭该检查。
+  # 低于此值判定为上游格式变化导致规则被误清空：合并成品在规范化步骤
+  # 中止推送；copy 成品在复制步骤保留旧版并跳过（记入通知跳过清单）。
+  # 设为 0 关闭该检查。
   MIN_KEEP_RATIO: '60'
-  # 单文件容错名单（空格分隔，路径不得包含空格）。
-  # 名单内文件正文行数骤降时，恢复下载前的旧版并跳过该文件，不中止整个工作流；
-  # 名单外文件仍按 MIN_KEEP_RATIO 中止，全局安全阈值不放宽。需要容错更多文件时在此追加路径。
-  # Media/Other 的直连规则改为先落 Temporary 再复制到目标目录：分片与目标文件同源同内容，
-  # 两处都登记，避免分片被恢复后目标文件仍带着缩水正文。
-  TOLERATE_FILES: 'Ruleset/Surge/Temporary/China_ip.list Ruleset/Surge/Other/China_ip.list'
 
 # ---------- 任务 ----------
 jobs:
@@ -54,7 +50,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
-    # 97 个文件、并发 8，单文件 curl max-time 90s + retry 3 最坏约 6 分钟，
+    # 96 个文件、并发 8，单文件 curl max-time 90s + retry 3 最坏约 6 分钟，
     # 13 轮最坏约 80 分钟。timeout 必须大于该最坏值。
     # 通知与清理已拆为独立 Job，本 Job 超时也不会丢失通知与清理。
     timeout-minutes: 90
@@ -74,7 +70,12 @@ jobs:
       # 耗时变成“当日已过秒数”。计时起点固定为本 Job 首个步骤，不含排队时间。
       - name: 记录同步开始时间
         id: start
-        run: echo "epoch=$(date +%s)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "epoch=$(date +%s)" >> "$GITHUB_OUTPUT"
+          # failures/skipped_count 先置 unknown：统计完成前任何失败/超时，
+          # 通知都显示“未知”而不是误导性的 0。下载/复制步骤统计后覆盖。
+          echo "failures=unknown" >> "$GITHUB_ENV"
+          echo "skipped_count=unknown" >> "$GITHUB_ENV"
 
       - name: 检出上游仓库
         # 固定完整 Commit SHA，避免 tag 被移动后执行未审查的代码。
@@ -113,20 +114,6 @@ jobs:
           echo "已快照 ${count} 个规则文件的基线"
           echo "SNAPSHOT=${snapshot}" >> "$GITHUB_ENV"
 
-          # 单文件容错：下载步骤会直接覆盖目标路径，因此必须在下载前另存旧版。
-          # 仅备份容错名单内的文件；旧版缺失时不备份，后续仍按全局规则中止。
-          backup_dir="${RUNNER_TEMP}/ruleset-tolerate-backup"
-          mkdir -p "$backup_dir"
-          if [[ -n "${TOLERATE_FILES:-}" ]]; then
-              read -r -a tolerate_files <<< "${TOLERATE_FILES:-}"
-              for f in "${tolerate_files[@]}"; do
-                  [[ -f "$f" ]] || continue
-                  mkdir -p "$backup_dir/$(dirname "$f")"
-                  cp -f "$f" "$backup_dir/$f"
-                  echo "已备份旧版：$f"
-              done
-          fi
-          echo "TOLERATE_BACKUP_DIR=${backup_dir}" >> "$GITHUB_ENV"
 
       - name: 下载上游规则（mihomo + Surge，并行）
         working-directory: ${{ github.workspace }}/Tools-repo
@@ -261,7 +248,6 @@ jobs:
               ["Ruleset/Surge/Temporary/PayPal.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/paypal.list"
               ["Ruleset/Surge/Temporary/ChinaASN.list"]="https://raw.githubusercontent.com/missuo/ASN-China/main/ASN.China.list"
               ["Ruleset/Surge/Temporary/China_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list"
-              ["Ruleset/Surge/Temporary/China.list"]="https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/China.list"
               ["Ruleset/Surge/Temporary/Private_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.list"
 
               # ---------- Surge / Media ----------
@@ -293,7 +279,6 @@ jobs:
               Ruleset/Surge/Other/Gemini.list
               Ruleset/Surge/Other/ChinaASN.list
               Ruleset/Surge/Other/China_ip.list
-              Ruleset/Surge/Other/China.list
               Ruleset/Surge/Other/Private_ip.list
           )
           # 复制清单要跨步骤使用，落盘到 RUNNER_TEMP 供复制步骤读取。
@@ -339,10 +324,26 @@ jobs:
                         --retry 3 --retry-delay 3 --retry-all-errors \
                         --remove-on-error \
                         -o "$part" "$url" && [[ -s "$part" ]]; then
-                  # 内容有效性校验：拦截 HTTP 200 但返回错误页的情况。
-                  # 只按错误页特征做黑名单判定（.mrs 为二进制、各上游分片格式不一，
-                  # 不能强制要求某一种规则行，否则会误杀合法文件）。
-                  if head -n 5 "$part" | grep -qiE '<(!doctype|html|head|body)|^[[:space:]]*\{"?(message|error)"?:|404: not found'; then
+                  # 内容有效性校验：拦截 HTTP 200 但返回错误页/损坏内容的情况。
+                  if [[ "$dest" == *.mrs ]]; then
+                      # .mrs 是 zstd 帧，魔数固定 28 b5 2f fd。错误页/JSON/
+                      # 纯文本都过不了魔数；zstd 命令可用时再验完整性，
+                      # 拦截截断或损坏的帧（魔数对但内容坏）。
+                      magic="$(od -An -tx1 -N4 "$part" 2>/dev/null | tr -d ' \n')"
+                      if [[ "$magic" != "28b52ffd" ]]; then
+                          rm -f "$part"
+                          printf '%s\t%s\t%s\n' "$dest" "$url" "内容校验失败（非 zstd 规则）" > "$fail_file"
+                          return 1
+                      fi
+                      if command -v zstd >/dev/null 2>&1 \
+                            && ! zstd -t -q "$part" 2>/dev/null; then
+                          rm -f "$part"
+                          printf '%s\t%s\t%s\n' "$dest" "$url" "内容校验失败（zstd 损坏或截断）" > "$fail_file"
+                          return 1
+                      fi
+                  elif head -n 5 "$part" | grep -qiE '<(!doctype|html|head|body)|^[[:space:]]*\{"?(message|error)"?:|404: not found'; then
+                      # .list 只按错误页特征做黑名单判定（各上游分片格式不一，
+                      # 不能强制要求某一种规则行，否则会误杀合法文件）。
                       rm -f "$part"
                       printf '%s\t%s\t%s\n' "$dest" "$url" "内容为错误页" > "$fail_file"
                       return 1
@@ -368,6 +369,12 @@ jobs:
               Ruleset/Surge/Temporary/Ads_BanProgramAD.list
               Ruleset/Surge/Temporary/Ads_AdBlockLoonLite.list
               Ruleset/Surge/Temporary/Ads_Tracking.list
+              Ruleset/Surge/Temporary/Ads_Dlerio.list
+              Ruleset/Surge/Temporary/Ads_Chinese.list
+              Ruleset/Surge/Temporary/Ads_Easylistsurge.list
+              Ruleset/Surge/Temporary/Ads_EasyListChina.list
+              Ruleset/Surge/Temporary/Ads_EasyPrivacysurge.list
+              Ruleset/Surge/Temporary/Ads_Adblock4limbosurge.list
           )
 
           echo "开始并发下载（并行度 ${DOWNLOAD_PARALLEL}）……"
@@ -385,7 +392,7 @@ jobs:
 
           failures=$(wc -l < "$fail_log" | tr -d ' ')
           total=$(wc -l < "$manifest" | tr -d ' ')
-          # 必须在可能的 exit 之前写入：否则中止时通知只能拿到默认值 0，掩盖真实失败数。
+          # 必须在可能的 exit 之前写入：否则中止时通知只能显示“未知”，拿不到真实失败数。
           echo "failures=${failures}" >> "$GITHUB_ENV"
 
           # xargs 退出码：0=全部成功，123=部分子进程失败（按日志统计），
@@ -456,7 +463,13 @@ jobs:
               Ruleset/Surge/Temporary/Ads_MyBlockAds.list \
               Ruleset/Surge/Temporary/Ads_Advertising.list \
               Ruleset/Surge/Temporary/Ads_BanProgramAD.list \
-              Ruleset/Surge/Temporary/Ads_AdBlockLoonLite.list
+              Ruleset/Surge/Temporary/Ads_AdBlockLoonLite.list \
+              Ruleset/Surge/Temporary/Ads_Dlerio.list \
+              Ruleset/Surge/Temporary/Ads_Chinese.list \
+              Ruleset/Surge/Temporary/Ads_Easylistsurge.list \
+              Ruleset/Surge/Temporary/Ads_EasyListChina.list \
+              Ruleset/Surge/Temporary/Ads_EasyPrivacysurge.list \
+              Ruleset/Surge/Temporary/Ads_Adblock4limbosurge.list
 
           merge_local "Ruleset/Surge/Other/Apple.list" \
               Ruleset/Surge/Temporary/Apple_0.list \
@@ -503,6 +516,11 @@ jobs:
               Ruleset/Surge/Temporary/GlobalGFW_2.list \
               Ruleset/Surge/Temporary/GlobalGFW_3.list
 
+          merge_local "Ruleset/Surge/Other/China.list" \
+              Ruleset/Surge/Temporary/China_0.list \
+              Ruleset/Surge/Temporary/China_1.list \
+              Ruleset/Surge/Temporary/China_2.list
+
       - name: 转换 mihomo 不支持的规则类型
         working-directory: ${{ github.workspace }}/Tools-repo
         run: |
@@ -537,25 +555,6 @@ jobs:
           # 上一步生成的基线快照（路径 -> 旧时间戳 / 旧正文指纹 / 旧行数）
           snapshot="${SNAPSHOT:?未找到快照文件，请检查上一步是否执行}"
           echo "本次运行时间戳：${run_ts}"
-
-          # 单文件容错：名单内文件正文骤降时恢复旧版并跳过，名单外文件仍按原有逻辑中止。
-          backup_dir="${TOLERATE_BACKUP_DIR:?未找到容错备份目录，请检查快照步骤是否执行}"
-          # 显式从环境变量同步一次，避免静态检查把 env 变量误判为拼写错误。
-          TOLERATE_FILES="${TOLERATE_FILES:-}"
-          skipped_log="${RUNNER_TEMP}/ruleset-skipped.tsv"
-          : > "$skipped_log"
-          read -r -a tolerate_files <<< "${TOLERATE_FILES}"
-
-          # 仅当文件在容错名单内、且旧版备份可用时才允许跳过；
-          # 没有可恢复的旧版就必须保留原有的全局中止保护。
-          tolerate_backup() {
-              local file="$1" f
-              [[ -s "${backup_dir}/${file}" ]] || return 1
-              for f in "${tolerate_files[@]}"; do
-                  [[ "$f" == "$file" ]] && return 0
-              done
-              return 1
-          }
 
           for file in Ruleset/Surge/**/*.list Ruleset/mihomo/Block/*.list; do
               [[ -f "$file" ]] || continue
@@ -647,19 +646,12 @@ jobs:
 
               # 行数骤降熔断：上游格式变化可能让清洗规则误删大量条目。
               # 仅在有历史基线、且正文确实发生变化时才判定，避免重复处理同一文件时反复中止。
+              # copy 成品此处是拿旧版自比、不触发，其骤降在复制步骤拦截（保留旧版跳过）；
+              # Temporary 分片无基线，同样靠复制步骤的熔断兜底。
               if [[ -n "$old_lines" && "$old_lines" -gt 0 && "$MIN_KEEP_RATIO" -gt 0 \
                     && "$old_hash" != "$new_hash" ]]; then
                   # 用整数运算比较，避免引入 bc/float：new*100 < old*ratio
                   if (( line_count * 100 < old_lines * MIN_KEEP_RATIO )); then
-                      if tolerate_backup "$file"; then
-                          # 必须恢复旧版后再 continue：下载步骤已覆盖旧文件，
-                          # 只跳过不恢复仍会把缩水后的正文提交并推送。
-                          cp -f "${backup_dir}/${file}" "$file"
-                          note="正文行数从 ${old_lines} 骤降至 ${line_count}（低于 ${MIN_KEEP_RATIO}%），已恢复旧版并跳过"
-                          echo "::warning::${file} ${note}"
-                          printf '%s\t%s\n' "$file" "$note" >> "$skipped_log"
-                          continue
-                      fi
                       echo "::error::${file} 正文行数从 ${old_lines} 骤降至 ${line_count}（低于 ${MIN_KEEP_RATIO}%），疑似上游格式变化，中止以避免规则丢失"
                       exit 1
                   fi
@@ -685,14 +677,7 @@ jobs:
               echo "完成：$file（${line_count} 条，更新于 ${updated}）"
           done
 
-          # 跳过结果写入环境变量，供汇总与通知步骤使用；即使为空也显式写出。
-          skipped_count="$(wc -l < "$skipped_log" | tr -d ' ')"
-          {
-              echo "skipped_count=${skipped_count}"
-              echo "skipped_files<<__SKIPPED_FILES_EOF_9f3a__"
-              awk -F'\t' '{print "- "$1"："$2}' "$skipped_log"
-              echo "__SKIPPED_FILES_EOF_9f3a__"
-          } >> "$GITHUB_ENV"
+          # skipped 统计由复制步骤写入（规范化熔断是中止而非跳过）。
 
       - name: 把 Temporary 分片复制到目标目录
         working-directory: ${{ github.workspace }}/Tools-repo
@@ -702,17 +687,49 @@ jobs:
           copy_map="${RUNNER_TEMP}/surge-copy-targets.txt"
           [[ -s "$copy_map" ]] || { echo "::error::复制清单缺失：${copy_map}"; exit 1; }
 
+          # 复制骤降熔断的基线取快照中目标成品的旧正文行数（与规范化
+          # 熔断同一口径）。Temporary 分片不入库、无快照基线，规范化
+          # 熔断对分片不触发，必须在覆盖成品前在这里拦截，否则上游
+          # 正文缩水会绕过熔断直接推送（China_ip 等 copy 成品同理）。
+          snapshot="${SNAPSHOT:-}"
+
+          # 正文行数：剔除 # 注释行与空行，只统计规则主体，与快照口径一致。
+          body_lines() {
+              awk '!/^[[:space:]]*#/ && !/^[[:space:]]*$/' "$1" | wc -l | tr -d ' '
+          }
+
           copied=0
-          skipped=0
+          missing=0
+          fuse_skipped=0
           kept_ts=0
+          copy_skipped_log="${RUNNER_TEMP}/ruleset-copy-skipped.tsv"
+          : > "$copy_skipped_log"
           while IFS= read -r dest; do
               [[ -n "$dest" ]] || continue
               src="Ruleset/Surge/Temporary/$(basename "$dest")"
               if [[ ! -s "$src" ]]; then
                   # 分片下载失败时保留目标目录中的旧版，与原先直连下载失败的语义一致。
                   echo "::warning::分片缺失，保留旧版：${dest}"
-                  skipped=$((skipped + 1))
+                  missing=$((missing + 1))
                   continue
+              fi
+              # 骤降熔断：目标已有旧版且快照有基线时，分片正文跌破
+              # MIN_KEEP_RATIO 就保留旧成品、不复制，并记入跳过清单。
+              # 目标不存在（首次生成）或无基线时正常复制。
+              if [[ -f "$dest" && -n "$snapshot" && -f "$snapshot" \
+                    && "$MIN_KEEP_RATIO" -gt 0 ]]; then
+                  old_lines="$(awk -F'\t' -v p="$dest" '$1==p{print $4; exit}' "$snapshot")"
+                  if [[ -n "$old_lines" && "$old_lines" -gt 0 ]]; then
+                      new_lines="$(body_lines "$src")"
+                      # 用整数运算比较，避免引入 bc/float：new*100 < old*ratio
+                      if (( new_lines * 100 < old_lines * MIN_KEEP_RATIO )); then
+                          note="正文行数从 ${old_lines} 骤降至 ${new_lines}（低于 ${MIN_KEEP_RATIO}%），已保留旧版并跳过复制"
+                          echo "::warning::${dest} ${note}"
+                          printf '%s\t%s\n' "$dest" "$note" >> "$copy_skipped_log"
+                          fuse_skipped=$((fuse_skipped + 1))
+                          continue
+                      fi
+                  fi
               fi
               mkdir -p "$(dirname "$dest")"
               # Temporary 分片不入库，每次运行都必须重新下载，头部时间戳会随本次运行刷新。
@@ -729,7 +746,16 @@ jobs:
               echo "复制：${src} -> ${dest}"
               copied=$((copied + 1))
           done < "$copy_map"
-          echo "已复制 ${copied} 个文件（沿用旧时间戳 ${kept_ts} 个）；因分片缺失跳过 ${skipped} 个"
+          echo "已复制 ${copied} 个文件（沿用旧时间戳 ${kept_ts} 个）；因分片缺失跳过 ${missing} 个；因正文骤降保留旧版 ${fuse_skipped} 个"
+
+          # 跳过统计写入环境变量供汇总/通知读取，覆盖首步骤的 unknown 初值。
+          # 只统计骤降保留旧版的文件（分片缺失已计入下载失败数，不重复计）。
+          {
+              echo "skipped_count=${fuse_skipped}"
+              echo "skipped_files<<__SKIPPED_FILES_EOF_9f3a__"
+              awk -F'\t' '{print "- "$1"："$2}' "$copy_skipped_log"
+              echo "__SKIPPED_FILES_EOF_9f3a__"
+          } >> "$GITHUB_ENV"
 
       - name: 生成 Surge 广告模块
         working-directory: ${{ github.workspace }}/Tools-repo
@@ -918,8 +944,9 @@ jobs:
               echo "added=${added:-0}"
               echo "modified=${modified:-0}"
               echo "deleted=${deleted:-0}"
-              echo "failures=${failures:-0}"
-              echo "skipped=${skipped_count:-0}"
+              # 未写入（早期失败/超时）时报 unknown，不报假的 0。
+              echo "failures=${failures:-unknown}"
+              echo "skipped=${skipped_count:-unknown}"
               echo "pushed=${pushed:-unreached}"
               echo "elapsed=${elapsed}"
           } >> "$GITHUB_OUTPUT"
@@ -975,8 +1002,9 @@ jobs:
               echo "diff_text=" >> "$GITHUB_OUTPUT"
           fi
 
-          # 跳过文件来自单文件容错名单；无跳过时不输出空区块。
-          # 上游输出缺失或非数字时按 0 处理，避免通知步骤因算术展开失败。
+          # 跳过文件来自复制骤降熔断；无跳过时不输出空区块。
+          # 上游输出缺失或非数字（unknown）时按 0 处理不输出明细，
+          # 避免通知步骤因算术展开失败；未知状态在通知正文里单独显示。
           skipped_num="${SKIPPED:-0}"
           [[ "$skipped_num" =~ ^[0-9]+$ ]] || skipped_num=0
           if (( skipped_num > 0 )); then
@@ -1012,8 +1040,8 @@ jobs:
             🎯 状态：${{ needs.sync.result == 'success' && '成功' || (needs.sync.result == 'failure' && '失败' || (needs.sync.result == 'cancelled' && '已取消' || '未执行')) }}
             📊 更新：${{ needs.sync.outputs.changed == 'true' && '本次有更新' || (needs.sync.outputs.changed == 'false' && '本次无更新' || '未执行到提交阶段') }}
             🚀 推送：${{ needs.sync.outputs.pushed == 'true' && '推送成功' || (needs.sync.outputs.pushed == 'false' && '推送失败' || (needs.sync.outputs.pushed == 'skip' && '无变更，未推送' || '未执行到推送阶段')) }}
-            ⚠️ 下载失败：${{ needs.sync.outputs.failures || '0' }} 个
-            🩹 跳过文件：${{ needs.sync.outputs.skipped || '0' }} 个
+            ⚠️ 下载失败：${{ (needs.sync.outputs.failures == 'unknown' || needs.sync.outputs.failures == '') && '未知（未执行到下载统计）' || format('{0} 个', needs.sync.outputs.failures) }}
+            🩹 跳过文件：${{ (needs.sync.outputs.skipped == 'unknown' || needs.sync.outputs.skipped == '') && '未知（未执行到跳过统计）' || format('{0} 个', needs.sync.outputs.skipped) }}
 
             ${{ steps.notice.outputs.diff_text }}
 
