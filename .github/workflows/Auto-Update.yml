@@ -3,7 +3,7 @@
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
 # date   : 2026-12-13
 # author : ChatGPT JK789
-# ver    : 0.1.21
+# ver    : 0.1.22
 # ----------------------------------------
 
 name: 同步上游规则
@@ -326,6 +326,16 @@ jobs:
                         -o "$part" "$url" && [[ -s "$part" ]]; then
                   # 内容有效性校验：拦截 HTTP 200 但返回错误页/损坏内容的情况。
                   if [[ "$dest" == *.mrs ]]; then
+                      # 大小下限：空的合法 zstd 帧只有约 9–19 字节，魔数与
+                      # 完整性校验都能通过，却会把大规则集覆盖成空规则。
+                      # 仓库内最小的合法 .mrs 有 145 字节，64 字节下限
+                      # 只拦空帧/近空帧，不会误杀正常规则。
+                      size="$(stat -c %s "$part")"
+                      if (( size < 64 )); then
+                          rm -f "$part"
+                          printf '%s\t%s\t%s\n' "$dest" "$url" "内容校验失败（.mrs 过小 ${size} 字节，疑似空规则）" > "$fail_file"
+                          return 1
+                      fi
                       # .mrs 是 zstd 帧，魔数固定 28 b5 2f fd。错误页/JSON/
                       # 纯文本都过不了魔数；zstd 命令可用时再验完整性，
                       # 拦截截断或损坏的帧（魔数对但内容坏）。
@@ -437,9 +447,44 @@ jobs:
         run: |
           set -Eeuo pipefail
 
+          # 跳过记录与复制步骤共用一份日志（成品路径 <TAB> 原因），
+          # 本步骤先初始化并追加，复制步骤继续追加后统一写 env 供
+          # 汇总/通知读取，避免两步的跳过互相覆盖。下载失败本身已
+          # 计入 failures，这里记的是「成品保留旧版」这一后果。
+          skipped_log="${RUNNER_TEMP}/ruleset-skipped.tsv"
+          : > "$skipped_log"
+
           merge_local() {
               local output="$1"
               shift
+              # 先查全部输入：任一缺失时不截断、不合并，保留旧成品。
+              # 否则大源失败会让合并骤降触发规范化熔断中止整轮同步，
+              # 小源失败则静默缩水推送。Ads_Block 输入全是关键源，
+              # 下载失败已在下载步骤中止，这里对它只是兜底；China 等
+              # 非关键合并是主要受益者。
+              local missing_inputs=()
+              local file
+              for file in "$@"; do
+                  [[ -s "$file" ]] || missing_inputs+=("$file")
+              done
+              if (( ${#missing_inputs[@]} > 0 )); then
+                  if [[ -s "$output" ]]; then
+                      local note="合并输入缺失（${missing_inputs[*]}），已保留旧版并跳过合并"
+                      echo "::warning::${output} ${note}"
+                      printf '%s\t%s\n' "$output" "$note" >> "$skipped_log"
+                      return 0
+                  fi
+                  if (( ${#missing_inputs[@]} == $# )); then
+                      # 首次生成且输入全缺：不生成空成品，记入跳过。
+                      local note="合并输入全部缺失（${missing_inputs[*]}）且无旧版，未生成"
+                      echo "::warning::${output} ${note}"
+                      printf '%s\t%s\n' "$output" "$note" >> "$skipped_log"
+                      return 0
+                  fi
+                  # 首次生成、无旧版可保留：用现有输入先生成，缺的源
+                  # 下轮下载成功后自然补齐，比没有成品可用更好。
+                  echo "::warning::${output} 无旧版可保留，合并输入缺失（${missing_inputs[*]}），用现有输入生成"
+              fi
               echo "合并 -> $output"
               mkdir -p "$(dirname "$output")"
               : > "$output"
@@ -677,7 +722,8 @@ jobs:
               echo "完成：$file（${line_count} 条，更新于 ${updated}）"
           done
 
-          # skipped 统计由复制步骤写入（规范化熔断是中止而非跳过）。
+          # skipped 由合并与复制步骤共同记录、复制步骤统一写入
+          # （规范化熔断是中止而非跳过）。
 
       - name: 把 Temporary 分片复制到目标目录
         working-directory: ${{ github.workspace }}/Tools-repo
@@ -702,8 +748,10 @@ jobs:
           missing=0
           fuse_skipped=0
           kept_ts=0
-          copy_skipped_log="${RUNNER_TEMP}/ruleset-copy-skipped.tsv"
-          : > "$copy_skipped_log"
+          # 与合并步骤共用跳过日志：只追加不清空，合并保留旧版的
+          # 记录已在里面，最后统一计数写 env。
+          skipped_log="${RUNNER_TEMP}/ruleset-skipped.tsv"
+          touch "$skipped_log"
           while IFS= read -r dest; do
               [[ -n "$dest" ]] || continue
               src="Ruleset/Surge/Temporary/$(basename "$dest")"
@@ -725,7 +773,7 @@ jobs:
                       if (( new_lines * 100 < old_lines * MIN_KEEP_RATIO )); then
                           note="正文行数从 ${old_lines} 骤降至 ${new_lines}（低于 ${MIN_KEEP_RATIO}%），已保留旧版并跳过复制"
                           echo "::warning::${dest} ${note}"
-                          printf '%s\t%s\n' "$dest" "$note" >> "$copy_skipped_log"
+                          printf '%s\t%s\n' "$dest" "$note" >> "$skipped_log"
                           fuse_skipped=$((fuse_skipped + 1))
                           continue
                       fi
@@ -746,14 +794,17 @@ jobs:
               echo "复制：${src} -> ${dest}"
               copied=$((copied + 1))
           done < "$copy_map"
-          echo "已复制 ${copied} 个文件（沿用旧时间戳 ${kept_ts} 个）；因分片缺失跳过 ${missing} 个；因正文骤降保留旧版 ${fuse_skipped} 个"
+          # 跳过合计 = 合并保留旧版 + 复制骤降保留旧版（共享日志行数）。
+          skipped_total="$(wc -l < "$skipped_log" | tr -d ' ')"
+          echo "已复制 ${copied} 个文件（沿用旧时间戳 ${kept_ts} 个）；因分片缺失跳过 ${missing} 个；因正文骤降保留旧版 ${fuse_skipped} 个；跳过合计 ${skipped_total} 个（含合并保留旧版）"
 
           # 跳过统计写入环境变量供汇总/通知读取，覆盖首步骤的 unknown 初值。
-          # 只统计骤降保留旧版的文件（分片缺失已计入下载失败数，不重复计）。
+          # 统计的是「成品保留旧版」的文件（合并输入缺失、复制骤降）；
+          # 分片下载失败本身已计入下载失败数，这里记的是其后果，不重复计。
           {
-              echo "skipped_count=${fuse_skipped}"
+              echo "skipped_count=${skipped_total}"
               echo "skipped_files<<__SKIPPED_FILES_EOF_9f3a__"
-              awk -F'\t' '{print "- "$1"："$2}' "$copy_skipped_log"
+              awk -F'\t' '{print "- "$1"："$2}' "$skipped_log"
               echo "__SKIPPED_FILES_EOF_9f3a__"
           } >> "$GITHUB_ENV"
 
@@ -1010,7 +1061,7 @@ jobs:
           if (( skipped_num > 0 )); then
               {
                   echo 'skip_text<<__SKIP_EOF_9f3a__'
-                  echo "⚠️ <b>跳过文件：${skipped_num} 个（正文骤降，已保留旧版）</b>"
+                  echo "⚠️ <b>跳过文件：${skipped_num} 个（已保留旧版）</b>"
                   echo "<pre>${SKIPPED_FILES}</pre>"
                   echo '__SKIP_EOF_9f3a__'
               } >> "$GITHUB_OUTPUT"
