@@ -3,3 +3,27 @@
 
 # WorkBuddy 系统数据（会话记忆等），非项目文件
 .workbuddy/
+
+# 本地环境变量与密钥证书
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# 本地数据、日志与备份
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+*.backup
+
+# 操作系统生成文件
+.DS_Store
+Thumbs.db
