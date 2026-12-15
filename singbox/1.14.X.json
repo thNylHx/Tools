@@ -1,34 +1,51 @@
 {
   "$schema": "https://sing-box.sagernet.org/schema.json",
-  "inbounds": [
-    {
-      "listen": "::",
-      "listen_port": 8443,
-      "tag": "anytls-in",
-      "tls": {
-        "certificate_path": "/etc/sing-box/cert.pem",
-        "enabled": true,
-        "key_path": "/etc/sing-box/key.pem",
-        "min_version": "1.2",
-        "server_name": "home.example.com"
-      },
-      "type": "anytls",
-      "users": [
-        {
-          "name": "xiaobai",
-          "password": "CHANGE_ME_xiaobai_password"
-        }
-      ]
-    }
-  ],
   "log": {
     "level": "info",
     "timestamp": true
   },
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      }
+    ],
+    "final": "local"
+  },
+  "inbounds": [
+    {
+      "type": "anytls",
+      "tag": "anytls-in",
+      "listen": "::",
+      "listen_port": 8443,
+      "users": [
+        {
+          "name": "user",
+          "password": "CHANGE_ME_PASSWORD"
+        }
+      ],
+      "tls": {
+        "enabled": true,
+        "server_name": "example.com",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ],
+        "min_version": "1.2",
+        "certificate_path": "/etc/sing-box/fullchain.pem",
+        "key_path": "/etc/sing-box/privkey.pem"
+      }
+    }
+  ],
   "outbounds": [
     {
-      "tag": "direct",
-      "type": "direct"
+      "type": "direct",
+      "tag": "direct"
     }
-  ]
+  ],
+  "route": {
+    "default_domain_resolver": "local",
+    "final": "direct"
+  }
 }
