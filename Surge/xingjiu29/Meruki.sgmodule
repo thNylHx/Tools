@@ -1,0 +1,15 @@
+#!name=挖煤姬去广告
+#!desc=移除广告 支持自定义界面
+#!author=杏九
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/00/d2/a500d2d7-8be6-c418-e1ed-cba7a66de0ac/AppIcon-0-0-1x_U007epad-0-9-0-85-220.png/512x512bb.jpg
+#!category=去广告
+#!loon_version=3.5.3(1014)
+#!arguments=guides:true,experiences:true,zones:true,goods:true,coupon:true,hotsearch:true
+#!arguments-desc=guides: 隐藏首页「日淘攻略」\n可选值: true, type=boolean\n\nexperiences: 隐藏首页「购物体验」\n可选值: true, type=boolean\n\nzones: 隐藏相机专区 / 明星专区 / 分类专区\n可选值: true, type=boolean\n\ngoods: 隐藏首页商品瀑布流\n可选值: true, type=boolean\n\ncoupon: 隐藏卡券中心与购物车优惠券\n可选值: true, type=boolean\n\nhotsearch: 隐藏搜索页热搜词\n可选值: true, type=boolean
+
+[Script]
+挖煤姬去广告 = type=http-response, pattern=^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\., script-path=https://raw.githubusercontent.com/xingjiu29/Meruki/refs/heads/main/Meruki.js, requires-body=true, argument=guides="{{{guides}}}"&experiences="{{{experiences}}}"&zones="{{{zones}}}"&goods="{{{goods}}}"&coupon="{{{coupon}}}"&hotsearch="{{{hotsearch}}}"
+
+[MITM]
+hostname = %APPEND% app.meruki.cn, h5.meruki.cn, web.doorzo.cn
+

@@ -1,0 +1,21 @@
+#!name=海底捞去广告
+#!desc=移除开屏广告与首页顶部轮播/广告位
+#!author=杏九
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/13/e0/a913e089-473d-275f-7b8c-fb7a886485a3/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg
+#!category=去广告
+#!loon_version=3.5.3(1014)
+
+[Script]
+海底捞开屏 = type=http-response, pattern=^https:\/\/superapp\.kiwa-tech\.com\/app\/screenAds\/v2\/queryValidAds, script-path=https://raw.githubusercontent.com/xingjiu29/Haidilao/refs/heads/main/Haidilao.js, requires-body=true, timeout=30
+
+海底捞广告位 = type=http-response, pattern=^https:\/\/superapp\.kiwa-tech\.com\/app\/ads\/selectList, script-path=https://raw.githubusercontent.com/xingjiu29/Haidilao/refs/heads/main/Haidilao.js, requires-body=true, timeout=30
+
+海底捞活动弹窗 = type=http-response, pattern=^https:\/\/superapp-public\.kiwa-tech\.com\/activity\/wxapp\/card\/activity\/dialog\/benefit\/v3show, script-path=https://raw.githubusercontent.com/xingjiu29/Haidilao/refs/heads/main/Haidilao.js, requires-body=true, timeout=30
+
+海底捞速成挑战 = type=http-response, pattern=^https:\/\/superapp\.kiwa-tech\.com\/activity\/wxapp\/member\/task\/first\/list, script-path=https://raw.githubusercontent.com/xingjiu29/Haidilao/refs/heads/main/Haidilao.js, requires-body=true, timeout=30
+
+海底捞参与活动 = type=http-response, pattern=^https:\/\/superapp-public\.kiwa-tech\.com\/activity\/wxapp\/offline\/activity\/list, script-path=https://raw.githubusercontent.com/xingjiu29/Haidilao/refs/heads/main/Haidilao.js, requires-body=true, timeout=30
+
+[MITM]
+hostname = %APPEND% superapp.kiwa-tech.com, superapp-public.kiwa-tech.com
+

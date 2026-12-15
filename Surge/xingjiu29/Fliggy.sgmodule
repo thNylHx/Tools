@@ -1,0 +1,68 @@
+#!name=飞猪去广告
+#!desc=移除开屏广告、「首页」猜你喜欢、推广位、「我的」页营销位、底部瀑布流、「搜索」页搜索发现与榜单、商品详情页底部为你推荐、精简酒店/机票/火车票/租车/汽车票页
+#!author=杏九
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/58/6a/b3/586ab382-a1d2-3a9f-5dfb-611199e05415/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg
+#!category=去广告
+#!loon_version=3.5.3(1014)
+
+[Rule]
+DOMAIN-SUFFIX,h-adashx.ut.fliggy.com,REJECT
+DOMAIN-SUFFIX,wgo.mmstat.com,REJECT
+DOMAIN-SUFFIX,log.mmstat.com,REJECT
+DOMAIN-SUFFIX,s-gm.mmstat.com,REJECT
+
+[Map Local]
+mtop\.fliggy\.crm\.pageresources data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.fliggy\.crm\.popresource data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.fliggy\.crm\.screen\.predict data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.my\.recommendcard data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.fliggy\.tripzoo\.newcrowd\.couponlist data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.marketing\.section data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.hotel\.bnbguessyoulikev2 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.hotel\.guess\.recommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.hotel\.homerecommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.hotel\.hotelhome data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.train\.coupon data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.train\.queryrecommendroute data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.tfsug\.home\.topbanner data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.traffic\.prefetchresource data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.train\.homepage data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.tfsug\.sug\.list data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.cheap\.flight\.suggest data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.train\.searchranklist data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.bus\.bushomepage data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.tfsug\.home data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.traffic\.homepage\.gateway data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.ftaxi\.promotion\.cards\.suggest data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+mtop\.trip\.hotel\.recommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+飞猪去广告 = type=http-response, pattern=^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:fliggy\.crm\.screen\.availablesplashstrategies|trip\.badge\.query|trip\.search\.hotword\.rax|fliggy\.traveldetail\.ultron\.detail\.thirdscreen\.get|fliggy\.ssif\.pattern\.home|fliggy\.guide\.pattern\.route)/[0-9.]+, script-path=https://raw.githubusercontent.com/xingjiu29/Fliggy/refs/heads/main/Fliggy.js, requires-body=true, timeout=30
+
+[MITM]
+hostname = %APPEND% acs.m.taobao.com
+
