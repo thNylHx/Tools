@@ -137,7 +137,7 @@ rules:
 | [`Ruleset/mihomo/geoip`](https://github.com/thNylHx/Tools/tree/main/Ruleset/mihomo/geoip) | geoip IP 规则（`.mrs`）：`China`、`Google`、`Telegram` 等 |
 | [`Ruleset/mihomo/Block`](https://github.com/thNylHx/Tools/tree/main/Ruleset/mihomo/Block) | mihomo 广告拦截规则（classical 文本格式）：`Ads_Block.list` |
 | [`Surge`](https://github.com/thNylHx/Tools/tree/main/Surge) | Surge 基础配置：`surge.conf`（策略组图标引用本库 `icon`） |
-| [`Surge/Module`](https://github.com/thNylHx/Tools/tree/main/Surge/Module) | 去广告模块：`Ads_Block.sgmodule`、`Blockads.sgmodule`、`Video.sgmodule`、`youjia.sgmodule` |
+| [`Surge/Module`](https://github.com/thNylHx/Tools/tree/main/Surge/Module) | 去广告模块：`Ads_Block.sgmodule`、`Blockads.sgmodule`、`MyBlockads.sgmodule`、`youjia.sgmodule` |
 | [`Loon`](https://github.com/thNylHx/Tools/tree/main/Loon)、[`Shadowrocket`](https://github.com/thNylHx/Tools/tree/main/Shadowrocket) | 客户端基础配置：`loon.conf`、`Shadowrocket.conf` |
 | [`icon`](https://github.com/thNylHx/Tools/tree/main/icon) | 图标资源：`Alpha`、`Color`、`Dark`、`mini` 等配色 |
 | [`.github/workflows`](https://github.com/thNylHx/Tools/tree/main/.github/workflows) | 定时同步工作流：`Auto-Update.yml` |
