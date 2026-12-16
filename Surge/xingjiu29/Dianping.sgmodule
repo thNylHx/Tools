@@ -1,12 +1,14 @@
 #!name=大众点评去广告
 #!desc=移除开屏广告、精简首页、支持自定义首页、精简我的页、支持自定义我的页、精简搜索页、移除搜索框填充词
-#!author=@SummerSun @杏九
+#!author=SummerSun
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/f3/c5/dcf3c59c-ad17-7bea-5972-ccd8a164deb9/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.jpeg/512x512bb.jpg
-#!date=2026-12-13
 #!category=去广告
 #!loon_version=3.5.3(1014)
 #!arguments=home_hide_feed:true,hide_tab_city:false,hide_tab_hottopic:true,hide_tab_nearby:true,hide_tab_follow:true,my_hide_wallet_row:true
 #!arguments-desc=home_hide_feed: 隐藏首页信息流\n开启后隐藏首页信息流瀑布；关闭则恢复原信息流\n\nhide_tab_city: 隐藏城市频道\n默认保留城市频道；四个频道全开时会自动保留\n\nhide_tab_hottopic: 隐藏热点频道\n默认隐藏首页顶部「热点」频道\n\nhide_tab_nearby: 隐藏附近频道\n默认隐藏首页顶部「附近」频道\n\nhide_tab_follow: 隐藏关注频道\n默认隐藏首页顶部「关注」频道\n\nmy_hide_wallet_row: 我的页隐藏「卡券/钱包」行\n隐藏卡券、钱包、免费试、大众评审等
+
+[Rule]
+AND,((DOMAIN,mapi.dianping.com),(PROTOCOL,QUIC)),REJECT
 
 [Map Local]
 (?i)^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin data-type=text data="" status-code=404
@@ -15,6 +17,8 @@
 点评-去首页签到入口与顶部频道开关 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/homeframe\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, engine=webview, argument=hide_tab_city="{{{hide_tab_city}}}"&hide_tab_hottopic="{{{hide_tab_hottopic}}}"&hide_tab_nearby="{{{hide_tab_nearby}}}"&hide_tab_follow="{{{hide_tab_follow}}}"
 
 点评-去点评榜单免费试 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, engine=webview
+
+点评-去首页侧边栏 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/operationcomponents\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, engine=webview
 
 点评-去我的页四宫格 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/mytabfeedpromotev2\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, engine=webview
 
