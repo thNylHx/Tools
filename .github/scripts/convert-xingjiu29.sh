@@ -34,6 +34,8 @@ trap 'rm -rf "$workdir"' EXIT
 ok=0
 fail=0
 changed=0
+updated_names=()
+failed_names=()
 for name in "${!sources[@]}"; do
     src="${sources[$name]}"
     dest="$OUTPUT_DIR/$name"
@@ -45,6 +47,7 @@ for name in "${!sources[@]}"; do
             -o "$tmp" "$url"; then
         echo "::warning::${name} 转换请求失败，保留旧版"
         fail=$((fail + 1))
+        failed_names+=("$name")
         continue
     fi
 
@@ -53,6 +56,7 @@ for name in "${!sources[@]}"; do
         || ! grep -qE '^\[(Rule|URL Rewrite|Header Rewrite|Body Rewrite|Map Local|Script|MITM|Panel|General|Host)\]' "$tmp"; then
         echo "::warning::${name} 转换结果校验失败，保留旧版"
         fail=$((fail + 1))
+        failed_names+=("$name")
         continue
     fi
     if [[ -f "$dest" ]]; then
@@ -61,6 +65,7 @@ for name in "${!sources[@]}"; do
         if (( old_size > 0 && new_size * 2 < old_size )); then
             echo "::warning::${name} 大小从 ${old_size} 骤降至 ${new_size} 字节，保留旧版"
             fail=$((fail + 1))
+            failed_names+=("$name")
             continue
         fi
     fi
@@ -71,12 +76,28 @@ for name in "${!sources[@]}"; do
         mv -f "$tmp" "$dest"
         echo "${name} 已更新"
         changed=$((changed + 1))
+        updated_names+=("$name")
     fi
     ok=$((ok + 1))
 done
 
 total="${#sources[@]}"
 echo "转换完成：成功 ${ok}/${total}，失败 ${fail}，更新 ${changed} 个文件"
+
+# 在 Actions 里把统计写成步骤输出，供 Telegram 通知用
+if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+    {
+        echo "ok=${ok}"
+        echo "failures=${fail}"
+        echo "changed_count=${changed}"
+        echo 'updated_files<<__UPDATED_EOF__'
+        printf '%s\n' "${updated_names[@]:-}"
+        echo '__UPDATED_EOF__'
+        echo 'failed_files<<__FAILED_EOF__'
+        printf '%s\n' "${failed_names[@]:-}"
+        echo '__FAILED_EOF__'
+    } >> "$GITHUB_OUTPUT"
+fi
 
 if (( ok == 0 )); then
     exit 1

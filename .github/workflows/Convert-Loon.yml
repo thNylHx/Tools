@@ -3,7 +3,7 @@
 # desc   : 用 Script-Hub beta 把 xingjiu29 的 Loon 插件转成 Surge 模块
 # date   : 2026-12-17
 # author : Muse
-# ver    : 0.1.0
+# ver    : 0.1.1
 # ----------------------------------------
 
 name: 转换 xingjiu29 Loon 插件
@@ -34,7 +34,19 @@ jobs:
     permissions:
       contents: write
     timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.collect.outputs.changed }}
+      files: ${{ steps.collect.outputs.files }}
+      failures: ${{ steps.collect.outputs.failures }}
+      failed_files: ${{ steps.collect.outputs.failed_files }}
+      pushed: ${{ steps.collect.outputs.pushed }}
+      failure_reason: ${{ steps.collect.outputs.failure_reason }}
+      elapsed: ${{ steps.collect.outputs.elapsed }}
     steps:
+      - name: 记录开始时间
+        id: start
+        run: echo "epoch=$(date +%s)" >> "$GITHUB_OUTPUT"
+
       - name: 检出仓库
         # 固定 SHA；行尾版本注释勿删，Dependabot 靠它识别
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -62,6 +74,7 @@ jobs:
           exit 1
 
       - name: 转换 15 个插件
+        id: convert
         run: |
           set -uo pipefail
           bash .github/scripts/convert-xingjiu29.sh
@@ -69,6 +82,7 @@ jobs:
           echo "convert_rc=${rc}" >> "$GITHUB_ENV"
           if [[ "$rc" -eq 1 ]]; then
               echo "::error::15 个插件全部转换失败，中止"
+              echo "failure_reason=15 个插件全部转换失败" >> "$GITHUB_ENV"
               tail -50 "${RUNNER_TEMP}/script-hub.log"
               exit 1
           fi
@@ -81,8 +95,18 @@ jobs:
           git add -A -- Surge/xingjiu29
           if git diff --cached --quiet; then
               echo "模块无变更，跳过提交"
+              {
+                  echo "changed=false"
+                  echo "pushed=skip"
+              } >> "$GITHUB_ENV"
               exit 0
           fi
+          echo "changed=true" >> "$GITHUB_ENV"
+          {
+              echo 'files<<__FILES_EOF__'
+              git diff --cached --name-only | awk '{print "- "$0}'
+              echo '__FILES_EOF__'
+          } >> "$GITHUB_ENV"
           git diff --cached --stat
           git commit -m "Auto Convert xingjiu29 Surge modules $(date +'%Y-%m-%d %H:%M:%S')"
           pushed=0
@@ -96,13 +120,132 @@ jobs:
               sleep $((attempt * 5))
           done
           if [[ "$pushed" -ne 1 ]]; then
+              echo "pushed=false" >> "$GITHUB_ENV"
+              echo "failure_reason=推送失败，请检查仓库权限或分支保护规则" >> "$GITHUB_ENV"
               echo "::error::推送失败，请检查仓库权限或分支保护规则"
               exit 1
           fi
+          echo "pushed=true" >> "$GITHUB_ENV"
           echo "转换结果已推送"
 
       - name: 部分失败时标记运行失败
         if: env.convert_rc == '2'
         run: |
+          echo "failure_reason=有插件转换失败（成功的已推送），详见转换步骤日志" >> "$GITHUB_ENV"
           echo "::error::有插件转换失败（成功的已推送），详见转换步骤日志"
           exit 1
+
+      # 失败也汇总，供 Telegram 通知用
+      - name: 汇总转换状态
+        id: collect
+        if: always()
+        env:
+          START_EPOCH: ${{ steps.start.outputs.epoch }}
+          FAILURES: ${{ steps.convert.outputs.failures }}
+          FAILED_FILES: ${{ steps.convert.outputs.failed_files }}
+        run: |
+          set -Eeuo pipefail
+          if [[ -n "${START_EPOCH:-}" ]] && (( START_EPOCH > 0 )); then
+              elapsed=$(( $(date +%s) - START_EPOCH ))
+              if (( elapsed < 0 )); then elapsed=0; fi
+          else
+              elapsed=0
+          fi
+          {
+              echo "changed=${changed:-unknown}"
+              echo 'files<<__COLLECT_FILES_EOF__'
+              echo "${files:-}"
+              echo '__COLLECT_FILES_EOF__'
+              # 未写入（早期失败）时报 unknown，不报假的 0
+              echo "failures=${FAILURES:-unknown}"
+              echo 'failed_files<<__COLLECT_FAILED_EOF__'
+              echo "${FAILED_FILES:-}"
+              echo '__COLLECT_FAILED_EOF__'
+              echo "pushed=${pushed:-unreached}"
+              echo "failure_reason=${failure_reason:-}"
+              echo "elapsed=${elapsed}"
+          } >> "$GITHUB_OUTPUT"
+
+  # 通知 Job：只用 Telegram 凭据，与 Auto-Update 同格式
+  notify:
+    needs: convert
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions: {}
+    timeout-minutes: 5
+    steps:
+      - name: 收集时间与变更详情
+        id: notice
+        env:
+          ELAPSED: ${{ needs.convert.outputs.elapsed }}
+          CHANGED: ${{ needs.convert.outputs.changed }}
+          FILES: ${{ needs.convert.outputs.files }}
+          FAILURES: ${{ needs.convert.outputs.failures }}
+          FAILED_FILES: ${{ needs.convert.outputs.failed_files }}
+          FAILURE_REASON: ${{ needs.convert.outputs.failure_reason }}
+        run: |
+          set -Eeuo pipefail
+
+          echo "time=$(date +'%Y-%m-%d %H:%M:%S')" >> "$GITHUB_OUTPUT"
+          echo "elapsed=${ELAPSED:-0}" >> "$GITHUB_OUTPUT"
+
+          if [[ "$CHANGED" == "true" ]]; then
+              {
+                  echo 'diff_text<<__DIFF_EOF__'
+                  echo '📂 <b>变更文件</b>'
+                  echo "<pre>${FILES}</pre>"
+                  echo '__DIFF_EOF__'
+              } >> "$GITHUB_OUTPUT"
+          else
+              echo "diff_text=" >> "$GITHUB_OUTPUT"
+          fi
+
+          if [[ -n "${FAILURE_REASON:-}" ]]; then
+              {
+                  echo 'reason_text<<__REASON_EOF__'
+                  echo "🧯 <b>失败原因</b>：${FAILURE_REASON}"
+                  echo '__REASON_EOF__'
+              } >> "$GITHUB_OUTPUT"
+          else
+              echo "reason_text=" >> "$GITHUB_OUTPUT"
+          fi
+
+          failures_num="${FAILURES:-0}"
+          [[ "$failures_num" =~ ^[0-9]+$ ]] || failures_num=0
+          if (( failures_num > 0 )); then
+              {
+                  echo 'fail_text<<__FAIL_EOF__'
+                  echo "⚠️ <b>转换失败：${failures_num} 个（已保留旧版）</b>"
+                  echo "<pre>${FAILED_FILES}</pre>"
+                  echo '__FAIL_EOF__'
+              } >> "$GITHUB_OUTPUT"
+          else
+              echo "fail_text=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 发送 Telegram 通知
+        if: always()
+        # 固定 SHA；行尾版本注释勿删
+        uses: appleboy/telegram-action@68ac04bda0e0f4755e24649161566b4b6732cc83 # v1.1.2
+        with:
+          to: ${{ secrets.TELEGRAM_CHAT_ID }}
+          token: ${{ secrets.TELEGRAM_TOKEN }}
+          format: html
+          message: |
+            📢 <b>GitHub Actions 自动化任务通知</b>
+
+            ✉️ 标题：xingjiu29 Loon 插件转换 Surge 模块
+            📦 仓库：${{ github.repository }}
+            ⏰ 时间：${{ steps.notice.outputs.time || 'N/A' }}
+            ⏱️ 耗时：${{ steps.notice.outputs.elapsed || '0' }}秒
+
+            🎯 状态：${{ needs.convert.result == 'success' && '成功' || (needs.convert.result == 'failure' && '失败' || (needs.convert.result == 'cancelled' && '已取消' || '未执行')) }}
+            📊 更新：${{ needs.convert.outputs.changed == 'true' && '本次有更新' || (needs.convert.outputs.changed == 'false' && '本次无更新' || '未执行到提交阶段') }}
+            🚀 推送：${{ needs.convert.outputs.pushed == 'true' && '推送成功' || (needs.convert.outputs.pushed == 'false' && '推送失败' || (needs.convert.outputs.pushed == 'skip' && '无变更，未推送' || '未执行到推送阶段')) }}
+            ⚠️ 转换失败：${{ (needs.convert.outputs.failures == 'unknown' || needs.convert.outputs.failures == '') && '未知（未执行到转换统计）' || format('{0} 个', needs.convert.outputs.failures) }}
+
+            ${{ steps.notice.outputs.reason_text }}
+
+            ${{ steps.notice.outputs.diff_text }}
+
+            ${{ steps.notice.outputs.fail_text }}
