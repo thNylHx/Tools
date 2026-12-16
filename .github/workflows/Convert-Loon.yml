@@ -1,0 +1,108 @@
+# ----------------------------------------
+# name   : Convert-Loon.yml
+# desc   : 用 Script-Hub beta 把 xingjiu29 的 Loon 插件转成 Surge 模块
+# date   : 2026-12-17
+# author : Muse
+# ver    : 0.1.0
+# ----------------------------------------
+
+name: 转换 xingjiu29 Loon 插件
+
+on:
+  workflow_dispatch:
+  schedule:
+    # cron 是 UTC，对应香港 07:17
+    - cron: '17 23 * * *'
+
+permissions: {}
+
+# 与 Auto-Update 共用并发组，防两个 workflow 同时推 main 冲突
+concurrency:
+  group: ruleset-sync
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  TZ: Asia/Hong_Kong
+
+jobs:
+  convert:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 30
+    steps:
+      - name: 检出仓库
+        # 固定 SHA；行尾版本注释勿删，Dependabot 靠它识别
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - name: 拉取 Script-Hub 最新 main 并启动 beta 服务
+        run: |
+          set -Eeuo pipefail
+          node -v
+          git clone --depth 1 https://github.com/Script-Hub-Org/Script-Hub.git "${RUNNER_TEMP}/script-hub"
+          cd "${RUNNER_TEMP}/script-hub"
+          git log -1 --format='Script-Hub %h %ad %s' --date=short
+          npm install --no-audit --no-fund
+          HOST=127.0.0.1 nohup node service.js > "${RUNNER_TEMP}/script-hub.log" 2>&1 &
+          for i in $(seq 1 30); do
+              if curl -fsS -o /dev/null http://127.0.0.1:9101/; then
+                  echo "Script-Hub beta 已启动"
+                  exit 0
+              fi
+              sleep 1
+          done
+          echo "::error::Script-Hub beta 启动超时"
+          tail -50 "${RUNNER_TEMP}/script-hub.log"
+          exit 1
+
+      - name: 转换 15 个插件
+        run: |
+          set -uo pipefail
+          bash .github/scripts/convert-xingjiu29.sh
+          rc=$?
+          echo "convert_rc=${rc}" >> "$GITHUB_ENV"
+          if [[ "$rc" -eq 1 ]]; then
+              echo "::error::15 个插件全部转换失败，中止"
+              tail -50 "${RUNNER_TEMP}/script-hub.log"
+              exit 1
+          fi
+
+      - name: 提交并推送更新
+        run: |
+          set -Eeuo pipefail
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- Surge/xingjiu29
+          if git diff --cached --quiet; then
+              echo "模块无变更，跳过提交"
+              exit 0
+          fi
+          git diff --cached --stat
+          git commit -m "Auto Convert xingjiu29 Surge modules $(date +'%Y-%m-%d %H:%M:%S')"
+          pushed=0
+          for attempt in 1 2 3; do
+              git rebase --abort >/dev/null 2>&1 || true
+              if git pull --rebase origin main && git push origin HEAD:main; then
+                  pushed=1
+                  break
+              fi
+              echo "第 ${attempt} 次推送失败，$((attempt * 5))s 后重试"
+              sleep $((attempt * 5))
+          done
+          if [[ "$pushed" -ne 1 ]]; then
+              echo "::error::推送失败，请检查仓库权限或分支保护规则"
+              exit 1
+          fi
+          echo "转换结果已推送"
+
+      - name: 部分失败时标记运行失败
+        if: env.convert_rc == '2'
+        run: |
+          echo "::error::有插件转换失败（成功的已推送），详见转换步骤日志"
+          exit 1
