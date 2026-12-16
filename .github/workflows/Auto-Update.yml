@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-13
+# date   : 2026-12-16 19:05:49
 # author : ChatGPT JK789
-# ver    : 0.1.22
+# ver    : 0.1.23
 # ----------------------------------------
 
 name: 同步上游规则
@@ -39,9 +39,15 @@ env:
   DOWNLOAD_PARALLEL: '8'
   # 清洗后单个规则文件正文行数的最低保留比例（百分比）。
   # 低于此值判定为上游格式变化导致规则被误清空：合并成品在规范化步骤
-  # 中止推送；copy 成品在复制步骤保留旧版并跳过（记入通知跳过清单）。
+  # 中止推送；copy 成品在复制步骤保留旧版并跳过（记入通知跳过清单）；
+  # .mrs 按文件大小同比例判定，骤降时保留旧版并计入下载失败。
   # 设为 0 关闭该检查。
   MIN_KEEP_RATIO: '60'
+  # 清洗后未知规则类型行数占正文的最高比例（百分比）。
+  # 上游改成 YAML 等异格式时行数未必骤降，但规则行会变成无法识别的
+  # 残留行：超过此比例判定为格式变化并中止；生成 Surge 模块时被丢弃
+  # 的规则同比例判定。设为 0 表示出现未知类型即中止。
+  MAX_UNKNOWN_RATIO: '5'
 
 # ---------- 任务 ----------
 jobs:
@@ -64,6 +70,7 @@ jobs:
       skipped: ${{ steps.collect.outputs.skipped }}
       skipped_files: ${{ steps.collect.outputs.skipped_files }}
       pushed: ${{ steps.collect.outputs.pushed }}
+      failure_reason: ${{ steps.collect.outputs.failure_reason }}
       elapsed: ${{ steps.collect.outputs.elapsed }}
     steps:
       # github context 没有 run_started_at。该表达式为空时，date -d "" 会解析为当天 00:00，
@@ -129,9 +136,10 @@ jobs:
               Ruleset/Surge/Media \
               Ruleset/Surge/Other \
               Ruleset/Surge/Temporary \
-              Surge/Module \
-              Surge/QingRex
+              Surge/Module
 
+          # 移除某个下载源时，必须同时手动删除仓库里的旧目标文件：
+          # 本工作流不会清理已下线源的成品，留着会继续发布过期规则。
           # 目标路径（相对仓库根） => 上游 URL
           declare -A files=(
               # ---------- mihomo geosite (.mrs) ----------
@@ -196,7 +204,7 @@ jobs:
               ["Ruleset/Surge/Temporary/Google_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.list"
               ["Ruleset/Surge/Temporary/Google.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/google.list"
               ["Ruleset/Surge/Temporary/Gemini.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/google-gemini.list"
-              ## 
+              ##
               ["Ruleset/Surge/Temporary/Twitter_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/twitter.list"
               ["Ruleset/Surge/Temporary/Twitter.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/twitter.list"
 
@@ -210,13 +218,13 @@ jobs:
               ["Ruleset/Surge/Temporary/Telegram_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/telegram.list"
               ["Ruleset/Surge/Temporary/Telegram_0.list"]="https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/Telegram.list"
               ["Ruleset/Surge/Temporary/Telegram_1.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/telegram.list"
-              ## 
+              ##
               ["Ruleset/Surge/Temporary/GlobalGFW_0.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
               ["Ruleset/Surge/Temporary/GlobalGFW_1.list"]="https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/gfw.txt"
               ["Ruleset/Surge/Temporary/GlobalGFW_2.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/gfw.list"
               ["Ruleset/Surge/Temporary/GlobalGFW_3.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/geolocation-!cn.list"
 
-              ["Ruleset/Surge/Temporary/Apple_0.list"]="https://github.com/ACL4SSR/ACL4SSR/raw/master/Clash/Apple.list"
+              ["Ruleset/Surge/Temporary/Apple_0.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list"
               ["Ruleset/Surge/Temporary/Apple_1.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/apple.list"
 
               ["Ruleset/Surge/Temporary/Talkatone_0.list"]="https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/Talkatone.list"
@@ -336,6 +344,17 @@ jobs:
                           printf '%s\t%s\t%s\n' "$dest" "$url" "内容校验失败（.mrs 过小 ${size} 字节，疑似空规则）" > "$fail_file"
                           return 1
                       fi
+                      # 大小骤降熔断：合法 zstd 也可能是上游缩水后的
+                      # 空规则集。与 .list 同一比例，低于旧版
+                      # MIN_KEEP_RATIO 时保留旧版并计入下载失败。
+                      if [[ -f "$dest" && "${MIN_KEEP_RATIO:-0}" -gt 0 ]]; then
+                          old_size="$(stat -c %s "$dest")"
+                          if (( old_size > 0 && size * 100 < old_size * MIN_KEEP_RATIO )); then
+                              rm -f "$part"
+                              printf '%s\t%s\t%s\n' "$dest" "$url" "内容校验失败（.mrs 大小从 ${old_size} 骤降至 ${size} 字节，低于 ${MIN_KEEP_RATIO}%，已保留旧版）" > "$fail_file"
+                              return 1
+                          fi
+                      fi
                       # .mrs 是 zstd 帧，魔数固定 28 b5 2f fd。错误页/JSON/
                       # 纯文本都过不了魔数；zstd 命令可用时再验完整性，
                       # 拦截截断或损坏的帧（魔数对但内容坏）。
@@ -351,7 +370,7 @@ jobs:
                           printf '%s\t%s\t%s\n' "$dest" "$url" "内容校验失败（zstd 损坏或截断）" > "$fail_file"
                           return 1
                       fi
-                  elif head -n 5 "$part" | grep -qiE '<(!doctype|html|head|body)|^[[:space:]]*\{"?(message|error)"?:|404: not found'; then
+                  elif grep -qiE '<(!doctype|html|head|body)|^[[:space:]]*\{"?(message|error)"?:|404: not found' < <(head -n 5 "$part"); then
                       # .list 只按错误页特征做黑名单判定（各上游分片格式不一，
                       # 不能强制要求某一种规则行，否则会误杀合法文件）。
                       rm -f "$part"
@@ -409,11 +428,13 @@ jobs:
           # 其他码=xargs 自身或命令启动故障，必须中止。
           if (( xargs_rc != 0 && xargs_rc != 123 )); then
               echo "::error::下载任务执行故障，xargs 退出码 ${xargs_rc}"
+              echo "failure_reason=下载任务执行故障（xargs 退出码 ${xargs_rc}）" >> "$GITHUB_ENV"
               exit 1
           fi
           # 交叉校验：xargs 报告失败但日志无记录，说明失败记录机制失效。
           if (( xargs_rc == 123 )) && (( failures == 0 )); then
               echo "::error::xargs 报告下载失败，但失败日志为空"
+              echo "failure_reason=xargs 报告下载失败，但失败日志为空" >> "$GITHUB_ENV"
               exit 1
           fi
           if [[ "$failures" -gt 0 ]]; then
@@ -426,19 +447,23 @@ jobs:
           # 全部失败必须中止：无一是新数据，继续只会推送旧内容。
           if [[ "$failures" -ge "$total" ]]; then
               echo "::error::全部 ${total} 个上游文件下载失败，中止以避免覆盖既有规则"
+              echo "failure_reason=全部 ${total} 个上游文件下载失败" >> "$GITHUB_ENV"
               exit 1
           fi
           # 关键源失败必须中止：合并后的 Ads_Block 会缺少来源而缩水，
           # 这是“部分失败继续”策略下最危险的情况。
           critical_hit=""
+          critical_count=0
           for dest in "${critical_dests[@]}"; do
               if awk -F'\t' -v d="$dest" '$1==d{found=1} END{exit !found}' "$fail_log"; then
                   critical_hit+="  - ${dest}"$'\n'
+                  critical_count=$((critical_count + 1))
               fi
           done
           if [[ -n "$critical_hit" ]]; then
               echo "::error::关键源下载失败，中止以避免合并出缩水规则集："
               echo "$critical_hit"
+              echo "failure_reason=${critical_count} 个关键源下载失败（详见 Actions 日志）" >> "$GITHUB_ENV"
               exit 1
           fi
 
@@ -679,6 +704,29 @@ jobs:
               awk '!seen[tolower($0)]++' "$file" > "$file.dedup"
               mv -f "$file.dedup" "$file"
 
+              # 10.5 未知规则类型占比熔断：上游改成 YAML 等异格式时，
+              # 行数未必骤降（行数熔断抓不住），但规则行会变成无法
+              # 识别的残留行。未知类型超过 MAX_UNKNOWN_RATIO 判定为
+              # 格式变化并中止，避免把残缺规则推送出去；少量未知
+              # 类型（上游新增类型）只告警，不阻断本轮同步。
+              total_lines="$(wc -l < "$file" | tr -d ' ')"
+              unknown_lines="$(awk -F, '
+                  BEGIN {
+                      split("DOMAIN DOMAIN-SUFFIX DOMAIN-KEYWORD DOMAIN-WILDCARD IP-CIDR IP-CIDR6 IP-ASN GEOIP GEOSITE PROCESS-NAME URL-REGEX USER-AGENT AND OR NOT DEST-PORT SRC-IP SRC-PORT IN-PORT PROTOCOL SUBNET RULE-SET DOMAIN-SET SRC-GEOIP SRC-IP-ASN IN-TYPE IN-USER IN-NAME", a, " ")
+                      for (i in a) known[a[i]] = 1
+                  }
+                  !($1 in known) { unknown++ }
+                  END { print unknown + 0 }
+              ' "$file")"
+              if (( total_lines > 0 && unknown_lines > 0 )); then
+                  if (( unknown_lines * 100 > total_lines * MAX_UNKNOWN_RATIO )); then
+                      echo "::error::${file} 未知规则类型 ${unknown_lines}/${total_lines} 行（超过 ${MAX_UNKNOWN_RATIO}%），疑似上游格式变化，中止以避免推送残缺规则"
+                      echo "failure_reason=${file} 未知规则类型 ${unknown_lines}/${total_lines} 行，疑似上游格式变化" >> "$GITHUB_ENV"
+                      exit 1
+                  fi
+                  echo "::warning::${file} 有 ${unknown_lines}/${total_lines} 行未知规则类型，未超过 ${MAX_UNKNOWN_RATIO}% 阈值，继续处理"
+              fi
+
               # 11. 写入头部（行数统计必须在加头之前完成）
               file_name="$(basename "$file" .list)"
               line_count="$(wc -l < "$file" | tr -d ' ')"
@@ -698,6 +746,7 @@ jobs:
                   # 用整数运算比较，避免引入 bc/float：new*100 < old*ratio
                   if (( line_count * 100 < old_lines * MIN_KEEP_RATIO )); then
                       echo "::error::${file} 正文行数从 ${old_lines} 骤降至 ${line_count}（低于 ${MIN_KEEP_RATIO}%），疑似上游格式变化，中止以避免规则丢失"
+                      echo "failure_reason=${file} 正文行数从 ${old_lines} 骤降至 ${line_count}，疑似上游格式变化" >> "$GITHUB_ENV"
                       exit 1
                   fi
               fi
@@ -731,7 +780,11 @@ jobs:
           set -Eeuo pipefail
 
           copy_map="${RUNNER_TEMP}/surge-copy-targets.txt"
-          [[ -s "$copy_map" ]] || { echo "::error::复制清单缺失：${copy_map}"; exit 1; }
+          if [[ ! -s "$copy_map" ]]; then
+              echo "::error::复制清单缺失：${copy_map}"
+              echo "failure_reason=复制清单缺失" >> "$GITHUB_ENV"
+              exit 1
+          fi
 
           # 复制骤降熔断的基线取快照中目标成品的旧正文行数（与规范化
           # 熔断同一口径）。Temporary 分片不入库、无快照基线，规范化
@@ -815,12 +868,17 @@ jobs:
 
           src="Ruleset/Surge/Block/Ads_Block.list"
           out="Surge/Module/Ads_Block.sgmodule"
-          [[ -s "$src" ]] || { echo "::error::缺少已清洗的 $src"; exit 1; }
+          if [[ ! -s "$src" ]]; then
+              echo "::error::缺少已清洗的 $src"
+              echo "failure_reason=缺少已清洗的 ${src}" >> "$GITHUB_ENV"
+              exit 1
+          fi
 
           # 源 list 的时间戳用作模块时间戳的基线；缺失说明上一步没有写入头部。
           src_updated="$(sed -nE '/^# 更新时间:/{s/^# 更新时间:[[:space:]]*//;s/[[:space:]]+[A-Z]{2,4}$//;p;q;}' "$src")"
           if [[ -z "$src_updated" ]]; then
               echo "::error::$src 缺少 # 更新时间: 字段，请检查上一步是否写入"
+              echo "failure_reason=${src} 缺少更新时间字段" >> "$GITHUB_ENV"
               exit 1
           fi
 
@@ -863,6 +921,15 @@ jobs:
           if [[ "$dropped_count" -gt 0 ]]; then
               echo "::warning::有 ${dropped_count} 条规则的类型无法确认 Surge 参数，已跳过"
               awk 'NR<=10' "$dropped"
+              # 丢弃占比熔断：与规范化未知类型同一阈值。大量规则被
+              # 丢弃说明上游格式或类型已变化，宁可中止保留旧模块，
+              # 也不要推送一个悄悄缩水的模块。
+              body_count="$(wc -l < "$body" | tr -d ' ')"
+              if (( dropped_count * 100 > (body_count + dropped_count) * MAX_UNKNOWN_RATIO )); then
+                  echo "::error::被丢弃规则 ${dropped_count}/$((body_count + dropped_count)) 条（超过 ${MAX_UNKNOWN_RATIO}%），疑似上游格式变化，中止以保留旧模块"
+                  echo "failure_reason=生成 Surge 模块时被丢弃规则 ${dropped_count} 条，疑似上游格式变化" >> "$GITHUB_ENV"
+                  exit 1
+              fi
           fi
 
           # #!updated 表示模块内容最后一次变化的时间：正文与旧模块一致时沿用旧值，
@@ -971,6 +1038,7 @@ jobs:
               echo "pushed=true" >> "$GITHUB_ENV"
           else
               echo "pushed=false" >> "$GITHUB_ENV"
+              echo "failure_reason=推送失败，请检查仓库权限或分支保护规则" >> "$GITHUB_ENV"
               echo "::error::推送失败，请检查仓库权限或分支保护规则"
               exit 1
           fi
@@ -999,6 +1067,7 @@ jobs:
               echo "failures=${failures:-unknown}"
               echo "skipped=${skipped_count:-unknown}"
               echo "pushed=${pushed:-unreached}"
+              echo "failure_reason=${failure_reason:-}"
               echo "elapsed=${elapsed}"
           } >> "$GITHUB_OUTPUT"
           # files / skipped_files 可能含换行，统一用分隔符写入并保留空值语义。
@@ -1032,6 +1101,7 @@ jobs:
           FILES: ${{ needs.sync.outputs.files }}
           SKIPPED: ${{ needs.sync.outputs.skipped }}
           SKIPPED_FILES: ${{ needs.sync.outputs.skipped_files }}
+          FAILURE_REASON: ${{ needs.sync.outputs.failure_reason }}
         run: |
           set -Eeuo pipefail
 
@@ -1051,6 +1121,17 @@ jobs:
               } >> "$GITHUB_OUTPUT"
           else
               echo "diff_text=" >> "$GITHUB_OUTPUT"
+          fi
+
+          # 失败原因由中止步骤写入；无原因时不输出空区块。
+          if [[ -n "${FAILURE_REASON:-}" ]]; then
+              {
+                  echo 'reason_text<<__REASON_EOF_9f3a__'
+                  echo "🧯 <b>失败原因</b>：${FAILURE_REASON}"
+                  echo '__REASON_EOF_9f3a__'
+              } >> "$GITHUB_OUTPUT"
+          else
+              echo "reason_text=" >> "$GITHUB_OUTPUT"
           fi
 
           # 跳过文件来自复制骤降熔断；无跳过时不输出空区块。
@@ -1093,6 +1174,8 @@ jobs:
             🚀 推送：${{ needs.sync.outputs.pushed == 'true' && '推送成功' || (needs.sync.outputs.pushed == 'false' && '推送失败' || (needs.sync.outputs.pushed == 'skip' && '无变更，未推送' || '未执行到推送阶段')) }}
             ⚠️ 下载失败：${{ (needs.sync.outputs.failures == 'unknown' || needs.sync.outputs.failures == '') && '未知（未执行到下载统计）' || format('{0} 个', needs.sync.outputs.failures) }}
             🩹 跳过文件：${{ (needs.sync.outputs.skipped == 'unknown' || needs.sync.outputs.skipped == '') && '未知（未执行到跳过统计）' || format('{0} 个', needs.sync.outputs.skipped) }}
+
+            ${{ steps.notice.outputs.reason_text }}
 
             ${{ steps.notice.outputs.diff_text }}
 
