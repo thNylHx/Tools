@@ -1,32 +1,26 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-16 19:05:49
+# date   : 2026-12-16 19:12:04
 # author : ChatGPT JK789
-# ver    : 0.1.23
+# ver    : 0.1.24
 # ----------------------------------------
 
 name: 同步上游规则
 
-# ---------- 触发条件 ----------
 on:
   workflow_dispatch:
   schedule:
-    # 注意：cron 使用 UTC。25 */12 * * * = 香港时间 08:25 / 20:25
+    # cron 是 UTC，对应香港 08:25 / 20:25
     - cron: '25 */12 * * *'
 
-# ---------- 权限与并发 ----------
-# 默认禁用全部权限；每个 Job 仅声明自身需要的权限。
 permissions: {}
 
-# 防止定时任务与手动触发并发导致 push 冲突。
-# concurrency group 只在单个仓库内生效，不提供跨仓库互斥。
+# 防并发 push 冲突
 concurrency:
   group: ruleset-sync
   cancel-in-progress: false
 
-# ---------- 运行环境 ----------
-# 统一 shell，避免逐 step 重复声明
 defaults:
   run:
     shell: bash
@@ -35,30 +29,18 @@ env:
   TZ: Asia/Hong_Kong
   UPSTREAM_REPO: thNylHx/Tools
   UPSTREAM_BRANCH: main
-  # 环境变量只能是字符串，供 xargs -P 使用，转换为整数由 xargs 自行处理
   DOWNLOAD_PARALLEL: '8'
-  # 清洗后单个规则文件正文行数的最低保留比例（百分比）。
-  # 低于此值判定为上游格式变化导致规则被误清空：合并成品在规范化步骤
-  # 中止推送；copy 成品在复制步骤保留旧版并跳过（记入通知跳过清单）；
-  # .mrs 按文件大小同比例判定，骤降时保留旧版并计入下载失败。
-  # 设为 0 关闭该检查。
+  # 正文保留比例下限（%），低于判定格式变化；0 关闭
   MIN_KEEP_RATIO: '60'
-  # 清洗后未知规则类型行数占正文的最高比例（百分比）。
-  # 上游改成 YAML 等异格式时行数未必骤降，但规则行会变成无法识别的
-  # 残留行：超过此比例判定为格式变化并中止；生成 Surge 模块时被丢弃
-  # 的规则同比例判定。设为 0 表示出现未知类型即中止。
+  # 未知类型占比上限（%），超过判定格式变化；0 为出现即中止
   MAX_UNKNOWN_RATIO: '5'
 
-# ---------- 任务 ----------
 jobs:
-  # 拉取、清洗并提交规则。仅此 Job 需要写入仓库内容。
   sync:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
-    # 96 个文件、并发 8，单文件 curl max-time 90s + retry 3 最坏约 6 分钟，
-    # 13 轮最坏约 80 分钟。timeout 必须大于该最坏值。
-    # 通知与清理已拆为独立 Job，本 Job 超时也不会丢失通知与清理。
+    # 下载最坏约 80 分钟，timeout 须大于它
     timeout-minutes: 90
     outputs:
       changed: ${{ steps.collect.outputs.changed }}
@@ -73,20 +55,17 @@ jobs:
       failure_reason: ${{ steps.collect.outputs.failure_reason }}
       elapsed: ${{ steps.collect.outputs.elapsed }}
     steps:
-      # github context 没有 run_started_at。该表达式为空时，date -d "" 会解析为当天 00:00，
-      # 耗时变成“当日已过秒数”。计时起点固定为本 Job 首个步骤，不含排队时间。
+      # 计时起点（不含排队）
       - name: 记录同步开始时间
         id: start
         run: |
           echo "epoch=$(date +%s)" >> "$GITHUB_OUTPUT"
-          # failures/skipped_count 先置 unknown：统计完成前任何失败/超时，
-          # 通知都显示“未知”而不是误导性的 0。下载/复制步骤统计后覆盖。
+          # 先置 unknown，统计后覆盖
           echo "failures=unknown" >> "$GITHUB_ENV"
           echo "skipped_count=unknown" >> "$GITHUB_ENV"
 
       - name: 检出上游仓库
-        # 固定完整 Commit SHA，避免 tag 被移动后执行未审查的代码。
-        # 行尾版本注释是 Dependabot 识别 SHA 版本的唯一依据，不得删除。
+        # 固定 SHA；行尾版本注释勿删，Dependabot 靠它识别
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ env.UPSTREAM_REPO }}
@@ -95,7 +74,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 1
 
-      # 必须在下载/合并/清洗之前快照：这三步都会覆盖或删除上一次的头部
+      # 下载前快照旧头部
       - name: 快照既有规则的时间戳与内容指纹
         working-directory: ${{ github.workspace }}/Tools-repo
         run: |
@@ -107,11 +86,9 @@ jobs:
 
           count=0
           while IFS= read -r -d '' f; do
-              # 读取上次写入的时间戳（首次运行时为空）
-              # 末尾的时区缩写（HKT/GMT/CST 等）一并剥除，旧格式下次运行时自动迁移
+              # 旧时间戳（剥时区缩写）
               ts="$(sed -nE '/^# 更新时间:/{s/^# 更新时间:[[:space:]]*//;s/[[:space:]]+[A-Z]{2,4}$//;p;q;}' "$f")"
-              # 计算正文字节指纹与行数：剔除全部 # 注释行与空行，只对规则主体统计。
-              # 行数用于骤降熔断，防止上游格式变化把规则大面积误删后仍被推送。
+              # 正文指纹与行数（不含注释空行）
               hash="$(awk '!/^[[:space:]]*#/ && !/^[[:space:]]*$/' "$f" | sha256sum | cut -d' ' -f1)"
               lines="$(awk '!/^[[:space:]]*#/ && !/^[[:space:]]*$/' "$f" | wc -l | tr -d ' ')"
               printf '%s\t%s\t%s\t%s\n' "$f" "$ts" "$hash" "$lines" >> "$snapshot"
@@ -121,13 +98,12 @@ jobs:
           echo "已快照 ${count} 个规则文件的基线"
           echo "SNAPSHOT=${snapshot}" >> "$GITHUB_ENV"
 
-
       - name: 下载上游规则（mihomo + Surge，并行）
         working-directory: ${{ github.workspace }}/Tools-repo
         run: |
           set -Eeuo pipefail
 
-          # 目录必须在这里一次性建全，避免后续 cp 因目录缺失失败
+          # 先建好目录
           mkdir -p \
               Ruleset/mihomo/geoip \
               Ruleset/mihomo/geosite \
@@ -138,11 +114,10 @@ jobs:
               Ruleset/Surge/Temporary \
               Surge/Module
 
-          # 移除某个下载源时，必须同时手动删除仓库里的旧目标文件：
-          # 本工作流不会清理已下线源的成品，留着会继续发布过期规则。
-          # 目标路径（相对仓库根） => 上游 URL
+          # 删源时手动删旧目标文件，不自动清理
+          # 目标路径 => 上游 URL
           declare -A files=(
-              # ---------- mihomo geosite (.mrs) ----------
+              # mihomo geosite
               ["Ruleset/mihomo/geosite/Ads_all.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.mrs"
               ["Ruleset/mihomo/geosite/Local.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs"
               ["Ruleset/mihomo/geosite/China.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"
@@ -172,7 +147,7 @@ jobs:
               ["Ruleset/mihomo/geosite/Netflix.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs"
               ["Ruleset/mihomo/geosite/Spotify.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs"
               ["Ruleset/mihomo/geosite/Talkatone.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/talkatone.mrs"
-              # ---------- mihomo geoip (.mrs) ----------
+              # mihomo geoip
               ["Ruleset/mihomo/geoip/Local.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs"
               ["Ruleset/mihomo/geoip/China.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs"
               ["Ruleset/mihomo/geoip/Netflix.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.mrs"
@@ -181,7 +156,7 @@ jobs:
               ["Ruleset/mihomo/geoip/Facebook.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/facebook.mrs"
               ["Ruleset/mihomo/geoip/Google.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs"
 
-              # ---------- Surge / Temporary（原始分片） ----------
+              # Surge 分片
               ## 广告
               ["Ruleset/Surge/Temporary/Ads_BanAD.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list"
               ["Ruleset/Surge/Temporary/Ads_BanProgramAD.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list"
@@ -204,7 +179,6 @@ jobs:
               ["Ruleset/Surge/Temporary/Google_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.list"
               ["Ruleset/Surge/Temporary/Google.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/google.list"
               ["Ruleset/Surge/Temporary/Gemini.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/google-gemini.list"
-              ##
               ["Ruleset/Surge/Temporary/Twitter_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/twitter.list"
               ["Ruleset/Surge/Temporary/Twitter.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/twitter.list"
 
@@ -218,7 +192,6 @@ jobs:
               ["Ruleset/Surge/Temporary/Telegram_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/telegram.list"
               ["Ruleset/Surge/Temporary/Telegram_0.list"]="https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/Telegram.list"
               ["Ruleset/Surge/Temporary/Telegram_1.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/telegram.list"
-              ##
               ["Ruleset/Surge/Temporary/GlobalGFW_0.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
               ["Ruleset/Surge/Temporary/GlobalGFW_1.list"]="https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/gfw.txt"
               ["Ruleset/Surge/Temporary/GlobalGFW_2.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/gfw.list"
@@ -237,7 +210,7 @@ jobs:
               ["Ruleset/Surge/Temporary/China_1.list"]="https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt"
               ["Ruleset/Surge/Temporary/China_2.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/cn.list"
 
-              ## 媒体（原直连，先下载到 Temporary 再复制到 Media）
+              ## 媒体
               ["Ruleset/Surge/Temporary/GlobalMedia.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list"
               ["Ruleset/Surge/Temporary/BilibiliHMT.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list"
               ["Ruleset/Surge/Temporary/Disney.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/disney.list"
@@ -246,7 +219,7 @@ jobs:
               ["Ruleset/Surge/Temporary/ChinaMedia.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaMedia.list"
               ["Ruleset/Surge/Temporary/Bilibili.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/bilibili.list"
 
-              ## 其他（原直连，先下载到 Temporary 再复制到 Other）
+              ## 其他
               ["Ruleset/Surge/Temporary/Line.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/line.list"
               ["Ruleset/Surge/Temporary/GitHub.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/github.list"
               ["Ruleset/Surge/Temporary/OneDrive.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/onedrive.list"
@@ -258,17 +231,10 @@ jobs:
               ["Ruleset/Surge/Temporary/China_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list"
               ["Ruleset/Surge/Temporary/Private_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.list"
 
-              # ---------- Surge / Media ----------
-              # 目标文件由 Ruleset/Surge/Temporary 的同名分片复制生成，见下方 copy_targets。
-              # ---------- Surge / Other ----------
-              # 同上；Gemini 复用“媒体”分组已下载的 Temporary/Gemini.list。
+              # Media / Other 由 Temporary 同名分片复制（见 copy_targets）
           )
 
-          # ---------- 由 Temporary 分片复制生成的目标文件 ----------
-          # 下载清单已统一收敛到 Temporary：原先直连 Media/Other 的规则先下载为
-          # Ruleset/Surge/Temporary/<同名>.list，规范化完成后原样复制到目标目录，
-          # 使同一上游地址只下载一次，目标文件与分片正文保持一致。
-          # 新增此类规则时：在上方 Temporary 分节加下载地址，再在此登记目标路径。
+          # 复制到 Media/Other 的目标；新增时上方加下载、这里登记
           copy_targets=(
               Ruleset/Surge/Media/GlobalMedia.list
               Ruleset/Surge/Media/BilibiliHMT.list
@@ -289,10 +255,9 @@ jobs:
               Ruleset/Surge/Other/China_ip.list
               Ruleset/Surge/Other/Private_ip.list
           )
-          # 复制清单要跨步骤使用，落盘到 RUNNER_TEMP 供复制步骤读取。
+          # 复制清单落盘供复制步骤读取
           printf '%s\n' "${copy_targets[@]}" > "${RUNNER_TEMP}/surge-copy-targets.txt"
 
-          # 每个目标都必须在下载清单里有同名分片，否则复制步骤只会反复告警。
           for dest in "${copy_targets[@]}"; do
               copy_src="Ruleset/Surge/Temporary/$(basename "$dest")"
               if [[ -z "${files[$copy_src]:-}" ]]; then
@@ -301,10 +266,10 @@ jobs:
               fi
           done
 
-          # 生成 “目标路径 <TAB> URL” 清单，交给 xargs 并发下载
+          # 生成下载清单
           workdir="$(mktemp -d)"
           trap 'rm -rf "$workdir"' EXIT
-          # 每个子进程写独立失败记录，避免并发追加同一文件时丢行。
+          # 失败记录分文件写，防并发丢行
           fail_dir="$workdir/failures"
           mkdir -p "$fail_dir"
           fail_log="$workdir/failures.log"
@@ -316,8 +281,7 @@ jobs:
               printf '%s\t%s\n' "$dest" "${files[$dest]}" >> "$manifest"
           done
 
-          # 单文件下载：失败不落盘（.part 临时文件），成功才 mv
-          # 失败记录写入独立文件（文件名取自目标路径的哈希），避免并发追加竞态。
+          # 单文件下载，成功才落盘；失败记录分文件写
           fetch_one() {
               local entry="$1"
               local dest="${entry%%$'\t'*}"
@@ -332,21 +296,16 @@ jobs:
                         --retry 3 --retry-delay 3 --retry-all-errors \
                         --remove-on-error \
                         -o "$part" "$url" && [[ -s "$part" ]]; then
-                  # 内容有效性校验：拦截 HTTP 200 但返回错误页/损坏内容的情况。
+                  # 内容校验，拦错误页
                   if [[ "$dest" == *.mrs ]]; then
-                      # 大小下限：空的合法 zstd 帧只有约 9–19 字节，魔数与
-                      # 完整性校验都能通过，却会把大规则集覆盖成空规则。
-                      # 仓库内最小的合法 .mrs 有 145 字节，64 字节下限
-                      # 只拦空帧/近空帧，不会误杀正常规则。
+                      # 小于 64 字节视为空规则
                       size="$(stat -c %s "$part")"
                       if (( size < 64 )); then
                           rm -f "$part"
                           printf '%s\t%s\t%s\n' "$dest" "$url" "内容校验失败（.mrs 过小 ${size} 字节，疑似空规则）" > "$fail_file"
                           return 1
                       fi
-                      # 大小骤降熔断：合法 zstd 也可能是上游缩水后的
-                      # 空规则集。与 .list 同一比例，低于旧版
-                      # MIN_KEEP_RATIO 时保留旧版并计入下载失败。
+                      # 大小骤降保留旧版
                       if [[ -f "$dest" && "${MIN_KEEP_RATIO:-0}" -gt 0 ]]; then
                           old_size="$(stat -c %s "$dest")"
                           if (( old_size > 0 && size * 100 < old_size * MIN_KEEP_RATIO )); then
@@ -355,9 +314,7 @@ jobs:
                               return 1
                           fi
                       fi
-                      # .mrs 是 zstd 帧，魔数固定 28 b5 2f fd。错误页/JSON/
-                      # 纯文本都过不了魔数；zstd 命令可用时再验完整性，
-                      # 拦截截断或损坏的帧（魔数对但内容坏）。
+                      # 验 zstd 魔数与完整性
                       magic="$(od -An -tx1 -N4 "$part" 2>/dev/null | tr -d ' \n')"
                       if [[ "$magic" != "28b52ffd" ]]; then
                           rm -f "$part"
@@ -371,8 +328,7 @@ jobs:
                           return 1
                       fi
                   elif grep -qiE '<(!doctype|html|head|body)|^[[:space:]]*\{"?(message|error)"?:|404: not found' < <(head -n 5 "$part"); then
-                      # .list 只按错误页特征做黑名单判定（各上游分片格式不一，
-                      # 不能强制要求某一种规则行，否则会误杀合法文件）。
+                      # .list 只拦错误页特征
                       rm -f "$part"
                       printf '%s\t%s\t%s\n' "$dest" "$url" "内容为错误页" > "$fail_file"
                       return 1
@@ -386,8 +342,7 @@ jobs:
           }
           export -f fetch_one
 
-          # 关键源白名单：这些文件参与 Ads_Block 合并，任一失败都会让合并结果缩水，
-          # 因此不允许“部分失败继续”，必须立即中止。按目标路径判定，与 manifest 第一列一致。
+          # 关键源，任一失败中止
           critical_dests=(
               Ruleset/Surge/Temporary/Ads_All.list
               Ruleset/Surge/Temporary/Ads_BanAD.list
@@ -407,13 +362,12 @@ jobs:
           )
 
           echo "开始并发下载（并行度 ${DOWNLOAD_PARALLEL}）……"
-          # 单引号是必要的：$1 由子 bash 自行展开，外层 shell 不得提前插值。
+          # 单引号防外层提前展开 $1
           xargs_rc=0
           # shellcheck disable=SC2016
           xargs -r -d '\n' -P "${DOWNLOAD_PARALLEL}" -n 1 \
               bash -c 'fetch_one "$1"' _ < "$manifest" || xargs_rc=$?
 
-          # 下载完成后汇总各子进程的失败记录。
           : > "$fail_log"
           while IFS= read -r -d '' f; do
               cat "$f" >> "$fail_log"
@@ -421,17 +375,15 @@ jobs:
 
           failures=$(wc -l < "$fail_log" | tr -d ' ')
           total=$(wc -l < "$manifest" | tr -d ' ')
-          # 必须在可能的 exit 之前写入：否则中止时通知只能显示“未知”，拿不到真实失败数。
+          # exit 前先写失败数供通知
           echo "failures=${failures}" >> "$GITHUB_ENV"
 
-          # xargs 退出码：0=全部成功，123=部分子进程失败（按日志统计），
-          # 其他码=xargs 自身或命令启动故障，必须中止。
+          # xargs：0 成功，123 部分失败，其他为执行故障
           if (( xargs_rc != 0 && xargs_rc != 123 )); then
               echo "::error::下载任务执行故障，xargs 退出码 ${xargs_rc}"
               echo "failure_reason=下载任务执行故障（xargs 退出码 ${xargs_rc}）" >> "$GITHUB_ENV"
               exit 1
           fi
-          # 交叉校验：xargs 报告失败但日志无记录，说明失败记录机制失效。
           if (( xargs_rc == 123 )) && (( failures == 0 )); then
               echo "::error::xargs 报告下载失败，但失败日志为空"
               echo "failure_reason=xargs 报告下载失败，但失败日志为空" >> "$GITHUB_ENV"
@@ -444,14 +396,13 @@ jobs:
               echo "全部上游规则下载成功（共 ${total} 个）"
           fi
 
-          # 全部失败必须中止：无一是新数据，继续只会推送旧内容。
+          # 全部失败中止
           if [[ "$failures" -ge "$total" ]]; then
               echo "::error::全部 ${total} 个上游文件下载失败，中止以避免覆盖既有规则"
               echo "failure_reason=全部 ${total} 个上游文件下载失败" >> "$GITHUB_ENV"
               exit 1
           fi
-          # 关键源失败必须中止：合并后的 Ads_Block 会缺少来源而缩水，
-          # 这是“部分失败继续”策略下最危险的情况。
+          # 关键源失败中止
           critical_hit=""
           critical_count=0
           for dest in "${critical_dests[@]}"; do
@@ -472,21 +423,14 @@ jobs:
         run: |
           set -Eeuo pipefail
 
-          # 跳过记录与复制步骤共用一份日志（成品路径 <TAB> 原因），
-          # 本步骤先初始化并追加，复制步骤继续追加后统一写 env 供
-          # 汇总/通知读取，避免两步的跳过互相覆盖。下载失败本身已
-          # 计入 failures，这里记的是「成品保留旧版」这一后果。
+          # 跳过日志与复制步骤共用
           skipped_log="${RUNNER_TEMP}/ruleset-skipped.tsv"
           : > "$skipped_log"
 
           merge_local() {
               local output="$1"
               shift
-              # 先查全部输入：任一缺失时不截断、不合并，保留旧成品。
-              # 否则大源失败会让合并骤降触发规范化熔断中止整轮同步，
-              # 小源失败则静默缩水推送。Ads_Block 输入全是关键源，
-              # 下载失败已在下载步骤中止，这里对它只是兜底；China 等
-              # 非关键合并是主要受益者。
+              # 输入缺失保留旧成品，不合并
               local missing_inputs=()
               local file
               for file in "$@"; do
@@ -506,8 +450,7 @@ jobs:
                       printf '%s\t%s\n' "$output" "$note" >> "$skipped_log"
                       return 0
                   fi
-                  # 首次生成、无旧版可保留：用现有输入先生成，缺的源
-                  # 下轮下载成功后自然补齐，比没有成品可用更好。
+                  # 无旧版时用现有输入先生成
                   echo "::warning::${output} 无旧版可保留，合并输入缺失（${missing_inputs[*]}），用现有输入生成"
               fi
               echo "合并 -> $output"
@@ -617,28 +560,25 @@ jobs:
         run: |
           set -Eeuo pipefail
           shopt -s globstar
-          # 固定 locale，保证排序结果跨 runner 一致，避免无意义 diff
+          # 固定 locale 保排序一致
           export LC_ALL=C
 
-          # 本次运行统一时间戳：同一轮所有文件共用，避免相互相差几秒
+          # 本轮统一时间戳
           run_ts="$(date +'%Y-%m-%d %H:%M:%S')"
-          # 上一步生成的基线快照（路径 -> 旧时间戳 / 旧正文指纹 / 旧行数）
           snapshot="${SNAPSHOT:?未找到快照文件，请检查上一步是否执行}"
           echo "本次运行时间戳：${run_ts}"
 
           for file in Ruleset/Surge/**/*.list Ruleset/mihomo/Block/*.list; do
               [[ -f "$file" ]] || continue
 
-              # Fakeip 规则由上游手工维护，不在本工作流的下载列表中。
-              # 这里必须跳过：否则会被下方的清洗规则改写并重新加头部。
+              # Fakeip 手工维护，跳过清洗
               case "$file" in
                   Ruleset/Surge/Other/Fakeip.list|Ruleset/Surge/Other/Fakeip@cn.list)
                       continue
                       ;;
               esac
 
-              # 1. 删除注释、空行、行内注释、reject 后缀、无效规则，并去除首尾空白
-              # URL-REGEX 的正则值本身可能含 "//" 与 ", "，跳过空白规范化以免破坏表达式
+              # 清注释、空行、reject 后缀（URL-REGEX 跳过空白规范化）
               sed -i -E '
                   /^DOMAIN-REGEX,/d
                   /^[[:space:]]*[#;]/d
@@ -654,13 +594,13 @@ jobs:
                   s/[[:space:]]+$//
               ' "$file"
 
-              # 2. 丢弃段头行（[Rule] / [Script] 等），避免被下方兜底规则污染
+              # 丢段头行
               sed -i -E '/^[[:space:]]*\[/d' "$file"
 
               # 3. 删除 ad.12306.cn 域名
               sed -i -e '/DOMAIN,ad\.12306\.cn/d' "$file"
 
-              # 4. 删除 IP 规则尾部多余的 ,no-resolve（下方会统一补回）
+              # 去 ,no-resolve（后面统一补）
               sed -i -E '/^[[:space:]]*(IP-CIDR6?|IP-ASN),/s/,no-resolve//g' "$file"
 
               # 5. 裸 IP / 裸域名补前缀
@@ -670,16 +610,16 @@ jobs:
               sed -i -E '/^[+*]\./s/^[+*]\./DOMAIN-SUFFIX,/' "$file"
               sed -i '/^\./s/^\./DOMAIN-SUFFIX,/' "$file"
 
-              # 6. 兜底：仅对“看起来像域名”的行补 DOMAIN, 前缀
+              # 裸域名补 DOMAIN,
               sed -i -E '/^[A-Za-z0-9_*.-]+(:[0-9]+)?$/s/^/DOMAIN,/' "$file"
 
-              # 7. 丢弃既无逗号、又不像域名/IP 的残留行（YAML 头、payload: 等）
+              # 丢无逗号残留行
               sed -i -E '/,/!{/^[A-Za-z0-9_*.-]+(:[0-9]+)?$/!{/^([0-9]{1,3}\.){3}[0-9]{1,3}(\/[0-9]{1,2})?$/!d}}' "$file"
 
               # 8. 为 IP 规则统一补 ,no-resolve
               sed -i -E '/^[[:space:]]*(IP-CIDR6?|IP-ASN),/s/^((IP-CIDR6?|IP-ASN),[^,()]+)/\1,no-resolve/' "$file"
 
-              # 9. 按规则类型分桶排序（-s 保证相同键的相对顺序稳定）
+              # 按类型分桶排序
               awk '
                   /^DOMAIN,/          { print "0 " $0; next }
                   /^DOMAIN-SUFFIX,/   { print "1 " $0; next }
@@ -704,11 +644,7 @@ jobs:
               awk '!seen[tolower($0)]++' "$file" > "$file.dedup"
               mv -f "$file.dedup" "$file"
 
-              # 10.5 未知规则类型占比熔断：上游改成 YAML 等异格式时，
-              # 行数未必骤降（行数熔断抓不住），但规则行会变成无法
-              # 识别的残留行。未知类型超过 MAX_UNKNOWN_RATIO 判定为
-              # 格式变化并中止，避免把残缺规则推送出去；少量未知
-              # 类型（上游新增类型）只告警，不阻断本轮同步。
+              # 未知类型超阈值中止，少量只告警
               total_lines="$(wc -l < "$file" | tr -d ' ')"
               unknown_lines="$(awk -F, '
                   BEGIN {
@@ -727,23 +663,20 @@ jobs:
                   echo "::warning::${file} 有 ${unknown_lines}/${total_lines} 行未知规则类型，未超过 ${MAX_UNKNOWN_RATIO}% 阈值，继续处理"
               fi
 
-              # 11. 写入头部（行数统计必须在加头之前完成）
+              # 写头部
               file_name="$(basename "$file" .list)"
               line_count="$(wc -l < "$file" | tr -d ' ')"
 
-              # 与上次发布的内容比对：正文一致则沿用旧时间戳，否则刷新为本次运行时间
+              # 正文未变沿用旧时间戳
               new_hash="$(sha256sum "$file" | cut -d' ' -f1)"
               old_ts="$(awk -F'\t' -v p="$file" '$1==p{print $2; exit}' "$snapshot")"
               old_hash="$(awk -F'\t' -v p="$file" '$1==p{print $3; exit}' "$snapshot")"
               old_lines="$(awk -F'\t' -v p="$file" '$1==p{print $4; exit}' "$snapshot")"
 
-              # 行数骤降熔断：上游格式变化可能让清洗规则误删大量条目。
-              # 仅在有历史基线、且正文确实发生变化时才判定，避免重复处理同一文件时反复中止。
-              # copy 成品此处是拿旧版自比、不触发，其骤降在复制步骤拦截（保留旧版跳过）；
-              # Temporary 分片无基线，同样靠复制步骤的熔断兜底。
+              # 行数骤降熔断（copy 成品在复制步骤拦截）
               if [[ -n "$old_lines" && "$old_lines" -gt 0 && "$MIN_KEEP_RATIO" -gt 0 \
                     && "$old_hash" != "$new_hash" ]]; then
-                  # 用整数运算比较，避免引入 bc/float：new*100 < old*ratio
+                  # 整数比较
                   if (( line_count * 100 < old_lines * MIN_KEEP_RATIO )); then
                       echo "::error::${file} 正文行数从 ${old_lines} 骤降至 ${line_count}（低于 ${MIN_KEEP_RATIO}%），疑似上游格式变化，中止以避免规则丢失"
                       echo "failure_reason=${file} 正文行数从 ${old_lines} 骤降至 ${line_count}，疑似上游格式变化" >> "$GITHUB_ENV"
@@ -771,9 +704,6 @@ jobs:
               echo "完成：$file（${line_count} 条，更新于 ${updated}）"
           done
 
-          # skipped 由合并与复制步骤共同记录、复制步骤统一写入
-          # （规范化熔断是中止而非跳过）。
-
       - name: 把 Temporary 分片复制到目标目录
         working-directory: ${{ github.workspace }}/Tools-repo
         run: |
@@ -786,13 +716,10 @@ jobs:
               exit 1
           fi
 
-          # 复制骤降熔断的基线取快照中目标成品的旧正文行数（与规范化
-          # 熔断同一口径）。Temporary 分片不入库、无快照基线，规范化
-          # 熔断对分片不触发，必须在覆盖成品前在这里拦截，否则上游
-          # 正文缩水会绕过熔断直接推送（China_ip 等 copy 成品同理）。
+          # 复制骤降熔断，基线取快照旧行数
           snapshot="${SNAPSHOT:-}"
 
-          # 正文行数：剔除 # 注释行与空行，只统计规则主体，与快照口径一致。
+          # 正文行数（不含注释空行）
           body_lines() {
               awk '!/^[[:space:]]*#/ && !/^[[:space:]]*$/' "$1" | wc -l | tr -d ' '
           }
@@ -801,28 +728,25 @@ jobs:
           missing=0
           fuse_skipped=0
           kept_ts=0
-          # 与合并步骤共用跳过日志：只追加不清空，合并保留旧版的
-          # 记录已在里面，最后统一计数写 env。
+          # 跳过日志与合并步骤共用
           skipped_log="${RUNNER_TEMP}/ruleset-skipped.tsv"
           touch "$skipped_log"
           while IFS= read -r dest; do
               [[ -n "$dest" ]] || continue
               src="Ruleset/Surge/Temporary/$(basename "$dest")"
               if [[ ! -s "$src" ]]; then
-                  # 分片下载失败时保留目标目录中的旧版，与原先直连下载失败的语义一致。
+                  # 分片缺失保留旧版
                   echo "::warning::分片缺失，保留旧版：${dest}"
                   missing=$((missing + 1))
                   continue
               fi
-              # 骤降熔断：目标已有旧版且快照有基线时，分片正文跌破
-              # MIN_KEEP_RATIO 就保留旧成品、不复制，并记入跳过清单。
-              # 目标不存在（首次生成）或无基线时正常复制。
+              # 骤降保留旧成品不复制
               if [[ -f "$dest" && -n "$snapshot" && -f "$snapshot" \
                     && "$MIN_KEEP_RATIO" -gt 0 ]]; then
                   old_lines="$(awk -F'\t' -v p="$dest" '$1==p{print $4; exit}' "$snapshot")"
                   if [[ -n "$old_lines" && "$old_lines" -gt 0 ]]; then
                       new_lines="$(body_lines "$src")"
-                      # 用整数运算比较，避免引入 bc/float：new*100 < old*ratio
+                      # 整数比较
                       if (( new_lines * 100 < old_lines * MIN_KEEP_RATIO )); then
                           note="正文行数从 ${old_lines} 骤降至 ${new_lines}（低于 ${MIN_KEEP_RATIO}%），已保留旧版并跳过复制"
                           echo "::warning::${dest} ${note}"
@@ -833,8 +757,7 @@ jobs:
                   fi
               fi
               mkdir -p "$(dirname "$dest")"
-              # Temporary 分片不入库，每次运行都必须重新下载，头部时间戳会随本次运行刷新。
-              # 目标正文未变时沿用旧时间戳，避免仅因头部时间变化产生无意义的提交。
+              # 正文未变沿用旧时间戳
               old_ts=""
               if [[ -f "$dest" ]] && diff -q <(awk 'NR>6' "$dest") <(awk 'NR>6' "$src") >/dev/null 2>&1; then
                   old_ts="$(sed -nE 's/^# 更新时间:[[:space:]]*//p' "$dest" | head -n 1)"
@@ -847,13 +770,10 @@ jobs:
               echo "复制：${src} -> ${dest}"
               copied=$((copied + 1))
           done < "$copy_map"
-          # 跳过合计 = 合并保留旧版 + 复制骤降保留旧版（共享日志行数）。
           skipped_total="$(wc -l < "$skipped_log" | tr -d ' ')"
           echo "已复制 ${copied} 个文件（沿用旧时间戳 ${kept_ts} 个）；因分片缺失跳过 ${missing} 个；因正文骤降保留旧版 ${fuse_skipped} 个；跳过合计 ${skipped_total} 个（含合并保留旧版）"
 
-          # 跳过统计写入环境变量供汇总/通知读取，覆盖首步骤的 unknown 初值。
-          # 统计的是「成品保留旧版」的文件（合并输入缺失、复制骤降）；
-          # 分片下载失败本身已计入下载失败数，这里记的是其后果，不重复计。
+          # 跳过统计写 env 供通知
           {
               echo "skipped_count=${skipped_total}"
               echo "skipped_files<<__SKIPPED_FILES_EOF_9f3a__"
@@ -874,7 +794,6 @@ jobs:
               exit 1
           fi
 
-          # 源 list 的时间戳用作模块时间戳的基线；缺失说明上一步没有写入头部。
           src_updated="$(sed -nE '/^# 更新时间:/{s/^# 更新时间:[[:space:]]*//;s/[[:space:]]+[A-Z]{2,4}$//;p;q;}' "$src")"
           if [[ -z "$src_updated" ]]; then
               echo "::error::$src 缺少 # 更新时间: 字段，请检查上一步是否写入"
@@ -888,13 +807,8 @@ jobs:
           dropped="$workdir/dropped"
           : > "$dropped"
 
-          # 输入已是规则列表（头部含 # 注释行），此处剥掉注释与空行，
-          # 再按 Surge 官方参数表补策略，避免生成无策略的非法规则行：
-          #   extended-matching：仅域类型与 URL-REGEX 支持
-          #   pre-matching     ：域类型、IP 类型、逻辑规则、DEST-PORT 等支持
-          #   no-resolve       ：仅 IP 类型支持
-          # 无法确认参数的类型记录下来后跳过，宁可少一条也不输出无法解析的行
-          # 路径通过环境变量传入，避免 awk -v 解释其中的反斜杠转义
+          # 剥注释空行，按 Surge 参数表补 REJECT 及各类型参数
+          # 未知类型记录后跳过
           export dropped
           sed -E 's/,no-resolve//g' "$src" | awk -F, '
               /^[[:space:]]*#/  { next }
@@ -921,9 +835,7 @@ jobs:
           if [[ "$dropped_count" -gt 0 ]]; then
               echo "::warning::有 ${dropped_count} 条规则的类型无法确认 Surge 参数，已跳过"
               awk 'NR<=10' "$dropped"
-              # 丢弃占比熔断：与规范化未知类型同一阈值。大量规则被
-              # 丢弃说明上游格式或类型已变化，宁可中止保留旧模块，
-              # 也不要推送一个悄悄缩水的模块。
+              # 丢弃超阈值中止，保留旧模块
               body_count="$(wc -l < "$body" | tr -d ' ')"
               if (( dropped_count * 100 > (body_count + dropped_count) * MAX_UNKNOWN_RATIO )); then
                   echo "::error::被丢弃规则 ${dropped_count}/$((body_count + dropped_count)) 条（超过 ${MAX_UNKNOWN_RATIO}%），疑似上游格式变化，中止以保留旧模块"
@@ -932,8 +844,7 @@ jobs:
               fi
           fi
 
-          # #!updated 表示模块内容最后一次变化的时间：正文与旧模块一致时沿用旧值，
-          # 避免仅因重新生成就产生无意义的头部 diff；正文变化时使用本次运行时间。
+          # 正文未变沿用旧 #!updated
           new_body_hash="$(sha256sum "$body" | cut -d' ' -f1)"
           updated=""
           if [[ -f "$out" ]]; then
@@ -969,17 +880,15 @@ jobs:
         run: |
           set -Eeuo pipefail
 
-          # 统一使用项目规定的 GitHub Actions Bot 身份（含 App 数字前缀）。
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # 清理中断运行可能残留的中间文件，避免被下面的 add 误提交。
+          # 清中间文件防误提交
           find Ruleset Surge -type f \
               \( -name '*.part' -o -name '*.sorted' -o -name '*.dedup' -o -name '*.tmp' \) \
               -delete 2>/dev/null || true
 
-          # 只暂存本工作流产出的目录（Ruleset、Surge），避免把仓库内其他无关变更一并提交。
-          # 新增输出目录时必须同步修改这里的路径。
+          # 只暂存 Ruleset、Surge；新增输出目录同步改这里
           git add -A -- Ruleset Surge
 
           if git diff --cached --quiet; then
@@ -997,8 +906,8 @@ jobs:
 
           echo "changed=true" >> "$GITHUB_ENV"
 
-          # 用 --no-renames 把重命名拆为 D + A，避免 R100 状态落入统计盲区。
-          # 用 awk 统计，避免 grep 无匹配时返回 1 触发 pipefail。
+          # --no-renames 拆 D+A 统计
+          # awk 防 grep 无匹配触发 pipefail
           name_status="$(git diff --cached --name-status --no-renames)"
           added="$(awk -F'\t' '$1=="A"' <<< "$name_status" | wc -l | tr -d ' ')"
           modified="$(awk -F'\t' '$1=="M"' <<< "$name_status" | wc -l | tr -d ' ')"
@@ -1009,7 +918,7 @@ jobs:
               echo "deleted=${deleted}"
           } >> "$GITHUB_ENV"
 
-          # 用 awk 取前 20 行，避免 head 提前关闭管道触发 SIGPIPE
+          # awk 取前 20 行防 SIGPIPE
           {
               echo "files<<__EOF__"
               git diff --cached --name-only | awk 'NR<=20{print "- "$0}'
@@ -1018,11 +927,10 @@ jobs:
 
           git commit -m "Auto Update Ruleset $(date +'%Y-%m-%d %H:%M:%S')"
 
-          # 先提交再 rebase：工作区已干净，无需 --autostash，也避免未提交改动与 rebase 冲突
+          # 先提交再 rebase
           pushed=0
           for attempt in 1 2 3; do
-              # 上一次 pull --rebase 若因冲突中断，仓库会停在 rebase 中间态，
-              # 后续 pull 会直接失败，因此每次重试前先清理未完成的 rebase
+              # 重试前清未完成的 rebase
               git rebase --abort >/dev/null 2>&1 || true
               if git pull --rebase origin "${UPSTREAM_BRANCH}" \
                     && git push origin "HEAD:${UPSTREAM_BRANCH}"; then
@@ -1033,7 +941,7 @@ jobs:
               sleep $((attempt * 5))
           done
 
-          # 推送状态必须在可能的 exit 之前写入，供独立通知 Job 读取。
+          # exit 前写推送状态供通知
           if [[ "$pushed" -eq 1 ]]; then
               echo "pushed=true" >> "$GITHUB_ENV"
           else
@@ -1044,7 +952,7 @@ jobs:
           fi
           echo "规则同步并推送成功"
 
-      # 失败路径也必须汇总：通知 Job 依赖这些输出判断结果。
+      # 失败也汇总
       - name: 汇总同步状态
         id: collect
         if: always()
@@ -1070,7 +978,6 @@ jobs:
               echo "failure_reason=${failure_reason:-}"
               echo "elapsed=${elapsed}"
           } >> "$GITHUB_OUTPUT"
-          # files / skipped_files 可能含换行，统一用分隔符写入并保留空值语义。
           {
               echo 'files<<__FILES_EOF_9f3a__'
               echo "${files:-}"
@@ -1080,14 +987,12 @@ jobs:
               echo '__SKIPPED_EOF_9f3a__'
           } >> "$GITHUB_OUTPUT"
 
-  # 通知独立运行：只使用 Telegram 凭据，不访问仓库，无需 GITHUB_TOKEN 权限。
-  # needs.sync 使同步失败或取消时仍可读取 sync 的结果与输出。
+  # 通知 Job：只用 Telegram 凭据
   notify:
     needs: sync
     if: always()
     runs-on: ubuntu-24.04
     permissions: {}
-    # 仅调用 Telegram 接口，超时边界用于避免网络异常时长期占用 runner。
     timeout-minutes: 5
     steps:
       - name: 收集时间与变更详情
@@ -1108,7 +1013,6 @@ jobs:
           echo "time=$(date +'%Y-%m-%d %H:%M:%S')" >> "$GITHUB_OUTPUT"
           echo "elapsed=${ELAPSED:-0}" >> "$GITHUB_OUTPUT"
 
-          # 变更详情含换行，用分隔符写入 GITHUB_OUTPUT。
           if [[ "$CHANGED" == "true" ]]; then
               {
                   echo 'diff_text<<__DIFF_EOF_9f3a__'
@@ -1123,7 +1027,7 @@ jobs:
               echo "diff_text=" >> "$GITHUB_OUTPUT"
           fi
 
-          # 失败原因由中止步骤写入；无原因时不输出空区块。
+          # 有失败原因才输出
           if [[ -n "${FAILURE_REASON:-}" ]]; then
               {
                   echo 'reason_text<<__REASON_EOF_9f3a__'
@@ -1134,9 +1038,7 @@ jobs:
               echo "reason_text=" >> "$GITHUB_OUTPUT"
           fi
 
-          # 跳过文件来自复制骤降熔断；无跳过时不输出空区块。
-          # 上游输出缺失或非数字（unknown）时按 0 处理不输出明细，
-          # 避免通知步骤因算术展开失败；未知状态在通知正文里单独显示。
+          # 有跳过才输出明细
           skipped_num="${SKIPPED:-0}"
           [[ "$skipped_num" =~ ^[0-9]+$ ]] || skipped_num=0
           if (( skipped_num > 0 )); then
@@ -1153,9 +1055,7 @@ jobs:
       - name: 发送 Telegram 通知
         # 前置步骤失败时也要发出通知，只保留状态字段的默认值。
         if: always()
-        # 固定到 v1.1.2 的完整 Commit SHA：该 Action 持有 TELEGRAM_TOKEN，
-        # 跟随可变分支等于把凭据交给可被上游随时改写的内容。
-        # 行尾版本注释供 Dependabot 识别与更新。
+        # 固定 SHA；行尾版本注释勿删
         uses: appleboy/telegram-action@68ac04bda0e0f4755e24649161566b4b6732cc83 # v1.1.2
         with:
           to: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -1181,7 +1081,7 @@ jobs:
 
             ${{ steps.notice.outputs.skip_text }}
 
-  # 清理独立运行：只需 actions:write；限定本工作流，避免删除其他工作流的记录。
+  # 清理 Job：删本工作流旧运行记录
   cleanup:
     needs: sync
     if: always()
@@ -1189,21 +1089,16 @@ jobs:
     permissions:
       actions: write
       contents: read
-    # 仅调用 GitHub API 清理运行记录，超时边界用于避免接口异常时长期占用 runner。
     timeout-minutes: 5
     steps:
       - name: 清理本工作流的旧运行记录
-        # 固定到 v2.1.0 的完整 Commit SHA：该 Action 持有 actions:write，
-        # 跟随可变分支等于把删除权限交给可被上游随时改写的内容。
-        # 行尾版本注释供 Dependabot 识别与更新。
+        # 固定 SHA；行尾版本注释勿删
         uses: Mattraks/delete-workflow-runs@b3018382ca039b53d238908238bd35d1fb14f8ee # v2.1.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
-          # 按文件名匹配当前工作流；留空会删除仓库内所有工作流的运行记录。
-          # 该 Action 还会删除已删除工作流遗留的孤儿运行记录，此行为不受本参数限制。
+          # 只删本工作流记录（孤儿记录不受此限）
           delete_workflow_pattern: Auto-Update.yml
-          # 保留 7 天运行记录用于回溯失败原因；设为 0 会删除全部历史，
-          # 只剩 keep_minimum_runs 兜底，排查问题时无据可查。
+          # 保留 7 天、至少 3 条
           retain_days: 7
           keep_minimum_runs: 3
