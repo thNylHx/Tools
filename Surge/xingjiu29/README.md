@@ -1,6 +1,6 @@
 # xingjiu29（杏九）Surge 模块
 
-xingjiu29 全部 15 个仓库的 Loon 插件，经 Script-Hub **beta** 版转换成的 Surge 模块（2026-12-14 转换）。
+xingjiu29 15 个 Loon 插件经 Script-Hub **beta** 转换的 Surge 模块（2026-12-14）。
 
 | 模块 | 应用 | 源插件 |
 |---|---|---|
@@ -22,7 +22,7 @@ xingjiu29 全部 15 个仓库的 Loon 插件，经 Script-Hub **beta** 版转换
 
 说明：
 
-- 转换时逐个核对过脚本路径、MITM 域名和参数占位符，无缺失；未在 Surge 真机测试。
+- 脚本路径、MITM 域名、参数占位符已逐个核对，无缺失；未真机测试。
 - 得物源插件的 2 条 `DOMAIN-SUFFIX,PROXY` 规则被 Script-Hub 丢弃（Surge 策略名不通用）。
-- 淘宝按最新插件转换；源仓库自带的原生 sgmodule 比插件旧，未采用。
+- 淘宝按最新插件转换，未用源仓库较旧的原生 sgmodule。
 - 源插件更新后需重新用 Script-Hub beta 转换，不要用正式版。
