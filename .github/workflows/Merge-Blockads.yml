@@ -1,0 +1,182 @@
+# ----------------------------------------
+# name   : Merge-Blockads.yml
+# desc   : 把 Surge/ikelee 的 ads 模块按固定格式自动合并成 Blockads
+# date   : 2026-12-17
+# author : Muse
+# ver    : 0.1.0
+# ----------------------------------------
+
+name: 合并 Blockads 模块
+
+on:
+  workflow_dispatch:
+  schedule:
+    # cron 是 UTC，对应香港 07:27
+    - cron: '27 23 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'Surge/ikelee/**'
+      - '.github/scripts/merge-blockads.py'
+
+permissions: {}
+
+# 与 Auto-Update、Convert-Loon 共用并发组，防同时推 main 冲突
+concurrency:
+  group: ruleset-sync
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  TZ: Asia/Hong_Kong
+
+jobs:
+  merge:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.collect.outputs.changed }}
+      app_count: ${{ steps.collect.outputs.app_count }}
+      mitm_count: ${{ steps.collect.outputs.mitm_count }}
+      pushed: ${{ steps.collect.outputs.pushed }}
+      failure_reason: ${{ steps.collect.outputs.failure_reason }}
+      elapsed: ${{ steps.collect.outputs.elapsed }}
+    steps:
+      - name: 记录开始时间
+        id: start
+        run: echo "epoch=$(date +%s)" >> "$GITHUB_OUTPUT"
+
+      - name: 检出仓库
+        # 固定 SHA；行尾版本注释勿删，Dependabot 靠它识别
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - name: 安装拼音库并合并 Blockads
+        id: merge
+        run: |
+          set -uo pipefail
+          pip install --quiet pypinyin==0.55.0
+          python3 .github/scripts/merge-blockads.py
+          rc=$?
+          if [[ "$rc" -ne 0 ]]; then
+              echo "failure_reason=合并脚本校验失败，详见 Actions 日志" >> "$GITHUB_ENV"
+              exit "$rc"
+          fi
+
+      - name: 提交并推送更新
+        run: |
+          set -Eeuo pipefail
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- Surge/Module/Blockads.sgmodule
+          if git diff --cached --quiet; then
+              echo "Blockads 无变更，跳过提交"
+              {
+                  echo "changed=false"
+                  echo "pushed=skip"
+              } >> "$GITHUB_ENV"
+              exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_ENV"
+          git diff --cached --stat
+          git commit -m "Auto Merge Blockads $(date +'%Y-%m-%d %H:%M:%S')"
+          pushed=0
+          for attempt in 1 2 3; do
+              git rebase --abort >/dev/null 2>&1 || true
+              if git pull --rebase origin main && git push origin HEAD:main; then
+                  pushed=1
+                  break
+              fi
+              echo "第 ${attempt} 次推送失败，$((attempt * 5))s 后重试"
+              sleep $((attempt * 5))
+          done
+          if [[ "$pushed" -ne 1 ]]; then
+              echo "pushed=false" >> "$GITHUB_ENV"
+              echo "failure_reason=推送失败，请检查仓库权限或分支保护规则" >> "$GITHUB_ENV"
+              echo "::error::推送失败，请检查仓库权限或分支保护规则"
+              exit 1
+          fi
+          echo "pushed=true" >> "$GITHUB_ENV"
+          echo "Blockads 合并结果已推送"
+
+      # 失败也汇总，供 Telegram 通知用
+      - name: 汇总合并状态
+        id: collect
+        if: always()
+        env:
+          START_EPOCH: ${{ steps.start.outputs.epoch }}
+          APP_COUNT: ${{ steps.merge.outputs.app_count }}
+          MITM_COUNT: ${{ steps.merge.outputs.mitm_count }}
+        run: |
+          set -Eeuo pipefail
+          if [[ -n "${START_EPOCH:-}" ]] && (( START_EPOCH > 0 )); then
+              elapsed=$(( $(date +%s) - START_EPOCH ))
+              if (( elapsed < 0 )); then elapsed=0; fi
+          else
+              elapsed=0
+          fi
+          {
+              echo "changed=${changed:-unknown}"
+              echo "app_count=${APP_COUNT:-unknown}"
+              echo "mitm_count=${MITM_COUNT:-unknown}"
+              echo "pushed=${pushed:-unreached}"
+              echo "failure_reason=${failure_reason:-}"
+              echo "elapsed=${elapsed}"
+          } >> "$GITHUB_OUTPUT"
+
+  # 通知 Job：只用 Telegram 凭据，与 Auto-Update 同格式
+  notify:
+    needs: merge
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions: {}
+    timeout-minutes: 5
+    steps:
+      - name: 收集时间与变更详情
+        id: notice
+        env:
+          ELAPSED: ${{ needs.merge.outputs.elapsed }}
+          FAILURE_REASON: ${{ needs.merge.outputs.failure_reason }}
+        run: |
+          set -Eeuo pipefail
+          echo "time=$(date +'%Y-%m-%d %H:%M:%S')" >> "$GITHUB_OUTPUT"
+          echo "elapsed=${ELAPSED:-0}" >> "$GITHUB_OUTPUT"
+          if [[ -n "${FAILURE_REASON:-}" ]]; then
+              {
+                  echo 'reason_text<<__REASON_EOF__'
+                  echo "🧯 <b>失败原因</b>：${FAILURE_REASON}"
+                  echo '__REASON_EOF__'
+              } >> "$GITHUB_OUTPUT"
+          else
+              echo "reason_text=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 发送 Telegram 通知
+        if: always()
+        # 固定 SHA；行尾版本注释勿删
+        uses: appleboy/telegram-action@68ac04bda0e0f4755e24649161566b4b6732cc83 # v1.1.2
+        with:
+          to: ${{ secrets.TELEGRAM_CHAT_ID }}
+          token: ${{ secrets.TELEGRAM_TOKEN }}
+          format: html
+          message: |
+            📢 <b>GitHub Actions 自动化任务通知</b>
+
+            ✉️ 标题：Blockads 合集模块自动合并
+            📦 仓库：${{ github.repository }}
+            ⏰ 时间：${{ steps.notice.outputs.time || 'N/A' }}
+            ⏱️ 耗时：${{ steps.notice.outputs.elapsed || '0' }}秒
+
+            🎯 状态：${{ needs.merge.result == 'success' && '成功' || (needs.merge.result == 'failure' && '失败' || (needs.merge.result == 'cancelled' && '已取消' || '未执行')) }}
+            📊 更新：${{ needs.merge.outputs.changed == 'true' && '本次有更新' || (needs.merge.outputs.changed == 'false' && '本次无更新' || '未执行到提交阶段') }}
+            🚀 推送：${{ needs.merge.outputs.pushed == 'true' && '推送成功' || (needs.merge.outputs.pushed == 'false' && '推送失败' || (needs.merge.outputs.pushed == 'skip' && '无变更，未推送' || '未执行到推送阶段')) }}
+            📱 应用数：${{ needs.merge.outputs.app_count }}
+            🌐 MITM 域名：${{ needs.merge.outputs.mitm_count }} 个
+
+            ${{ steps.notice.outputs.reason_text }}
