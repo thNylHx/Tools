@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Merge-MyBlockads.yml
 # desc   : 按 myblockads-sources.conf 拉取各软件模块，自动合并成 MyBlockads
-# date   : 2026-12-17 15:36:03
+# date   : 2026-12-17 15:46:30
 # author : Muse
-# ver    : 0.1.1
+# ver    : 0.1.2
 # ----------------------------------------
 
 name: 合并 MyBlockads 模块
@@ -146,11 +146,45 @@ jobs:
         id: notice
         env:
           ELAPSED: ${{ needs.merge.outputs.elapsed }}
+          CHANGED: ${{ needs.merge.outputs.changed }}
+          APP_COUNT: ${{ needs.merge.outputs.app_count }}
+          MITM_COUNT: ${{ needs.merge.outputs.mitm_count }}
           FAILURE_REASON: ${{ needs.merge.outputs.failure_reason }}
         run: |
           set -Eeuo pipefail
           echo "time=$(date +'%Y-%m-%d %H:%M:%S')" >> "$GITHUB_OUTPUT"
           echo "elapsed=${ELAPSED:-0}" >> "$GITHUB_OUTPUT"
+          # 变更详细与变更文件，与其他 workflow 同一模板
+          parts=()
+          [[ "$CHANGED" == "true" ]] && parts+=("更新 1")
+          [[ "${APP_COUNT:-}" =~ ^[0-9]+$ ]] && parts+=("应用 ${APP_COUNT}")
+          [[ "${MITM_COUNT:-}" =~ ^[0-9]+$ ]] && parts+=("MITM ${MITM_COUNT}")
+          if (( ${#parts[@]} > 0 )); then
+              joined="$(IFS='/' ; echo "${parts[*]}")"
+              {
+                  echo 'detail_text<<__DETAIL_EOF__'
+                  echo ''
+                  echo ''
+                  echo '📈 <b>变更详细</b>'
+                  echo "• MyBlockads：${joined//\// / }"
+                  echo '__DETAIL_EOF__'
+              } >> "$GITHUB_OUTPUT"
+          else
+              echo "detail_text=" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ "$CHANGED" == "true" ]]; then
+              {
+                  echo 'files_text<<__FILES_TEXT_EOF__'
+                  echo ''
+                  echo ''
+                  echo '📂 <b>变更文件</b>'
+                  echo '🔄 Surge/Module/MyBlockads.sgmodule'
+                  echo '__FILES_TEXT_EOF__'
+              } >> "$GITHUB_OUTPUT"
+          else
+              echo "files_text=" >> "$GITHUB_OUTPUT"
+          fi
+
           if [[ -n "${FAILURE_REASON:-}" ]]; then
               {
                   echo 'reason_text<<__REASON_EOF__'
@@ -181,6 +215,4 @@ jobs:
 
             🎯 状态：${{ needs.merge.result == 'success' && '成功' || (needs.merge.result == 'failure' && '失败' || (needs.merge.result == 'cancelled' && '已取消' || '未执行')) }}
             📊 更新：${{ needs.merge.outputs.changed == 'true' && '本次有更新' || (needs.merge.outputs.changed == 'false' && '本次无更新' || '未执行到提交阶段') }}
-            🚀 推送：${{ needs.merge.outputs.pushed == 'true' && '推送成功' || (needs.merge.outputs.pushed == 'false' && '推送失败' || (needs.merge.outputs.pushed == 'skip' && '无变更，未推送' || '未执行到推送阶段')) }}
-            📱 应用数：${{ needs.merge.outputs.app_count }}
-            🌐 MITM 域名：${{ needs.merge.outputs.mitm_count }} 个${{ steps.notice.outputs.reason_text }}
+            🚀 推送：${{ needs.merge.outputs.pushed == 'true' && '推送成功' || (needs.merge.outputs.pushed == 'false' && '推送失败' || (needs.merge.outputs.pushed == 'skip' && '无变更，未推送' || '未执行到推送阶段')) }}${{ steps.notice.outputs.detail_text }}${{ steps.notice.outputs.files_text }}${{ steps.notice.outputs.reason_text }}
