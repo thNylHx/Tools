@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Merge-MyBlockads.yml
 # desc   : 按 myblockads-sources.conf 拉取各软件模块，自动合并成 MyBlockads
-# date   : 2026-12-17 15:14:31
+# date   : 2026-12-17 15:36:03
 # author : Muse
-# ver    : 0.1.0
+# ver    : 0.1.1
 # ----------------------------------------
 
 name: 合并 MyBlockads 模块
@@ -154,6 +154,8 @@ jobs:
           if [[ -n "${FAILURE_REASON:-}" ]]; then
               {
                   echo 'reason_text<<__REASON_EOF__'
+                  echo ''
+                  echo ''
                   echo "🧯 <b>失败原因</b>：${FAILURE_REASON}"
                   echo '__REASON_EOF__'
               } >> "$GITHUB_OUTPUT"
@@ -181,6 +183,4 @@ jobs:
             📊 更新：${{ needs.merge.outputs.changed == 'true' && '本次有更新' || (needs.merge.outputs.changed == 'false' && '本次无更新' || '未执行到提交阶段') }}
             🚀 推送：${{ needs.merge.outputs.pushed == 'true' && '推送成功' || (needs.merge.outputs.pushed == 'false' && '推送失败' || (needs.merge.outputs.pushed == 'skip' && '无变更，未推送' || '未执行到推送阶段')) }}
             📱 应用数：${{ needs.merge.outputs.app_count }}
-            🌐 MITM 域名：${{ needs.merge.outputs.mitm_count }} 个
-
-            ${{ steps.notice.outputs.reason_text }}
+            🌐 MITM 域名：${{ needs.merge.outputs.mitm_count }} 个${{ steps.notice.outputs.reason_text }}
