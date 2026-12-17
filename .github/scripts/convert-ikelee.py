@@ -72,22 +72,28 @@ def convert_one(name, url):
         old_size = dest.stat().st_size
         if old_size > 0 and len(data) * 2 < old_size:
             return name, "fail"
+    existed = dest.exists()
     dest.write_bytes(data)
-    return name, "updated"
+    return name, "updated" if existed else "added"
 
 
 def main():
     sources = read_conf()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    updated, failed = [], []
+    added, updated, failed = [], [], []
     with ThreadPoolExecutor(max_workers=8) as pool:
         for name, status in pool.map(lambda s: convert_one(*s), sources):
-            if status == "updated":
+            if status == "added":
+                added.append(name)
+            elif status == "updated":
                 updated.append(name)
             elif status == "fail":
                 failed.append(name)
     ok = len(sources) - len(failed)
-    print(f"转换完成：成功 {ok}/{len(sources)}，失败 {len(failed)}，更新 {len(updated)} 个文件")
+    print(
+        f"转换完成：成功 {ok}/{len(sources)}，新增 {len(added)}，"
+        f"更新 {len(updated)}，失败 {len(failed)}"
+    )
     for name in failed:
         print(f"::warning::{name} 转换失败，保留旧版")
 
@@ -97,7 +103,12 @@ def main():
         with open(github_output, "a", encoding="utf-8") as f:
             f.write(f"ok={ok}\n")
             f.write(f"failures={len(failed)}\n")
-            f.write(f"changed_count={len(updated)}\n")
+            f.write(f"added_count={len(added)}\n")
+            f.write(f"updated_count={len(updated)}\n")
+            f.write(f"changed_count={len(added) + len(updated)}\n")
+            f.write("added_files<<__ADDED_EOF__\n")
+            f.write("".join(f"{n}\n" for n in sorted(added)))
+            f.write("__ADDED_EOF__\n")
             f.write("updated_files<<__UPDATED_EOF__\n")
             f.write("".join(f"{n}\n" for n in sorted(updated)))
             f.write("__UPDATED_EOF__\n")

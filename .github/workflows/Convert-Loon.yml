@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Convert-Loon.yml
 # desc   : 用 Script-Hub beta 把 ikelee 和 xingjiu29 的 Loon 插件转成 Surge 模块
-# date   : 2026-12-17 15:36:03
+# date   : 2026-12-17 15:41:49
 # author : Muse
-# ver    : 0.1.4
+# ver    : 0.1.5
 # ----------------------------------------
 
 name: 转换 Loon 插件（ikelee + xingjiu29）
@@ -43,9 +43,8 @@ jobs:
     timeout-minutes: 30
     outputs:
       changed: ${{ steps.collect.outputs.changed }}
-      files: ${{ steps.collect.outputs.files }}
-      failures: ${{ steps.collect.outputs.failures }}
-      failed_files: ${{ steps.collect.outputs.failed_files }}
+      detail_text: ${{ steps.collect.outputs.detail_text }}
+      files_text: ${{ steps.collect.outputs.files_text }}
       pushed: ${{ steps.collect.outputs.pushed }}
       failure_reason: ${{ steps.collect.outputs.failure_reason }}
       elapsed: ${{ steps.collect.outputs.elapsed }}
@@ -162,10 +161,18 @@ jobs:
         if: always()
         env:
           START_EPOCH: ${{ steps.start.outputs.epoch }}
+          IKELEE_ADDED: ${{ steps.ikelee.outputs.added_count }}
+          IKELEE_UPDATED: ${{ steps.ikelee.outputs.updated_count }}
           IKELEE_FAILURES: ${{ steps.ikelee.outputs.failures }}
+          IKELEE_ADDED_FILES: ${{ steps.ikelee.outputs.added_files }}
+          IKELEE_UPDATED_FILES: ${{ steps.ikelee.outputs.updated_files }}
           IKELEE_FAILED_FILES: ${{ steps.ikelee.outputs.failed_files }}
-          FAILURES: ${{ steps.convert.outputs.failures }}
-          FAILED_FILES: ${{ steps.convert.outputs.failed_files }}
+          XJ_ADDED: ${{ steps.convert.outputs.added_count }}
+          XJ_UPDATED: ${{ steps.convert.outputs.updated_count }}
+          XJ_FAILURES: ${{ steps.convert.outputs.failures }}
+          XJ_ADDED_FILES: ${{ steps.convert.outputs.added_files }}
+          XJ_UPDATED_FILES: ${{ steps.convert.outputs.updated_files }}
+          XJ_FAILED_FILES: ${{ steps.convert.outputs.failed_files }}
         run: |
           set -Eeuo pipefail
           if [[ -n "${START_EPOCH:-}" ]] && (( START_EPOCH > 0 )); then
@@ -174,22 +181,62 @@ jobs:
           else
               elapsed=0
           fi
-          if [[ "${IKELEE_FAILURES:-}" =~ ^[0-9]+$ && "${FAILURES:-}" =~ ^[0-9]+$ ]]; then
-              total_failures=$((IKELEE_FAILURES + FAILURES))
-          else
-              total_failures=unknown
-          fi
+          # 变更详细：哪个来源有新增/更新/失败才显示哪项，全为 0 的来源不显示
+          detail_lines=()
+          for src in ikelee xingjiu29; do
+              if [[ "$src" == "ikelee" ]]; then
+                  a="${IKELEE_ADDED:-0}"; u="${IKELEE_UPDATED:-0}"; f="${IKELEE_FAILURES:-0}"
+              else
+                  a="${XJ_ADDED:-0}"; u="${XJ_UPDATED:-0}"; f="${XJ_FAILURES:-0}"
+              fi
+              [[ "$a" =~ ^[0-9]+$ ]] || a=0
+              [[ "$u" =~ ^[0-9]+$ ]] || u=0
+              [[ "$f" =~ ^[0-9]+$ ]] || f=0
+              parts=()
+              (( a > 0 )) && parts+=("新增 ${a}")
+              (( u > 0 )) && parts+=("更新 ${u}")
+              (( f > 0 )) && parts+=("失败 ${f}")
+              if (( ${#parts[@]} > 0 )); then
+                  joined="$(IFS='/'; echo "${parts[*]}")"
+                  detail_lines+=("• ${src}：${joined//\// / }")
+              fi
+          done
+          # 变更文件：新增 ➕、更新 🔄、失败 ⚠️，最多列 50 个
+          file_lines=()
+          while IFS= read -r name; do
+              [[ -n "$name" ]] && file_lines+=("➕ ${name}")
+          done <<< "${IKELEE_ADDED_FILES:-}"$'\n'"${XJ_ADDED_FILES:-}"
+          while IFS= read -r name; do
+              [[ -n "$name" ]] && file_lines+=("🔄 ${name}")
+          done <<< "${IKELEE_UPDATED_FILES:-}"$'\n'"${XJ_UPDATED_FILES:-}"
+          while IFS= read -r name; do
+              [[ -n "$name" ]] && file_lines+=("⚠️ ${name}")
+          done <<< "${IKELEE_FAILED_FILES:-}"$'\n'"${XJ_FAILED_FILES:-}"
           {
               echo "changed=${changed:-unknown}"
-              echo 'files<<__COLLECT_FILES_EOF__'
-              echo "${files:-}"
-              echo '__COLLECT_FILES_EOF__'
-              # 未写入（早期失败）时报 unknown，不报假的 0
-              echo "failures=${total_failures}"
-              echo 'failed_files<<__COLLECT_FAILED_EOF__'
-              echo "${IKELEE_FAILED_FILES:-}"
-              echo "${FAILED_FILES:-}"
-              echo '__COLLECT_FAILED_EOF__'
+              if (( ${#detail_lines[@]} > 0 )); then
+                  echo 'detail_text<<__DETAIL_EOF__'
+                  echo ''
+                  echo ''
+                  echo '📈 <b>变更详细</b>'
+                  printf '%s\n' "${detail_lines[@]}"
+                  echo '__DETAIL_EOF__'
+              else
+                  echo "detail_text="
+              fi
+              if (( ${#file_lines[@]} > 0 )); then
+                  echo 'files_text<<__FILES_TEXT_EOF__'
+                  echo ''
+                  echo ''
+                  echo '📂 <b>变更文件</b>'
+                  printf '%s\n' "${file_lines[@]:0:50}"
+                  if (( ${#file_lines[@]} > 50 )); then
+                      echo "…等 ${#file_lines[@]} 个文件"
+                  fi
+                  echo '__FILES_TEXT_EOF__'
+              else
+                  echo "files_text="
+              fi
               echo "pushed=${pushed:-unreached}"
               echo "failure_reason=${failure_reason:-}"
               echo "elapsed=${elapsed}"
@@ -210,29 +257,12 @@ jobs:
         id: notice
         env:
           ELAPSED: ${{ needs.convert.outputs.elapsed }}
-          CHANGED: ${{ needs.convert.outputs.changed }}
-          FILES: ${{ needs.convert.outputs.files }}
-          FAILURES: ${{ needs.convert.outputs.failures }}
-          FAILED_FILES: ${{ needs.convert.outputs.failed_files }}
           FAILURE_REASON: ${{ needs.convert.outputs.failure_reason }}
         run: |
           set -Eeuo pipefail
 
           echo "time=$(date +'%Y-%m-%d %H:%M:%S')" >> "$GITHUB_OUTPUT"
           echo "elapsed=${ELAPSED:-0}" >> "$GITHUB_OUTPUT"
-
-          if [[ "$CHANGED" == "true" ]]; then
-              {
-                  echo 'diff_text<<__DIFF_EOF__'
-                  echo ''
-                  echo ''
-                  echo '📂 <b>变更文件</b>'
-                  echo "<pre>${FILES}</pre>"
-                  echo '__DIFF_EOF__'
-              } >> "$GITHUB_OUTPUT"
-          else
-              echo "diff_text=" >> "$GITHUB_OUTPUT"
-          fi
 
           if [[ -n "${FAILURE_REASON:-}" ]]; then
               {
@@ -246,20 +276,6 @@ jobs:
               echo "reason_text=" >> "$GITHUB_OUTPUT"
           fi
 
-          failures_num="${FAILURES:-0}"
-          [[ "$failures_num" =~ ^[0-9]+$ ]] || failures_num=0
-          if (( failures_num > 0 )); then
-              {
-                  echo 'fail_text<<__FAIL_EOF__'
-                  echo ''
-                  echo ''
-                  echo "⚠️ <b>转换失败：${failures_num} 个（已保留旧版）</b>"
-                  echo "<pre>${FAILED_FILES}</pre>"
-                  echo '__FAIL_EOF__'
-              } >> "$GITHUB_OUTPUT"
-          else
-              echo "fail_text=" >> "$GITHUB_OUTPUT"
-          fi
 
       - name: 发送 Telegram 通知
         if: ${{ always() && env.HAS_TELEGRAM == 'true' }}
@@ -279,5 +295,4 @@ jobs:
 
             🎯 状态：${{ needs.convert.result == 'success' && '成功' || (needs.convert.result == 'failure' && '失败' || (needs.convert.result == 'cancelled' && '已取消' || '未执行')) }}
             📊 更新：${{ needs.convert.outputs.changed == 'true' && '本次有更新' || (needs.convert.outputs.changed == 'false' && '本次无更新' || '未执行到提交阶段') }}
-            🚀 推送：${{ needs.convert.outputs.pushed == 'true' && '推送成功' || (needs.convert.outputs.pushed == 'false' && '推送失败' || (needs.convert.outputs.pushed == 'skip' && '无变更，未推送' || '未执行到推送阶段')) }}
-            ⚠️ 转换失败：${{ (needs.convert.outputs.failures == 'unknown' || needs.convert.outputs.failures == '') && '未知（未执行到转换统计）' || format('{0} 个', needs.convert.outputs.failures) }}${{ steps.notice.outputs.reason_text }}${{ steps.notice.outputs.diff_text }}${{ steps.notice.outputs.fail_text }}
+            🚀 推送：${{ needs.convert.outputs.pushed == 'true' && '推送成功' || (needs.convert.outputs.pushed == 'false' && '推送失败' || (needs.convert.outputs.pushed == 'skip' && '无变更，未推送' || '未执行到推送阶段')) }}${{ needs.convert.outputs.detail_text }}${{ needs.convert.outputs.files_text }}${{ steps.notice.outputs.reason_text }}

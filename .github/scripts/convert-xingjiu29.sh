@@ -34,6 +34,7 @@ trap 'rm -rf "$workdir"' EXIT
 ok=0
 fail=0
 changed=0
+added_names=()
 updated_names=()
 failed_names=()
 for name in "${!sources[@]}"; do
@@ -72,24 +73,34 @@ for name in "${!sources[@]}"; do
 
     if [[ -f "$dest" ]] && cmp -s "$tmp" "$dest"; then
         echo "${name} 无变化"
-    else
+    elif [[ -f "$dest" ]]; then
         mv -f "$tmp" "$dest"
         echo "${name} 已更新"
         changed=$((changed + 1))
         updated_names+=("$name")
+    else
+        mv -f "$tmp" "$dest"
+        echo "${name} 已新增"
+        changed=$((changed + 1))
+        added_names+=("$name")
     fi
     ok=$((ok + 1))
 done
 
 total="${#sources[@]}"
-echo "转换完成：成功 ${ok}/${total}，失败 ${fail}，更新 ${changed} 个文件"
+echo "转换完成：成功 ${ok}/${total}，新增 ${#added_names[@]}，更新 ${#updated_names[@]}，失败 ${fail}"
 
 # 在 Actions 里把统计写成步骤输出，供 Telegram 通知用
 if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
     {
         echo "ok=${ok}"
         echo "failures=${fail}"
+        echo "added_count=${#added_names[@]}"
+        echo "updated_count=${#updated_names[@]}"
         echo "changed_count=${changed}"
+        echo 'added_files<<__ADDED_EOF__'
+        printf '%s\n' "${added_names[@]:-}"
+        echo '__ADDED_EOF__'
         echo 'updated_files<<__UPDATED_EOF__'
         printf '%s\n' "${updated_names[@]:-}"
         echo '__UPDATED_EOF__'
