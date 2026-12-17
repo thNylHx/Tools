@@ -40,30 +40,10 @@ ARG_PREFIX = {
     "IT之家": "IT之家_",
     "京东": "京东_",
     "拼多多": "拼多多_",
-    "淘宝": "淘宝_",
     "腾讯视频": "腾讯视频_",
     "微博": "微博_",
 }
 
-TAOBAO_ARG_DESC = {
-    "hide_home_icon_bar": "首页隐藏金刚区图标栏（新人特惠 / 淘宝秒杀 / 领淘金币 / 阿里拍卖）",
-    "tab_hide_shangou": "隐藏首页顶栏“闪购”频道",
-    "tab_hide_guobu": "隐藏首页顶栏“国补”频道",
-    "tab_hide_double12": "隐藏首页顶栏“双12 / 大促”频道",
-    "tab_hide_fliggy": "隐藏首页顶栏“飞猪”频道",
-    "tab_hide_chuanda": "隐藏首页顶栏“穿搭”频道",
-    "tab_hide_jujia": "隐藏首页顶栏“居家”频道",
-    "tab_hide_meishi": "隐藏首页顶栏“美食”频道",
-    "tab_hide_shuma": "隐藏首页顶栏“数码”频道",
-    "tab_hide_xinpin": "隐藏首页顶栏“新品”频道",
-    "tab_hide_yundong": "隐藏首页顶栏“运动”频道",
-    "tab_hide_meizhuang": "隐藏首页顶栏“美妆”频道",
-    "tab_hide_huwai": "隐藏首页顶栏“户外”频道",
-    "tab_hide_muying": "隐藏首页顶栏“母婴”频道",
-    "tab_hide_qiche": "隐藏首页顶栏“汽车”频道",
-    "tab_hide_yuanchandi": "隐藏首页顶栏“原产地”频道",
-    "mine_hide_coupon_card": "“我的淘宝”隐藏“领券中心”卡片",
-}
 
 
 class MergeError(Exception):
@@ -187,16 +167,7 @@ def build_arguments(apps, parsed):
             pairs.append((name.strip(), default.strip()))
             arguments.append((prefix + name.strip(), default.strip()))
         desc = meta.get("arguments-desc", "").strip()
-        if app == "淘宝":
-            # 淘宝 desc 逐参数展开。
-            lines = []
-            for name, _default in pairs:
-                meaning = TAOBAO_ARG_DESC.get(name, name)
-                lines.append(
-                    f"{prefix}{name}: {meaning}\\ntrue=隐藏（默认），false=保留"
-                )
-            desc_parts.append("\\n\\n".join(lines))
-        elif app == "腾讯视频":
+        if app == "腾讯视频":
             desc = desc.replace("tabbar＝", f"{prefix}tabbar＝").replace(
                 "参数名只能用英文，这是 Surge 的规定，值照样写中文。",
                 "值照样写中文。",
@@ -245,12 +216,6 @@ def transform(app, section, lines):
             and " = " in line
         ):
             line = app + " = " + line.split(" = ", 1)[1]
-        if app == "淘宝" and section == "Script":
-            # 参数值改接模块参数，开关才生效。
-            for name in TAOBAO_ARG_DESC:
-                line = line.replace(
-                    f"{name}=true", name + "={{{" + prefix + name + "}}}"
-                )
         out.append(line)
     while out and not out[-1].strip():
         out.pop()
