@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-16 19:27:41
+# date   : 2026-12-17 08:41:13
 # author : ChatGPT JK789
-# ver    : 0.1.25
+# ver    : 0.1.26
 # ----------------------------------------
 
 name: 同步上游规则
@@ -27,8 +27,9 @@ defaults:
 
 env:
   TZ: Asia/Hong_Kong
-  UPSTREAM_REPO: thNylHx/Tools
-  UPSTREAM_BRANCH: main
+  TARGET_BRANCH: ${{ github.ref_name }}
+  REPO_OWNER: ${{ github.repository_owner }}
+  REPO_FULL: ${{ github.repository }}
   DOWNLOAD_PARALLEL: '8'
   # 正文保留比例下限（%），低于判定格式变化；0 关闭
   MIN_KEEP_RATIO: '60'
@@ -64,15 +65,128 @@ jobs:
           echo "failures=unknown" >> "$GITHUB_ENV"
           echo "skipped_count=unknown" >> "$GITHUB_ENV"
 
-      - name: 检出上游仓库
+      - name: 检出仓库
         # 固定 SHA；行尾版本注释勿删，Dependabot 靠它识别
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: ${{ env.UPSTREAM_REPO }}
-          ref: ${{ env.UPSTREAM_BRANCH }}
+          ref: ${{ env.TARGET_BRANCH }}
           path: Tools-repo
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 1
+
+      - name: 读取规则来源
+        working-directory: ${{ github.workspace }}/Tools-repo
+        run: |
+          set -Eeuo pipefail
+
+          conf=".github/ruleset-sources.conf"
+          manifest="${RUNNER_TEMP}/ruleset-manifest.tsv"
+          critical="${RUNNER_TEMP}/ruleset-critical.txt"
+          copy_map="${RUNNER_TEMP}/surge-copy-targets.txt"
+          merges="${RUNNER_TEMP}/ruleset-merges.tsv"
+          : > "$manifest"
+          : > "$critical"
+          : > "$copy_map"
+          : > "$merges"
+
+          fail() {
+              echo "::error::${conf} 第 $1 行：$2"
+              echo "failure_reason=规则来源配置有误（第 $1 行：$2）" >> "$GITHUB_ENV"
+              exit 1
+          }
+          trim() {
+              local s="$1"
+              s="${s#"${s%%[![:space:]]*}"}"
+              s="${s%"${s##*[![:space:]]}"}"
+              printf '%s' "$s"
+          }
+
+          declare -A seen=() copy_seen=() merge_seen=()
+          downloads=0
+          criticals=0
+          copies=0
+          merge_groups=0
+          line_no=0
+          while IFS= read -r raw || [[ -n "$raw" ]]; do
+              line_no=$((line_no + 1))
+              line="$(trim "$raw")"
+              [[ -z "$line" || "$line" == \#* ]] && continue
+              IFS='|' read -r f1 f2 f3 extra <<< "$line"
+              [[ -z "${extra:-}" ]] || fail "$line_no" "字段过多，一行只能有三个字段"
+              f1="$(trim "${f1:-}")"
+              f2="$(trim "${f2:-}")"
+              f3="$(trim "${f3:-}")"
+
+              if [[ "$f1" == "merge" ]]; then
+                  output="$f2"
+                  inputs="$f3"
+                  [[ "$output" == Ruleset/*.list && "$output" != *".."* ]] \
+                      || fail "$line_no" "合并输出必须是 Ruleset/ 下的 .list：${output}"
+                  [[ -n "$inputs" ]] || fail "$line_no" "合并输入为空：${output}"
+                  [[ -z "${merge_seen[$output]:-}" ]] || fail "$line_no" "合并输出重复：${output}"
+                  merge_seen["$output"]=1
+                  printf '%s\t%s\n' "$output" "$inputs" >> "$merges"
+                  merge_groups=$((merge_groups + 1))
+                  continue
+              fi
+
+              dest="$f1"
+              url="$f2"
+              flags="$f3"
+              [[ "$dest" == Ruleset/* && "$dest" != *".."* && "$dest" != *[[:space:]]* \
+                  && ( "$dest" == *.list || "$dest" == *.mrs ) ]] \
+                  || fail "$line_no" "目标路径必须是 Ruleset/ 下的 .list 或 .mrs：${dest}"
+              [[ "$url" == https://* && "$url" != *[[:space:]]* ]] \
+                  || fail "$line_no" "URL 必须是 https 地址：${url}"
+              [[ -z "${seen[$dest]:-}" ]] || fail "$line_no" "目标路径重复：${dest}"
+              seen["$dest"]=1
+
+              if [[ -n "$flags" ]]; then
+                  IFS=',' read -ra flag_list <<< "$flags"
+                  for flag in "${flag_list[@]}"; do
+                      flag="$(trim "$flag")"
+                      case "$flag" in
+                          critical)
+                              echo "$dest" >> "$critical"
+                              criticals=$((criticals + 1))
+                              ;;
+                          copy=Media|copy=Other)
+                              [[ "$dest" == Ruleset/Surge/Temporary/* ]] \
+                                  || fail "$line_no" "copy 只用于 Temporary 分片：${dest}"
+                              target="Ruleset/Surge/${flag#copy=}/$(basename "$dest")"
+                              [[ -z "${copy_seen[$target]:-}" ]] \
+                                  || fail "$line_no" "复制目标重复：${target}"
+                              copy_seen["$target"]=1
+                              echo "$target" >> "$copy_map"
+                              copies=$((copies + 1))
+                              ;;
+                          *)
+                              fail "$line_no" "未知标记：${flag}"
+                              ;;
+                      esac
+                  done
+              fi
+
+              printf '%s\t%s\n' "$dest" "$url" >> "$manifest"
+              downloads=$((downloads + 1))
+          done < "$conf"
+
+          (( downloads > 0 )) || fail 0 "没有任何下载来源"
+          for target in "${!copy_seen[@]}"; do
+              [[ -z "${seen[$target]:-}" && -z "${merge_seen[$target]:-}" ]] \
+                  || fail 0 "复制目标与下载或合并输出重复：${target}"
+          done
+          while IFS=$'\t' read -r output inputs; do
+              [[ -z "${seen[$output]:-}" ]] \
+                  || fail 0 "合并输出与下载目标重复：${output}"
+              read -ra input_list <<< "$inputs"
+              for input in "${input_list[@]}"; do
+                  [[ -n "${seen[$input]:-}" ]] \
+                      || fail 0 "合并输入不在下载来源里：${input}（输出 ${output}）"
+              done
+          done < "$merges"
+
+          echo "规则来源：下载 ${downloads} 条，关键源 ${criticals} 个，复制 ${copies} 个，合并 ${merge_groups} 组"
 
       # 下载前快照旧头部
       - name: 快照既有规则的时间戳与内容指纹
@@ -103,7 +217,6 @@ jobs:
         run: |
           set -Eeuo pipefail
 
-          # 先建好目录
           mkdir -p \
               Ruleset/mihomo/geoip \
               Ruleset/mihomo/geosite \
@@ -114,172 +227,15 @@ jobs:
               Ruleset/Surge/Temporary \
               Surge/Module
 
-          # 删源时手动删旧目标文件，不自动清理
-          # 目标路径 => 上游 URL
-          declare -A files=(
-              # mihomo geosite
-              ["Ruleset/mihomo/geosite/Ads_all.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.mrs"
-              ["Ruleset/mihomo/geosite/Local.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs"
-              ["Ruleset/mihomo/geosite/China.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"
-              ["Ruleset/mihomo/geosite/Openai.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.mrs"
-              ["Ruleset/mihomo/geosite/PayPal.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/paypal.mrs"
-              ["Ruleset/mihomo/geosite/Apple.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs"
-              ["Ruleset/mihomo/geosite/Apple@cn.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple@cn.mrs"
-              ["Ruleset/mihomo/geosite/Global.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"
-              ["Ruleset/mihomo/geosite/GlobalGFW.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/gfw.mrs"
-              ["Ruleset/mihomo/geosite/Google.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs"
-              ["Ruleset/mihomo/geosite/YouTube.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs"
-              ["Ruleset/mihomo/geosite/Steam.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam.mrs"
-              ["Ruleset/mihomo/geosite/Steam@cn.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam@cn.mrs"
-              ["Ruleset/mihomo/geosite/Epic.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/epicgames.mrs"
-              ["Ruleset/mihomo/geosite/Facebook.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/facebook.mrs"
-              ["Ruleset/mihomo/geosite/Instagram.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/instagram.mrs"
-              ["Ruleset/mihomo/geosite/Twitter.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.mrs"
-              ["Ruleset/mihomo/geosite/Telegram.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs"
-              ["Ruleset/mihomo/geosite/Line.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/line.mrs"
-              ["Ruleset/mihomo/geosite/GitHub.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs"
-              ["Ruleset/mihomo/geosite/OneDrive.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/onedrive.mrs"
-              ["Ruleset/mihomo/geosite/Microsoft.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs"
-              ["Ruleset/mihomo/geosite/Microsoft@cn.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.mrs"
-              ["Ruleset/mihomo/geosite/Tiktok.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs"
-              ["Ruleset/mihomo/geosite/Bilibili.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bilibili.mrs"
-              ["Ruleset/mihomo/geosite/Disney.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.mrs"
-              ["Ruleset/mihomo/geosite/Netflix.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs"
-              ["Ruleset/mihomo/geosite/Spotify.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs"
-              ["Ruleset/mihomo/geosite/Talkatone.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/talkatone.mrs"
-              # mihomo geoip
-              ["Ruleset/mihomo/geoip/Local.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs"
-              ["Ruleset/mihomo/geoip/China.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs"
-              ["Ruleset/mihomo/geoip/Netflix.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.mrs"
-              ["Ruleset/mihomo/geoip/Twitter.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/twitter.mrs"
-              ["Ruleset/mihomo/geoip/Telegram.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs"
-              ["Ruleset/mihomo/geoip/Facebook.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/facebook.mrs"
-              ["Ruleset/mihomo/geoip/Google.mrs"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs"
+          manifest="${RUNNER_TEMP}/ruleset-manifest.tsv"
 
-              # Surge 分片
-              ## 广告
-              ["Ruleset/Surge/Temporary/Ads_BanAD.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list"
-              ["Ruleset/Surge/Temporary/Ads_BanProgramAD.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list"
-              ["Ruleset/Surge/Temporary/Ads_Dlerio.list"]="https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/AdBlock.list"
-              ["Ruleset/Surge/Temporary/Ads_Chinese.list"]="https://raw.githubusercontent.com/geekdada/surge-list/master/domain-set/chinese-filter.txt"
-              ["Ruleset/Surge/Temporary/Ads_Easylistsurge.list"]="https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/rule/Surge/easylist_surge.list"
-              ["Ruleset/Surge/Temporary/Ads_Tracking.list"]="https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Reject/Tracking.list"
-              ["Ruleset/Surge/Temporary/Ads_AdBlockLoonLite.list"]="https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockloonlite.list"
-              ["Ruleset/Surge/Temporary/Ads_Malicious.list"]="https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Reject/Malicious.list"
-              ["Ruleset/Surge/Temporary/Ads_EasyListChina.list"]="https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/rule/Surge/easylistchina_surge.list"
-              ["Ruleset/Surge/Temporary/Ads_MyBlockAds.list"]="https://raw.githubusercontent.com/Abcd789JK/Tools/refs/heads/main/Ruleset/Surge/Block/BlockAds.list"
-              ["Ruleset/Surge/Temporary/Ads_EasyPrivacysurge.list"]="https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/rule/Surge/easyprivacy_surge.list"
-              ["Ruleset/Surge/Temporary/Ads_Advertising.list"]="https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Reject/Advertising.list"
-              ["Ruleset/Surge/Temporary/Ads_Adblock4limbosurge.list"]="https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/Surge/rule/Adblock4limbo_surge.list"
-              ["Ruleset/Surge/Temporary/Ads_AWAvenue.list"]="https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list"
-              ["Ruleset/Surge/Temporary/Ads_All.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/category-ads-all.list"
-              ## 媒体
-              ["Ruleset/Surge/Temporary/YouTubeMusic.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTubeMusic.list"
-              ["Ruleset/Surge/Temporary/YouTube.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/youtube.list"
-              ["Ruleset/Surge/Temporary/Google_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.list"
-              ["Ruleset/Surge/Temporary/Google.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/google.list"
-              ["Ruleset/Surge/Temporary/Gemini.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/google-gemini.list"
-              ["Ruleset/Surge/Temporary/Twitter_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/twitter.list"
-              ["Ruleset/Surge/Temporary/Twitter.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/twitter.list"
-
-              ["Ruleset/Surge/Temporary/Facebook_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/facebook.list"
-              ["Ruleset/Surge/Temporary/Facebook.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/facebook.list"
-              ["Ruleset/Surge/Temporary/Instagram.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/instagram.list"
-
-              ["Ruleset/Surge/Temporary/Netflix_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.list"
-              ["Ruleset/Surge/Temporary/Netflix.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/netflix.list"
-
-              ["Ruleset/Surge/Temporary/Telegram_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/telegram.list"
-              ["Ruleset/Surge/Temporary/Telegram_0.list"]="https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/Telegram.list"
-              ["Ruleset/Surge/Temporary/Telegram_1.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/telegram.list"
-              ["Ruleset/Surge/Temporary/GlobalGFW_0.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
-              ["Ruleset/Surge/Temporary/GlobalGFW_1.list"]="https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/gfw.txt"
-              ["Ruleset/Surge/Temporary/GlobalGFW_2.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/gfw.list"
-              ["Ruleset/Surge/Temporary/GlobalGFW_3.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/geolocation-!cn.list"
-
-              ["Ruleset/Surge/Temporary/Apple_0.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list"
-              ["Ruleset/Surge/Temporary/Apple_1.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/apple.list"
-
-              ["Ruleset/Surge/Temporary/Talkatone_0.list"]="https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/Talkatone.list"
-              ["Ruleset/Surge/Temporary/Talkatone_1.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/talkatone.list"
-
-              ["Ruleset/Surge/Temporary/Openai_0.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/openai.list"
-              ["Ruleset/Surge/Temporary/Openai_1.list"]="https://raw.githubusercontent.com/EAlyce/conf/refs/heads/main/Rule/OpenAI.list"
-
-              ["Ruleset/Surge/Temporary/China_0.list"]="https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/China.list"
-              ["Ruleset/Surge/Temporary/China_1.list"]="https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt"
-              ["Ruleset/Surge/Temporary/China_2.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/cn.list"
-
-              ## 媒体
-              ["Ruleset/Surge/Temporary/GlobalMedia.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list"
-              ["Ruleset/Surge/Temporary/BilibiliHMT.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list"
-              ["Ruleset/Surge/Temporary/Disney.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/disney.list"
-              ["Ruleset/Surge/Temporary/Spotify.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/spotify.list"
-              ["Ruleset/Surge/Temporary/TikTok.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/tiktok.list"
-              ["Ruleset/Surge/Temporary/ChinaMedia.list"]="https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaMedia.list"
-              ["Ruleset/Surge/Temporary/Bilibili.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/bilibili.list"
-
-              ## 其他
-              ["Ruleset/Surge/Temporary/Line.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/line.list"
-              ["Ruleset/Surge/Temporary/GitHub.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/github.list"
-              ["Ruleset/Surge/Temporary/OneDrive.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/onedrive.list"
-              ["Ruleset/Surge/Temporary/Microsoft.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/microsoft.list"
-              ["Ruleset/Surge/Temporary/Steam.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/steam.list"
-              ["Ruleset/Surge/Temporary/Epic.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/epicgames.list"
-              ["Ruleset/Surge/Temporary/PayPal.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/paypal.list"
-              ["Ruleset/Surge/Temporary/ChinaASN.list"]="https://raw.githubusercontent.com/missuo/ASN-China/main/ASN.China.list"
-              ["Ruleset/Surge/Temporary/China_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list"
-              ["Ruleset/Surge/Temporary/Private_ip.list"]="https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.list"
-
-              # Media / Other 由 Temporary 同名分片复制（见 copy_targets）
-          )
-
-          # 复制到 Media/Other 的目标；新增时上方加下载、这里登记
-          copy_targets=(
-              Ruleset/Surge/Media/GlobalMedia.list
-              Ruleset/Surge/Media/BilibiliHMT.list
-              Ruleset/Surge/Media/Disney.list
-              Ruleset/Surge/Media/Spotify.list
-              Ruleset/Surge/Media/TikTok.list
-              Ruleset/Surge/Media/ChinaMedia.list
-              Ruleset/Surge/Media/Bilibili.list
-              Ruleset/Surge/Other/Line.list
-              Ruleset/Surge/Other/GitHub.list
-              Ruleset/Surge/Other/OneDrive.list
-              Ruleset/Surge/Other/Microsoft.list
-              Ruleset/Surge/Other/Steam.list
-              Ruleset/Surge/Other/Epic.list
-              Ruleset/Surge/Other/PayPal.list
-              Ruleset/Surge/Other/Gemini.list
-              Ruleset/Surge/Other/ChinaASN.list
-              Ruleset/Surge/Other/China_ip.list
-              Ruleset/Surge/Other/Private_ip.list
-          )
-          # 复制清单落盘供复制步骤读取
-          printf '%s\n' "${copy_targets[@]}" > "${RUNNER_TEMP}/surge-copy-targets.txt"
-
-          for dest in "${copy_targets[@]}"; do
-              copy_src="Ruleset/Surge/Temporary/$(basename "$dest")"
-              if [[ -z "${files[$copy_src]:-}" ]]; then
-                  echo "::error::复制目标缺少同名下载分片：${copy_src}"
-                  exit 1
-              fi
-          done
-
-          # 生成下载清单
+          # 失败记录分文件写，防并发丢行
           workdir="$(mktemp -d)"
           trap 'rm -rf "$workdir"' EXIT
-          # 失败记录分文件写，防并发丢行
           fail_dir="$workdir/failures"
           mkdir -p "$fail_dir"
           fail_log="$workdir/failures.log"
           export fail_dir
-
-          manifest="$workdir/manifest.tsv"
-          : > "$manifest"
-          for dest in "${!files[@]}"; do
-              printf '%s\t%s\n' "$dest" "${files[$dest]}" >> "$manifest"
-          done
 
           # 单文件下载，成功才落盘；失败记录分文件写
           fetch_one() {
@@ -343,23 +299,7 @@ jobs:
           export -f fetch_one
 
           # 关键源，任一失败中止
-          critical_dests=(
-              Ruleset/Surge/Temporary/Ads_All.list
-              Ruleset/Surge/Temporary/Ads_BanAD.list
-              Ruleset/Surge/Temporary/Ads_MyBlockAds.list
-              Ruleset/Surge/Temporary/Ads_AWAvenue.list
-              Ruleset/Surge/Temporary/Ads_Malicious.list
-              Ruleset/Surge/Temporary/Ads_Advertising.list
-              Ruleset/Surge/Temporary/Ads_BanProgramAD.list
-              Ruleset/Surge/Temporary/Ads_AdBlockLoonLite.list
-              Ruleset/Surge/Temporary/Ads_Tracking.list
-              Ruleset/Surge/Temporary/Ads_Dlerio.list
-              Ruleset/Surge/Temporary/Ads_Chinese.list
-              Ruleset/Surge/Temporary/Ads_Easylistsurge.list
-              Ruleset/Surge/Temporary/Ads_EasyListChina.list
-              Ruleset/Surge/Temporary/Ads_EasyPrivacysurge.list
-              Ruleset/Surge/Temporary/Ads_Adblock4limbosurge.list
-          )
+          mapfile -t critical_dests < "${RUNNER_TEMP}/ruleset-critical.txt"
 
           echo "开始并发下载（并行度 ${DOWNLOAD_PARALLEL}）……"
           # 单引号防外层提前展开 $1
@@ -467,72 +407,10 @@ jobs:
               done
           }
 
-          merge_local "Ruleset/Surge/Block/Ads_Block.list" \
-              Ruleset/Surge/Temporary/Ads_All.list \
-              Ruleset/Surge/Temporary/Ads_BanAD.list \
-              Ruleset/Surge/Temporary/Ads_Tracking.list \
-              Ruleset/Surge/Temporary/Ads_AWAvenue.list \
-              Ruleset/Surge/Temporary/Ads_Malicious.list \
-              Ruleset/Surge/Temporary/Ads_MyBlockAds.list \
-              Ruleset/Surge/Temporary/Ads_Advertising.list \
-              Ruleset/Surge/Temporary/Ads_BanProgramAD.list \
-              Ruleset/Surge/Temporary/Ads_AdBlockLoonLite.list \
-              Ruleset/Surge/Temporary/Ads_Dlerio.list \
-              Ruleset/Surge/Temporary/Ads_Chinese.list \
-              Ruleset/Surge/Temporary/Ads_Easylistsurge.list \
-              Ruleset/Surge/Temporary/Ads_EasyListChina.list \
-              Ruleset/Surge/Temporary/Ads_EasyPrivacysurge.list \
-              Ruleset/Surge/Temporary/Ads_Adblock4limbosurge.list
-
-          merge_local "Ruleset/Surge/Other/Apple.list" \
-              Ruleset/Surge/Temporary/Apple_0.list \
-              Ruleset/Surge/Temporary/Apple_1.list
-
-          merge_local "Ruleset/Surge/Other/Openai.list" \
-              Ruleset/Surge/Temporary/Openai_0.list \
-              Ruleset/Surge/Temporary/Openai_1.list
-
-          merge_local "Ruleset/Surge/Media/Netflix.list" \
-              Ruleset/Surge/Temporary/Netflix.list \
-              Ruleset/Surge/Temporary/Netflix_ip.list
-
-          merge_local "Ruleset/Surge/Media/Twitter.list" \
-              Ruleset/Surge/Temporary/Twitter.list \
-              Ruleset/Surge/Temporary/Twitter_ip.list
-
-          merge_local "Ruleset/Surge/Media/YouTube.list" \
-              Ruleset/Surge/Temporary/YouTubeMusic.list \
-              Ruleset/Surge/Temporary/YouTube.list
-
-          merge_local "Ruleset/Surge/Media/Facebook.list" \
-              Ruleset/Surge/Temporary/Facebook.list \
-              Ruleset/Surge/Temporary/Instagram.list \
-              Ruleset/Surge/Temporary/Facebook_ip.list
-
-          merge_local "Ruleset/Surge/Media/Telegram.list" \
-              Ruleset/Surge/Temporary/Telegram_0.list \
-              Ruleset/Surge/Temporary/Telegram_1.list \
-              Ruleset/Surge/Temporary/Telegram_ip.list
-
-          merge_local "Ruleset/Surge/Other/Talkatone.list" \
-              Ruleset/Surge/Temporary/Talkatone_0.list \
-              Ruleset/Surge/Temporary/Talkatone_1.list
-
-          merge_local "Ruleset/Surge/Other/Google.list" \
-              Ruleset/Surge/Temporary/Google.list \
-              Ruleset/Surge/Temporary/Gemini.list \
-              Ruleset/Surge/Temporary/Google_ip.list
-
-          merge_local "Ruleset/Surge/Other/Global.list" \
-              Ruleset/Surge/Temporary/GlobalGFW_0.list \
-              Ruleset/Surge/Temporary/GlobalGFW_1.list \
-              Ruleset/Surge/Temporary/GlobalGFW_2.list \
-              Ruleset/Surge/Temporary/GlobalGFW_3.list
-
-          merge_local "Ruleset/Surge/Other/China.list" \
-              Ruleset/Surge/Temporary/China_0.list \
-              Ruleset/Surge/Temporary/China_1.list \
-              Ruleset/Surge/Temporary/China_2.list
+          while IFS=$'\t' read -r output inputs; do
+              read -ra input_list <<< "$inputs"
+              merge_local "$output" "${input_list[@]}"
+          done < "${RUNNER_TEMP}/ruleset-merges.tsv"
 
       - name: 转换 mihomo 不支持的规则类型
         working-directory: ${{ github.workspace }}/Tools-repo
@@ -692,8 +570,8 @@ jobs:
 
               {
                   echo "# 规则名称: ${file_name}"
-                  echo "# 仓库作者: thNylHx"
-                  echo "# 仓库地址: https://github.com/thNylHx/Tools"
+                  echo "# 仓库作者: ${REPO_OWNER}"
+                  echo "# 仓库地址: https://github.com/${REPO_FULL}"
                   echo "# 规则数量: ${line_count}"
                   echo "# 更新时间: ${updated}"
                   echo ""
@@ -710,7 +588,7 @@ jobs:
           set -Eeuo pipefail
 
           copy_map="${RUNNER_TEMP}/surge-copy-targets.txt"
-          if [[ ! -s "$copy_map" ]]; then
+          if [[ ! -f "$copy_map" ]]; then
               echo "::error::复制清单缺失：${copy_map}"
               echo "failure_reason=复制清单缺失" >> "$GITHUB_ENV"
               exit 1
@@ -932,8 +810,8 @@ jobs:
           for attempt in 1 2 3; do
               # 重试前清未完成的 rebase
               git rebase --abort >/dev/null 2>&1 || true
-              if git pull --rebase origin "${UPSTREAM_BRANCH}" \
-                    && git push origin "HEAD:${UPSTREAM_BRANCH}"; then
+              if git pull --rebase origin "${TARGET_BRANCH}" \
+                    && git push origin "HEAD:${TARGET_BRANCH}"; then
                   pushed=1
                   break
               fi
@@ -994,6 +872,9 @@ jobs:
     runs-on: ubuntu-24.04
     permissions: {}
     timeout-minutes: 5
+    env:
+      # 没配 Telegram secret 时跳过通知
+      HAS_TELEGRAM: ${{ secrets.TELEGRAM_TOKEN != '' && secrets.TELEGRAM_CHAT_ID != '' }}
     steps:
       - name: 收集时间与变更详情
         id: notice
@@ -1054,7 +935,7 @@ jobs:
 
       - name: 发送 Telegram 通知
         # 前置步骤失败时也要发出通知，只保留状态字段的默认值。
-        if: always()
+        if: ${{ always() && env.HAS_TELEGRAM == 'true' }}
         # 固定 SHA；行尾版本注释勿删
         uses: appleboy/telegram-action@68ac04bda0e0f4755e24649161566b4b6732cc83 # v1.1.2
         with:

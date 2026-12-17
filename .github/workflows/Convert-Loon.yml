@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Convert-Loon.yml
 # desc   : 用 Script-Hub beta 把 xingjiu29 的 Loon 插件转成 Surge 模块
-# date   : 2026-12-17
+# date   : 2026-12-17 08:41:13
 # author : Muse
-# ver    : 0.1.1
+# ver    : 0.1.2
 # ----------------------------------------
 
 name: 转换 xingjiu29 Loon 插件
@@ -27,6 +27,7 @@ defaults:
 
 env:
   TZ: Asia/Hong_Kong
+  TARGET_BRANCH: ${{ github.ref_name }}
 
 jobs:
   convert:
@@ -62,7 +63,7 @@ jobs:
           git log -1 --format='Script-Hub %h %ad %s' --date=short
           npm install --no-audit --no-fund
           HOST=127.0.0.1 nohup node service.js > "${RUNNER_TEMP}/script-hub.log" 2>&1 &
-          for i in $(seq 1 30); do
+          for _ in $(seq 1 30); do
               if curl -fsS -o /dev/null http://127.0.0.1:9101/; then
                   echo "Script-Hub beta 已启动"
                   exit 0
@@ -112,7 +113,7 @@ jobs:
           pushed=0
           for attempt in 1 2 3; do
               git rebase --abort >/dev/null 2>&1 || true
-              if git pull --rebase origin main && git push origin HEAD:main; then
+              if git pull --rebase origin "${TARGET_BRANCH}" && git push origin "HEAD:${TARGET_BRANCH}"; then
                   pushed=1
                   break
               fi
@@ -173,6 +174,9 @@ jobs:
     runs-on: ubuntu-24.04
     permissions: {}
     timeout-minutes: 5
+    env:
+      # 没配 Telegram secret 时跳过通知
+      HAS_TELEGRAM: ${{ secrets.TELEGRAM_TOKEN != '' && secrets.TELEGRAM_CHAT_ID != '' }}
     steps:
       - name: 收集时间与变更详情
         id: notice
@@ -224,7 +228,7 @@ jobs:
           fi
 
       - name: 发送 Telegram 通知
-        if: always()
+        if: ${{ always() && env.HAS_TELEGRAM == 'true' }}
         # 固定 SHA；行尾版本注释勿删
         uses: appleboy/telegram-action@68ac04bda0e0f4755e24649161566b4b6732cc83 # v1.1.2
         with:

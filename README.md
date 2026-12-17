@@ -15,6 +15,7 @@
 - [使用方式](#使用方式)
 - [目录结构](#目录结构)
 - [常见问题](#常见问题)
+- [Fork 后自己跑](#fork-后自己跑)
 - [反馈](#反馈)
 - [版权与授权](#版权与授权)
 - [免责声明](#免责声明)
@@ -147,6 +148,17 @@ rules:
 
 Actions 每 12 小时同步一次上游。同步成没成功看文首徽章，最后更新时间看提交记录。示例里的 `interval: 86400` 是客户端自己每 24 小时检查一次，和仓库的同步节奏是两回事。
 
+## Fork 后自己跑
+
+Fork 后不会自己更新，要手动开一次：
+
+1. 在 fork 的 Actions 页把几个 workflow 逐个 Enable。公开仓库 fork 后定时任务默认禁用，不开就不跑。
+2. Settings → Actions → General → Workflow permissions 选 Read and write permissions，不然跑完推不回去。
+3. 规则来源在 `.github/ruleset-sources.conf`，加删改那一个文件就行，格式看文件头注释，不用动 yml。
+4. Telegram 通知可选。不配 secret 自动跳过；要通知就加 `TELEGRAM_TOKEN` 和 `TELEGRAM_CHAT_ID` 两个 secret。
+
+客户端配置和规则地址里写的还是原仓库。要用自己 fork 的，把地址里的仓库名换成自己的。
+
 ## 反馈
 
 有问题提 [Issue](https://github.com/thNylHx/Tools/issues)。涉及具体规则的，附上文件路径和命中条目，不然我没法定位。
@@ -166,7 +178,7 @@ Actions 每 12 小时同步一次上游。同步成没成功看文首徽章，�
 - **整理内容**：`Ruleset/Surge/` 下的合并文件、`Ruleset/mihomo/Block/Ads_Block.list`、`Surge/Module/Ads_Block.sgmodule` 取自上游，版权与许可跟着上游走，不因为我整理过就变成本仓库原创。文件头里的仓库字段只是标明整理来源，不是版权声明。
 - **非开源许可**：原创部分没有用 MIT、Apache、GPL 这些开源许可证，也不授予这些许可证下的使用、修改、再分发权利。
 - **上游许可**：同步的上游里有 GPL-3.0、MIT、CC-BY-SA-4.0（[ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR)）、自定义声明，还有没声明许可证的，各按其仓库声明执行。没声明的，版权归原作者，转载要另行取得许可。
-- **Fork 与转载**：按 [GitHub 服务条款](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)，公开仓库默认允许查看和 Fork，这个我拦不住。我的立场是不要 Fork，不要镜像或转载到国内平台。第三方内容能不能转载，看上游许可。
+- **Fork 与转载**：可以 Fork 自己跑，方法见[上面](#fork-后自己跑)。不要镜像或转载到国内平台。第三方内容能不能转载，看上游许可。
 
 </details>
 

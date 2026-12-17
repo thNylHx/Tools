@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Merge-Blockads.yml
 # desc   : 把 Surge/ikelee 的 ads 模块按固定格式自动合并成 Blockads
-# date   : 2026-12-17
+# date   : 2026-12-17 08:41:13
 # author : Muse
-# ver    : 0.1.0
+# ver    : 0.1.1
 # ----------------------------------------
 
 name: 合并 Blockads 模块
@@ -14,7 +14,6 @@ on:
     # cron 是 UTC，对应香港 07:27
     - cron: '27 23 * * *'
   push:
-    branches: [main]
     paths:
       - 'Surge/ikelee/**'
       - '.github/scripts/merge-blockads.py'
@@ -32,6 +31,7 @@ defaults:
 
 env:
   TZ: Asia/Hong_Kong
+  TARGET_BRANCH: ${{ github.ref_name }}
 
 jobs:
   merge:
@@ -89,7 +89,7 @@ jobs:
           pushed=0
           for attempt in 1 2 3; do
               git rebase --abort >/dev/null 2>&1 || true
-              if git pull --rebase origin main && git push origin HEAD:main; then
+              if git pull --rebase origin "${TARGET_BRANCH}" && git push origin "HEAD:${TARGET_BRANCH}"; then
                   pushed=1
                   break
               fi
@@ -137,6 +137,9 @@ jobs:
     runs-on: ubuntu-24.04
     permissions: {}
     timeout-minutes: 5
+    env:
+      # 没配 Telegram secret 时跳过通知
+      HAS_TELEGRAM: ${{ secrets.TELEGRAM_TOKEN != '' && secrets.TELEGRAM_CHAT_ID != '' }}
     steps:
       - name: 收集时间与变更详情
         id: notice
@@ -158,7 +161,7 @@ jobs:
           fi
 
       - name: 发送 Telegram 通知
-        if: always()
+        if: ${{ always() && env.HAS_TELEGRAM == 'true' }}
         # 固定 SHA；行尾版本注释勿删
         uses: appleboy/telegram-action@68ac04bda0e0f4755e24649161566b4b6732cc83 # v1.1.2
         with:
