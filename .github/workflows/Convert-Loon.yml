@@ -11,8 +11,8 @@ name: 转换 xingjiu29 Loon 插件
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 07:17
-    - cron: '17 23 * * *'
+    # cron 是 UTC，对应香港 06:17
+    - cron: '17 22 * * *'
 
 permissions: {}
 

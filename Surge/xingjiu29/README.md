@@ -25,4 +25,4 @@ xingjiu29 15 个 Loon 插件经 Script-Hub **beta** 转换的 Surge 模块（202
 - 脚本路径、MITM 域名、参数占位符已逐个核对，无缺失；未真机测试。
 - 得物源插件的 2 条 `DOMAIN-SUFFIX,PROXY` 规则被 Script-Hub 丢弃（Surge 策略名不通用）。
 - 淘宝按最新插件转换，未用源仓库较旧的原生 sgmodule。
-- 源插件更新由 Actions 每日自动转换（`.github/workflows/Convert-Loon.yml`，每天香港时间 07:17，也可手动触发）：每次拉 Script-Hub 最新 main、用 beta 版转换，校验通过才覆盖，单个失败保留旧版。不要用正式版手动转换。
+- 源插件更新由 Actions 每日自动转换（`.github/workflows/Convert-Loon.yml`，每天香港时间 06:17，也可手动触发）：每次拉 Script-Hub 最新 main、用 beta 版转换，校验通过才覆盖，单个失败保留旧版。不要用正式版手动转换。

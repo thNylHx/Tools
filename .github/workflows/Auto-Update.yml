@@ -11,8 +11,9 @@ name: 同步上游规则
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 08:25 / 20:25
-    - cron: '25 */12 * * *'
+    # cron 是 UTC，对应香港 06:45 / 20:25
+    - cron: '45 22 * * *'
+    - cron: '25 12 * * *'
 
 permissions: {}
 
