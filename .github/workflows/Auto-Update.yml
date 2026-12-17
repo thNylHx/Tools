@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-17 15:46:30
+# date   : 2026-12-17 15:47:25
 # author : ChatGPT JK789
-# ver    : 0.1.28
+# ver    : 0.1.29
 # ----------------------------------------
 
 name: 同步上游规则
@@ -920,7 +920,7 @@ jobs:
           elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("新增 ${num}"); fi
           num="${MODIFIED:-0}"
           if [[ "$num" == "unknown" ]]; then parts+=("修改 未知")
-          elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("修改 ${num}"); fi
+          elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("更新 ${num}"); fi
           num="${DELETED:-0}"
           if [[ "$num" == "unknown" ]]; then parts+=("删除 未知")
           elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("删除 ${num}"); fi

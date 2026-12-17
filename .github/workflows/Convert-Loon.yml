@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Convert-Loon.yml
 # desc   : 用 Script-Hub beta 把 ikelee 和 xingjiu29 的 Loon 插件转成 Surge 模块
-# date   : 2026-12-17 15:41:49
+# date   : 2026-12-17 15:47:25
 # author : Muse
-# ver    : 0.1.5
+# ver    : 0.1.6
 # ----------------------------------------
 
 name: 转换 Loon 插件（ikelee + xingjiu29）
@@ -163,15 +163,19 @@ jobs:
           START_EPOCH: ${{ steps.start.outputs.epoch }}
           IKELEE_ADDED: ${{ steps.ikelee.outputs.added_count }}
           IKELEE_UPDATED: ${{ steps.ikelee.outputs.updated_count }}
+          IKELEE_DELETED: ${{ steps.ikelee.outputs.deleted_count }}
           IKELEE_FAILURES: ${{ steps.ikelee.outputs.failures }}
           IKELEE_ADDED_FILES: ${{ steps.ikelee.outputs.added_files }}
           IKELEE_UPDATED_FILES: ${{ steps.ikelee.outputs.updated_files }}
+          IKELEE_DELETED_FILES: ${{ steps.ikelee.outputs.deleted_files }}
           IKELEE_FAILED_FILES: ${{ steps.ikelee.outputs.failed_files }}
           XJ_ADDED: ${{ steps.convert.outputs.added_count }}
           XJ_UPDATED: ${{ steps.convert.outputs.updated_count }}
+          XJ_DELETED: ${{ steps.convert.outputs.deleted_count }}
           XJ_FAILURES: ${{ steps.convert.outputs.failures }}
           XJ_ADDED_FILES: ${{ steps.convert.outputs.added_files }}
           XJ_UPDATED_FILES: ${{ steps.convert.outputs.updated_files }}
+          XJ_DELETED_FILES: ${{ steps.convert.outputs.deleted_files }}
           XJ_FAILED_FILES: ${{ steps.convert.outputs.failed_files }}
         run: |
           set -Eeuo pipefail
@@ -185,16 +189,18 @@ jobs:
           detail_lines=()
           for src in ikelee xingjiu29; do
               if [[ "$src" == "ikelee" ]]; then
-                  a="${IKELEE_ADDED:-0}"; u="${IKELEE_UPDATED:-0}"; f="${IKELEE_FAILURES:-0}"
+                  a="${IKELEE_ADDED:-0}"; u="${IKELEE_UPDATED:-0}"; d="${IKELEE_DELETED:-0}"; f="${IKELEE_FAILURES:-0}"
               else
-                  a="${XJ_ADDED:-0}"; u="${XJ_UPDATED:-0}"; f="${XJ_FAILURES:-0}"
+                  a="${XJ_ADDED:-0}"; u="${XJ_UPDATED:-0}"; d="${XJ_DELETED:-0}"; f="${XJ_FAILURES:-0}"
               fi
               [[ "$a" =~ ^[0-9]+$ ]] || a=0
               [[ "$u" =~ ^[0-9]+$ ]] || u=0
+              [[ "$d" =~ ^[0-9]+$ ]] || d=0
               [[ "$f" =~ ^[0-9]+$ ]] || f=0
               parts=()
               (( a > 0 )) && parts+=("新增 ${a}")
               (( u > 0 )) && parts+=("更新 ${u}")
+              (( d > 0 )) && parts+=("删除 ${d}")
               (( f > 0 )) && parts+=("失败 ${f}")
               if (( ${#parts[@]} > 0 )); then
                   joined="$(IFS='/'; echo "${parts[*]}")"
@@ -209,6 +215,9 @@ jobs:
           while IFS= read -r name; do
               [[ -n "$name" ]] && file_lines+=("🔄 ${name}")
           done <<< "${IKELEE_UPDATED_FILES:-}"$'\n'"${XJ_UPDATED_FILES:-}"
+          while IFS= read -r name; do
+              [[ -n "$name" ]] && file_lines+=("🗑️ ${name}")
+          done <<< "${IKELEE_DELETED_FILES:-}"$'\n'"${XJ_DELETED_FILES:-}"
           while IFS= read -r name; do
               [[ -n "$name" ]] && file_lines+=("⚠️ ${name}")
           done <<< "${IKELEE_FAILED_FILES:-}"$'\n'"${XJ_FAILED_FILES:-}"

@@ -36,6 +36,7 @@ fail=0
 changed=0
 added_names=()
 updated_names=()
+deleted_names=()
 failed_names=()
 for name in "${!sources[@]}"; do
     src="${sources[$name]}"
@@ -46,18 +47,32 @@ for name in "${!sources[@]}"; do
     if ! curl -fsS --connect-timeout 15 --max-time 90 \
             --retry 2 --retry-delay 3 --retry-all-errors \
             -o "$tmp" "$url"; then
-        echo "::warning::${name} 转换请求失败，保留旧版"
-        fail=$((fail + 1))
-        failed_names+=("$name")
+        if [[ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$src")" == "404" ]]; then
+            echo "${name} 上游已删除，删本地文件"
+            rm -f "$dest"
+            deleted_names+=("$name")
+            ok=$((ok + 1))
+        else
+            echo "::warning::${name} 转换请求失败，保留旧版"
+            fail=$((fail + 1))
+            failed_names+=("$name")
+        fi
         continue
     fi
 
     # 校验：有名称、有 section、大小没骤降，拦错误页和残缺产物
     if ! grep -q '^#!name=' "$tmp" \
         || ! grep -qE '^\[(Rule|URL Rewrite|Header Rewrite|Body Rewrite|Map Local|Script|MITM|Panel|General|Host)\]' "$tmp"; then
-        echo "::warning::${name} 转换结果校验失败，保留旧版"
-        fail=$((fail + 1))
-        failed_names+=("$name")
+        if [[ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$src")" == "404" ]]; then
+            echo "${name} 上游已删除，删本地文件"
+            rm -f "$dest"
+            deleted_names+=("$name")
+            ok=$((ok + 1))
+        else
+            echo "::warning::${name} 转换结果校验失败，保留旧版"
+            fail=$((fail + 1))
+            failed_names+=("$name")
+        fi
         continue
     fi
     if [[ -f "$dest" ]]; then
@@ -88,7 +103,7 @@ for name in "${!sources[@]}"; do
 done
 
 total="${#sources[@]}"
-echo "转换完成：成功 ${ok}/${total}，新增 ${#added_names[@]}，更新 ${#updated_names[@]}，失败 ${fail}"
+echo "转换完成：成功 ${ok}/${total}，新增 ${#added_names[@]}，更新 ${#updated_names[@]}，删除 ${#deleted_names[@]}，失败 ${fail}"
 
 # 在 Actions 里把统计写成步骤输出，供 Telegram 通知用
 if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
@@ -97,6 +112,7 @@ if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
         echo "failures=${fail}"
         echo "added_count=${#added_names[@]}"
         echo "updated_count=${#updated_names[@]}"
+        echo "deleted_count=${#deleted_names[@]}"
         echo "changed_count=${changed}"
         echo 'added_files<<__ADDED_EOF__'
         printf '%s\n' "${added_names[@]:-}"
@@ -104,6 +120,9 @@ if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
         echo 'updated_files<<__UPDATED_EOF__'
         printf '%s\n' "${updated_names[@]:-}"
         echo '__UPDATED_EOF__'
+        echo 'deleted_files<<__DELETED_EOF__'
+        printf '%s\n' "${deleted_names[@]:-}"
+        echo '__DELETED_EOF__'
         echo 'failed_files<<__FAILED_EOF__'
         printf '%s\n' "${failed_names[@]:-}"
         echo '__FAILED_EOF__'

@@ -7,6 +7,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -45,6 +46,27 @@ def read_conf():
     return sources
 
 
+def upstream_deleted(url):
+    # 上游插件已删除（404）才算删除，其他情况算失败保留旧版
+    req = urllib.request.Request(
+        url, headers={"User-Agent": "Loon/860 CFNetwork/3826.500.111.2.2 Darwin/24.4.0"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30):
+            return False
+    except urllib.error.HTTPError as e:
+        return e.code == 404
+    except Exception:
+        return False
+
+
+def fail_or_deleted(name, url, dest):
+    if upstream_deleted(url):
+        dest.unlink(missing_ok=True)
+        return name, "deleted"
+    return name, "fail"
+
+
 def convert_one(name, url):
     dest = OUTPUT_DIR / name
     hub_url = (
@@ -59,7 +81,7 @@ def convert_one(name, url):
             break
         except Exception:
             if attempt == 2:
-                return name, "fail"
+                return fail_or_deleted(name, url, dest)
             time.sleep(3)
     # 与现有文件逐字一致就不用再校验（个别插件转换后只有头部，如 DNS防泄露）
     if dest.exists() and dest.read_bytes() == data:
@@ -67,7 +89,7 @@ def convert_one(name, url):
     text = data.decode("utf-8", errors="replace")
     # 校验：有名称、有 section、大小没骤降，拦错误页和残缺产物
     if "#!name=" not in text or not SECTION_RE.search(text):
-        return name, "fail"
+        return fail_or_deleted(name, url, dest)
     if dest.exists():
         old_size = dest.stat().st_size
         if old_size > 0 and len(data) * 2 < old_size:
@@ -80,19 +102,21 @@ def convert_one(name, url):
 def main():
     sources = read_conf()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    added, updated, failed = [], [], []
+    added, updated, deleted, failed = [], [], [], []
     with ThreadPoolExecutor(max_workers=8) as pool:
         for name, status in pool.map(lambda s: convert_one(*s), sources):
             if status == "added":
                 added.append(name)
             elif status == "updated":
                 updated.append(name)
+            elif status == "deleted":
+                deleted.append(name)
             elif status == "fail":
                 failed.append(name)
     ok = len(sources) - len(failed)
     print(
         f"转换完成：成功 {ok}/{len(sources)}，新增 {len(added)}，"
-        f"更新 {len(updated)}，失败 {len(failed)}"
+        f"更新 {len(updated)}，删除 {len(deleted)}，失败 {len(failed)}"
     )
     for name in failed:
         print(f"::warning::{name} 转换失败，保留旧版")
@@ -105,13 +129,17 @@ def main():
             f.write(f"failures={len(failed)}\n")
             f.write(f"added_count={len(added)}\n")
             f.write(f"updated_count={len(updated)}\n")
-            f.write(f"changed_count={len(added) + len(updated)}\n")
+            f.write(f"deleted_count={len(deleted)}\n")
+            f.write(f"changed_count={len(added) + len(updated) + len(deleted)}\n")
             f.write("added_files<<__ADDED_EOF__\n")
             f.write("".join(f"{n}\n" for n in sorted(added)))
             f.write("__ADDED_EOF__\n")
             f.write("updated_files<<__UPDATED_EOF__\n")
             f.write("".join(f"{n}\n" for n in sorted(updated)))
             f.write("__UPDATED_EOF__\n")
+            f.write("deleted_files<<__DELETED_EOF__\n")
+            f.write("".join(f"{n}\n" for n in sorted(deleted)))
+            f.write("__DELETED_EOF__\n")
             f.write("failed_files<<__FAILED_EOF__\n")
             f.write("".join(f"{n}\n" for n in sorted(failed)))
             f.write("__FAILED_EOF__\n")
