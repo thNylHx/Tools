@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Convert-Loon.yml
 # desc   : 用 Script-Hub beta 把 ikelee 和 xingjiu29 的 Loon 插件转成 Surge 模块
-# date   : 2026-12-17 15:47:25
+# date   : 2026-12-17 16:24:47
 # author : Muse
-# ver    : 0.1.6
+# ver    : 0.1.7
 # ----------------------------------------
 
 name: 转换 Loon 插件（ikelee + xingjiu29）
@@ -16,8 +16,8 @@ on:
   push:
     paths:
       - '.github/ikelee-sources.conf'
-      - '.github/scripts/convert-ikelee.py'
-      - '.github/scripts/convert-xingjiu29.sh'
+      - '.github/xingjiu29-sources.conf'
+      - '.github/scripts/convert-loon.py'
       - '.github/workflows/Convert-Loon.yml'
 
 permissions: {}
@@ -83,7 +83,7 @@ jobs:
         id: ikelee
         run: |
           set -uo pipefail
-          python3 .github/scripts/convert-ikelee.py
+          python3 .github/scripts/convert-loon.py .github/ikelee-sources.conf Surge/ikelee
           rc=$?
           echo "ikelee_rc=${rc}" >> "$GITHUB_ENV"
           if [[ "$rc" -eq 1 ]]; then
@@ -96,7 +96,7 @@ jobs:
         id: convert
         run: |
           set -uo pipefail
-          bash .github/scripts/convert-xingjiu29.sh
+          python3 .github/scripts/convert-loon.py .github/xingjiu29-sources.conf Surge/xingjiu29
           rc=$?
           echo "convert_rc=${rc}" >> "$GITHUB_ENV"
           if [[ "$rc" -eq 1 ]]; then

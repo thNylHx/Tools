@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# 把 ikelee-sources.conf 里的 Loon 插件经本地 Script-Hub beta 转成 Surge 模块
-# 用法：先起 Script-Hub beta 服务，再运行本脚本；OUTPUT_DIR 可覆盖输出目录
+# 把来源清单里的 Loon 插件经本地 Script-Hub beta 转成 Surge 模块
+# 用法：先起 Script-Hub beta 服务，再运行 convert-loon.py <清单> <输出目录>
 # 退出码：0 全部成功，2 部分失败（成功的已落盘），1 全部失败或清单有误
 
 import os
@@ -12,8 +12,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-CONF = Path(os.environ.get("IKELEE_CONF", ".github/ikelee-sources.conf"))
-OUTPUT_DIR = Path(os.environ.get("OUTPUT_DIR", "Surge/ikelee"))
+CONF = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".github/ikelee-sources.conf")
+OUTPUT_DIR = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("Surge/ikelee")
 SCRIPT_HUB_URL = os.environ.get("SCRIPT_HUB_URL", "http://127.0.0.1:9101")
 SECTION_RE = re.compile(
     r"^\[(Rule|URL Rewrite|Header Rewrite|Body Rewrite|Map Local|Script|"
