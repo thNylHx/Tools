@@ -14,8 +14,10 @@
 
 锦江荟净化-营销弹窗 = type=http-response, pattern=^https:\/\/sensors-ma\.bestwehotel\.com\/api\/v2\/sfo\/user_popup_configs(\?.*)?$, script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, requires-body=true, timeout=10
 
+锦江荟净化-AI推荐问题 = type=http-response, pattern=^https:\/\/agents\.bestwehotel\.com\/booking-agent\/booking\/question\/list(\?.*)?$, script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, requires-body=true, timeout=10, argument="aiAssistant={{{aiAssistant}}}"
+
 锦江荟净化-附近酒店 = type=http-request, pattern=^https:\/\/booking\.bestwehotel\.com\/proxy\/trip-search\/search\/findHotel(\?.*)?$, script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, requires-body=true, timeout=10, argument="detailNearby={{{detailNearby}}}"
 
 [MITM]
-hostname = %APPEND% hwy-gapi.bestwehotel.com, booking.bestwehotel.com, sensors-ma.bestwehotel.com
+hostname = %APPEND% hwy-gapi.bestwehotel.com, booking.bestwehotel.com, sensors-ma.bestwehotel.com, agents.bestwehotel.com
 
