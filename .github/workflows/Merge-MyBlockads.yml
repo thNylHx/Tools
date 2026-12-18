@@ -209,7 +209,7 @@ jobs:
           message: |
             📢 <b>GitHub Actions 自动化任务通知</b>
 
-            ✉️ 标题：MyBlockads 自用去广告模块自动合并
+            ✉️ 标题：MyBlockads 广告模块自动合并
             📦 仓库：${{ github.repository }}
             ⏰ 时间：${{ steps.notice.outputs.time || 'N/A' }}
             ⏱️ 耗时：${{ steps.notice.outputs.elapsed || '0' }}秒
