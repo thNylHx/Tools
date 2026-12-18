@@ -1,23 +1,29 @@
 # xingjiu29（杏九）Surge 模块
 
-xingjiu29 15 个 Loon 插件经 Script-Hub **beta** 转换的 Surge 模块（2026-12-14 首次转换，此后由 Actions 自动更新）。
+xingjiu29 21 个 Loon 插件经 Script-Hub **beta** 转换的 Surge 模块（2026-12-14 首次转换，此后由 Actions 自动更新）。
 
 | 模块 | 应用 | 源插件 |
 |---|---|---|
 | 3HK.sgmodule | 3HK | xingjiu29/3HK |
+| Atour.sgmodule | 亚朵 | xingjiu29/Atour |
 | Damai.sgmodule | 大麦 | xingjiu29/Damai |
 | Dianping.sgmodule | 大众点评 | xingjiu29/Dianping |
 | Fliggy.sgmodule | 飞猪 | xingjiu29/Fliggy |
 | Freshippo.sgmodule | 盒马 | xingjiu29/Freshippo |
+| H-Would-Group.sgmodule | 华住会 | xingjiu29/H-Would-Group |
 | Haidilao.sgmodule | 海底捞 | xingjiu29/Haidilao |
+| Jin-Jiang-Hotels.sgmodule | 锦江荟 | xingjiu29/Jin-Jiang-Hotels |
 | KFC.sgmodule | 肯德基 | xingjiu29/KFC（插件文件名为 KFC） |
+| McDonalds.sgmodule | 麦当劳 | xingjiu29/McDonalds |
 | Meruki.sgmodule | 挖煤姬 | xingjiu29/Meruki |
 | Paijitang.sgmodule | 拍机堂 | xingjiu29/Paijitang |
 | Poizon.sgmodule | 得物 | xingjiu29/Poizon |
 | SamsClub.sgmodule | 山姆 | xingjiu29/SamsClub |
+| Starbucks.sgmodule | 星巴克中国 | xingjiu29/Starbucks |
 | Taobao.sgmodule | 淘宝 | xingjiu29/Taobao |
 | Tmall.sgmodule | 天猫 | xingjiu29/Tmall |
 | Umetrip.sgmodule | 航旅纵横 | xingjiu29/Umetrip |
+| Walmart.sgmodule | 沃尔玛 | xingjiu29/Walmart |
 | foodpanda.sgmodule | foodpanda | xingjiu29/foodpanda |
 
 说明：
@@ -25,4 +31,4 @@ xingjiu29 15 个 Loon 插件经 Script-Hub **beta** 转换的 Surge 模块（202
 - 脚本路径、MITM 域名、参数占位符已逐个核对，无缺失；未真机测试。
 - 得物源插件的 2 条 `DOMAIN-SUFFIX,PROXY` 规则被 Script-Hub 丢弃（Surge 策略名不通用）。
 - 淘宝按最新插件转换，未用源仓库较旧的原生 sgmodule。
-- 源插件更新由 Actions 每日自动转换（`.github/workflows/Convert-Loon.yml`，每天香港时间 06:17，也可手动触发）：每次拉 Script-Hub 最新 main、用 beta 版转换，校验通过才覆盖，单个失败保留旧版。不要用正式版手动转换。
+- 源插件更新由 Actions 每日自动转换（`.github/workflows/Convert-Loon.yml`，每天香港时间 06:07，也可手动触发）：每次拉 Script-Hub 最新 main、用 beta 版转换，校验通过才覆盖，单个失败保留旧版。不要用正式版手动转换。
