@@ -1,0 +1,13 @@
+#!name=麦当劳去广告
+#!desc=移除开屏广告
+#!author=杏九
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/e2/28/a5e2284a-b3b7-a133-e944-23440f73d1ab/AppIcon-US-0-0-1x_U007ephone-0-1-0-sRGB-0-0-85-220.png/512x512bb.jpg
+#!category=去广告
+#!loon_version=3.5.3(1014)
+
+[Script]
+麦当劳开屏 = type=http-response, pattern=^https:\/\/api\.mcd\.cn\/bff\/portal\/home\/splash, script-path=https://raw.githubusercontent.com/xingjiu29/McDonalds/refs/heads/main/McDonalds.js, requires-body=true, timeout=10
+
+[MITM]
+hostname = %APPEND% api.mcd.cn
+

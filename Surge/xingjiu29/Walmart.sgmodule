@@ -1,0 +1,26 @@
+#!name=沃尔玛去广告
+#!desc=移除开屏广告、首页新人三单、搜索框填充词、搜索发现、购物车/我的页推荐瀑布流，我的页领购物卡营销行与体验调研横幅
+#!author=杏九
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d0/60/15/d06015f7-a134-6d33-9b58-96d5cb40778d/AppIconHolidays-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg
+#!category=去广告
+#!loon_version=3.5.4(1028)
+#!arguments=walmart_hide_newcomer:true,walmart_hide_card_row:true
+#!arguments-desc=walmart_hide_newcomer: 首页隐藏「新人三单」\n开启后移除首页新人3单活动模块，关闭即可恢复\n\nwalmart_hide_card_row: 我的页隐藏「领购物卡」营销行\n开启后移除我的页领购物卡/简单报/免费领卡等营销图标行，关闭即可恢复
+
+[Rule]
+AND,((DOMAIN,api-hyper.walmartmobile.cn),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,api-hyper.walmartmobile.cn),(PROTOCOL,QUIC)),REJECT
+
+[Header Rewrite]
+http-request ^https?:\/\/api-hyper\.walmartmobile\.cn\/ header-replace 'Accept-Encoding' 'gzip'
+http-request ^https?:\/\/api-hyper\.walmartmobile\.cn\/ header-del 'available-dictionary'
+http-request ^https?:\/\/api-hyper\.walmartmobile\.cn\/ header-del 'Available-Dictionary'
+http-request ^https?:\/\/api-hyper\.walmartmobile\.cn\/ header-del 'x-zstd'
+http-request ^https?:\/\/api-hyper\.walmartmobile\.cn\/ header-del 'X-Zstd'
+
+[Script]
+沃尔玛去广告 = type=http-response, pattern=^https?:\/\/api-hyper\.walmartmobile\.cn\/, script-path=https://raw.githubusercontent.com/xingjiu29/Walmart/refs/heads/main/Walmart.js, requires-body=true, timeout=15, argument=walmart_hide_newcomer="{{{walmart_hide_newcomer}}}"&walmart_hide_card_row="{{{walmart_hide_card_row}}}"
+
+[MITM]
+hostname = %APPEND% api-hyper.walmartmobile.cn
+

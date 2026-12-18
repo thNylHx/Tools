@@ -1,0 +1,17 @@
+#!name=亚朵去广告
+#!desc=精简首页 精简搜索页 精简我的页 支持自定义首页/我的页/搜索页
+#!author=杏九
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/58/78/a0/5878a08c-7029-db0b-12f6-b578c6562680/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg
+#!category=去广告
+#!loon_version=3.5.3(1014)
+#!arguments=newUserGift:true,homeQuickEntry:true,homeBrand:true,homeRecommend:true,homeBottom:true,searchHotArea:true,memberTask:true,memberRights:true,memberPointHotel:true,memberPointMall:true
+#!arguments-desc=newUserGift: 首页-新人礼包\n隐藏首页「新人礼包」模块\n\nhomeQuickEntry: 首页-快捷入口\n隐藏首页「签到/任务中心/企业专享/亚朵锦囊」\n\nhomeBrand: 首页-亚朵品牌\n隐藏首页「亚朵品牌」模块\n\nhomeRecommend: 首页-推荐更多\n隐藏首页「推荐更多」模块\n\nhomeBottom: 首页-底部入口\n隐藏首页底部「中国体验，亚朵见 / 企业服务」\n\nsearchHotArea: 搜索页-热门商圈\n隐藏搜索页「热门商圈」模块\n\nmemberTask: 会员页-任务中心\n隐藏会员页「任务中心」模块\n\nmemberRights: 会员页-权益精选\n隐藏会员页「权益精选」模块\n\nmemberPointHotel: 会员页-积分换房\n隐藏会员页「积分换房」模块\n\nmemberPointMall: 会员页-积分商城\n隐藏会员页「积分商城」模块
+
+[Script]
+亚朵净化-主接口 = type=http-response, pattern=^https:\/\/api2\.yaduo\.com\/atourlife\/(activity\/appLaunch|material\/listMaterials|home\/homeUserDataV2|member\/queryMarketingDataV2)(\?.*)?$, script-path=https://raw.githubusercontent.com/xingjiu29/Atour/refs/heads/main/Atour.js, requires-body=true, timeout=10, argument="newUserGift={{{newUserGift}}}&memberTask={{{memberTask}}}&memberRights={{{memberRights}}}&memberPointHotel={{{memberPointHotel}}}&memberPointMall={{{memberPointMall}}}"
+
+亚朵净化-酒店接口 = type=http-response, pattern=^https:\/\/user-gateway\.yaduo\.com\/api\/hotel\/(home\/resource|home\/recommend|search\/searchPageContent)(\?.*)?$, script-path=https://raw.githubusercontent.com/xingjiu29/Atour/refs/heads/main/Atour.js, requires-body=true, timeout=10, argument="newUserGift={{{newUserGift}}}&homeQuickEntry={{{homeQuickEntry}}}&homeBrand={{{homeBrand}}}&homeRecommend={{{homeRecommend}}}&homeBottom={{{homeBottom}}}&searchHotArea={{{searchHotArea}}}"
+
+[MITM]
+hostname = %APPEND% api2.yaduo.com, user-gateway.yaduo.com
+
