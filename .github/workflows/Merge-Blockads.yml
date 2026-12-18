@@ -35,7 +35,7 @@ env:
 
 jobs:
   merge:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     timeout-minutes: 15
@@ -134,7 +134,7 @@ jobs:
   notify:
     needs: merge
     if: always()
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions: {}
     timeout-minutes: 5
     env:

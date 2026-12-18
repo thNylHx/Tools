@@ -39,7 +39,7 @@ env:
 
 jobs:
   sync:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     # 下载最坏约 80 分钟，timeout 须大于它
@@ -885,7 +885,7 @@ jobs:
   notify:
     needs: sync
     if: always()
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions: {}
     timeout-minutes: 5
     env:
@@ -1010,7 +1010,7 @@ jobs:
   cleanup:
     needs: sync
     if: always()
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       actions: write
       contents: read
