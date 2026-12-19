@@ -3,7 +3,7 @@
 #!author = thNylHx RuCu6 Keywos fmz200 可莉🅥 QingRex Hey-sayiwanna 杏九
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2026-12-18 09:42:56
+#!date = 2026-12-19 09:37:59
 #!arguments=大众点评_home_hide_feed:true,大众点评_hide_tab_city:false,大众点评_hide_tab_hottopic:true,大众点评_hide_tab_nearby:true,大众点评_hide_tab_follow:true,大众点评_my_hide_wallet_row:true,IT之家_removePinnedArticles:false,IT之家_removeAllBanners:false,京东_顶栏保留特价:1,京东_顶栏保留新品:0,京东_我的保留钱包:0,拼多多_脚本引擎:jsc,腾讯视频_tabbar:自动,微博_隐藏顶栏推荐:0,微博_锁定推荐频道:0,微博_屏蔽投票微博:1,微博_热搜改单列:0,微博_精简评论区:1,微博_我的页宫格:8,微博_精简我的页:1,微博_精简消息页:1,微博_去除AI智搜:1,微博_轻享消息动态:1,微博_脚本引擎:jsc
 #!arguments-desc=大众点评_home_hide_feed: 隐藏首页信息流\n开启后隐藏首页信息流瀑布；关闭则恢复原信息流\n\n大众点评_hide_tab_city: 隐藏城市频道\n默认保留城市频道；四个频道全开时会自动保留\n\n大众点评_hide_tab_hottopic: 隐藏热点频道\n默认隐藏首页顶部「热点」频道\n\n大众点评_hide_tab_nearby: 隐藏附近频道\n默认隐藏首页顶部「附近」频道\n\n大众点评_hide_tab_follow: 隐藏关注频道\n默认隐藏首页顶部「关注」频道\n\n大众点评_my_hide_wallet_row: 我的页隐藏「卡券/钱包」行\n隐藏卡券、钱包、免费试、大众评审等\n\nIT之家_removePinnedArticles: 移除置顶文章\n启用后将移除置顶文章\n可选值: false, true\n\nIT之家_removeAllBanners: 移除全部横幅\n启用后将移除全部横幅\n可选值: false, true\n\n1. 京东_顶栏保留特价：1=首页顶栏保留「特价」（默认），0=去掉，就没有特价页\n2. 京东_顶栏保留新品：1=首页顶栏加上「新品」，0=不要（默认）\n3. 京东_我的保留钱包：1=京东和京东外卖「我的」页保留钱包栏（白条 / 金条 / 银行卡 / 钱包），0=去掉（默认）\n「首页」「秒送」一直保留；也可以在京东「我的 → 设置 → 去广告设置」里改\n\n开关都在拼多多 App 里：个人中心 → 服务区最后一个「去广告设置」。\n拼多多_脚本引擎：jsc=极速低内存（默认推荐），webview=兼容备用\n\n腾讯视频_tabbar＝底栏：\n· 自动（默认）：按腾讯视频版本自动选——9.04.66 及以前冷启动两次后，底栏只有「首页 · 会员 · 我的」三个图标，之后的版本把「好物」换成「好片」；\n· 好片：只把「好物」换成「好片」；\n· 首页+会员+我的：底栏只有这三个图标（只在 9.04.66 及以前有效）；\n· 全部：底栏原样。\n（值照样写中文。）\n\n1. 微博_隐藏顶栏推荐：0=保留顶栏「推荐」二字（默认），1=主版顶栏彻底隐藏「推荐」仅留「关注」\n2. 微博_锁定推荐频道：0=不锁定个人频道，你在App内可随时自由添加/删除/排序新频道，同时将频道自动刷新推迟60年并自动剔除微博大赏·精选等官方活动栏（默认推荐）；也可填 热门/实时/同城 强制固定\n3. 微博_屏蔽投票微博：1=在主版与轻享版关注、推荐/热门/实时/同城、探索发现、搜索、超话与视频流中自动过滤带「微博投票」卡片的水帖（含转发投票帖，不误伤带 AI 观点总结的普通微博，默认），0=保留\n4. 微博_热搜改单列：0=保留原版双列热搜样式（默认），1=改为单列显示完整长标题\n5. 微博_精简评论区：1=主版评论区对齐轻享版极简样式，去掉「首评」角标与全部会员皇冠/等级挂件（默认），0=保留原样\n6. 微博_我的页宫格：8=保留主版「我」页面完整两排8个图标（默认），4=仅留第一排4个图标（相册·赞收藏·浏览记录·草稿箱）\n7. 微博_精简我的页：1=去除VIP横幅与「每日签到/做任务」横排等不可关推广，默认底部只留「更多功能」栏，你在「更多功能」里开启的任何模块（如超话·钱包等）均原样显示（默认），0=仅去广告\n8. 微博_精简消息页：1=去掉消息页左上角「发现群」并隐藏钱包·活动·微博小秘书等营销通知夹（不影响动态页，默认），0=仅去广告\n9. 微博_去除AI智搜：1=移除帖子详情·视频半屏评论区左下角·搜索里的微博智搜/罗伯特AI图标及预载（默认），0=保留\n10. 微博_轻享消息动态：1=轻享版初始默认开启消息动态模式（后续你在轻享版「我->极简模式设置->极简模式」里拨动任意一项开关均由 Surge 本地持久化接管并实时生效，默认），0=初始默认关闭\n11. 微博_脚本引擎：jsc=极速高并发无排队（默认推荐），webview=兼容备用
 
@@ -368,6 +368,11 @@ DOMAIN,tacc.video.qq.com,REJECT-NO-DROP
 DOMAIN,v6-accvideo.wns.qq.com,REJECT-NO-DROP
 DOMAIN,accvideo.wns.qq.com,REJECT-NO-DROP
 DOMAIN,disp-qryapi.3g.qq.com,REJECT-NO-DROP
+DOMAIN,pgdt.gtimg.cn,REJECT-NO-DROP,pre-matching
+DOMAIN,pgdt.ugdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,adsmind.gdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,adsmind.ugdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,qzs.gdtimg.com,REJECT-NO-DROP,pre-matching
 
 # ======= W ======= #
 # 微博
@@ -1844,9 +1849,9 @@ IT之家 = type=http-response, pattern=(?i)^https:\/\/napi\.ithome\.com\/api\/(n
 淘宝 = type=http-request,pattern=^https?:\/\/(?:(?:guide-|trade-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.(?:ovs\.compass\.cn\.page\.ultron\.get|taobao\.wireless\.home\.awesome\.recommend)|waimai-guide\.ele\.me\/gw\/mtop\.alsc\.upp\.tbet\.floatrodassetquery)\/,requires-body=1,max-size=262144,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v9.js,script-update-interval=86400
 淘宝 = type=http-response,pattern=^https?:\/\/(?:guide-|trade-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.(?:taobao\.(?:wireless\.home\.newface\.awesome\.(?:get|newget)|reborn\.mclaren(?:\.pageback)?|mclaren\.menue\.get)|trade\.(?:query|update)\.bag|relationrecommend\.wirelessrecommend\.recommend)\/,requires-body=1,max-size=3145728,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v9.js,script-update-interval=86400
 # 腾讯视频
-腾讯视频 = type=http-request,pattern=^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$,requires-body=1,binary-body-mode=1,max-size=524288,timeout=10,argument="tabbar={{{腾讯视频_tabbar}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.31.js,script-update-interval=86400
-腾讯视频 = type=http-response,pattern=^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTabRemoteConfig)(?:\?.*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=10,argument="tabbar={{{腾讯视频_tabbar}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.31.js,script-update-interval=86400
-腾讯视频 = type=http-response,pattern=^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$,requires-body=1,max-size=262144,timeout=10,argument="tabbar={{{腾讯视频_tabbar}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.31.js,script-update-interval=86400
+腾讯视频 = type=http-request,pattern=^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$,requires-body=1,binary-body-mode=1,max-size=524288,timeout=10,argument="tabbar={{{腾讯视频_tabbar}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.32.js,script-update-interval=86400
+腾讯视频 = type=http-response,pattern=^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTabRemoteConfig)(?:\?.*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=10,argument="tabbar={{{腾讯视频_tabbar}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.32.js,script-update-interval=86400
+腾讯视频 = type=http-response,pattern=^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$,requires-body=1,max-size=262144,timeout=10,argument="tabbar={{{腾讯视频_tabbar}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.32.js,script-update-interval=86400
 
 # ======= W ======= #
 # 微博
