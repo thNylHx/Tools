@@ -1,0 +1,15 @@
+#!name=希尔顿荣誉客会去广告
+#!desc=移除开屏广告、弹窗广告、悬浮广告 精简首页/我的页/搜索页 支持自定义首页/我的页/搜索页
+#!author=杏九
+#!homepage=https://github.com/xingjiu29/Hilton
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7c/73/cb/7c73cb68-9028-2963-5f06-25ac115dce24/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg
+#!category=去广告
+#!arguments=homeTopBanner:true,homeSelected:true,homePopularDest:true,homeNewHotels:true,searchHotCities:true,accountBenefits:true,accountPoints:true
+#!arguments-desc=true 隐藏对应模块，false 恢复显示：\n• homeTopBanner：首页顶部大轮播焦点图\n• homeSelected：首页「为您甄选」\n• homePopularDest：首页「热门目的地」\n• homeNewHotels：首页「新店开幕」\n• searchHotCities：搜索页「热门城市」\n• accountBenefits：账户页「会员专属」快捷入口（联名卡/当季活动/滴滴/积分竞拍）\n• accountPoints：账户页「赚取积分 / 使用积分」活动卡片
+
+[Script]
+HiltonGraphQL = type=http-response, pattern=^https:\/\/digital\.hilton\.com\.cn\/app-middleware\/graphql\?.*type=(splashAd|promotionSlots|homeLayoutConfig|queryNewHotels|MemberZone|getPopularCities|hotel)(&|$), requires-body=1, max-size=0, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/Hilton/refs/heads/main/Hilton.js, argument=homeTopBanner={{{homeTopBanner}}}&homeSelected={{{homeSelected}}}&homePopularDest={{{homePopularDest}}}&homeNewHotels={{{homeNewHotels}}}&searchHotCities={{{searchHotCities}}}&accountBenefits={{{accountBenefits}}}&accountPoints={{{accountPoints}}}
+HiltonBraze = type=http-response, pattern=^https:\/\/sdk\.iad-05\.braze\.com\/api\/v3\/(data|template|content_cards\/sync)(\?.*)?$, requires-body=1, max-size=0, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/Hilton/refs/heads/main/Hilton.js
+
+[MITM]
+hostname = %APPEND% digital.hilton.com.cn, sdk.iad-05.braze.com

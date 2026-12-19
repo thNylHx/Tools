@@ -42,6 +42,7 @@ ARG_PREFIX = {
     "拼多多": "拼多多_",
     "腾讯视频": "腾讯视频_",
     "微博": "微博_",
+    "知乎": "知乎_",
 }
 
 
@@ -173,6 +174,8 @@ def build_arguments(apps, parsed):
                 "值照样写中文。",
             )
             desc_parts.append(desc)
+        elif app == "知乎":
+            desc_parts.append(f"知乎参数（{prefix} 开头）：{desc}")
         elif app in ("大众点评", "IT之家", "京东", "拼多多", "微博"):
             # desc 里行首的参数名加前缀。
             for name, _default in pairs:

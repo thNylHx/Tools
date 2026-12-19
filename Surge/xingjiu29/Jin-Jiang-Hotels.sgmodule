@@ -1,23 +1,18 @@
 #!name=锦江荟去广告
 #!desc=移除锦江荟开屏广告、弹窗广告、精简首页 精简我的页 支持自定义隐藏底部「问AI或按住说话」、首页活动模块、我的页Plus卡与详情页附近酒店
 #!author=杏九
-#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/89/ec/59/89ec59ea-6cfc-c6ba-8853-900e04130f1f/AppIcon-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg
+#!homepage=https://github.com/xingjiu29/Jin-Jiang-Hotels
 #!category=去广告
-#!loon_version=3.5.3(1014)
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/89/ec/59/89ec59ea-6cfc-c6ba-8853-900e04130f1f/AppIcon-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg
 #!arguments=homeTopBanner:true,aiAssistant:true,homeMemberDay:true,homeMemberCards:true,homeHighlights:true,listBanner:true,minePlusCard:true,detailNearby:true
-#!arguments-desc=homeTopBanner: 首页-顶部轮播图\n隐藏首页顶部轮播焦点图\n\naiAssistant: 问AI或按住说话\n隐藏底部悬浮的「问AI或按住说话」按钮\n\nhomeMemberDay: 首页-疯狂星期五\n隐藏首页「会员权益 / 疯狂星期五」倒计时模块\n\nhomeMemberCards: 首页-会员四格卡片\n隐藏首页「会员权益/积分攻略/疯狂星期五/积分商城」四格卡片\n\nhomeHighlights: 首页-精彩活动\n隐藏首页「精彩活动」模块\n\nlistBanner: 列表页-活动横幅\n隐藏酒店列表页顶部/腰部活动横幅\n\nminePlusCard: 我的-Plus卡横幅\n隐藏我的页面「Plus卡」推广横幅\n\ndetailNearby: 详情页-附近酒店\n隐藏酒店详情页底部「附近酒店」推荐
+#!arguments-desc=true 隐藏对应模块，false 恢复显示：\n• homeTopBanner：首页顶部轮播焦点图\n• aiAssistant：底部「问AI或按住说话」悬浮按钮\n• homeMemberDay：首页「会员权益 / 疯狂星期五」倒计时\n• homeMemberCards：首页四格卡片（会员权益/积分攻略/疯狂星期五/积分商城）\n• homeHighlights：首页「精彩活动」\n• listBanner：酒店列表页顶部/腰部活动横幅\n• minePlusCard：我的页「Plus卡」推广横幅\n• detailNearby：酒店详情页「附近酒店」
 
 [Script]
-锦江荟净化-主接口 = type=http-response, pattern=^https:\/\/hwy-gapi\.bestwehotel\.com\/(message\/adLabel\/v2\/getAdList|message\/alert|cli\/app\/frame\/v1\/(flist|fdetail))(\?.*)?$, script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, requires-body=true, timeout=10, argument="homeTopBanner={{{homeTopBanner}}}&aiAssistant={{{aiAssistant}}}&homeMemberDay={{{homeMemberDay}}}&homeMemberCards={{{homeMemberCards}}}&homeHighlights={{{homeHighlights}}}&minePlusCard={{{minePlusCard}}}"
-
-锦江荟净化-列表横幅 = type=http-response, pattern=^https:\/\/booking\.bestwehotel\.com\/proxy\/trip-hotel-banner\/activity\/getActivityInfo(\?.*)?$, script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, requires-body=true, timeout=10, argument="listBanner={{{listBanner}}}"
-
-锦江荟净化-营销弹窗 = type=http-response, pattern=^https:\/\/sensors-ma\.bestwehotel\.com\/api\/v2\/sfo\/user_popup_configs(\?.*)?$, script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, requires-body=true, timeout=10
-
-锦江荟净化-AI推荐问题 = type=http-response, pattern=^https:\/\/agents\.bestwehotel\.com\/booking-agent\/booking\/question\/list(\?.*)?$, script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, requires-body=true, timeout=10, argument="aiAssistant={{{aiAssistant}}}"
-
-锦江荟净化-附近酒店 = type=http-request, pattern=^https:\/\/booking\.bestwehotel\.com\/proxy\/trip-search\/search\/findHotel(\?.*)?$, script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, requires-body=true, timeout=10, argument="detailNearby={{{detailNearby}}}"
+JinJiangGapi = type=http-response, pattern=^https:\/\/hwy-gapi\.bestwehotel\.com\/(message\/adLabel\/v2\/getAdList|message\/alert|cli\/app\/frame\/v1\/(flist|fdetail))(\?.*)?$, requires-body=1, max-size=0, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, argument=homeTopBanner={{{homeTopBanner}}}&aiAssistant={{{aiAssistant}}}&homeMemberDay={{{homeMemberDay}}}&homeMemberCards={{{homeMemberCards}}}&homeHighlights={{{homeHighlights}}}&minePlusCard={{{minePlusCard}}}
+JinJiangListAd = type=http-response, pattern=^https:\/\/booking\.bestwehotel\.com\/proxy\/trip-hotel-banner\/activity\/getActivityInfo(\?.*)?$, requires-body=1, max-size=0, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, argument=listBanner={{{listBanner}}}
+JinJiangPopup = type=http-response, pattern=^https:\/\/sensors-ma\.bestwehotel\.com\/api\/v2\/sfo\/user_popup_configs(\?.*)?$, requires-body=1, max-size=0, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js
+JinJiangAiQuestion = type=http-response, pattern=^https:\/\/agents\.bestwehotel\.com\/booking-agent\/booking\/question\/list(\?.*)?$, requires-body=1, max-size=0, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, argument=aiAssistant={{{aiAssistant}}}
+JinJiangNearby = type=http-request, pattern=^https:\/\/booking\.bestwehotel\.com\/proxy\/trip-search\/search\/findHotel(\?.*)?$, requires-body=1, max-size=0, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, argument=detailNearby={{{detailNearby}}}
 
 [MITM]
 hostname = %APPEND% hwy-gapi.bestwehotel.com, booking.bestwehotel.com, sensors-ma.bestwehotel.com, agents.bestwehotel.com
-

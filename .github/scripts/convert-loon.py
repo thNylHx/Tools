@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# 把来源清单里的 Loon 插件经本地 Script-Hub beta 转成 Surge 模块
+# 把来源清单里的 Loon 插件转成 Surge 模块，写入输出目录
+# GitHub 来源先看同名原生 Surge 模块，有且参数不落后于插件就直拉，否则经 Script-Hub beta 转换
 # 用法：先起 Script-Hub beta 服务，再运行 convert-loon.py <清单> <输出目录>
 # 退出码：0 全部成功，2 部分失败（成功的已落盘），1 全部失败或清单有误
 
@@ -18,8 +19,11 @@ SCRIPT_HUB_URL = os.environ.get("SCRIPT_HUB_URL", "http://127.0.0.1:9101")
 SECTION_RE = re.compile(
     r"^\[(Rule|URL Rewrite|Header Rewrite|Body Rewrite|Map Local|Script|"
     r"MITM|Panel|General|Host)\]",
-    re.M,
+    re.MULTILINE,
 )
+NAME_RE = re.compile(r"^#!name\s*=", re.MULTILINE)
+PLUGIN_ARG_RE = re.compile(r"^([\w]+)\s*=\s*(?:switch|input|select)\b", re.MULTILINE)
+MODULE_ARG_RE = re.compile(r"^#!arguments\s*=\s*(.+)$", re.MULTILINE)
 
 
 def read_conf():
@@ -46,6 +50,67 @@ def read_conf():
     return sources
 
 
+def fetch_url(url):
+    # 返回 (内容, 状态码)；404 不重试，网络错误状态码为 None
+    for attempt in range(3):
+        try:
+            request = urllib.request.Request(
+                url, headers={"User-Agent": "Mozilla/5.0"}
+            )
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.read(), response.status
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404 or attempt == 2:
+                return None, exc.code
+        except (urllib.error.URLError, TimeoutError, OSError):
+            if attempt == 2:
+                return None, None
+        time.sleep(3)
+    return None, None
+
+
+def native_url(url):
+    # 只探测 GitHub 仓库里的同名 .sgmodule，ikelee 等其他来源不探测
+    if not url.startswith("https://raw.githubusercontent.com/"):
+        return None
+    if url.endswith(".plugin"):
+        return url[: -len(".plugin")] + ".sgmodule"
+    if "." not in url.rsplit("/", 1)[-1]:
+        return url + ".sgmodule"
+    return None
+
+
+def plugin_arguments(text):
+    return set(PLUGIN_ARG_RE.findall(text))
+
+
+def module_arguments(text):
+    match = MODULE_ARG_RE.search(text)
+    if not match:
+        return set()
+    return {
+        item.partition(":")[0].strip()
+        for item in match.group(1).split(",")
+        if item.strip()
+    }
+
+
+def native_is_current(name, native_data, plugin_url):
+    # 原生模块参数少于插件说明没跟上插件更新，改走转换
+    plugin_data, _status = fetch_url(plugin_url)
+    if plugin_data is None:
+        return True
+    plugin_args = plugin_arguments(plugin_data.decode("utf-8", errors="replace"))
+    if not plugin_args:
+        return True
+    native_args = module_arguments(native_data.decode("utf-8", errors="replace"))
+    missing = plugin_args - native_args
+    if missing:
+        print(f"{name} 原生模块缺参数 {sorted(missing)}，改用转换")
+        return False
+    return True
+
+
 def upstream_deleted(url):
     # 上游插件已删除（404）才算删除，其他情况算失败保留旧版
     req = urllib.request.Request(
@@ -67,8 +132,39 @@ def fail_or_deleted(name, url, dest):
     return name, "fail"
 
 
+def save_module(name, dest, data, check_shrink=True):
+    # 与现有文件逐字一致就不用再校验（个别插件转换后只有头部，如 DNS防泄露）
+    if dest.exists() and dest.read_bytes() == data:
+        return name, "same"
+    text = data.decode("utf-8", errors="replace")
+    # 校验：有名称、有 section，拦错误页和残缺产物
+    if not NAME_RE.search(text) or not SECTION_RE.search(text):
+        return None
+    if check_shrink and dest.exists():
+        old_size = dest.stat().st_size
+        if old_size > 0 and len(data) * 2 < old_size:
+            return name, "fail"
+    existed = dest.exists()
+    dest.write_bytes(data)
+    return name, "updated" if existed else "added"
+
+
 def convert_one(name, url):
     dest = OUTPUT_DIR / name
+    native = native_url(url)
+    if native:
+        data, status = fetch_url(native)
+        if data is not None:
+            if native_is_current(name, data, url):
+                # 原生模块本就比转换版精简，不做大小骤降校验
+                result = save_module(name, dest, data, check_shrink=False)
+                if result:
+                    print(f"{name} 使用原生 Surge 模块")
+                    return result
+                print(f"{name} 原生模块校验不过，改用转换")
+        elif status != 404:
+            # 探测失败时保留旧版，不来回切换原生和转换版
+            return name, "fail"
     hub_url = (
         f"{SCRIPT_HUB_URL}/file/_start_/{url}/_end_/{name}"
         "?type=loon-plugin&target=surge-module"
@@ -83,20 +179,10 @@ def convert_one(name, url):
             if attempt == 2:
                 return fail_or_deleted(name, url, dest)
             time.sleep(3)
-    # 与现有文件逐字一致就不用再校验（个别插件转换后只有头部，如 DNS防泄露）
-    if dest.exists() and dest.read_bytes() == data:
-        return name, "same"
-    text = data.decode("utf-8", errors="replace")
-    # 校验：有名称、有 section、大小没骤降，拦错误页和残缺产物
-    if "#!name=" not in text or not SECTION_RE.search(text):
+    result = save_module(name, dest, data)
+    if result is None:
         return fail_or_deleted(name, url, dest)
-    if dest.exists():
-        old_size = dest.stat().st_size
-        if old_size > 0 and len(data) * 2 < old_size:
-            return name, "fail"
-    existed = dest.exists()
-    dest.write_bytes(data)
-    return name, "updated" if existed else "added"
+    return result
 
 
 def main():
@@ -115,11 +201,11 @@ def main():
                 failed.append(name)
     ok = len(sources) - len(failed)
     print(
-        f"转换完成：成功 {ok}/{len(sources)}，新增 {len(added)}，"
+        f"同步完成：成功 {ok}/{len(sources)}，新增 {len(added)}，"
         f"更新 {len(updated)}，删除 {len(deleted)}，失败 {len(failed)}"
     )
     for name in failed:
-        print(f"::warning::{name} 转换失败，保留旧版")
+        print(f"::warning::{name} 同步失败，保留旧版")
 
     # 在 Actions 里把统计写成步骤输出，供 Telegram 通知用
     github_output = os.environ.get("GITHUB_OUTPUT")

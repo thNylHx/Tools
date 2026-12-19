@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Convert-Loon.yml
-# desc   : 用 Script-Hub beta 把 ikelee 和 xingjiu29 的 Loon 插件转成 Surge 模块
-# date   : 2026-12-17 16:24:47
+# desc   : ikelee 插件用 Script-Hub beta 转 Surge 模块，xingjiu29 原生模块优先、没有才转换
+# date   : 2026-12-19 20:08:59
 # author : Muse
-# ver    : 0.1.7
+# ver    : 0.1.8
 # ----------------------------------------
 
 name: 转换 Loon 插件（ikelee + xingjiu29）
@@ -92,7 +92,7 @@ jobs:
               tail -50 "${RUNNER_TEMP}/script-hub.log"
           fi
 
-      - name: 转换 xingjiu29 插件
+      - name: 同步 xingjiu29 模块（原生优先）
         id: convert
         run: |
           set -uo pipefail
@@ -100,8 +100,8 @@ jobs:
           rc=$?
           echo "convert_rc=${rc}" >> "$GITHUB_ENV"
           if [[ "$rc" -eq 1 ]]; then
-              echo "::error::xingjiu29 插件全部转换失败"
-              echo "failure_reason=xingjiu29 插件全部转换失败" >> "$GITHUB_ENV"
+              echo "::error::xingjiu29 模块全部同步失败"
+              echo "failure_reason=xingjiu29 模块全部同步失败" >> "$GITHUB_ENV"
               tail -50 "${RUNNER_TEMP}/script-hub.log"
           fi
 
