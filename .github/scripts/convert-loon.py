@@ -151,6 +151,18 @@ def save_module(name, dest, data, check_shrink=True):
 
 def convert_one(name, url):
     dest = OUTPUT_DIR / name
+    # 清单直接写原生模块地址（上游只有 .sgmodule 没有插件）就直拉
+    if url.startswith("https://raw.githubusercontent.com/") and url.endswith(".sgmodule"):
+        data, status = fetch_url(url)
+        if data is None:
+            if status == 404:
+                return fail_or_deleted(name, url, dest)
+            return name, "fail"
+        result = save_module(name, dest, data, check_shrink=False)
+        if result:
+            print(f"{name} 使用原生 Surge 模块")
+            return result
+        return name, "fail"
     native = native_url(url)
     if native:
         data, status = fetch_url(native)

@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Convert-Loon.yml
-# desc   : ikelee 插件用 Script-Hub beta 转 Surge 模块，xingjiu29 原生模块优先、没有才转换
-# date   : 2026-12-19 20:08:59
+# desc   : ikelee 插件用 Script-Hub beta 转 Surge 模块，xingjiu29 新仓库自动加清单、原生模块优先
+# date   : 2026-12-19 20:19:23
 # author : Muse
-# ver    : 0.1.8
+# ver    : 0.1.9
 # ----------------------------------------
 
 name: 转换 Loon 插件（ikelee + xingjiu29）
@@ -18,6 +18,7 @@ on:
       - '.github/ikelee-sources.conf'
       - '.github/xingjiu29-sources.conf'
       - '.github/scripts/convert-loon.py'
+      - '.github/scripts/discover-xingjiu29.py'
       - '.github/workflows/Convert-Loon.yml'
 
 permissions: {}
@@ -79,6 +80,20 @@ jobs:
           tail -50 "${RUNNER_TEMP}/script-hub.log"
           exit 1
 
+      - name: 检查 xingjiu29 新增仓库
+        id: discover
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          python3 .github/scripts/discover-xingjiu29.py
+          rc=$?
+          echo "discover_rc=${rc}" >> "$GITHUB_ENV"
+          if [[ "$rc" -ne 0 ]]; then
+              echo "::error::xingjiu29 新增仓库检查失败"
+              echo "failure_reason=xingjiu29 新增仓库检查失败，详见检查步骤日志" >> "$GITHUB_ENV"
+          fi
+
       - name: 转换 ikelee 插件
         id: ikelee
         run: |
@@ -110,7 +125,7 @@ jobs:
           set -Eeuo pipefail
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- Surge/ikelee Surge/xingjiu29
+          git add -A -- Surge/ikelee Surge/xingjiu29 .github/xingjiu29-sources.conf
           if git diff --cached --quiet; then
               echo "模块无变更，跳过提交"
               {
@@ -146,13 +161,13 @@ jobs:
           echo "pushed=true" >> "$GITHUB_ENV"
           echo "转换结果已推送"
 
-      - name: 有转换失败时标记运行失败
-        if: env.ikelee_rc != '0' || env.convert_rc != '0'
+      - name: 有失败时标记运行失败
+        if: env.discover_rc != '0' || env.ikelee_rc != '0' || env.convert_rc != '0'
         run: |
           if [[ -z "${failure_reason:-}" ]]; then
-              echo "failure_reason=有插件转换失败（成功的已推送），详见转换步骤日志" >> "$GITHUB_ENV"
+              echo "failure_reason=有同步失败（成功的已推送），详见步骤日志" >> "$GITHUB_ENV"
           fi
-          echo "::error::有插件转换失败（成功的已推送），详见转换步骤日志"
+          echo "::error::有同步失败（成功的已推送），详见步骤日志"
           exit 1
 
       # 失败也汇总，供 Telegram 通知用
