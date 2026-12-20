@@ -1,12 +1,12 @@
 # ----------------------------------------
 # name   : Convert-Loon.yml
 # desc   : ikelee 插件用 Script-Hub beta 转 Surge 模块，xingjiu29 新仓库自动加清单、原生模块优先
-# date   : 2026-12-19 20:19:23
+# date   : 2026-12-21 07:42:15
 # author : Muse
-# ver    : 0.1.9
+# ver    : 0.1.10
 # ----------------------------------------
 
-name: 转换 Loon 插件（ikelee + xingjiu29）
+name: Loon 插件转换成 Surge 模块
 
 on:
   workflow_dispatch:
@@ -23,7 +23,7 @@ on:
 
 permissions: {}
 
-# 与 Auto-Update 共用并发组，防两个 workflow 同时推 main 冲突
+# 与 Pull-Surge-Rules 共用并发组，防两个 workflow 同时推 main 冲突
 concurrency:
   group: ruleset-sync
   cancel-in-progress: false
@@ -266,7 +266,7 @@ jobs:
               echo "elapsed=${elapsed}"
           } >> "$GITHUB_OUTPUT"
 
-  # 通知 Job：只用 Telegram 凭据，与 Auto-Update 同格式
+  # 通知 Job：只用 Telegram 凭据，与 Pull-Surge-Rules 同格式
   notify:
     needs: convert
     if: always()
@@ -312,7 +312,7 @@ jobs:
           message: |
             📢 <b>GitHub Actions 自动化任务通知</b>
 
-            ✉️ 标题：Loon 插件转换 Surge 模块
+            ✉️ 标题：Loon 插件转换成 Surge 模块
             📦 仓库：${{ github.repository }}
             ⏰ 时间：${{ steps.notice.outputs.time || 'N/A' }}
             ⏱️ 耗时：${{ steps.notice.outputs.elapsed || '0' }}秒

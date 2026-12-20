@@ -1,12 +1,12 @@
 # ----------------------------------------
-# name   : Auto-Update.yml
+# name   : Pull-Surge-Rules.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则，清洗后提交并推送
-# date   : 2026-12-20 08:38:31
+# date   : 2026-12-21 07:42:15
 # author : ChatGPT JK789
-# ver    : 0.1.30
+# ver    : 0.1.31
 # ----------------------------------------
 
-name: 同步上游规则
+name: Surge 上游规则拉取
 
 on:
   workflow_dispatch:
@@ -813,7 +813,7 @@ jobs:
               echo "__DELETED_EOF__"
           } >> "$GITHUB_ENV"
 
-          git commit -m "Auto Update Ruleset $(date +'%Y-%m-%d %H:%M:%S')"
+          git commit -m "Auto Pull Surge Rules $(date +'%Y-%m-%d %H:%M:%S')"
 
           # 先提交再 rebase
           pushed=0
@@ -1023,7 +1023,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           # 只删本工作流记录（孤儿记录不受此限）
-          delete_workflow_pattern: Auto-Update.yml
+          delete_workflow_pattern: Pull-Surge-Rules.yml
           # 保留 7 天、至少 3 条
           retain_days: 7
           keep_minimum_runs: 3

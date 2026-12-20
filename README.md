@@ -1,6 +1,6 @@
 # Tools
 
-[![同步状态](https://github.com/thNylHx/Tools/actions/workflows/Auto-Update.yml/badge.svg)](https://github.com/thNylHx/Tools/actions/workflows/Auto-Update.yml)
+[![同步状态](https://github.com/thNylHx/Tools/actions/workflows/Pull-Surge-Rules.yml/badge.svg)](https://github.com/thNylHx/Tools/actions/workflows/Pull-Surge-Rules.yml)
 
 自用的规则和配置仓库。Surge、Loon、Shadowrocket、Quantumult X、mihomo 都能用。
 
