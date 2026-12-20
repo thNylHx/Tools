@@ -1,6 +1,6 @@
 # xingjiu29（杏九）Surge 模块
 
-xingjiu29 的 23 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 自动更新）。上游有原生 Surge 模块的直接用原生的，没有的把 Loon 插件经 Script-Hub **beta** 转换。
+xingjiu29 的 24 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 自动更新）。上游有原生 Surge 模块的直接用原生的，没有的把 Loon 插件经 Script-Hub **beta** 转换。
 
 | 模块 | 应用 | 源插件 |
 |---|---|---|
@@ -25,6 +25,7 @@ xingjiu29 的 23 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 
 | Tmall.sgmodule | 天猫 | xingjiu29/Tmall |
 | Umetrip.sgmodule | 航旅纵横 | xingjiu29/Umetrip |
 | Walmart.sgmodule | 沃尔玛 | xingjiu29/Walmart |
+| Youku.sgmodule | 优酷 | xingjiu29/Youku（原生模块） |
 | Zhihu.sgmodule | 知乎 | xingjiu29/Zhihu（原生模块） |
 | foodpanda.sgmodule | foodpanda | xingjiu29/foodpanda |
 
