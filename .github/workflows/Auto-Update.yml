@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Auto-Update.yml
-# desc   : 定时拉取上游 mihomo / Surge 规则与模块，清洗后提交并推送
-# date   : 2026-12-17 15:47:25
+# desc   : 定时拉取上游 mihomo / Surge 规则，清洗后提交并推送
+# date   : 2026-12-20 08:38:31
 # author : ChatGPT JK789
-# ver    : 0.1.29
+# ver    : 0.1.30
 # ----------------------------------------
 
 name: 同步上游规则
@@ -937,7 +937,7 @@ jobs:
                   echo ''
                   echo ''
                   echo '📈 <b>变更详细</b>'
-                  echo "• 规则与模块：${joined//\// / }"
+                  echo "• 规则：${joined//\// / }"
                   echo '__DETAIL_EOF__'
               } >> "$GITHUB_OUTPUT"
           else
@@ -997,7 +997,7 @@ jobs:
           message: |
             📢 <b>GitHub Actions 自动化任务通知</b>
 
-            ✉️ 标题：Surge 上游规则模块拉取
+            ✉️ 标题：Surge 上游规则拉取
             📦 仓库：${{ github.repository }}
             ⏰ 时间：${{ steps.notice.outputs.time || 'N/A' }}
             ⏱️ 耗时：${{ steps.notice.outputs.elapsed || '0' }}秒
