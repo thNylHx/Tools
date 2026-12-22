@@ -1,0 +1,27 @@
+#!name=瑞幸咖啡去广告
+#!desc=内置瑞幸 AES-128-ECB 响应加解密引擎 移除开屏广告、首页顶部轮播广告、首页/菜单页弹窗、我的页促销双卡与横幅广告、菜单页分类间横幅广告、新人/AR营销弹窗、任务推送条、跑马灯及底栏「特惠」角标；支持自定义隐藏首页中部促销三卡片、AI Lucky 悬浮球、首页底部即享商品瀑布流、我的页小幸运与勋章墙、礼品卡及咖啡日历
+#!author=杏九
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/af/44/61/af4461db-e234-3033-ecf7-ddd1c94e57ad/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg
+#!homepage=https://t.me/XinG9102
+#!category=去广告
+#!loon_version=3.5.3(1014)
+#!arguments=homePromoCards:true,homeMallFeed:true,aiLuckyFloat:true,mineMedalRow:true,mineGiftCard:true,mineCalendar:true
+#!arguments-desc=homePromoCards: 首页-中部促销三卡片\n隐藏首页中部领券、联名抽奖与周边促销卡片组\n可选值: true, false\n\nhomeMallFeed: 首页-底部商品瀑布流\n隐藏首页底部的年终大促/热销联名/秒杀即享商品瀑布流\n可选值: true, false\n\naiLuckyFloat: 全局-AI Lucky 悬浮球\n隐藏首页与菜单页右下角的 AI Lucky 悬浮图标与气泡\n可选值: true, false\n\nmineMedalRow: 我的-小幸运与勋章墙\n隐藏我的页「我的小幸运」与「我的勋章墙」模块\n可选值: true, false\n\nmineGiftCard: 我的-礼品卡\n隐藏我的页「礼品卡」推荐模块\n可选值: true, false\n\nmineCalendar: 我的-咖啡日历\n隐藏我的页「咖啡日历」打卡模块\n可选值: true, false
+
+[Rule]
+DOMAIN,netmanager.lkcoffee.com,REJECT
+IP-CIDR,119.29.29.87/32,REJECT,no-resolve
+IP-CIDR,119.29.29.89/32,REJECT,no-resolve
+IP-CIDR,119.29.29.91/32,REJECT,no-resolve
+IP-CIDR,119.29.29.98/32,REJECT,no-resolve
+IP-CIDR,119.29.29.99/32,REJECT,no-resolve
+
+[URL Rewrite]
+^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/ad\/deviceReport - reject
+
+[Script]
+瑞幸咖啡净化 = type=http-response, pattern=^https?:\/\/capi\.lkcoffee\.com\/resource\/(m\/(sys\/(config\/value|app\/(adposNew|carousel)|(homePage|menu)\/contactor\/modules|(homePage\/)?common\/modules|visual\/effect\/modules|base\/(myLittleLuck|myMedalWallPreview))|aigc\/showAIButton|eorder\/product\/popHomepageFeedList|activity\/newDormantUser|promotion\/giftCard\/topPage|growUp\/calendarList)|core\/v3\/product\/menuAdditional|user\/task\/taskMenuPushBar|seckill\/ar\/campaignBaseInfo)(\?|$), script-path=https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.js, requires-body=true, timeout=10, argument="homePromoCards={{{homePromoCards}}}&homeMallFeed={{{homeMallFeed}}}&aiLuckyFloat={{{aiLuckyFloat}}}&mineMedalRow={{{mineMedalRow}}}&mineGiftCard={{{mineGiftCard}}}&mineCalendar={{{mineCalendar}}}"
+
+[MITM]
+hostname = %APPEND% capi.lkcoffee.com, capisk.lkcoffee.com
+

@@ -1,6 +1,6 @@
 # xingjiu29（杏九）Surge 模块
 
-xingjiu29 的 24 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 自动更新）。上游有原生 Surge 模块的直接用原生的，没有的把 Loon 插件经 Script-Hub **beta** 转换。
+xingjiu29 的 26 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 自动更新）。上游有原生 Surge 模块的直接用原生的，没有的把 Loon 插件经 Script-Hub **beta** 转换。
 
 | 模块 | 应用 | 源插件 |
 |---|---|---|
@@ -15,6 +15,8 @@ xingjiu29 的 24 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 
 | Hilton.sgmodule | 希尔顿荣誉客会 | xingjiu29/Hilton（原生模块） |
 | Jin-Jiang-Hotels.sgmodule | 锦江荟 | xingjiu29/Jin-Jiang-Hotels（原生模块） |
 | KFC.sgmodule | 肯德基 | xingjiu29/KFC（插件文件名为 KFC） |
+| LuckinCoffee.sgmodule | 瑞幸咖啡 | xingjiu29/LuckinCoffee |
+| Maoyan.sgmodule | 猫眼 | xingjiu29/Maoyan（原生模块） |
 | McDonalds.sgmodule | 麦当劳 | xingjiu29/McDonalds |
 | Meruki.sgmodule | 挖煤姬 | xingjiu29/Meruki |
 | Paijitang.sgmodule | 拍机堂 | xingjiu29/Paijitang |

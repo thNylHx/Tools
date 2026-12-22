@@ -1,0 +1,45 @@
+#!name=猫眼去广告
+#!desc=精简首页及各分页/演出页及各分页/搜索页/我的页 支持自定义首页/搜索页/演出页/我的页
+#!author=杏九
+#!homepage=https://t.me/XinG9102
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ab/4b/ba/ab4bbaed-c38d-7e93-325b-45f092f4eccd/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg
+#!arguments=homeBroadcast:true,homeDiscountCard:true,homeGoodsFloor:true,homeSightsFloor:false,homeMustSeeFloor:false,homeWaterfall:true,showFeatured:true,mineWaterfall:true,searchHotWords:true,searchRanking:true,searchBoardSights:true,searchResultVideo:true,searchResultNews:true,searchExtraTabs:true,movieHotTopic:true,movieRelatedNews:true,movieRelatedMovies:true
+#!arguments-desc=homeBroadcast:隐藏首页抢票播报站\nhomeDiscountCard:隐藏首页金刚位爆款周边\nhomeGoodsFloor:隐藏首页中部爆款周边楼层\nhomeSightsFloor:隐藏首页景点门票楼层(默认保留)\nhomeMustSeeFloor:隐藏首页必看演出楼层(默认保留)\nhomeWaterfall:隐藏首页底部瀑布流\nshowFeatured:隐藏演出页精选专区\nmineWaterfall:隐藏我的页底部瀑布流\nsearchHotWords:隐藏搜索框热词\nsearchRanking:隐藏搜索页热搜榜单\nsearchBoardSights:隐藏搜索页景点玩乐榜\nsearchResultVideo:隐藏搜索结果视频区块\nsearchResultNews:隐藏搜索结果资讯区块\nsearchExtraTabs:精简搜索页非核心标签\nmovieHotTopic:隐藏电影详情页热议话题\nmovieRelatedNews:隐藏电影详情页相关快讯\nmovieRelatedMovies:隐藏喜欢这部电影的人也喜欢
+
+[Rule]
+DOMAIN,ad.maoyan.com,REJECT
+DOMAIN,ad.meituan.com,REJECT
+DOMAIN,shark-mt.meituan.com,REJECT
+DOMAIN,shark-dp.meituan.com,REJECT
+DOMAIN,shark-default.meituan.com,REJECT
+DOMAIN,shark-ps.meituan.com,REJECT
+DOMAIN,shark.dianping.com,REJECT
+DOMAIN,shark-wm.sankuai.com,REJECT
+DOMAIN,httpdns.meituan.com,REJECT
+DOMAIN,httpdnsvip.meituan.com,REJECT
+IP-CIDR,101.50.8.64/32,REJECT,no-resolve
+IP-CIDR,103.63.160.64/32,REJECT,no-resolve
+IP-CIDR,203.76.217.243/32,REJECT,no-resolve
+IP-CIDR,203.76.217.241/32,REJECT,no-resolve
+IP-CIDR,119.29.48.215/32,REJECT,no-resolve
+IP-CIDR,103.37.155.77/32,REJECT,no-resolve
+IP-CIDR,103.63.160.69/32,REJECT,no-resolve
+IP-CIDR,103.202.146.30/32,REJECT,no-resolve
+IP-CIDR,203.76.217.51/32,REJECT,no-resolve
+IP-CIDR,42.193.128.160/32,REJECT,no-resolve
+IP-CIDR,103.37.155.60/32,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:303b::303b/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:1000:3::1e/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:2000:3::5/128,REJECT,no-resolve
+URL-REGEX,^https?:\/\/[^/]+\/api\/multi\/loadbalance,REJECT
+
+[Script]
+猫眼Tunnel降级 = type=http-response,pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/networktunnel\.bin,requires-body=1,binary-body-mode=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js
+猫眼Shark配置降级 = type=http-response,pattern=^https?:\/\/portal-portm\.meituan\.com\/horn_ios(\/mergeRequest)?(\?|$),requires-body=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js
+猫眼核心净化 = type=http-response,pattern=^https?:\/\/api\.maoyan\.com\/(intelligent\/opening-popup\/query|operation\/(v[23]\/queryAd|reservation\/list)|asset\/integration\/user\/coupon\/queryUserAsset|media\/activity\/ad\/.+|avitrade\/gateway\/(tag\/popus\/cinemapoint|attractions\/homes\/sights|resk\/project\/list)|goods\/queryItemForHomePage|market\/user\/coupon\/couponReceive|mmdb\/support\/entrance\/(notification|boardSights)|sns\/user\/mine\/tip|sns\/common\/feed\/(channel\/(type|v3\/type|v3\/list|list|recommend)|overseas\/list)|mmdb\/core\/(movie\/hotWords(V2)?|hot\/search\/ranking)|mmdb\/search\/integrated\/(tabs(V2)?|keyword\/(v1\/)?list))\.json,requires-body=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js,argument="homeBroadcast={{{homeBroadcast}}}&homeDiscountCard={{{homeDiscountCard}}}&homeGoodsFloor={{{homeGoodsFloor}}}&homeSightsFloor={{{homeSightsFloor}}}&homeMustSeeFloor={{{homeMustSeeFloor}}}&homeWaterfall={{{homeWaterfall}}}&mineWaterfall={{{mineWaterfall}}}&searchHotWords={{{searchHotWords}}}&searchRanking={{{searchRanking}}}&searchBoardSights={{{searchBoardSights}}}&searchResultVideo={{{searchResultVideo}}}&searchResultNews={{{searchResultNews}}}&searchExtraTabs={{{searchExtraTabs}}}"
+猫眼电影详情页净化 = type=http-response,pattern=^https?:\/\/api\.maoyan\.com\/(mmdb\/support\/hotTopic\/list|review\/topic\/hotList|review\/v2\/comments\/movie\/(commentsTopic|tagAndTopic)|sns\/news\/v3\/type\/\d+\/target\/\d+(\/top)?|mmdb\/movie\/(like\/list|v5\/\d+|\d+\/feature\/(v2\/list|related[^\/]*)))\.json,requires-body=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js,argument="movieHotTopic={{{movieHotTopic}}}&movieRelatedNews={{{movieRelatedNews}}}&movieRelatedMovies={{{movieRelatedMovies}}}"
+猫眼广告配置净化 = type=http-response,pattern=^https?:\/\/config\.maoyan\.com\/api\/(alert\/getUpdates|config\/getOperates)\.json,requires-body=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js
+猫眼演出页净化 = type=http-response,pattern=^https?:\/\/yanchu\.maoyan\.com\/(myshow\/ajax\/(ad\/detail|position\/detail|recommend\/(performances|groupPurchase\/list|brand\/query|algoBillBoard\/list)|tx\/yellowStrip\/query)|my\/ianvs\/(categoryChannel\/giantFloor|movie\/mustSeeShows\/v2)),requires-body=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js,argument="homeMustSeeFloor={{{homeMustSeeFloor}}}&showFeatured={{{showFeatured}}}"
+
+[MITM]
+hostname = %APPEND% api.maoyan.com, config.maoyan.com, yanchu.maoyan.com, ad.maoyan.com, portal-portm.meituan.com, mapi.dianping.com
