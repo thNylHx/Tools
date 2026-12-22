@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Pull-Surge-Rules.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则，清洗后提交并推送
-# date   : 2026-12-22 16:50:30
+# date   : 2026-12-22 16:54:09
 # author : ChatGPT JK789
-# ver    : 0.1.32
+# ver    : 0.1.33
 # ----------------------------------------
 
 name: Surge 上游规则拉取
@@ -916,20 +916,20 @@ jobs:
           # 变更详细：为 0 的项不显示，全为 0 不显示整段
           parts=()
           num="${ADDED:-0}"
-          if [[ "$num" == "unknown" ]]; then parts+=("新增 未知")
-          elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("新增 ${num}"); fi
+          if [[ "$num" == "unknown" ]]; then parts+=("➕ 新增 未知")
+          elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("➕ 新增 ${num}"); fi
           num="${MODIFIED:-0}"
-          if [[ "$num" == "unknown" ]]; then parts+=("修改 未知")
-          elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("更新 ${num}"); fi
+          if [[ "$num" == "unknown" ]]; then parts+=("🔄 修改 未知")
+          elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("🔄 更新 ${num}"); fi
           num="${DELETED:-0}"
-          if [[ "$num" == "unknown" ]]; then parts+=("删除 未知")
-          elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("删除 ${num}"); fi
+          if [[ "$num" == "unknown" ]]; then parts+=("🗑️ 删除 未知")
+          elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("🗑️ 删除 ${num}"); fi
           num="${FAILURES:-0}"
-          if [[ "$num" == "unknown" ]]; then parts+=("失败 未知")
-          elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("失败 ${num}"); fi
+          if [[ "$num" == "unknown" ]]; then parts+=("⚠️ 失败 未知")
+          elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("⚠️ 失败 ${num}"); fi
           num="${SKIPPED:-0}"
-          if [[ "$num" == "unknown" ]]; then parts+=("跳过 未知")
-          elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("跳过 ${num}"); fi
+          if [[ "$num" == "unknown" ]]; then parts+=("⚠️ 跳过 未知")
+          elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("⚠️ 跳过 ${num}"); fi
           if (( ${#parts[@]} > 0 )); then
               joined="$(IFS='/' ; echo "${parts[*]}")"
               {

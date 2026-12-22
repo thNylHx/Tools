@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Convert-Loon.yml
 # desc   : ikelee 插件用 Script-Hub beta 转 Surge 模块，xingjiu29 新仓库自动加清单、原生模块优先
-# date   : 2026-12-22 16:50:30
+# date   : 2026-12-22 16:54:09
 # author : Muse
-# ver    : 0.1.11
+# ver    : 0.1.12
 # ----------------------------------------
 
 name: Loon 插件转换成 Surge 模块
@@ -213,10 +213,10 @@ jobs:
               [[ "$d" =~ ^[0-9]+$ ]] || d=0
               [[ "$f" =~ ^[0-9]+$ ]] || f=0
               parts=()
-              (( a > 0 )) && parts+=("新增 ${a}")
-              (( u > 0 )) && parts+=("更新 ${u}")
-              (( d > 0 )) && parts+=("删除 ${d}")
-              (( f > 0 )) && parts+=("失败 ${f}")
+              (( a > 0 )) && parts+=("➕ 新增 ${a}")
+              (( u > 0 )) && parts+=("🔄 更新 ${u}")
+              (( d > 0 )) && parts+=("🗑️ 删除 ${d}")
+              (( f > 0 )) && parts+=("⚠️ 失败 ${f}")
               if (( ${#parts[@]} > 0 )); then
                   joined="$(IFS='/'; echo "${parts[*]}")"
                   detail_lines+=("- ${src}：${joined//\// / }")
