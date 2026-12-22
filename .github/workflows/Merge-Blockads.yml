@@ -155,12 +155,12 @@ jobs:
           set -Eeuo pipefail
           echo "time=$(date +'%Y-%m-%d %H:%M:%S')" >> "$GITHUB_OUTPUT"
           echo "elapsed=${ELAPSED:-0}" >> "$GITHUB_OUTPUT"
-          # 当前总数单独一行放推送下面，不进变更详细
+          # 总计单独一行放推送下面，不进变更详细
           if [[ "${APP_COUNT:-}" =~ ^[0-9]+$ && "${MITM_COUNT:-}" =~ ^[0-9]+$ ]]; then
               {
                   echo 'current_text<<__CURRENT_EOF__'
                   echo ''
-                  echo "📌 当前：应用 ${APP_COUNT} / MITM ${MITM_COUNT}"
+                  echo "📌 总计：应用 ${APP_COUNT} / MITM ${MITM_COUNT}"
                   echo '__CURRENT_EOF__'
               } >> "$GITHUB_OUTPUT"
           else
