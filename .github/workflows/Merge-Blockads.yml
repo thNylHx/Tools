@@ -159,6 +159,7 @@ jobs:
           if [[ "${APP_COUNT:-}" =~ ^[0-9]+$ && "${MITM_COUNT:-}" =~ ^[0-9]+$ ]]; then
               {
                   echo 'current_text<<__CURRENT_EOF__'
+                  echo ''
                   echo "📌 当前：应用 ${APP_COUNT} / MITM ${MITM_COUNT}"
                   echo '__CURRENT_EOF__'
               } >> "$GITHUB_OUTPUT"
