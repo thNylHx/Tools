@@ -379,7 +379,7 @@ def app_fingerprints(text):
 
 def describe_app_changes(old_text, new_text, app_order):
     if old_text is None:
-        return f"首次生成：{len(app_order)} 个软件"
+        return f"➕ 首次生成：{len(app_order)} 个软件"
     old_apps = app_fingerprints(old_text)
     new_apps = app_fingerprints(new_text)
     added = [app for app in app_order if app in new_apps and app not in old_apps]
@@ -393,12 +393,12 @@ def describe_app_changes(old_text, new_text, app_order):
     removed = [app for app in old_apps if app not in new_apps]
     lines = []
     if added:
-        lines.append("新增：" + "、".join(added))
+        lines.append("➕ 新增：" + "、".join(added))
     if updated:
-        lines.append("更新：" + "、".join(updated))
+        lines.append("🔄更新：" + "、".join(updated))
     if removed:
-        lines.append("删除：" + "、".join(removed))
-    return "\n".join(lines) if lines else "无软件增删改（仅 MITM 域名或日期变化）"
+        lines.append("🗑️删除：" + "、".join(removed))
+    return "\n".join(lines) if lines else "- 无软件增删改（仅 MITM 域名或日期变化）"
 
 
 def write_outputs(changed, app_count, mitm_count, app_changes=""):

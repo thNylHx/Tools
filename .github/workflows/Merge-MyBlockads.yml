@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Merge-MyBlockads.yml
 # desc   : 按 myblockads-sources.conf 拉取各软件模块，自动合并成 MyBlockads
-# date   : 2026-12-22 16:48:53
+# date   : 2026-12-22 16:54:09
 # author : Muse
-# ver    : 0.1.5
+# ver    : 0.1.6
 # ----------------------------------------
 
 name: 合并 MyBlockads 模块
@@ -157,10 +157,13 @@ jobs:
           echo "time=$(date +'%Y-%m-%d %H:%M:%S')" >> "$GITHUB_OUTPUT"
           echo "elapsed=${ELAPSED:-0}" >> "$GITHUB_OUTPUT"
           # 只管 MyBlockads 一个文件，变更详细直接报增删改的是哪个软件
+          # 无更新不显示变更详细；失败时保留，方便看总数和失败标记
           parts=()
-          [[ "${APP_COUNT:-}" =~ ^[0-9]+$ ]] && parts+=("应用 ${APP_COUNT}")
-          [[ "${MITM_COUNT:-}" =~ ^[0-9]+$ ]] && parts+=("MITM ${MITM_COUNT}")
-          [[ -n "${FAILURE_REASON:-}" ]] && parts+=("失败 1")
+          if [[ "$CHANGED" == "true" || -n "${FAILURE_REASON:-}" ]]; then
+              [[ "${APP_COUNT:-}" =~ ^[0-9]+$ ]] && parts+=("应用 ${APP_COUNT}")
+              [[ "${MITM_COUNT:-}" =~ ^[0-9]+$ ]] && parts+=("MITM ${MITM_COUNT}")
+              [[ -n "${FAILURE_REASON:-}" ]] && parts+=("失败 1")
+          fi
           if (( ${#parts[@]} > 0 )) || [[ -n "${APP_CHANGES:-}" ]]; then
               {
                   echo 'detail_text<<__DETAIL_EOF__'
@@ -177,7 +180,7 @@ jobs:
                           line="${line//&/&amp;}"
                           line="${line//</&lt;}"
                           line="${line//>/&gt;}"
-                          echo "- ${line}"
+                          echo "${line}"
                       done <<< "$APP_CHANGES"
                   fi
                   echo '__DETAIL_EOF__'
