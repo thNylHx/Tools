@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Merge-MyBlockads.yml
 # desc   : 按 myblockads-sources.conf 拉取各软件模块，自动合并成 MyBlockads
-# date   : 2026-12-22 16:54:09
+# date   : 2026-12-22 16:58:41
 # author : Muse
-# ver    : 0.1.6
+# ver    : 0.1.7
 # ----------------------------------------
 
 name: 合并 MyBlockads 模块
@@ -148,41 +148,26 @@ jobs:
         env:
           ELAPSED: ${{ needs.merge.outputs.elapsed }}
           CHANGED: ${{ needs.merge.outputs.changed }}
-          APP_COUNT: ${{ needs.merge.outputs.app_count }}
-          MITM_COUNT: ${{ needs.merge.outputs.mitm_count }}
           APP_CHANGES: ${{ needs.merge.outputs.app_changes }}
           FAILURE_REASON: ${{ needs.merge.outputs.failure_reason }}
         run: |
           set -Eeuo pipefail
           echo "time=$(date +'%Y-%m-%d %H:%M:%S')" >> "$GITHUB_OUTPUT"
           echo "elapsed=${ELAPSED:-0}" >> "$GITHUB_OUTPUT"
-          # 只管 MyBlockads 一个文件，变更详细直接报增删改的是哪个软件
-          # 无更新不显示变更详细；失败时保留，方便看总数和失败标记
-          parts=()
-          if [[ "$CHANGED" == "true" || -n "${FAILURE_REASON:-}" ]]; then
-              [[ "${APP_COUNT:-}" =~ ^[0-9]+$ ]] && parts+=("应用 ${APP_COUNT}")
-              [[ "${MITM_COUNT:-}" =~ ^[0-9]+$ ]] && parts+=("MITM ${MITM_COUNT}")
-              [[ -n "${FAILURE_REASON:-}" ]] && parts+=("失败 1")
-          fi
-          if (( ${#parts[@]} > 0 )) || [[ -n "${APP_CHANGES:-}" ]]; then
+          # 变更详细只报增删改的是哪个软件，不报应用/MITM 总数；无更新不显示整段
+          if [[ "$CHANGED" == "true" && -n "${APP_CHANGES:-}" ]]; then
               {
                   echo 'detail_text<<__DETAIL_EOF__'
                   echo ''
                   echo ''
                   echo '📈 <b>变更详细</b>'
-                  if (( ${#parts[@]} > 0 )); then
-                      joined="$(IFS='/' ; echo "${parts[*]}")"
-                      echo "- MyBlockads：${joined//\// / }"
-                  fi
-                  if [[ -n "${APP_CHANGES:-}" ]]; then
-                      while IFS= read -r line; do
-                          [[ -n "$line" ]] || continue
-                          line="${line//&/&amp;}"
-                          line="${line//</&lt;}"
-                          line="${line//>/&gt;}"
-                          echo "${line}"
-                      done <<< "$APP_CHANGES"
-                  fi
+                  while IFS= read -r line; do
+                      [[ -n "$line" ]] || continue
+                      line="${line//&/&amp;}"
+                      line="${line//</&lt;}"
+                      line="${line//>/&gt;}"
+                      echo "${line}"
+                  done <<< "$APP_CHANGES"
                   echo '__DETAIL_EOF__'
               } >> "$GITHUB_OUTPUT"
           else
