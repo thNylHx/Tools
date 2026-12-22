@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Merge-Blockads.yml
 # desc   : 把 Surge/ikelee 的 ads 模块按固定格式自动合并成 Blockads
-# date   : 2026-12-22 16:58:41
+# date   : 2026-12-22 17:00:16
 # author : Muse
-# ver    : 0.1.8
+# ver    : 0.1.9
 # ----------------------------------------
 
 name: 合并 Blockads 模块
@@ -147,12 +147,24 @@ jobs:
         env:
           ELAPSED: ${{ needs.merge.outputs.elapsed }}
           CHANGED: ${{ needs.merge.outputs.changed }}
+          APP_COUNT: ${{ needs.merge.outputs.app_count }}
+          MITM_COUNT: ${{ needs.merge.outputs.mitm_count }}
           APP_CHANGES: ${{ needs.merge.outputs.app_changes }}
           FAILURE_REASON: ${{ needs.merge.outputs.failure_reason }}
         run: |
           set -Eeuo pipefail
           echo "time=$(date +'%Y-%m-%d %H:%M:%S')" >> "$GITHUB_OUTPUT"
           echo "elapsed=${ELAPSED:-0}" >> "$GITHUB_OUTPUT"
+          # 当前总数单独一行放推送下面，不进变更详细
+          if [[ "${APP_COUNT:-}" =~ ^[0-9]+$ && "${MITM_COUNT:-}" =~ ^[0-9]+$ ]]; then
+              {
+                  echo 'current_text<<__CURRENT_EOF__'
+                  echo "📌 当前：应用 ${APP_COUNT} / MITM ${MITM_COUNT}"
+                  echo '__CURRENT_EOF__'
+              } >> "$GITHUB_OUTPUT"
+          else
+              echo "current_text=" >> "$GITHUB_OUTPUT"
+          fi
           # 变更详细只报增删改的是哪个软件，不报应用/MITM 总数；无更新不显示整段
           if [[ "$CHANGED" == "true" && -n "${APP_CHANGES:-}" ]]; then
               {
@@ -203,4 +215,4 @@ jobs:
 
             🎯 状态：${{ needs.merge.result == 'success' && '成功' || (needs.merge.result == 'failure' && '失败' || (needs.merge.result == 'cancelled' && '已取消' || '未执行')) }}
             📊 更新：${{ needs.merge.outputs.changed == 'true' && '本次有更新' || (needs.merge.outputs.changed == 'false' && '本次无更新' || '未执行到提交阶段') }}
-            🚀 推送：${{ needs.merge.outputs.pushed == 'true' && '推送成功' || (needs.merge.outputs.pushed == 'false' && '推送失败' || (needs.merge.outputs.pushed == 'skip' && '无变更，未推送' || '未执行到推送阶段')) }}${{ steps.notice.outputs.detail_text }}${{ steps.notice.outputs.reason_text }}
+            🚀 推送：${{ needs.merge.outputs.pushed == 'true' && '推送成功' || (needs.merge.outputs.pushed == 'false' && '推送失败' || (needs.merge.outputs.pushed == 'skip' && '无变更，未推送' || '未执行到推送阶段')) }}${{ steps.notice.outputs.current_text }}${{ steps.notice.outputs.detail_text }}${{ steps.notice.outputs.reason_text }}
