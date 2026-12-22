@@ -223,6 +223,7 @@ def main():
         return 1
 
     # 内容没变就不动文件，#!date 也不刷
+    old = None
     if os.path.exists(TARGET):
         old = open(TARGET, encoding="utf-8").read()
         old_norm = re.sub(r"^#!date = .*$", date_placeholder, old,
@@ -240,17 +241,92 @@ def main():
         f.write(content)
     print(f"Blockads 已重新合并：{len(apps)} 个应用，"
           f"MITM 域名 {len(mitm_hosts)} 个，#!date = {date}")
-    write_outputs(True, len(apps), len(mitm_hosts))
+    app_changes = describe_app_changes(
+        old, content, [a["label"] for a in apps])
+    print("软件变更：\n" + app_changes)
+    write_outputs(True, len(apps), len(mitm_hosts), app_changes)
     return 0
 
 
-def write_outputs(changed, app_count, mitm_count):
+# 按软件拆合并成品，供通知里报新增/删除/更新的是哪个软件。
+# 指纹含各段里该软件的行和它的参数（参数键名以「应用名_」开头）。
+def app_fingerprints(text):
+    headers = []
+    section = None
+    for line in text.splitlines():
+        m = re.match(r"^\[(.+)\]$", line)
+        if m:
+            section = m.group(1)
+            continue
+        if (section and section != "MITM" and line.startswith("# ")
+                and not line.startswith("# =")):
+            headers.append(line[2:].strip())
+    # 同名应用的标签带源文件名，参数前缀仍是应用名
+    label_of = {}
+    for label in headers:
+        label_of.setdefault(label.split("（")[0], label)
+    owners = sorted(label_of.items(), key=lambda item: -len(item[0]))
+
+    apps = {}
+    section = None
+    app = None
+    for line in text.splitlines():
+        if line.startswith("#!arguments="):
+            for item in split_arguments(line[len("#!arguments="):]):
+                name = item.split(":", 1)[0]
+                for owner, label in owners:
+                    if name.startswith(owner + "_"):
+                        apps.setdefault(label, []).append(("arguments", item))
+                        break
+            continue
+        m = re.match(r"^\[(.+)\]$", line)
+        if m:
+            section = m.group(1)
+            app = None
+            continue
+        if section is None or section == "MITM":
+            continue
+        if line.startswith("# ="):
+            continue
+        if line.startswith("# "):
+            app = line[2:].strip()
+            apps.setdefault(app, [])
+            continue
+        if app is not None and line.strip():
+            apps[app].append((section, line))
+    return apps
+
+
+def describe_app_changes(old_text, new_text, app_order):
+    if old_text is None:
+        return f"首次生成：{len(app_order)} 个应用"
+    old_apps = app_fingerprints(old_text)
+    new_apps = app_fingerprints(new_text)
+    added = [a for a in app_order if a in new_apps and a not in old_apps]
+    updated = [a for a in app_order
+               if a in new_apps and a in old_apps
+               and new_apps[a] != old_apps[a]]
+    removed = [a for a in old_apps if a not in new_apps]
+    lines = []
+    if added:
+        lines.append("新增：" + "、".join(added))
+    if updated:
+        lines.append("更新：" + "、".join(updated))
+    if removed:
+        lines.append("删除：" + "、".join(removed))
+    return "\n".join(lines) if lines else "无应用增删改（仅 MITM 域名或日期变化）"
+
+
+def write_outputs(changed, app_count, mitm_count, app_changes=""):
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a", encoding="utf-8") as f:
             f.write(f"changed={str(changed).lower()}\n")
             f.write(f"app_count={app_count}\n")
             f.write(f"mitm_count={mitm_count}\n")
+            f.write("app_changes<<__APP_CHANGES_EOF__\n")
+            f.write(app_changes + "\n")
+            f.write("__APP_CHANGES_EOF__\n")
 
 
 if __name__ == "__main__":

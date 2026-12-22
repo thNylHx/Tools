@@ -39,7 +39,9 @@ ARG_PREFIX = {
     "大众点评": "大众点评_",
     "IT之家": "IT之家_",
     "京东": "京东_",
+    "猫眼": "猫眼_",
     "拼多多": "拼多多_",
+    "瑞幸咖啡": "瑞幸咖啡_",
     "腾讯视频": "腾讯视频_",
     "微博": "微博_",
     "希尔顿": "希尔顿_",
@@ -178,7 +180,7 @@ def build_arguments(apps, parsed):
             desc_parts.append(desc)
         elif app in ("知乎", "优酷视频"):
             desc_parts.append(f"{app}参数（{prefix} 开头）：{desc}")
-        elif app in ("大众点评", "IT之家", "京东", "拼多多", "微博", "希尔顿"):
+        elif app in ("大众点评", "IT之家", "京东", "猫眼", "拼多多", "瑞幸咖啡", "微博", "希尔顿"):
             # desc 里行首的参数名加前缀。
             for name, _default in pairs:
                 desc = re.sub(
@@ -188,7 +190,8 @@ def build_arguments(apps, parsed):
                 )
                 desc = desc.replace("\\n" + name + "：", "\\n" + prefix + name + "：")
                 desc = desc.replace("\\n" + name + ": ", "\\n" + prefix + name + ": ")
-                if desc.startswith(name + ": "):
+                desc = desc.replace("\\n" + name + ":", "\\n" + prefix + name + ":")
+                if desc.startswith(name + ":"):
                     desc = prefix + desc
             desc_parts.append(desc)
         else:
@@ -340,13 +343,74 @@ def build(apps, parsed):
     return text, stats, removed, len(arguments), len(hostnames)
 
 
-def write_outputs(changed, app_count, mitm_count):
+# 按软件拆合并成品，供通知里报新增/删除/更新的是哪个软件。
+# 指纹含各段里该软件的行和它的参数（参数按 ARG_PREFIX 前缀认领）。
+def app_fingerprints(text):
+    apps = {}
+    section = None
+    app = None
+    prefixes = sorted(ARG_PREFIX.items(), key=lambda item: -len(item[1]))
+    for line in text.splitlines():
+        if line.startswith("#!arguments="):
+            for item in line[len("#!arguments="):].split(","):
+                name = item.split(":", 1)[0]
+                for owner, prefix in prefixes:
+                    if name.startswith(prefix):
+                        apps.setdefault(owner, []).append(("arguments", item))
+                        break
+            continue
+        match = re.match(r"^\[(.+)\]\s*$", line)
+        if match:
+            section = match.group(1).strip()
+            app = None
+            continue
+        if section is None or section == "MITM":
+            continue
+        if line.startswith("# ="):
+            continue
+        if line.startswith("# "):
+            app = line[2:].strip()
+            apps.setdefault(app, [])
+            continue
+        if app is not None and line.strip():
+            apps[app].append((section, line))
+    return apps
+
+
+def describe_app_changes(old_text, new_text, app_order):
+    if old_text is None:
+        return f"首次生成：{len(app_order)} 个软件"
+    old_apps = app_fingerprints(old_text)
+    new_apps = app_fingerprints(new_text)
+    added = [app for app in app_order if app in new_apps and app not in old_apps]
+    updated = [
+        app
+        for app in app_order
+        if app in new_apps
+        and app in old_apps
+        and new_apps[app] != old_apps[app]
+    ]
+    removed = [app for app in old_apps if app not in new_apps]
+    lines = []
+    if added:
+        lines.append("新增：" + "、".join(added))
+    if updated:
+        lines.append("更新：" + "、".join(updated))
+    if removed:
+        lines.append("删除：" + "、".join(removed))
+    return "\n".join(lines) if lines else "无软件增删改（仅 MITM 域名或日期变化）"
+
+
+def write_outputs(changed, app_count, mitm_count, app_changes=""):
     output = os.environ.get("GITHUB_OUTPUT")
     if output:
         with open(output, "a", encoding="utf-8") as handle:
             handle.write(f"changed={str(changed).lower()}\n")
             handle.write(f"app_count={app_count}\n")
             handle.write(f"mitm_count={mitm_count}\n")
+            handle.write("app_changes<<__APP_CHANGES_EOF__\n")
+            handle.write(app_changes + "\n")
+            handle.write("__APP_CHANGES_EOF__\n")
 
 
 def main():
@@ -361,6 +425,7 @@ def main():
         return 1
 
     # 内容没变就不动文件，#!date 也不刷。
+    old = None
     if TARGET.exists():
         old = TARGET.read_text(encoding="utf-8")
         old_norm = re.sub(r"^#!date = .*$", DATE_PLACEHOLDER, old, flags=re.MULTILINE)
@@ -382,7 +447,9 @@ def main():
     print(f"removed_duplicates_or_excluded={len(removed)}")
     for section, app, line in removed:
         print(f"  [{section}] {app}: {line[:160]}")
-    write_outputs(True, len(apps), mitm_count)
+    app_changes = describe_app_changes(old, text, [app for app, _k, _s in apps])
+    print("软件变更：\n" + app_changes)
+    write_outputs(True, len(apps), mitm_count, app_changes)
     return 0
 
 
