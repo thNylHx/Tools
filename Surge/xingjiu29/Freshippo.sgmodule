@@ -1,43 +1,23 @@
 #!name=盒马去广告
-#!desc=移除开屏广告、移除弹窗广告、精简首页、精简购物车页、精简我的页，支持自定义我的页
+#!desc=移除开屏广告、移除弹窗广告、精简首页、精简购物车页、精简我的页 支持自定义我的页
 #!author=杏九
-#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/62/87/c5/6287c516-8cb9-0605-796c-f33f1fb8acaf/AppIcon-0-1x_U007emarketing-0-8-0-sRGB-85-220-0.png/512x512bb.jpg
 #!homepage=https://t.me/XinG9102
-#!category=去广告
-#!loon_version=3.5.3(1014)
-#!arguments=mine_hide_member_card:true,mine_hide_toolbar:true
-#!arguments-desc=mine_hide_member_card: 我的页隐藏「会员卡」\n默认移除我的页会员相关卡片，关闭后恢复显示\n\nmine_hide_toolbar: 我的页隐藏「工具栏」\n默认移除客服小蜜/发票中心等，关闭后恢复显示
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/62/87/c5/6287c516-8cb9-0605-796c-f33f1fb8acaf/AppIcon-0-1x_U007emarketing-0-8-0-sRGB-85-220-0.png/512x512bb.jpg
+#!arguments=mine_hide_member_card:true,mine_hide_saving_card:true,mine_hide_toolbar:true
+#!arguments-desc=mine_hide_member_card:我的-会员卡\nmine_hide_saving_card:我的-省钱卡\nmine_hide_toolbar:我的-常用工具栏
 
 [Rule]
-AND,((DOMAIN,acs-m.freshippo.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
-AND,((DOMAIN,acs-m.freshippo.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,acs-m.freshippo.com),(PROTOCOL,UDP)),REJECT-NO-DROP
 
 [Header Rewrite]
-http-request ^https?:\/\/acs-m\.freshippo\.com\/ header-replace 'Accept-Encoding' 'gzip'
-http-request ^https?:\/\/acs-m\.freshippo\.com\/ header-del 'available-dictionary'
-http-request ^https?:\/\/acs-m\.freshippo\.com\/ header-del 'Available-Dictionary'
-http-request ^https?:\/\/acs-m\.freshippo\.com\/ header-del 'x-zstd'
-http-request ^https?:\/\/acs-m\.freshippo\.com\/ header-del 'X-Zstd'
+http-request ^https?:\/\/acs-m\.freshippo\.com\/ header-replace Accept-Encoding gzip
+http-request ^https?:\/\/acs-m\.freshippo\.com\/ header-del available-dictionary
+http-request ^https?:\/\/acs-m\.freshippo\.com\/ header-del Available-Dictionary
+http-request ^https?:\/\/acs-m\.freshippo\.com\/ header-del x-zstd
+http-request ^https?:\/\/acs-m\.freshippo\.com\/ header-del X-Zstd
 
 [Script]
-盒马开屏 = type=http-response, pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysinglepage\/, script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, timeout=15
-
-盒马首页 = type=http-response, pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.queryindexpage\/, script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, timeout=15, argument=mine_hide_member_card="{{{mine_hide_member_card}}}"&mine_hide_toolbar="{{{mine_hide_toolbar}}}"
-
-盒马搜索页 = type=http-response, pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysearchpage\/, script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, timeout=15, argument=mine_hide_member_card="{{{mine_hide_member_card}}}"&mine_hide_toolbar="{{{mine_hide_toolbar}}}"
-
-盒马搜索底纹词 = type=http-response, pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.sg\.querysinglescene\/, script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, timeout=15, argument=mine_hide_member_card="{{{mine_hide_member_card}}}"&mine_hide_toolbar="{{{mine_hide_toolbar}}}"
-
-盒马我的页 = type=http-response, pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querymypage\/, script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, timeout=15, argument=mine_hide_member_card="{{{mine_hide_member_card}}}"&mine_hide_toolbar="{{{mine_hide_toolbar}}}"
-
-盒马底部瀑布流 = type=http-response, pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querytabfeedstream\/, script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, timeout=15, argument=mine_hide_member_card="{{{mine_hide_member_card}}}"&mine_hide_toolbar="{{{mine_hide_toolbar}}}"
-
-盒马新版首页 = type=http-response, pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.queryChannelPage\/, script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, timeout=15, argument=mine_hide_member_card="{{{mine_hide_member_card}}}"&mine_hide_toolbar="{{{mine_hide_toolbar}}}"
-
-盒马新版瀑布流 = type=http-response, pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querychannelfeedstream\/, script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, timeout=15, argument=mine_hide_member_card="{{{mine_hide_member_card}}}"&mine_hide_toolbar="{{{mine_hide_toolbar}}}"
-
-盒马无店banner = type=http-response, pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querynoshopbanner\/, script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, timeout=15
+盒马去广告 = type=http-response,pattern=^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.(?:render\.(?:querysinglepage|queryindexpage|querysearchpage|querymypage|querytabfeedstream|queryChannelPage|querychannelfeedstream|querynoshopbanner)|sg\.querysinglescene)\/,requires-body=1,max-size=-1,timeout=15,script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js,argument="mine_hide_member_card={{{mine_hide_member_card}}}&mine_hide_saving_card={{{mine_hide_saving_card}}}&mine_hide_toolbar={{{mine_hide_toolbar}}}"
 
 [MITM]
 hostname = %APPEND% acs-m.freshippo.com
-

@@ -1,20 +1,23 @@
 #!name=肯德基去广告
-#!desc=移除启动广告 移除首页弹窗广告
+#!desc=移除启动广告 移除弹窗广告 精简首页 精简会员中心页 精简外送到家/到店自取页 支持自定义首页/会员中心页/外送到家/到店自取页
 #!author=杏九
-#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/17/92/c4/1792c4fb-5388-00f7-ae04-41628960f55f/AppIcon-1x_U007emarketing-0-10-0-0-85-220-0.png/512x512bb.jpg
 #!homepage=https://t.me/XinG9102
-#!category=去广告
-#!loon_version=3.5.3(1014)
+#!icon=https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/KFC.jpg
+#!arguments=homePromoZone:true,homeRetailFeeds:true,orderRecommend:true,aiOrderBubble:true,memberCampus:true,memberCalendar:true
+#!arguments-desc=homePromoZone:首页-热卖与推荐优惠\nhomeRetailFeeds:首页-百胜出品与零售好物\norderRecommend:点餐-为你推荐\naiOrderBubble:底栏-AI点餐引导气泡\nmemberCampus:会员-校园专区\nmemberCalendar:会员-陪伴日历
 
 [Rule]
-DOMAIN,dynamicad.kfc.com.cn,REJECT
-URL-REGEX,"^https?://res\.kfc\.com\.cn/CRM/kfcad/pop/(?:index\.json|pop_[^/?]+\.json)(?:\?.*)?$",REJECT
+DOMAIN,appprime.kfc.com.cn,REJECT
+DOMAIN,adttrackingprd.hwwt8.com,REJECT
+DOMAIN,trackingprd.hwwt8.com,REJECT
+IP-CIDR,203.107.1.1/32,REJECT,no-resolve
+IP-CIDR,203.107.1.33/32,REJECT,no-resolve
+IP-CIDR,203.107.1.34/32,REJECT,no-resolve
+IP-CIDR,203.107.1.35/32,REJECT,no-resolve
 
 [Script]
-KFC广告底栏缓存绕过 = type=http-request, pattern=^https:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/(?:apphome6\/[^?]+\.json|bootStrap\/rn\/[^?]+\.json|notHomepage\/KFC\/rn\/[^?]+\.json), script-path=https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/kfc_home_request.js, timeout=20
-
-KFC启动广告底栏处理 = type=http-response, pattern=^https:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/(?:apphome6\/[^?]+\.json|bootStrap\/rn\/[^?]+\.json|notHomepage\/KFC\/rn\/[^?]+\.json), script-path=https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/kfc_home_response.js, requires-body=true, timeout=20
+肯德基缓存去重 = type=http-request,pattern=^https?:\/\/res\.kfc\.com\.cn\/(?:CRM\/kfcad\/(?:apphome6|bootStrap\/rn|pop|media_pop|newFeeds|promotionZone|components\/app\/calendar|custom_v2\/rn\/kfc(?:Delivery|Preorder)Config|configuration\/index\.json)|ruleConfig\/jsonFile\/cmsSetting_(?:messagePop|kfcHomePageRule)\.json),timeout=5,script-path=https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/KFC.js
+肯德基净化 = type=http-response,pattern=^https?:\/\/(?:dynamicad\.kfc\.com\.cn\/api\/(?:app\/(?:newad(?:\/(?:bootStrap|newpop|promotionzone|newFeeds|multiBrand|aiOrderConfig))?|nearbyStoreAds)|app6\/pop|homePage\/v3\/personalAd|ordering\/ad)|res\.kfc\.com\.cn\/(?:CRM\/kfcad\/(?:apphome6|bootStrap\/rn|pop|media_pop|newFeeds|promotionZone|components\/app\/calendar|custom_v2\/rn\/kfc(?:Delivery|Preorder)Config|configuration\/index\.json)|ruleConfig\/jsonFile\/cmsSetting_(?:messagePop|kfcHomePageRule)\.json)|(?:delivery\.4008823823\.com\.cn\/delivery-portal|rnorder\.kfc\.com\.cn\/preorder-portal)\/api\/v2\/activity\/magicCube|map\.kfc\.com\.cn\/map_coupon\/crowdChannel\/memberCenter\/query|aiagent\.kfc\.com\.cn\/agent-service\/aiagent\/(?:menu\/)?getUserWelcome),requires-body=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/xingjiu29/KFC/refs/heads/main/KFC.js,argument="homePromoZone={{{homePromoZone}}}&homeRetailFeeds={{{homeRetailFeeds}}}&orderRecommend={{{orderRecommend}}}&aiOrderBubble={{{aiOrderBubble}}}&memberCampus={{{memberCampus}}}&memberCalendar={{{memberCalendar}}}"
 
 [MITM]
-hostname = %APPEND% res.kfc.com.cn
-
+hostname = %APPEND% dynamicad.kfc.com.cn, res.kfc.com.cn, delivery.4008823823.com.cn, rnorder.kfc.com.cn, map.kfc.com.cn, aiagent.kfc.com.cn
