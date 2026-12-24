@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Pull-Surge-Rules.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则，清洗后提交并推送
-# date   : 2026-12-22 16:54:09
+# date   : 2026-12-24 21:18:39
 # author : ChatGPT JK789
-# ver    : 0.1.33
+# ver    : 0.1.34
 # ----------------------------------------
 
 name: Surge 上游规则拉取
@@ -13,6 +13,10 @@ on:
   schedule:
     # cron 是 UTC，对应香港 02:45
     - cron: '45 18 * * *'
+  push:
+    paths:
+      - '.github/ruleset-sources.conf'
+      - '.github/workflows/Pull-Surge-Rules.yml'
 
 permissions: {}
 
@@ -617,6 +621,7 @@ jobs:
               if [[ ! -s "$src" ]]; then
                   # 分片缺失保留旧版
                   echo "::warning::分片缺失，保留旧版：${dest}"
+                  printf '%s\t%s\n' "$dest" "分片缺失，保留旧版" >> "$skipped_log"
                   missing=$((missing + 1))
                   continue
               fi
@@ -1009,10 +1014,11 @@ jobs:
   cleanup:
     needs: sync
     if: always()
+    # 清理失败不把整轮标红
+    continue-on-error: true
     runs-on: ubuntu-26.04
     permissions:
       actions: write
-      contents: read
     timeout-minutes: 5
     steps:
       - name: 清理本工作流的旧运行记录
