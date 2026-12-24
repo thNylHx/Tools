@@ -3,6 +3,7 @@
 # 排序只认软件名拼音；脚本名统一为软件名，参数加软件名前缀，MITM 域名合并去重排序。
 # 任一来源取不到或结构变了就中止、保留旧模块；内容无变化时不改文件（含 #!date）。
 
+import http.client
 import os
 import re
 import sys
@@ -77,7 +78,7 @@ def load_sources():
     seen_keys = set()
     keys = []
     for lineno, raw in enumerate(
-        CONF.read_text(encoding="utf-8").splitlines(), start=1
+        CONF.read_text(encoding="utf-8-sig").splitlines(), start=1
     ):
         line = raw.strip()
         if not line or line.startswith("#"):
@@ -122,7 +123,8 @@ def fetch(app, source):
             )
             with urllib.request.urlopen(request, timeout=30) as response:
                 return response.read()
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        except (urllib.error.URLError, TimeoutError, OSError,
+                http.client.HTTPException) as exc:
             last_error = exc
             if attempt < 2:
                 time.sleep(5 * (attempt + 1))
@@ -171,6 +173,22 @@ def has_active(lines):
     return any(line.strip() and not line.lstrip().startswith("#") for line in lines)
 
 
+def split_arguments(text):
+    # 按逗号切分参数，跳过引号内的逗号
+    parts, buf, quoted = [], [], False
+    for ch in text:
+        if ch == '"':
+            quoted = not quoted
+        if ch == "," and not quoted:
+            parts.append("".join(buf))
+            buf = []
+        else:
+            buf.append(ch)
+    if buf:
+        parts.append("".join(buf))
+    return [p for p in parts if p.strip()]
+
+
 def build_arguments(apps, parsed):
     arguments = []
     desc_parts = []
@@ -180,7 +198,7 @@ def build_arguments(apps, parsed):
             continue
         prefix = ARG_PREFIX[app]
         pairs = []
-        for item in meta["arguments"].split(","):
+        for item in split_arguments(meta["arguments"]):
             item = item.strip()
             if not item:
                 continue
@@ -329,7 +347,9 @@ def build(apps, parsed):
     for app, _key, _source in apps:
         _meta, sections = parsed[app]
         for line in sections.get("MITM", []):
-            if line.startswith("hostname"):
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            if re.match(r"\s*hostname\s*=", line, re.IGNORECASE):
                 if "%APPEND%" not in line:
                     raise MergeError(f"{app} MITM hostname 行无法解析：{line}")
                 for host in line.split("%APPEND%", 1)[1].split(","):
@@ -337,6 +357,12 @@ def build(apps, parsed):
                     if host and host.lower() not in seen_hosts:
                         seen_hosts.add(host.lower())
                         hostnames.append(host)
+            elif re.match(r"\s*(h2|auto-quic-block)\s*=", line,
+                          re.IGNORECASE):
+                # 成品统一写 h2 = true / auto-quic-block = true，源里的跳过
+                continue
+            else:
+                raise MergeError(f"{app} MITM 行无法解析：{line}")
     hostnames.sort(key=lambda host: host.lstrip("*.").lower())
     stats["MITM hostnames"] = (len(hostnames), len(hostnames))
     body.append("[MITM]")
@@ -349,7 +375,11 @@ def build(apps, parsed):
     if not text.endswith("\n"):
         text += "\n"
 
-    defined = {name for name, _default in arguments}
+    defined_list = [name for name, _default in arguments]
+    dup = sorted({n for n in defined_list if defined_list.count(n) > 1})
+    if dup:
+        raise MergeError(f"参数重名 {dup}，中止")
+    defined = set(defined_list)
     used = set(re.findall(r"\{\{\{([^}]+)\}\}\}", text))
     if defined != used:
         raise MergeError(
@@ -368,7 +398,7 @@ def app_fingerprints(text):
     prefixes = sorted(ARG_PREFIX.items(), key=lambda item: -len(item[1]))
     for line in text.splitlines():
         if line.startswith("#!arguments="):
-            for item in line[len("#!arguments="):].split(","):
+            for item in split_arguments(line[len("#!arguments="):]):
                 name = item.split(":", 1)[0]
                 for owner, prefix in prefixes:
                     if name.startswith(prefix):
