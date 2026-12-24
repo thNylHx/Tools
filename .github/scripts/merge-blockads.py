@@ -81,7 +81,7 @@ def parse_source(path):
     arguments_desc = ""
     sections = {}
     current = None
-    for raw in open(path, encoding="utf-8", errors="replace"):
+    for raw in open(path, encoding="utf-8-sig", errors="replace"):
         line = raw.rstrip("\n").rstrip("\r")
         m = re.match(r"#!name *= *(.+)", line)
         if m and app is None:
@@ -139,6 +139,11 @@ def main():
             a["label"] = a["app"]
         a["group"], a["pinyin"] = sort_key(a["app"])
 
+    # 应用数骤降多半是源目录坏了，保留旧成品不覆盖
+    if len(apps) < 200:
+        print(f"::error::只合并到 {len(apps)} 个应用（正常 242 个），中止")
+        return 1
+
     apps.sort(key=lambda a: (a["group"] != "0", a["group"], a["pinyin"],
                              a["file"].lower()))
 
@@ -163,8 +168,8 @@ def main():
         for key in a["keys"]:
             line = line.replace("{{{" + key + "}}}",
                                 "{{{" + a["app"] + "_" + key + "}}}")
-        if section == "Script":
-            # 脚本名统一改成应用名，= 右边原样保留
+        if section == "Script" and not line.lstrip().startswith("#"):
+            # 脚本名统一改成应用名，= 右边原样保留；注释行不动
             line = re.sub(r"^[^=]+?(?=\s*=)", a["app"], line, count=1)
         return line
 
@@ -173,7 +178,8 @@ def main():
     seen = set()
     for a in apps:
         for line in a["sections"].get("MITM", []):
-            m = re.match(r"hostname\s*=\s*(?:%APPEND%\s*)?(.+)", line)
+            m = re.match(r"\s*hostname\s*=\s*(?:%APPEND%\s*)?(.+)",
+                         line, re.IGNORECASE)
             if not m:
                 print(f"::error::{a['file']} MITM 行无法解析：{line}")
                 return 1
@@ -214,8 +220,13 @@ def main():
 
     content = "\n".join(lines) + "\n"
 
-    # 核对：占位符与参数一一对应
-    defined = {arg.partition(":")[0] for arg in merged_args}
+    # 核对：参数不重名（同名应用带同名参数会重复定义），占位符一一对应
+    defined_list = [arg.partition(":")[0] for arg in merged_args]
+    dup = sorted({k for k in defined_list if defined_list.count(k) > 1})
+    if dup:
+        print(f"::error::参数重名 {dup}，中止")
+        return 1
+    defined = set(defined_list)
     used = set(re.findall(r"\{\{\{([^}]+)\}\}\}", content))
     if defined != used:
         print(f"::error::参数与占位符对不上，未定义 {used - defined}，"
@@ -225,7 +236,7 @@ def main():
     # 内容没变就不动文件，#!date 也不刷
     old = None
     if os.path.exists(TARGET):
-        old = open(TARGET, encoding="utf-8").read()
+        old = open(TARGET, encoding="utf-8-sig").read()
         old_norm = re.sub(r"^#!date = .*$", date_placeholder, old,
                           flags=re.M)
         if old_norm == content:
@@ -233,6 +244,10 @@ def main():
                   f"MITM 域名 {len(mitm_hosts)} 个）")
             write_outputs(False, len(apps), len(mitm_hosts))
             return 0
+        # 成品骤降多半是上游坏了，保留旧模块
+        if len(content) < len(old) * 0.6:
+            print("::error::合并结果比旧模块小 40% 以上，保留旧模块，中止")
+            return 1
 
     beijing = timezone(timedelta(hours=8))
     date = datetime.now(beijing).strftime("%Y-%m-%d %H:%M:%S")

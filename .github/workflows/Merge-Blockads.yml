@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Merge-Blockads.yml
 # desc   : 把 Surge/ikelee 的 ads 模块按固定格式自动合并成 Blockads
-# date   : 2026-12-22 17:00:16
+# date   : 2026-12-24 21:18:39
 # author : Muse
-# ver    : 0.1.9
+# ver    : 0.1.10
 # ----------------------------------------
 
 name: 合并 Blockads 模块
@@ -17,6 +17,7 @@ on:
     paths:
       - 'Surge/ikelee/**'
       - '.github/scripts/merge-blockads.py'
+      - '.github/workflows/Merge-Blockads.yml'
 
 permissions: {}
 
@@ -63,6 +64,11 @@ jobs:
         run: |
           set -uo pipefail
           pip install --quiet pypinyin==0.55.0
+          pip_rc=$?
+          if [[ "$pip_rc" -ne 0 ]]; then
+              echo "failure_reason=依赖 pypinyin 安装失败，详见 Actions 日志" >> "$GITHUB_ENV"
+              exit "$pip_rc"
+          fi
           python3 .github/scripts/merge-blockads.py
           rc=$?
           if [[ "$rc" -ne 0 ]]; then
