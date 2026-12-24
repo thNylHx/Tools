@@ -3,6 +3,7 @@
 # 只加带 Loon 插件或原生 Surge 模块的仓库；MyBlockads 合并来源不自动加
 # 退出码：0 成功（含无新增），1 有仓库没加成或查询失败（已加成的照常写入）
 
+import http.client
 import json
 import os
 import re
@@ -20,9 +21,9 @@ OWNER = "xingjiu29"
 API = "https://api.github.com"
 RAW = "https://raw.githubusercontent.com"
 REPO_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+$")
-NAME_RE = re.compile(r"^#!name\s*=\s*(.+)$", re.MULTILINE)
+NAME_RE = re.compile(r"^#!name[^\S\n]*=[^\S\n]*(.+)$", re.MULTILINE)
 PLUGIN_ARG_RE = re.compile(r"^([\w]+)\s*=\s*(?:switch|input|select)\b", re.MULTILINE)
-MODULE_ARG_RE = re.compile(r"^#!arguments\s*=\s*(.+)$", re.MULTILINE)
+MODULE_ARG_RE = re.compile(r"^#!arguments[^\S\n]*=[^\S\n]*(.+)$", re.MULTILINE)
 CONF_REPO_RE = re.compile(rf"{RAW}/{OWNER}/([^/]+)/")
 README_COUNT_RE = re.compile(r"(xingjiu29 的 )\d+( 个 Surge 模块)")
 README_ROW_RE = re.compile(r"^\| (\S+\.sgmodule) \|")
@@ -49,7 +50,8 @@ def request(url, accept):
             if exc.code in (403, 429):
                 raise DiscoverError(f"GitHub API 限流 {url}：{exc}") from exc
             last_error = exc
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        except (urllib.error.URLError, TimeoutError, OSError,
+                http.client.HTTPException) as exc:
             last_error = exc
         if attempt < 2:
             time.sleep(3 * (attempt + 1))
@@ -70,7 +72,7 @@ def fetch_text(url):
     data = request(url, "text/plain")
     if data is None:
         return None
-    return data.decode("utf-8", errors="replace")
+    return data.decode("utf-8-sig", errors="replace")
 
 
 def raw_url(repo, filename):

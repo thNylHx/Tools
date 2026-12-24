@@ -4,6 +4,7 @@
 # 用法：先起 Script-Hub beta 服务，再运行 convert-loon.py <清单> <输出目录>
 # 退出码：0 全部成功，2 部分失败（成功的已落盘），1 全部失败或清单有误
 
+import http.client
 import os
 import re
 import sys
@@ -18,18 +19,18 @@ OUTPUT_DIR = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("Surge/ikelee")
 SCRIPT_HUB_URL = os.environ.get("SCRIPT_HUB_URL", "http://127.0.0.1:9101")
 SECTION_RE = re.compile(
     r"^\[(Rule|URL Rewrite|Header Rewrite|Body Rewrite|Map Local|Script|"
-    r"MITM|Panel|General|Host)\]",
+    r"MITM|Panel|General|Host)\]\s*$",
     re.MULTILINE,
 )
-NAME_RE = re.compile(r"^#!name\s*=", re.MULTILINE)
+NAME_RE = re.compile(r"^#!name[^\S\n]*=[^\S\n]*\S", re.MULTILINE)
 PLUGIN_ARG_RE = re.compile(r"^([\w]+)\s*=\s*(?:switch|input|select)\b", re.MULTILINE)
-MODULE_ARG_RE = re.compile(r"^#!arguments\s*=\s*(.+)$", re.MULTILINE)
+MODULE_ARG_RE = re.compile(r"^#!arguments[^\S\n]*=[^\S\n]*(.+)$", re.MULTILINE)
 
 
 def read_conf():
     sources = []
     seen = set()
-    for lineno, line in enumerate(CONF.read_text(encoding="utf-8").splitlines(), 1):
+    for lineno, line in enumerate(CONF.read_text(encoding="utf-8-sig").splitlines(), 1):
         line = line.strip()
         if not line or line.startswith("#"):
             continue
@@ -62,7 +63,8 @@ def fetch_url(url):
         except urllib.error.HTTPError as exc:
             if exc.code == 404 or attempt == 2:
                 return None, exc.code
-        except (urllib.error.URLError, TimeoutError, OSError):
+        except (urllib.error.URLError, TimeoutError, OSError,
+                http.client.HTTPException):
             if attempt == 2:
                 return None, None
         time.sleep(3)
@@ -84,14 +86,29 @@ def plugin_arguments(text):
     return set(PLUGIN_ARG_RE.findall(text))
 
 
+def split_arguments(text):
+    # 按逗号切分参数，跳过引号内的逗号
+    parts, buf, quoted = [], [], False
+    for ch in text:
+        if ch == '"':
+            quoted = not quoted
+        if ch == "," and not quoted:
+            parts.append("".join(buf))
+            buf = []
+        else:
+            buf.append(ch)
+    if buf:
+        parts.append("".join(buf))
+    return [p for p in parts if p.strip()]
+
+
 def module_arguments(text):
     match = MODULE_ARG_RE.search(text)
     if not match:
         return set()
     return {
         item.partition(":")[0].strip()
-        for item in match.group(1).split(",")
-        if item.strip()
+        for item in split_arguments(match.group(1))
     }
 
 
@@ -100,10 +117,10 @@ def native_is_current(name, native_data, plugin_url):
     plugin_data, _status = fetch_url(plugin_url)
     if plugin_data is None:
         return True
-    plugin_args = plugin_arguments(plugin_data.decode("utf-8", errors="replace"))
+    plugin_args = plugin_arguments(plugin_data.decode("utf-8-sig", errors="replace"))
     if not plugin_args:
         return True
-    native_args = module_arguments(native_data.decode("utf-8", errors="replace"))
+    native_args = module_arguments(native_data.decode("utf-8-sig", errors="replace"))
     missing = plugin_args - native_args
     if missing:
         print(f"{name} 原生模块缺参数 {sorted(missing)}，改用转换")
@@ -132,17 +149,19 @@ def fail_or_deleted(name, url, dest):
     return name, "fail"
 
 
-def save_module(name, dest, data, check_shrink=True):
+def save_module(name, dest, data, shrink_ratio=0.5):
+    # 上游带 BOM 就剥掉再落盘，免得 #!name 认不出来
+    data = data.removeprefix(b"\xef\xbb\xbf")
     # 与现有文件逐字一致就不用再校验（个别插件转换后只有头部，如 DNS防泄露）
     if dest.exists() and dest.read_bytes() == data:
         return name, "same"
-    text = data.decode("utf-8", errors="replace")
+    text = data.decode("utf-8-sig", errors="replace")
     # 校验：有名称、有 section，拦错误页和残缺产物
     if not NAME_RE.search(text) or not SECTION_RE.search(text):
         return None
-    if check_shrink and dest.exists():
+    if dest.exists():
         old_size = dest.stat().st_size
-        if old_size > 0 and len(data) * 2 < old_size:
+        if old_size > 0 and len(data) < old_size * shrink_ratio:
             return name, "fail"
     existed = dest.exists()
     dest.write_bytes(data)
@@ -158,7 +177,7 @@ def convert_one(name, url):
             if status == 404:
                 return fail_or_deleted(name, url, dest)
             return name, "fail"
-        result = save_module(name, dest, data, check_shrink=False)
+        result = save_module(name, dest, data)
         if result:
             print(f"{name} 使用原生 Surge 模块")
             return result
@@ -168,8 +187,9 @@ def convert_one(name, url):
         data, status = fetch_url(native)
         if data is not None:
             if native_is_current(name, data, url):
-                # 原生模块本就比转换版精简，不做大小骤降校验
-                result = save_module(name, dest, data, check_shrink=False)
+                # 原生模块本就比转换版精简，骤降门槛放宽到四分之一，
+                # 只拦坏成残件的情况
+                result = save_module(name, dest, data, shrink_ratio=0.25)
                 if result:
                     print(f"{name} 使用原生 Surge 模块")
                     return result
