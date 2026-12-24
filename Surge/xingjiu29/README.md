@@ -1,9 +1,10 @@
 # xingjiu29（杏九）Surge 模块
 
-xingjiu29 的 27 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 自动更新）。上游有原生 Surge 模块的直接用原生的，没有的把 Loon 插件经 Script-Hub **beta** 转换。
+xingjiu29 的 28 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 自动更新）。上游有原生 Surge 模块的直接用原生的，没有的把 Loon 插件经 Script-Hub **beta** 转换。
 
 | 模块 | 应用 | 源插件 |
 |---|---|---|
+| 1688.sgmodule | 阿里巴巴 | xingjiu29/1688（原生模块） |
 | 3HK.sgmodule | 3HK | xingjiu29/3HK |
 | Atour.sgmodule | 亚朵 | xingjiu29/Atour（原生模块） |
 | Damai.sgmodule | 大麦 | xingjiu29/Damai |
