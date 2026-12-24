@@ -18,9 +18,22 @@ TARGET = REPO / "Surge/Module/MyBlockads.sgmodule"
 DATE_PLACEHOLDER = "#!date = __DATE__"
 
 # 勿合并：两域名京东金融 App 自身在用，拦截会让基金页打不开。
+# 后 11 条为重复规则：必胜客 IP 被阿里云盘段 203.107.1.1/24 覆盖；
+# 天猫 acs 三域名被淘宝段 extended-matching 版覆盖，tanx 被腾讯视频段覆盖。
 EXCLUDED_LINES = {
     "DOMAIN-SUFFIX,jdjr.jd.com,REJECT,extended-matching",
     "DOMAIN-SUFFIX,jr.jd.com,REJECT,extended-matching",
+    "IP-CIDR,203.107.1.1/32,REJECT,no-resolve",
+    "IP-CIDR,203.107.1.33/32,REJECT,no-resolve",
+    "IP-CIDR,203.107.1.34/32,REJECT,no-resolve",
+    "IP-CIDR,203.107.1.35/32,REJECT,no-resolve",
+    "AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT",
+    "AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT",
+    "AND,((DOMAIN,trade-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT",
+    "AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT",
+    "AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT",
+    "AND,((DOMAIN,trade-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT",
+    "DOMAIN-SUFFIX,tanx.com,REJECT",
 }
 
 SECTION_ORDER = [
