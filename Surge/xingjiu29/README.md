@@ -38,4 +38,4 @@ xingjiu29 的 27 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 
 - 得物源插件的 2 条 `DOMAIN-SUFFIX,PROXY` 规则被 Script-Hub 丢弃（Surge 策略名不通用）。
 - 淘宝的原生 sgmodule 参数比插件少、还没跟上插件更新，按最新插件转换；等原生模块参数补齐会自动改用原生的。
 - xingjiu29 新建带插件或原生模块的仓库会自动加进清单并同步，不用手动添加。
-- 更新由 Actions 每日自动同步（`.github/workflows/Convert-Loon.yml`，每天香港时间 06:07，也可手动触发）：先探测上游同名原生 sgmodule，有且参数不落后于插件就直拉，否则拉 Script-Hub 最新 main、用 beta 版转换插件。校验通过才覆盖，单个失败保留旧版。不要用正式版手动转换。
+- 更新由 Actions 每日自动同步（`.github/workflows/Convert-Loon.yml`，每天香港时间 02:07，也可手动触发）：先探测上游同名原生 sgmodule，有且参数不落后于插件就直拉，否则拉 Script-Hub 最新 main、用 beta 版转换插件。校验通过才覆盖，单个失败保留旧版。不要用正式版手动转换。

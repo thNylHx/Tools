@@ -11,8 +11,8 @@ name: Loon 插件转换成 Surge 模块
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 06:07，赶在合并 Blockads/MyBlockads 之前
-    - cron: '7 22 * * *'
+    # cron 是 UTC，对应香港 02:07，赶在合并 Blockads/MyBlockads 之前
+    - cron: '7 18 * * *'
   push:
     paths:
       - '.github/ikelee-sources.conf'

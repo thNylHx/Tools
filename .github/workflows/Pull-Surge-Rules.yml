@@ -11,9 +11,8 @@ name: Surge 上游规则拉取
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 06:45 / 20:25
-    - cron: '45 22 * * *'
-    - cron: '25 12 * * *'
+    # cron 是 UTC，对应香港 02:45
+    - cron: '45 18 * * *'
 
 permissions: {}
 
