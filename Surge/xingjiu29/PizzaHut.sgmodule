@@ -1,0 +1,22 @@
+#!name=必胜客净化
+#!desc=移除必胜客开屏广告、弹窗广告（含福利群/券提醒/互联互通/集团卡升级/点餐领券弹窗）、底部福利群推广横条、右下角悬浮广告球 精简首页 精简我的页 精简搜索页 支持自定义首页/我的页
+#!author=杏九
+#!homepage=https://t.me/XinG9102
+#!icon=https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.png
+#!arguments=homeAssetsGuide:true,homeMarketingBanner:true,homePromoZone:true,homeFeeds:true,mineBenefits:true,mineFeeds:true
+#!arguments-desc=homeAssetsGuide:首页-资产卡优惠条\nhomeMarketingBanner:首页-活动横幅\nhomePromoZone:首页-今日热卖与领券区\nhomeFeeds:首页-底部活动与商品瀑布流\nmineBenefits:我的-套餐立即领取与权益卡\nmineFeeds:我的-底部推荐活动
+
+[Rule]
+DOMAIN,adttrackingprd.hwwt8.com,REJECT
+DOMAIN,trackingprd.hwwt8.com,REJECT
+IP-CIDR,203.107.1.1/32,REJECT,no-resolve
+IP-CIDR,203.107.1.33/32,REJECT,no-resolve
+IP-CIDR,203.107.1.34/32,REJECT,no-resolve
+IP-CIDR,203.107.1.35/32,REJECT,no-resolve
+
+[Script]
+必胜客缓存去重 = type=http-request,pattern=^https?:\/\/res\.pizzahut\.com\.cn\/CRM\/phad\/(?:media_pop|vipmine\/app|vipland\/vipCommon\/rn)\/,timeout=5,script-path=https://raw.githubusercontent.com/xingjiu29/PizzaHut/refs/heads/main/PizzaHut.js
+必胜客净化 = type=http-response,pattern=^https?:\/\/(?:dynamicad\.pizzahut\.com\.cn\/api\/(?:app\/(?:newad(?:\/(?:bootStrap|newpop|promotionZone|feeds|multiBrand))?|nearbyStoreAds)|app6\/pop|homePage\/v3\/personalAd|ad\/primeThemePage|ordering\/ad)|appcommon\.(?:phdapp\.cn|pizzahut\.com\.cn)\/api\/(?:common\/multi\/send|popup\/v2\/needPopup)|mkt\.pizzahut\.com\.cn\/display_vip\/benefit\/v2\/vip\/query|appcoupon\.pizzahut\.com\.cn\/api\/vip\/queryBenefitForHomePage|res\.pizzahut\.com\.cn\/CRM\/phad\/(?:media_pop|vipmine\/app|vipland\/vipCommon\/rn)\/),requires-body=1,max-size=-1,timeout=10,script-path=https://raw.githubusercontent.com/xingjiu29/PizzaHut/refs/heads/main/PizzaHut.js,argument="homeAssetsGuide={{{homeAssetsGuide}}}&homeMarketingBanner={{{homeMarketingBanner}}}&homePromoZone={{{homePromoZone}}}&homeFeeds={{{homeFeeds}}}&mineBenefits={{{mineBenefits}}}&mineFeeds={{{mineFeeds}}}"
+
+[MITM]
+hostname = %APPEND% dynamicad.pizzahut.com.cn, res.pizzahut.com.cn, appcommon.phdapp.cn, appcommon.pizzahut.com.cn, mkt.pizzahut.com.cn, appcoupon.pizzahut.com.cn
