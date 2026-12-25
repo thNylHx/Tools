@@ -1,0 +1,22 @@
+#!name=首旅如家去广告
+#!desc=移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点
+#!author=杏九
+#!homepage=https://t.me/XinG9102
+#!icon=https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG%20Homeinns.jpg
+#!arguments=homeServices:true,homeMemberRights:true,homeNewUserGift:true,homeSaleRecommend:true,homeCommunity:true,homeFranchise:true,homeBrandHall:true,homeBrandEndorsement:true,minePrivilege:true,mineRainbowBean:true,mineRuheShop:true,mineMemberActivity:true,detailMoreHotels:true
+#!arguments-desc=homeServices: 隐藏首页金刚位\nhomeMemberRights: 隐藏首页如会员权益\nhomeNewUserGift: 隐藏首页新人礼包\nhomeSaleRecommend: 隐藏首页优惠推荐\nhomeCommunity: 隐藏首页旅行研究所\nhomeFranchise: 隐藏首页加盟合作\nhomeBrandHall: 隐藏首页品牌馆\nhomeBrandEndorsement: 隐藏首页低价保证与反馈\nminePrivilege: 隐藏我的页专属特权\nmineRainbowBean: 隐藏我的页彩虹如愿豆\nmineRuheShop: 隐藏我的页如盒商城\nmineMemberActivity: 隐藏我的页及详情页会员活动\ndetailMoreHotels: 隐藏酒店详情页更多酒店
+
+[Rule]
+DOMAIN,gator.volces.com,REJECT-NO-DROP
+DOMAIN,lf3-data.volccdn.com,REJECT-NO-DROP
+DOMAIN,wkdcm1v6.tingyun.com,REJECT-NO-DROP
+DOMAIN,wkrt.tingyun.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,homeinns.com,DIRECT
+DOMAIN-SUFFIX,bthhotels.com,DIRECT
+
+[Script]
+首旅如家拦截弹窗与清缓存 = type=http-request, pattern=^https?:\/\/(?:app\.homeinns\.com\/api\/(?:landing|v7\/index_popups(?:\/display_callback)?|v5\/(?:splashes\/top_brand|index_configs\?.*version=[^&]*)|v6\/index_service_badges)|shop\.bthhotels\.com\/apiapplets\/(?:marketing\/(?:getPopUpSettingH5|couponActivity\/skuPage\/available)|customer\/(?:coupon\/(?:queryFreshCustomerCouponInfo|remindCouponMessage)|customer\/behavior\/addCustomerBehaviorByType)))(?:\?|$|&), script-path=https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.js
+首旅如家去广告与界面净化 = type=http-response, pattern=^https?:\/\/app(?:-core)?\.homeinns\.com\/api\/(?:v5\/(?:index_configs|splashes)|v6\/indexs\/(?:new_index_v\d+|community)|v7\/club\/combine_tab(?:_v\d+)?|v8\/(?:recommend_hotels\/nearest|schedules)|v3\/(?:hotels|rooms)|v2\/hotels\/[^/?]+)(?:\?|$), requires-body=1, max-size=-1, script-path=https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.js, argument="homeServices={{{homeServices}}}&homeMemberRights={{{homeMemberRights}}}&homeNewUserGift={{{homeNewUserGift}}}&homeSaleRecommend={{{homeSaleRecommend}}}&homeCommunity={{{homeCommunity}}}&homeFranchise={{{homeFranchise}}}&homeBrandHall={{{homeBrandHall}}}&homeBrandEndorsement={{{homeBrandEndorsement}}}&minePrivilege={{{minePrivilege}}}&mineRainbowBean={{{mineRainbowBean}}}&mineRuheShop={{{mineRuheShop}}}&mineMemberActivity={{{mineMemberActivity}}}&detailMoreHotels={{{detailMoreHotels}}}"
+
+[MITM]
+hostname = %APPEND% app.homeinns.com, app-core.homeinns.com, shop.bthhotels.com

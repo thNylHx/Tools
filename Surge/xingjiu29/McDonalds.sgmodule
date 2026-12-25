@@ -7,8 +7,8 @@
 #!loon_version=3.5.3(1014)
 
 [Script]
-麦当劳开屏 = type=http-response, pattern=^https:\/\/api\.mcd\.cn\/bff\/portal\/home\/splash, script-path=https://raw.githubusercontent.com/xingjiu29/McDonalds/refs/heads/main/McDonalds.js, requires-body=true, timeout=10
+麦当劳开屏 = type=http-response, pattern=^https?:\/\/api\d*\.mcd\.cn\/bff\/portal\/home\/splash, script-path=https://raw.githubusercontent.com/xingjiu29/McDonalds/refs/heads/main/McDonalds.js, requires-body=true, timeout=10
 
 [MITM]
-hostname = %APPEND% api.mcd.cn
+hostname = %APPEND% api.mcd.cn, api2.mcd.cn, api3.mcd.cn
 

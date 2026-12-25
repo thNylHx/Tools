@@ -1,0 +1,23 @@
+#!name=大润发优鲜去广告
+#!desc=移除弹窗广告 移除首页悬浮球/底部横条/低价风暴/爆款限时抢/发哥厨房等营销楼层、首页瀑布流广告插卡、全部搜索框轮播词/搜索发现/榜单/大家都在搜/结果页广告与热卖榜插卡、全部分类页顶部推广横幅、会员中心横幅与固定广告位、我的页营销图标/气泡/底部推荐瀑布流；支持自定义首页新人专享、我的页顶部省钱卡与大润发电子购物卡
+#!author=杏九
+#!homepage=https://t.me/XinG9102
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c4/fc/0c/c4fc0c20-0be3-fd55-7d8f-e1945db1b7c8/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg
+#!arguments=homeNewUser:true,mineSavingCard:true,mineGiftCard:true
+#!arguments-desc=homeNewUser: 隐藏首页新人专享\nmineSavingCard: 隐藏我的页顶部省钱卡\nmineGiftCard: 隐藏我的页大润发电子购物卡
+
+[Rule]
+DOMAIN,flume.feiniu.com,REJECT-NO-DROP
+DOMAIN,rec.sili.tencent.com,REJECT-NO-DROP
+DOMAIN,wkdcm2.tingyun.com,REJECT-NO-DROP
+DOMAIN,wkrd.tingyun.com,REJECT-NO-DROP
+DOMAIN,aisearch.cn-beijing.volces.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,feiniu.com,DIRECT
+DOMAIN-SUFFIX,fn-mart.com,DIRECT
+
+[Script]
+大润发优鲜拦截弹窗与榜单 = type=http-request, pattern=^https?:\/\/(?:www|search|membase|member|capital|aiguide)-yxapp\.feiniu\.com\/(?:home\/(?:popupWindow|floatAdvert|shopCartNewPopu|sendGiftOnLoad|keywords)|voucher\/(?:douyin\/popup|searchVoucherPop)|keySearch\/popVoucherByKeyword|misc\/(?:queryAppComment|smallSurveyQuestion)|aiGuide\/showAiGuide|rankList\/listAll|hotSelling\/secondLeveList|recommend\/(?:memberIndexGoodsList|cartPageRecommend)|goods\/freshMoneyVoucher|onoff\/tencentRecommend\/trackingReport|report\/ad\/activation)\/, script-path=https://raw.githubusercontent.com/xingjiu29/RT-MART/refs/heads/main/RT-MART.js
+大润发优鲜去广告与界面净化 = type=http-response, pattern=^https?:\/\/(?:www|search|membase|cart)-yxapp\.feiniu\.com\/(?:home\/(?:homePage|memCardBindTip|newComeSelected)|category\/(?:childCategory|firstCategory|aggregateFirstCategory)|storehome\/new\/storeHomeIndex|feedsMouduleSearch\/feedsGoods|keySearch\/searchByKey|misc\/(?:memberIndex|asset|freshMoneyVoucher)|fresh\/monthlyPassCoupon|shopcart\/adminshopcart\/cartget)\/, requires-body=1, max-size=-1, script-path=https://raw.githubusercontent.com/xingjiu29/RT-MART/refs/heads/main/RT-MART.js, argument="homeNewUser={{{homeNewUser}}}&mineSavingCard={{{mineSavingCard}}}&mineGiftCard={{{mineGiftCard}}}"
+
+[MITM]
+hostname = %APPEND% www-yxapp.feiniu.com, search-yxapp.feiniu.com, membase-yxapp.feiniu.com, member-yxapp.feiniu.com, capital-yxapp.feiniu.com, aiguide-yxapp.feiniu.com, cart-yxapp.feiniu.com

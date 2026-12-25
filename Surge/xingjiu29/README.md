@@ -1,12 +1,13 @@
 # xingjiu29（杏九）Surge 模块
 
-xingjiu29 的 29 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 自动更新）。上游有原生 Surge 模块的直接用原生的，没有的把 Loon 插件经 Script-Hub **beta** 转换。
+xingjiu29 的 31 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 自动更新）。上游有原生 Surge 模块的直接用原生的，没有的把 Loon 插件经 Script-Hub **beta** 转换。
 
 | 模块 | 应用 | 源插件 |
 |---|---|---|
 | 1688.sgmodule | 阿里巴巴 | xingjiu29/1688（原生模块） |
 | 3HK.sgmodule | 3HK | xingjiu29/3HK |
 | Atour.sgmodule | 亚朵 | xingjiu29/Atour（原生模块） |
+| BTG-Homeinns.sgmodule | 首旅如家 | xingjiu29/BTG-Homeinns（原生模块） |
 | Cainiao.sgmodule | 菜鸟 | xingjiu29/Cainiao（原生模块） |
 | Damai.sgmodule | 大麦 | xingjiu29/Damai |
 | Dianping.sgmodule | 大众点评 | xingjiu29/Dianping |
@@ -24,6 +25,7 @@ xingjiu29 的 29 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 
 | Paijitang.sgmodule | 拍机堂 | xingjiu29/Paijitang |
 | PizzaHut.sgmodule | 必胜客 | xingjiu29/PizzaHut（原生模块） |
 | Poizon.sgmodule | 得物 | xingjiu29/Poizon |
+| RT-MART.sgmodule | 大润发优鲜 | xingjiu29/RT-MART（原生模块） |
 | SamsClub.sgmodule | 山姆 | xingjiu29/SamsClub |
 | Starbucks.sgmodule | 星巴克中国 | xingjiu29/Starbucks |
 | Taobao.sgmodule | 淘宝 | xingjiu29/Taobao |
