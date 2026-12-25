@@ -19,15 +19,11 @@ TARGET = REPO / "Surge/Module/MyBlockads.sgmodule"
 DATE_PLACEHOLDER = "#!date = __DATE__"
 
 # 勿合并：两域名京东金融 App 自身在用，拦截会让基金页打不开。
-# 后 11 条为重复规则：必胜客 IP 被阿里云盘段 203.107.1.1/24 覆盖；
-# 天猫 acs 三域名被淘宝段 extended-matching 版覆盖，tanx 被腾讯视频段覆盖。
+# 后 8 条为重复规则：天猫 acs 三域名被淘宝段 extended-matching 版覆盖，
+# tanx 被腾讯视频段覆盖；菜鸟 amdc 被高德/淘宝段 pre-matching 版覆盖。
 EXCLUDED_LINES = {
     "DOMAIN-SUFFIX,jdjr.jd.com,REJECT,extended-matching",
     "DOMAIN-SUFFIX,jr.jd.com,REJECT,extended-matching",
-    "IP-CIDR,203.107.1.1/32,REJECT,no-resolve",
-    "IP-CIDR,203.107.1.33/32,REJECT,no-resolve",
-    "IP-CIDR,203.107.1.34/32,REJECT,no-resolve",
-    "IP-CIDR,203.107.1.35/32,REJECT,no-resolve",
     "AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT",
     "AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT",
     "AND,((DOMAIN,trade-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT",
@@ -35,6 +31,7 @@ EXCLUDED_LINES = {
     "AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT",
     "AND,((DOMAIN,trade-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT",
     "DOMAIN-SUFFIX,tanx.com,REJECT",
+    "DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP",
 }
 
 SECTION_ORDER = [
@@ -50,7 +47,6 @@ SECTION_ORDER = [
 
 # 参数加软件名前缀防重名，脚本侧参数键不变。
 ARG_PREFIX = {
-    "必胜客": "必胜客_",
     "大众点评": "大众点评_",
     "IT之家": "IT之家_",
     "盒马": "盒马_",
@@ -214,7 +210,7 @@ def build_arguments(apps, parsed):
             desc_parts.append(desc)
         elif app in ("知乎", "优酷视频"):
             desc_parts.append(f"{app}参数（{prefix} 开头）：{desc}")
-        elif app in ("必胜客", "大众点评", "盒马", "IT之家", "京东", "猫眼", "拼多多", "瑞幸咖啡", "天猫", "微博", "希尔顿"):
+        elif app in ("大众点评", "盒马", "IT之家", "京东", "猫眼", "拼多多", "瑞幸咖啡", "天猫", "微博", "希尔顿"):
             # desc 里行首的参数名加前缀。
             for name, _default in pairs:
                 desc = re.sub(
