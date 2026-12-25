@@ -1,6 +1,6 @@
 #!name=汽车之家去广告
 #!desc=移除开屏广告、各类广告横幅、各类信息流广告、各类弹窗推广、各类浮窗、我的页面广告。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/AutoHome.png
 #!openUrl=https://apps.apple.com/app/id385919493
 #!category=去广告
@@ -9,55 +9,81 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 我的页面 - 广告横幅
 (?i)^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/carcard\/findEquitysV5 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的页面 - 我的车库
 (?i)^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/carcard\/mycardv6 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的页面 - 去问问
 (?i)^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/chat\/gse\/recquery data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的页面 - 福利中心超级低价
 (?i)^https:\/\/autoapi\.autohome\.com\.cn\/ypttd\/yjc\/web\/mkgt\/act\/seckillInfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的页面 - 热门活动
 (?i)^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/gethotactcards data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的页面 - 特惠洗车、到站加油
 (?i)^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/carcard\/extendedcards data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/getwashcarlist data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/getdealertab data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的页面 - 加油站列表
 (?i)^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/usercenter\/getoillist data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 开屏广告
 (?i)^https:\/\/pcmx\.autohome\.com\.cn\/queryCreativeList data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 看看期货
 (?i)^https:\/\/maam\.pingan\.com\.cn\/maam\/buoy\/getBuoyList\.do data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 文末广告
 (?i)^https:\/\/news\.app\.autohome\.com\.cn\/cont_v\d+(?:\.\d+){2}\/api\/article\/extenddata data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 文末广告、信息流广告、评论区广告
 (?i)^https:\/\/adproxy\.autohome\.com\.cn\/AdvertiseService\/AppHandler\.ashx data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 问答 - 推广横幅
 (?i)^https:\/\/club\.app\.autohome\.com\.cn\/club_v\d+(?:\.\d+){2}\/club\/channelqa\/header data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 本地 - 购车优惠
 (?i)^https:\/\/dealer\.m\.autohome\.com\.cn\/handler\/other\/getdata\?(?:[^#?&]+&)*__action=super\.list data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 本地 - VR看车
 (?i)^https:\/\/autoapi\.autohome\.com\.cn\/arvr-dealercloud-api\/online\/aggregation\/exhibitionList data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 本地 - 购车红包
 (?i)^https:\/\/dealer\.m\.autohome\.com\.cn\/handler\/other\/getdata\?(?:[^#?&]+&)*__action=vrcore\.list data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 看经销商说车抢优惠
 (?i)^https:\/\/dealer\.m\.autohome\.com\.cn\/handler\/other\/getdata\?(?:[^#?&]+&)*__action=platform\.search data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 选车 - 新能源报价页面直播内容
 (?i)^https:\/\/a\.athm\.cn\/clientlive\.api\.autohome\.com\.cn\/api\/live\/getserieswindowsinfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 选车 - 买车 - 竖版焦点图广告
+#^https:\/\/dealer\.m\.autohome\.com\.cn\/handler\/other\/getdata\?(?:[^#?&]+&)*__action=dealerlq\.getpics&picType=195 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
 [Script]
+# 首页 - 左上角以旧换新
 精简我的页面 = type=http-response, pattern=(?i)^https:\/\/news\.app\.autohome\.com\.cn\/news_v\d+(?:\.\d+){2}\/news\/homenavigation, script-path=https://kelee.one/Resource/JavaScript/AutoHome/AutoHome_remove_ads.js, requires-body=true
 
+# 我的页面 - 精简精选服务、全部服务、添加我的爱车领券、热门活动
 精简我的页面 = type=http-response, pattern=(?i)^https:\/\/(a\.athm\.cn\/)?mobile\.app\.autohome\.com\.cn\/platform\/carserver\/((usercenter\/getservicecards)|(carcard\/allcard)|(carcard\/mycardv\d+)|(carcard\/cards)), script-path=https://kelee.one/Resource/JavaScript/AutoHome/AutoHome_remove_ads.js, requires-body=true
 
+# 社区广场 - 广告轮播图
 社区广场去广告 = type=http-response, pattern=(?i)^https:\/\/(a\.athm\.cn\/)?club\.app\.autohome\.com\.cn\/club_v\d+(?:\.\d+){2}\/club\/index\/businessv\d+, script-path=https://kelee.one/Resource/JavaScript/AutoHome/AutoHome_remove_ads.js, requires-body=true
 
+# 选车 - 直播浮窗
 移除直播浮窗 = type=http-response, pattern=(?i)^https:\/\/(a\.athm\.cn\/)?cars\.app\.autohome\.com\.cn\/carstreaming\/selectcarportal\/reclist, script-path=https://kelee.one/Resource/JavaScript/AutoHome/AutoHome_remove_ads.js, requires-body=true
 
+# 选车 - 新车报价页面直播内容 - 无效
 移除报价页面直播内容 = type=http-response, pattern=(?i)^https:\/\/(a\.athm\.cn\/)?cars\.app\.autohome\.com\.cn\/carstreaming\/selectcarportal\/seriestopwithtagscard, script-path=https://kelee.one/Resource/JavaScript/AutoHome/AutoHome_remove_ads.js, requires-body=true
 
+# 二手车 - 竖版轮播图 - 无效
 移除二手车竖版轮播图 = type=http-response, pattern=(?i)^https:\/\/(a\.athm\.cn\/)?apiautoappusc\.che168\.com\/apic\/v\d+\/gethomepagefeed, script-path=https://kelee.one/Resource/JavaScript/AutoHome/AutoHome_remove_ads.js, requires-body=true
 
 [MITM]

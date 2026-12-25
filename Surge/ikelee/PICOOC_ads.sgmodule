@@ -1,6 +1,6 @@
 #!name=PICOOC去广告
 #!desc=移除开屏广告、悬浮广告，拦截发现页，精简我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PICOOC.png
 #!openUrl=https://apps.apple.com/app/id729928969
 #!category=去广告
@@ -9,14 +9,21 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 悬浮广告
 (?i)^https:\/\/api2\.picooc\.com\/v\d\/api\/focus\/strategy\/execute\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 左上角悬浮窗
 (?i)^https:\/\/api2\.picooc\.com\/v\d\/api\/dietGuide\/query\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+#(?i)^https:\/\/api2\.picooc\.com\/v\d\/api\/bodyIndex\/getBigTag\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# 我的 - 商城入口
 (?i)^https:\/\/api2\.picooc\.com\/program\/listMainProgram\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 弹窗
 (?i)^https:\/\/a\.picooc\.com\/v\d\/api\/camp\/sys\/config\/coupon\/pattern\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 燃脂营
 (?i)^https:\/\/api2\.picooc\.com\/v\d\/api\/account\/getTabsInfo\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

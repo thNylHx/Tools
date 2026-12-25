@@ -1,6 +1,6 @@
 #!name=虎嗅去广告
 #!desc=移除广告配置、信息流直播预约横幅、相关文章推荐、48小时热文推荐，精简搜索页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Huxiu.png
 #!openUrl=https://apps.apple.com/app/id557509598
 #!category=去广告
@@ -12,17 +12,23 @@
 DOMAIN,api-ad-product.huxiu.com,REJECT
 
 [Body Rewrite]
+# 视频 - 平台精选 - 直播预约
 http-response-jq (?i)^https:\/\/api-ms-feed\.huxiu\.com\/v1\/media\/recommend$ 'delpaths([["data","live"]])'
 
 [Map Local]
+# 广告配置
 (?i)^https:\/\/api-ms-config\.huxiu\.com\/v1\/adConfig$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 咨询 - 推荐 - 直播预约
 (?i)^https:\/\/api-web-feed\.huxiu\.com\/v1\/index\/recommendContentsNew$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 热搜
 (?i)^https:\/\/api-search\.huxiu\.com\/api\/searchIndex$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 文末 - 相关文章推荐
 (?i)^https:\/\/api-article\.huxiu\.com\/v2\/article\/getTextArticleRelated$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 文末 - 48小时热文
 (?i)^https:\/\/api-web-moment\.huxiu\.com\/v3\/moment\/getDetailRecdArticle$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

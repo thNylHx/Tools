@@ -1,6 +1,6 @@
 #!name=小白智慧打印去广告
 #!desc=移除开屏广告、首页推广金刚位、热门内容推荐、横幅广告、搜索填充词、搜索发现，精简我的页面。账户页面错误是已知问题，无需反馈。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XiaobaiPrint.png
 #!openUrl=https://apps.apple.com/app/id1505946846
 #!category=去广告
@@ -13,14 +13,20 @@ DOMAIN,ad.lovefree.cc,REJECT
 DOMAIN-SUFFIX,adwanji.com,REJECT
 
 [Body Rewrite]
+# 首页 - 耗材金刚位、我的 - 耗材商城、优惠券
 http-response-jq (?i)^https:\/\/epbox\.gongfudou\.com\/graphql$ 'delpaths([["data","mallConsumables"]])'
+# 首页 - 耗材金刚位、我的 - 耗材商城、优惠券
 http-response-jq (?i)^https:\/\/epbox\.gongfudou\.com\/graphql$ 'delpaths([["data","currentUser","goodsCoupons"]])'
+# 搜索填充词、搜索发现
 http-response-jq (?i)^https:\/\/epbox\.gongfudou\.com\/graphql$ 'if .data.systemConfig.searchHotTags? then del(.data.systemConfig) else . end'
+# 首页 - 热门内容推荐
 http-response-jq (?i)^https:\/\/epbox\.gongfudou\.com\/graphql$ 'if (.data.page.__typename=="Page" and .data.page.name=="场景化改版 2024") then .data.page.firstTabDetail.floors|=map(select(.numType=="row")) else . end'
 
 [Map Local]
+# 首页、我的 - 横幅
 (?i)^https:\/\/epbox\.gongfudou\.com\/big_data\/v\d\/banners\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 弹窗
 (?i)^https:\/\/epbox\.gongfudou\.com\/big_data\/v\d\/canvas\/query_actions\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

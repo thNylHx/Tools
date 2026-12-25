@@ -1,6 +1,6 @@
 #!name=马克水印相机去广告
 #!desc=移除开屏广告，拍摄首页悬浮挂件，侧边栏横幅广告。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/marki.png
 #!openUrl=https://apps.apple.com/app/id1518226677
 #!category=去广告
@@ -9,8 +9,10 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 悬浮挂件
 (?i)^https:\/\/marki\.markiapp\.com\/mkg\/MomStats\/getFlowWindowList$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 广告下发
 (?i)^https?:\/\/marki\.markiapp\.com\/mkg\/Advertising\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/marki\.markiapp\.com\/mkg\/MomStats\/getIntegralAdv$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"

@@ -1,6 +1,6 @@
 #!name=测测去广告
 #!desc=移除开屏广告、活动皮肤、各类弹窗及横幅、金刚位红点文字，精简首页标签及搜索页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Cece.png
 #!openUrl=https://apps.apple.com/app/id756771906
 #!category=去广告
@@ -9,26 +9,47 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 开屏广告
 http-response-jq (?i)^https:\/\/api\.cece\.com\/user\/init\? 'delpaths([["data","launch_img_url"]])'
+# 开屏广告
 http-response-jq (?i)^https:\/\/api\.cece\.com\/user\/init\? 'delpaths([["data","launch_goto_url"]])'
+# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'if ((getpath(["data"]) // {}) | has("is_new_year")) then (setpath(["data","is_new_year"]; false)) else . end'
+# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'if ((getpath(["data"]) // {}) | has("spring_festival")) then (setpath(["data","spring_festival"]; false)) else . end'
+# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'if ((getpath(["data"]) // {}) | has("show_feedback_entry")) then (setpath(["data","show_feedback_entry"]; false)) else . end'
+# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'if ((getpath(["data"]) // {}) | has("show_course_entry")) then (setpath(["data","show_course_entry"]; false)) else . end'
+# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'if ((getpath(["data"]) // {}) | has("show_store_entry")) then (setpath(["data","show_store_entry"]; false)) else . end'
+# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'if ((getpath(["data"]) // {}) | has("show_luna")) then (setpath(["data","show_luna"]; false)) else . end'
+# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'if ((getpath(["data"]) // {}) | has("show_ead")) then (setpath(["data","show_ead"]; false)) else . end'
+# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'if ((getpath(["data"]) // {}) | has("show_ad")) then (setpath(["data","show_ad"]; false)) else . end'
+# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'if ((getpath(["data"]) // {}) | has("show_live_filter_tarot")) then (setpath(["data","show_live_filter_tarot"]; false)) else . end'
+# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'if ((getpath(["data"]) // {}) | has("community_feed_adswitch")) then (setpath(["data","community_feed_adswitch"]; false)) else . end'
+# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'if ((getpath(["data"]) // {}) | has("open_screen_ad_times")) then (setpath(["data","open_screen_ad_times"]; 0)) else . end'
+# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'if ((getpath(["data"]) // {}) | has("open_screen_ad_duration")) then (setpath(["data","open_screen_ad_duration"]; 0)) else . end'
+# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'if ((getpath(["data"]) // {}) | has("isShowThumbsGif")) then (setpath(["data","isShowThumbsGif"]; false)) else . end'
+# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'if ((getpath(["data"]) // {}) | has("teenager_mode_open")) then (setpath(["data","teenager_mode_open"]; false)) else . end'
+# 配置 - 新年皮肤、春节皮肤、课程、商城、反馈入口、Luna/心元 AI 咨询师配置、广告开关、社区信息流广告、开屏广告、社区点赞动画、青少年模式弹窗、日志上传
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'if ((getpath(["data"]) // {}) | has("flu_log")) then (setpath(["data","flu_log"]; false)) else . end'
+# 配置 - 活动列表、运势推送、展示实验
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'delpaths([["data","activity_list"]])'
+# 配置 - 活动列表、运势推送、展示实验
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/app_config\? 'delpaths([["data","fortune_ab_config"]])'
+# 首页 - 金刚位红点文字图
 http-response-jq (?i)^https:\/\/api\.cece\.com\/chart\/tools\/home_10_tools\? '.data.tools |= map(del(.icon_tip_image))'
+# 首页 - 标签
 http-response-jq (?i)^https:\/\/api\.cece\.com\/user\/index\/tab_list\? '.data.tabs |= map(select(.type != "shop"))'
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/risk_entrance\? 'if ((getpath(["data"]) // {}) | has("ai_fortune_show_ask_tool")) then (setpath(["data","ai_fortune_show_ask_tool"]; false)) else . end'
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/risk_entrance\? 'if ((getpath(["data"]) // {}) | has("ai_sign_show_ask_tool")) then (setpath(["data","ai_sign_show_ask_tool"]; false)) else . end'
@@ -42,30 +63,41 @@ http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/risk_entrance\? 'if
 http-response-jq (?i)^https:\/\/api\.cece\.com\/common\/app\/risk_entrance\? 'if ((getpath(["data"]) // {}) | has("ai_ccai_show_multi_tool")) then (setpath(["data","ai_ccai_show_multi_tool"]; false)) else . end'
 
 [Map Local]
+# 首页 - 横幅
 (?i)^https:\/\/api\.cece\.com\/user\/index\/banners\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 弹窗
 (?i)^https:\/\/api\.cece\.com\/ask\/ai_chat\/popup\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/api\.cece\.com\/user\/popup\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/api\.cece\.com\/chart\/easter_egg\/popup\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 弹窗 - 新人免费送
 (?i)^https:\/\/api\.cece\.com\/user\/register_task\/notice_task\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 提问 - 真人1v1 - 弹窗
 (?i)^https:\/\/api\.cece\.com\/ask\/ask\/alert_minus\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 提问 - 真人1v1 - 横幅
 (?i)^https:\/\/api\.cece\.com\/msgAsk\/question\/new_coupon_status\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的 - 横幅
 (?i)^https:\/\/api\.cece\.com\/user\/user\/myPageBanner\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 优惠券提醒
 (?i)^https:\/\/api\.cece\.com\/live\/user\/coupon_tab\? data-type=text data="{\"code\":0,\"msg\":\"\"}" status-code=200 header="Content-Type:application/json"
 
+# 用券免费连麦弹出卡片
 (?i)^https:\/\/api\.cece\.com\/live\/recommend\/new_user\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 填充词
 (?i)^https:\/\/api\.cece\.com\/chart\/tools\/get_search_recommend\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 热门内容
 (?i)^https:\/\/api\.cece\.com\/user\/rank\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 悬浮挂件
 (?i)^https:\/\/api\.cece\.com\/chart\/config\/chart_activity\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

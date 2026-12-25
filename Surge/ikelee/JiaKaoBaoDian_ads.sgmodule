@@ -1,6 +1,6 @@
 #!name=驾考宝典去广告
 #!desc=移除开屏广告、横幅广告、悬浮窗广告、社区帖子广告，精简我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JiaKaoBaoDian.png
 #!openUrl=https://apps.apple.com/app/id491024740
 #!category=去广告
@@ -9,26 +9,36 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 广告配置
 (?i)^https:\/\/scs\.kakamobi\.cn\/api\/open\/v3\/advert-sdk\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 广告横幅
 (?i)^https:\/\/cheyouquan\.kakamobi\.com\/api\/open\/group\/recommend-subscribe-tag\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 应用配置 - 悬浮窗
 (?i)^https:\/\/swallow\.kakamobi\.cn\/api\/open\/config\/get-config\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 悬浮窗
 (?i)^https:\/\/monkey\.kakamobi\.cn\/api\/open\/live\/get-recommend-live-protocol\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 新用户弹窗
 (?i)^https:\/\/jiaxiao-awd\.kakamobi\.cn\/api\/h5\/v4\/home-lead-advertise\/abtest\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 买车页面弹窗
 (?i)^https:\/\/mcbd\.maiche\.com\/api\/open\/v3\/user\/get-popup-window\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的页面 - 精选服务
 (?i)^https:\/\/jiakao-misc\.kakamobi\.cn\/api\/open\/my-tab-config\/selection-list\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的页面 - 横幅
 (?i)^https:\/\/jiakao-misc\.kakamobi\.cn\/api\/open\/my-tab-config\/banner-list\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/squirrel\.kakamobi\.cn\/api\/open\/recommend-goods\/get-my-page-banner\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 买车页面广告
 (?i)^https:\/\/mcbd\.maiche\.com\/api\/open\/v2\/jiakao-business\/get-naben-advert\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 其他广告
 (?i)^https:\/\/monkey\.kakamobi\.cn\/api\/open\/live-room\/get-resource\.htm data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

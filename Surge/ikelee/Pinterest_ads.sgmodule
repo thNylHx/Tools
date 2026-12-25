@@ -1,6 +1,6 @@
 #!name=Pinterest去广告
 #!desc=移除瀑布流、更多探索内容中的广告
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Pinterest.png
 #!openUrl=https://apps.apple.com/app/id429047995
 #!category=去广告
@@ -9,7 +9,9 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 瀑布流广告
 http-response-jq (?i)^https:\/\/api\.pinterest\.com\/v\d\/feeds\/home\/\? '.data |= map(select(.is_promoted == false or .is_promoted == "false"))'
+# 更多探索内容 - 广告
 http-response-jq (?i)^https:\/\/api\.pinterest\.com\/v\d\/pins\/\d+\/related\/modules\/\? '.data |= map(select(.is_promoted == false or .is_promoted == "false"))'
 
 [MITM]

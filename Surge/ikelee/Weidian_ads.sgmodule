@@ -1,6 +1,6 @@
 #!name=微店去广告
 #!desc=移除开屏广告、弹窗广告、猜你喜欢、猜你想搜、关注推荐，精简搜索页和我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weidian.png
 #!openUrl=https://apps.apple.com/app/id860384719
 #!category=去广告
@@ -9,33 +9,47 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 开屏广告
 (?i)^https:\/\/thor\.weidian\.com\/ares\/home\.splash\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的 - 猜你喜欢
 (?i)^https:\/\/thor\.weidian\.com\/warlock\/recommend\.guessULike\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的 - 功能区
 (?i)^https:\/\/thor\.weidian\.com\/poseidon\/exhibit\.spaceJson\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 弹窗
 (?i)^https:\/\/thor\.weidian\.com\/ares\/app\.dialog\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 购物车、消息 - 商品推荐
 (?i)^https:\/\/thor\.weidian\.com\/warlock\/recommend\.guessULike\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 文章末尾 - 你可能还喜欢
 (?i)^https:\/\/thor\.weidian\.com\/feedserver\/feed\.similarRecFeeds\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 猜你想搜
 (?i)^https:\/\/thor\.weidian\.com\/faith\/search\.hotRecShadowWord\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 猜你想搜、近期热门、专属好店
 (?i)^https:\/\/thor\.weidian\.com\/faith\/search\.getProcessTopics\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 关注 - 推荐商家
 (?i)^https:\/\/thor\.weidian\.com\/feedserver\/feed\.listGoodUsers\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 关注 - 推荐用户
 (?i)^https:\/\/thor\.weidian\.com\/feedserver\/feed\.myFollow\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 关注 - 特别关注 - 大家都在看
 (?i)^https:\/\/thor\.weidian\.com\/ares\/recommend\.getSpecialFocusList\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的 - 关注的人 - 店铺推荐
 (?i)^https:\/\/thor\.weidian\.com\/ares\/collect\.recommendShop\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
+# 配置修改
 配置修改 = type=http-response, pattern=(?i)^https:\/\/thor\.weidian\.com\/appconf\/getAppConfig\/, script-path=https://kelee.one/Resource/JavaScript/Weidian/getAppConfig.js, requires-body=true, binary-body-mode=true
 
+# 我的 - 钱包区
 精简钱包区 = type=http-response, pattern=(?i)^https:\/\/thor\.weidian\.com\/wgs\/wallet\.query\.order\.entrance\/, script-path=https://kelee.one/Resource/JavaScript/Weidian/wallet.js, requires-body=true, binary-body-mode=true
 
 [MITM]

@@ -1,6 +1,6 @@
 #!name=京东外卖去广告
 #!desc=移除首页推广、点评页面非美食内容、购物车及我的页面推荐、搜索发现、搜索榜单，精简我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JDWaimai.png
 #!openUrl=https://apps.apple.com/app/id6752605146
 #!category=去广告
@@ -9,15 +9,22 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 首页 - 搜索栏填充词、品牌饭卡、权益中心、七鲜小厨、求真官
 http-response-jq (?i)^https:\/\/color\.jddj\.com\/client\.action\?(?:[^#?&]+&)*functionId=hours_home$ 'del(.result.config.searchFloor.data[].searchWords) | .result.data |= map(if .tnConfigVO?.businessCode == "nearby_HourlyGo_Operation_Tags" then empty else . end)'
+# 我的 - 权益推广、外卖福利推广、钱包
 http-response-jq (?i)^https:\/\/color\.jddj\.com\/client\.action\?(?:[^#?&]+&)*functionId=wmHome$ '(.floors |= map(del(.data.tnData.newsInfo?))) | .floors |= (map(select(.mId != "newWalletIdFloor" and .mId != "recommendfloor"))) | .floors |= (map(.data |= (if .tnData? then del(.tnData.cardList, .tnData.cardListStatic, .tnData.walletList) else . end)))'
+# 点评 - 搜索栏填充词、种草提示
 http-response-jq (?i)^https:\/\/api\.m\.jd\.com\/client\.action$ 'delpaths([["data","searchDTO","searchWords"]])'
+# 点评 - 搜索栏填充词、种草提示
 http-response-jq (?i)^https:\/\/api\.m\.jd\.com\/client\.action$ 'delpaths([["data","wishlistDTO","bubbleTip"]])'
+# 点评 - 顶部功能入口、品质美味研究所横幅、中部类别标签
 http-response-jq (?i)^https:\/\/api\.m\.jd\.com\/client\.action$ '.data.tabList |= (map(select(.code == "recommendation" or .code == "find_food")) | map(if .code == "recommendation" then .dpHomeFeedTabResultDTOList = .dpHomeFeedTabResultDTOList[0:2] else . end | .dpHomeBannerResultDTOList = []))'
 
 [Map Local]
+# 我的 - 猜你喜欢
 (?i)^https:\/\/color\.jddj\.com\/client\.action\?(?:[^#?&]+&)*functionId=uniformRecommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 搜索发现、榜单
 (?i)^https:\/\/color\.jddj\.com\/client\.action\?(?:[^#?&]+&)*functionId=search_recommendRanking$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

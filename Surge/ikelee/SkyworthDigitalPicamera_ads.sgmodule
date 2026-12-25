@@ -1,6 +1,6 @@
 #!name=创维智慧云去广告
 #!desc=移除开屏广告、横幅广告。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SkyworthDigitalPicamera.png
 #!openUrl=https://apps.apple.com/app/id1459081477
 #!category=去广告
@@ -9,6 +9,7 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 首页、我的 - 横幅
 (?i)^https:\/\/app\.skyworthdigitaliot\.com\/skyworthOperation\/v\d\/appOperation\/allBannerConfig\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

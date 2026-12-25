@@ -1,6 +1,6 @@
 #!name=配音秀去广告
 #!desc=移除开屏广告、弹窗、横幅、各类关注推荐。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DubbingShow.png
 #!openUrl=https://apps.apple.com/app/id746925035
 #!category=去广告
@@ -9,12 +9,17 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 首页 - 推荐 - 语聊横幅
 http-response-jq (?i)^https:\/\/iosapi\.peiyinxiu\.com\/Api\/live\/LiveList 'delpaths([["data","banners"]])'
+# 首页 - 推荐 - 语聊关注推荐
 http-response-jq (?i)^https:\/\/iosapi\.peiyinxiu\.com\/api\/live\/FollowList 'delpaths([["obj","data"]])'
+# 首页 - 关注推荐
 http-response-jq (?i)^https:\/\/iosapi\.peiyinxiu\.com\/Api\/Friend\/GetRecommendUsers 'delpaths([["obj","data"]])'
+# 消息 - 群聊推荐
 http-response-jq (?i)^https:\/\/iosapi\.peiyinxiu\.com\/api\/Union\/HomeData 'delpaths([["obj","data"]])'
 
 [Script]
+# 首页 - 底部弹窗
 移除首页底部弹窗 = type=http-response, pattern=(?i)^https:\/\/iosapi\.peiyinxiu\.com\/Api\/Film\/GetConfigValue, script-path=https://kelee.one/Resource/JavaScript/DubbingShow/DubbingShow_remove_ads.js, requires-body=true
 
 [MITM]

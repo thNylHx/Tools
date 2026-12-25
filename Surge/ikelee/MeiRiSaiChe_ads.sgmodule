@@ -1,6 +1,6 @@
 #!name=每日赛车去广告
 #!desc=移除开屏广告、信息流广告。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MeiRiSaiChe.png
 #!openUrl=https://apps.apple.com/app/id1590997618
 #!category=去广告
@@ -9,7 +9,9 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 信息流
 http-response-jq (?i)^https:\/\/api\.romielf\.com\/index\/indexv\d\? 'if ((getpath(["data"]) // {}) | has("advertisement")) then (setpath(["data","advertisement"]; "[]")) else . end'
+# 信息流
 http-response-jq (?i)^https:\/\/api\.romielf\.com\/index\/indexv\d\? 'if ((getpath(["data"]) // {}) | has("listadvertising")) then (setpath(["data","listadvertising"]; "[]")) else . end'
 http-response-jq (?i)^https:\/\/api\.romielf\.com\/index\/indexv\d\? '.data.list |= map(select(.type == 1))'
 

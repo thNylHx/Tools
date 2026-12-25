@@ -9,34 +9,41 @@
 #!date=2026-10-02 13:57:49
 
 [Rule]
+# LINE Ads 追蹤
 URL-REGEX,"^https:\/\/a\.line\.me\/er\/lads\/v\d\/ei\?",REJECT-TINYGIF
 URL-REGEX,"^https:\/\/a\.line\.me\/er\/l.*\/v\d\/event\/image",REJECT-TINYGIF
 URL-REGEX,"^https:\/\/a\.line\.me\/lass\/api\/v\d\/ads$",REJECT-DROP
 URL-REGEX,"^https:\/\/a\.line\.me\/oa\/v\d\/e$",REJECT-DROP
 URL-REGEX,"^https:\/\/a\.line\.me\/cs\/v\d\/oa$",REJECT-DROP
+# 其他 API 與追蹤
 URL-REGEX,"^https:\/\/w\.line\.me\/adp\/api\/ad\/v\d\/",REJECT-DROP
 URL-REGEX,"^https:\/\/crs-event\.line\.me\/v\d\/imp",REJECT-DROP
 URL-REGEX,"^https:\/\/sch\.line\.me\/api\/v\d\/ads$",REJECT-DROP
 URL-REGEX,"^https:\/\/uts-front\.line-apps\.com\/event$",REJECT-DROP
 URL-REGEX,"^https:\/\/uts-front\.line-apps\.com\/settings$",REJECT-DROP
+# ==========================================
 URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0h[a-zA-Z0-9_-]{50}[a-zA-Z0-9_-]*",REJECT-DROP
 URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0h.+\/(o|m)\d+x\d+$",REJECT-DROP
 URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0hGH\d",REJECT-DROP
 URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0h.+\/\d+p\.mp4$",REJECT-DROP
 URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/r\/linecrs\/.+\/m180x180$",REJECT-TINYGIF
+# 針對 ad.line-scdn.net 與其他 CDN
 URL-REGEX,"^https:\/\/ec-bot-obs\.line-scdn\.net\/0h[0-9a-zA-Z_-]{50}[0-9a-zA-Z_-]*",REJECT-TINYGIF
 URL-REGEX,"^https:\/\/d\.line-scdn\.net\/lcp-prod-photo\/20.+\.(jpg|jpeg|png)",REJECT-TINYGIF
+# LINE 錢包/LIFF 相關廣告
 URL-REGEX,"^https:\/\/web-mmap-pay\.line-apps\.com\/tw\/liff\/campaign\/v\d\/aggregate\/ad\/banner\/",REJECT-TINYGIF
 URL-REGEX,"^https:\/\/scdn\.line-apps\.com\/lan\/image\/line\/bannerImageEvent\/",REJECT-DROP
 URL-REGEX,"^https:\/\/scdn\.line-apps\.com\/lan\/document\/pageEvent\/line\/ios\/",REJECT-DROP
 
 [Map Local]
+# LINE 網關與事件追蹤 (gw.line.naver.jp)
 (?i)^https:\/\/gw\.line\.naver\.jp\/ext\/lgfp\/lad\/v\d$ data-type=text data="" status-code=404
 
 (?i)^https:\/\/gw\.line\.naver\.jp\/lass\/api\/v\d\/ads$ data-type=text data="" status-code=404
 
 (?i)^https:\/\/gw\.line\.naver\.jp\/tr\/event$ data-type=text data="" status-code=404
 
+# Smart Channel 與內部 API (legy.line-apps.com)
 (?i)^https:\/\/legy\.line-apps\.com:443\/ext\/lgfp\/lad\/v\d$ data-type=text data="" status-code=404
 
 (?i)^https:\/\/legy\.line-apps\.com:443\/ext\/smartch\/banner\/sch\/v\d$ data-type=text data="" status-code=404
@@ -45,6 +52,7 @@ URL-REGEX,"^https:\/\/scdn\.line-apps\.com\/lan\/document\/pageEvent\/line\/ios\
 
 (?i)^https:\/\/legy\.line-apps\.com:443\/tr\/event$ data-type=text data="" status-code=404
 
+# 其他 API 與追蹤
 (?i)^https:\/\/lan\.line\.me\/v\d\/line\/ios data-type=text data="" status-code=404
 
 (?i)^https:\/\/buy\.line\.me\/api\/graphql\?(?:[^#?&]+&)*variables data-type=text data="" status-code=404
@@ -53,10 +61,12 @@ URL-REGEX,"^https:\/\/scdn\.line-apps\.com\/lan\/document\/pageEvent\/line\/ios\
 
 (?i)^https:\/\/cix\.line-apps\.com\/R\d\? data-type=text data="" status-code=404
 
+# 針對 ad.line-scdn.net 與其他 CDN
 (?i)^https:\/\/ad\.line-scdn\.net\/0h data-type=text data="" status-code=404
 
 (?i)^https:\/\/static\.line-scdn\.net\/ad-sdk\/ data-type=text data="" status-code=404
 
+# LINE 更多頁面相關廣告
 (?i)^https:\/\/scdn\.line-apps\.com\/appresources\/moretab\/list\.json data-type=text data="" status-code=404
 
 [MITM]

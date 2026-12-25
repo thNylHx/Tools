@@ -1,6 +1,6 @@
 #!name=OKOK去广告
 #!desc=移除开屏广告、横幅广告，精简首页，拦截优惠购页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/OKOK.png
 #!openUrl=https://apps.apple.com/app/id999308991
 #!category=去广告
@@ -9,12 +9,16 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 首页、发现、绑定设备 - 横幅
 (?i)^https:\/\/api\.chips-cloud\.com\/v\d\/home\/collection\/smartv\d\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 大家都在看
 (?i)^https:\/\/api\.chips-cloud\.com\/v\d\/communityManage\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 发现实惠好物
 (?i)^https:\/\/api\.chips-cloud\.com\/v\d\/good\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 优惠购
 (?i)^https:\/\/shop171777386\.m\.youzan\.com\/v2\/showcase\/homepage\? data-type=text data="" status-code=404
 
 [MITM]

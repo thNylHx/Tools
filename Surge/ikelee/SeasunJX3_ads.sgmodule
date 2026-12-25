@@ -1,6 +1,6 @@
 #!name=剑网三无界去广告
 #!desc=移除热门推送活动，并解决无法在Loon运行时更新和登录的问题。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SeasunJX3.png
 #!openUrl=https://apps.apple.com/app/id1002355194
 #!category=去广告
@@ -12,6 +12,7 @@
 always-real-ip = %APPEND% *-update.xoyocdn.com, xg-flow.xoyo.com
 
 [Map Local]
+# 热点推送
 (?i)^https:\/\/jx3comm\.xoyocdn\.com\/jx3gc\/zhcn\/login_ad\/WebCareer\/WebCareerTab\.txt data-type=text data="" status-code=404
 
 [MITM]

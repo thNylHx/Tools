@@ -1,6 +1,6 @@
 #!name=云鲸智能去广告
 #!desc=移除开屏广告、横幅推广，禁用商城。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/NarwelRobots.png
 #!openUrl=https://apps.apple.com/app/id1462004352
 #!category=去广告
@@ -9,10 +9,13 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 开屏广告
 (?i)^https:\/\/cn-app\.narwaltech\.com\/operate\/appPosition\/listSplash\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 横幅推广
 (?i)^https:\/\/cn-app\.narwaltech\.com\/operate\/cactivity\/listByResourceIds\?(?:[^#?&]+&)*resourceIds=(user_center_banner|index_banner) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 商城
 (?i)^https:\/\/store\.narwal\.com\/mall\/customPage\/getByPageKeyword\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

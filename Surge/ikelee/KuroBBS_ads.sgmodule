@@ -1,6 +1,6 @@
 #!name=库街区去广告
 #!desc=移除开屏广告、弹窗广告、搜索页面的热搜及话题热榜。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KuroBBS.png
 #!openUrl=https://apps.apple.com/app/id1659339393
 #!category=去广告
@@ -9,12 +9,16 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 开屏广告
 (?i)^https:\/\/api\.kurobbs\.com\/config\/getOpenScreen$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 弹窗
 (?i)^https:\/\/api\.kurobbs\.com\/config\/index\/windows$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 热搜
 (?i)^https:\/\/api\.kurobbs\.com\/config\/search\/getSearchConfig\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 话题热榜
 (?i)^https:\/\/api\.kurobbs\.com\/forum\/app\/topic\/hotlist\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

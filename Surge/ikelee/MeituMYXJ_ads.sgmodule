@@ -1,6 +1,6 @@
 #!name=美颜相机去广告
 #!desc=移除开屏广告、应用内弹窗，精简首页和我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MeituMYXJ.png
 #!openUrl=https://apps.apple.com/app/id592331499
 #!category=去广告
@@ -9,6 +9,7 @@
 #!date=2026-10-02 13:57:49
 
 [Rule]
+# 广告下发
 DOMAIN,adui.tg.meitu.com,REJECT
 
 [Body Rewrite]
@@ -20,11 +21,14 @@ http-response-jq (?i)^https:\/\/api\.meiyan\.com\/operation\/get_config\.json\? 
 http-response-jq (?i)^https:\/\/api\.meiyan\.com\/operation\/get_config\.json\? 'if ((getpath(["response","onoff"]) // {}) | has("vip_home_exit_remain_popup")) then (setpath(["response","onoff","vip_home_exit_remain_popup"]; 0)) else . end'
 
 [Map Local]
+# 首页轮播图
 (?i)^https:\/\/api\.meiyan\.com\/operation\/home_banner\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 弹窗和首页红点词
 (?i)^https:\/\/api\.meiyan\.com\/vip\/permission_update_popup\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
+# 首页功能栏目和美颜推荐
 精简首页功能栏目并移除美颜推荐 = type=http-response, pattern=(?i)^https:\/\/api\.meiyan\.com\/operation\/home\.json\?, script-path=https://kelee.one/Resource/JavaScript/MeituMYXJ/MeituMYXJ_remove_ads.js, requires-body=true
 
 [MITM]

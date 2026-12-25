@@ -1,6 +1,6 @@
 #!name=皮皮虾去广告
 #!desc=移除开屏广告、评论区广告、视频流广告，精简我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PiPiXia.png
 #!openUrl=https://apps.apple.com/app/id1393912676
 #!category=去广告
@@ -9,14 +9,19 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 移除视频流广告
 http-response-jq (?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/feed\/stream\/v2\/ '.data.data |= map(select(has("ad_info") | not))'
+# 精简我的页面
 http-response-jq (?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/user\/check_in\/ '.data.profile_entrances |= map(select(.title != "放心借" and .title != "洋钱罐借款")) | del(.data.pet_interface_message)'
 
 [Map Local]
+# 广告下发
 (?i)^https:\/\/api(5-lq)?\.pipix\.com\/api\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 横幅
 (?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/banner\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 关注 - 近期热门皮友
 (?i)^https:\/\/api(5-lq)?\.pipix\.com\/bds\/feed\/follow_feed\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

@@ -1,6 +1,6 @@
 #!name=看家王去广告
 #!desc=移除开屏广告、横幅广告。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ChatCam.png
 #!openUrl=https://apps.apple.com/app/id6447252954
 #!category=去广告
@@ -9,8 +9,10 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 广告配置
 (?i)^https:\/\/fast\.jfgou\.com:1443\/api\/web\/v\d\/no\/app\/advertisement\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 横幅
 (?i)^https:\/\/jiafeigou-1251885898\.cos\.ap-guangzhou\.myqcloud\.com\/forever\/web_server\/app_config\/banner_\d+ data-type=text data="" status-code=404
 
 [MITM]

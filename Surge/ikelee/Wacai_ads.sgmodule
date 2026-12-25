@@ -1,6 +1,6 @@
 #!name=挖财记账去广告
 #!desc=移除开屏广告、横幅广告，顶部推广、活动配置。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Wacai.png
 #!openUrl=https://apps.apple.com/app/id1544045905
 #!category=去广告
@@ -9,12 +9,16 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 配置修改
 (?i)^https:\/\/jz\.wacaijizhang\.com\/sensor\/config\/iOS\.conf\? data-type=text data="{\"v\":\"v2\",\"configs\":{\"disableSDK\":true,\"disableDebugMode\":true,\"supportTransportEncrypt\":false}}" status-code=200 header="Content-Type:application/json"
 
+# 开屏广告、横幅、首页挂件
 (?i)^https:\/\/jz\.wacaijizhang\.com\/api\/banners\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 账户 - 顶部“省”字推广入口
 (?i)^https:\/\/jz\.wacaijizhang\.com\/api\/resource\/universal\/fetch$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 活动配置
 (?i)^https:\/\/jz\.wacaijizhang\.com\/activity\/ data-type=text data="" status-code=404
 
 [MITM]

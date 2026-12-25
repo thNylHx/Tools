@@ -1,6 +1,6 @@
 #!name=起点读书去广告
 #!desc=移除起点读书开屏广告、每日导读、各类弹窗、文末广告、搜索填充词，精简我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QiDian.png
 #!openUrl=https://apps.apple.com/app/id534174796
 #!category=去广告
@@ -9,40 +9,61 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 修改配置 - 从TCP传输强制修改为HTTP传输、青少年弹窗
 http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/client\/getconf$ 'if ((getpath(["Data"]) // {}) | has("WolfEye")) then (setpath(["Data","WolfEye"]; 0)) else . end'
+# 修改配置 - 从TCP传输强制修改为HTTP传输、青少年弹窗
 http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/client\/getconf$ 'if ((getpath(["Data","CloudSetting"]) // {}) | has("TeenShowFreq")) then (setpath(["Data","CloudSetting","TeenShowFreq"]; 0)) else . end'
+# 修改配置 - 移除活动页面返回推送通知频率、右下角悬浮图标、活动弹窗、福袋
 http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/client\/getconf$ 'delpaths([["Data","ActivityPageBackPushNoticeFrequency"]])'
+# 修改配置 - 移除活动页面返回推送通知频率、右下角悬浮图标、活动弹窗、福袋
 http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/client\/getconf$ 'delpaths([["Data","ActivityIcon"]])'
+# 修改配置 - 移除活动页面返回推送通知频率、右下角悬浮图标、活动弹窗、福袋
 http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/client\/getconf$ 'delpaths([["Data","ActivityPopup"]])'
+# 修改配置 - 移除活动页面返回推送通知频率、右下角悬浮图标、活动弹窗、福袋
 http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/client\/getconf$ 'delpaths([["Data","LuckBag"]])'
+# 书架 - 每日导读
 http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v2\/dailyrecommend\/getdailyrecommend\? 'if ((getpath(["Data"]) // {}) | has("Items")) then (setpath(["Data","Items"]; "[]")) else . end'
+# 我的页面精简
 http-response-jq (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v3\/user\/getaccountpage\? 'delpaths([["Data","BenefitButtonList"]])'
 
 [Map Local]
+# 开屏广告
 (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v4\/client\/getsplashscreen\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 广告下发
 (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/adv\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 腾讯阅读广告
 (?i)^https:\/\/ywab\.reader\.qq\.com\/user\/experiments\/v2\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 签到
 (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/checkin\/simpleinfo\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 通知提醒
 (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/push\/getdialog\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 书架 - 顶部 - 大咖荐书
 (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/message\/getpushedmessagelist$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 书架 - 顶部 - 养书提醒
 (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/maintain\/playstrip$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 书架 - 猜你喜欢
 (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/dailyrecommend\/recommendBook\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 书架 - 推广按钮
 (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/freshman\/bookshelfbtn$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 书架 - 顶部活动
 (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/getTopOperation$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 填充词
 (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/booksearch\/hotWords\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 阅读页面 - 章末广告
 (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/followsubscribe\/showChapterEndModule\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 青少年弹窗
 (?i)^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/young\/getconf$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

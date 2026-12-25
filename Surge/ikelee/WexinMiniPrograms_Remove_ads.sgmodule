@@ -1,6 +1,6 @@
 #!name=微信小程序去广告
 #!desc=收录常用小程序的去广告，作者署名在插件内。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/WeixinMiniPrograms.png
 #!openUrl=https://apps.apple.com/app/id414478124
 #!category=去广告
@@ -9,57 +9,83 @@
 #!date=2026-10-02 13:57:49
 
 [Rule]
+# 微信小程序通用规则
 DOMAIN,wxsnsdy.wxs.qq.com,REJECT
 DOMAIN,wxsmsdy.video.qq.com,REJECT
 DOMAIN,wxsnsdythumb.wxs.qq.com,REJECT
+# 收钱吧广告
 DOMAIN,ads-shopping.shouqianba.com,REJECT
+# 猫眼电影
 DOMAIN,ad.maoyan.com,REJECT
+# 捷停车 @怎么肥事
 DOMAIN,e.jparking.cn,REJECT
 
 [Body Rewrite]
+# 汇付天下 mcsp.cloudpnr.com
 http-response-jq (?i)^https:\/\/mcsp\.cloudpnr\.com\/api\/miniapp\/popular\/T_MINIAPP$ 'delpaths([["data"]])'
 http-response-jq (?i)^https:\/\/saas-ad\.cloudpnr\.com\/huifuad-base-api\/api\/tactics\/ad$ 'delpaths([["data",0]])'
 http-response-jq (?i)^https:\/\/saas-ad\.cloudpnr\.com\/huifuad-base-api\/api\/tactics\/ad$ 'delpaths([["data",1]])'
 http-response-jq (?i)^https:\/\/saas-ad\.cloudpnr\.com\/huifuad-base-api\/api\/tactics\/ad$ 'delpaths([["data",2]])'
+# 美团点餐
 http-response-jq (?i)^https:\/\/rms\.meituan\.com\/api\/v1\/rmsmina\/c\/queryShopPortalInfo\? 'delpaths([["data","popUpWindows"]])'
+# 腾讯手机充值 - 充值选择页面推广
 http-response-jq (?i)^https:\/\/chong\.qq\.com\/tws\/wxmobile\/GetProduct4App\? 'del(.respInfo.reserveProductList) | .respInfo.shortcut |= map(select(.name != "充流量" and .name != "领话费券"))'
 http-response-jq (?i)^https:\/\/chong\.qq\.com\/tws\/wxmobile4app\/GetSecondProduct\? 'del(.respInfo.productList) | .respInfo.shortcut |= map(select(.name != "充流量" and .name != "领话费券"))'
+# 腾讯手机充值 - 余额查询页面 - 特惠流量包推广
 http-response-jq (?i)^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserInfo\? 'delpaths([["data","request","number","markSeat","servicehallOperList"]])'
+# 腾讯手机充值 - 余额查询页面 - 特惠流量包推广
 http-response-jq (?i)^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserInfo\? 'delpaths([["data","request","number","servicehallOperList"]])'
+# 腾讯手机充值 - 余额查询页面 - 特惠流量包推广
 http-response-jq (?i)^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserInfo\? 'delpaths([["data","request","number","markSeat","servicehallFuncList"]])'
+# 腾讯手机充值 - 余额查询页面 - 特惠流量包推广
 http-response-jq (?i)^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserInfo\? 'delpaths([["data","request","number","servicehallFuncList"]])'
 
 [Map Local]
+# 企迈点单系统
 (?i)^https:\/\/webapi\.qmai\.cn\/web\/catering\/advertising\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/webapi\.qmai\.cn\/web\/cmk-center\/marketing\/canvas\/advert-reach data-type=text data="" status-code=404
 
+# 挪瓦咖啡 webapi.qmai.cn
 (?i)^https:\/\/images\.qmai\.cn\/s214925\/2023 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 交通银行小程序开屏广告 @张军
 (?i)^https:\/\/creditcardapp\.bankcomm\.com\/cnsvPmpaMdbcardWeb\/page\/getGuidePageAds data-type=text data="" status-code=404
 
+# 招行首页横幅广告 @ArthasYZ
 (?i)^https:\/\/mbmodule-openapi\.paas\.cmbchina\.com\/graphic\/v2\/module\/graphic data-type=text data="" status-code=404
 
+# 丰巢 - 首页服务推广
 (?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/api\/v2\/clientPage\/modulesAggregated\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 丰巢 - 首页丰巢直播
 (?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/api\/v2\/clientPage\/getHomeLiveInfo$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 丰巢 - 横幅和广告配置
 (?i)^https:\/\/dsp\.fcbox\.com\/adSearch\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 丰巢 - 订单页面 - 邀请开通会员横幅
 (?i)^https:\/\/webchatapp\.fcbox\.com\/post\/suggestion\/query$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 丰巢 - 订单页面 - 好友助力
 (?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/marketingEntrance\/v2\/infoWithItems$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 丰巢 - 订单页面 - 悬浮窗
 (?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/marketingEntrance\/info$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 中石油去开屏广告发现
 (?i)^https:\/\/app\.95504\.net\/app\/json\/page_ad\/initPageAd\?(?:[^#?&]+&)*ver= data-type=text data="" status-code=404
 
+# 中油好客e站小程序弹窗广告
 (?i)^https:\/\/minipro\.95504\.net\/app\/json\/ad\/getPopAdData data-type=text data="" status-code=404
 
+# 中油好客e站小程序底部横幅广告
 (?i)^https:\/\/minipro\.95504\.net\/app\/json\/ad\/getIndexAdData data-type=text data="" status-code=404
 
+# 多点 @ArthasYZ
 (?i)^https:\/\/flow\.dmall\.com\/app\/home\/pops data-type=text data="" status-code=404
 
+# 永辉 @ArthasYZ
 (?i)^https:\/\/api\.yonghuivip\.com\/api\/fp\/homepage\/pop data-type=text data="" status-code=404
 
 (?i)^https:\/\/activity\.yonghuivip\.com\/api\/app\/fp\/homepage\/pop data-type=text data="" status-code=404
@@ -68,44 +94,60 @@ http-response-jq (?i)^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserInfo
 
 (?i)^https:\/\/sauron-report\.yonghuivip\.com\/collect data-type=text data="" status-code=404
 
+# 必胜客 res.pizzahut.com.cn
 (?i)^https:\/\/res\.pizzahut\.com\.cn\/CRM data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 麦当劳 api.mcd.cn
 (?i)^https:\/\/api\.mcd\.cn\/bff\/portal\/home\/hotActivity data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 星巴克 3pp.starbucks.com.cn
 (?i)^https:\/\/3pp\.starbucks\.com\.cn\/wxmem\/popup data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/3pp\.starbucks\.com\.cn\/wxmem\/index\/banner data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/3pp\.starbucks\.com\.cn\/wxmem\/index\/global data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 石家庄公交乘车码 wechat-api.i-xiaoma.com.cn
 (?i)^https:\/\/wechat-api\.i-xiaoma\.com\.cn\/app\/v1\/bus\/wechat\/content data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 神州租车 apiproxy.zuche.com
 (?i)^https:\/\/apiproxy\.zuche\.com\/resource\/carrctapi\/home\/marketing data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/apiproxy\.zuche\.com\/resource\/carrctapi\/home\/page\/advertising data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 闪送 miniprogram.ishansong.com,ads.ishansong.com
 (?i)^https:\/\/miniprogram\.ishansong\.com\/cms\/faq\/query data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/ads\.ishansong\.com\/advert data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# EMS @ArthasYZ
 (?i)^https:\/\/ump\.ems\.com\.cn\/mailAd$ data-type=text data="" status-code=404
 
+# 曹操出行 minicap.caocaokeji.cn
 (?i)^https:\/\/minicap\.caocaokeji\.cn\/advert-bss\/pullAdvert data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 羊城通 r2.gzyct.com
 (?i)^https:\/\/r2\.gzyct\.com\/qrcode\/advert data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 极兔快递 applets.jtexpress.com.cn
 (?i)^https:\/\/applets\.jtexpress\.com\.cn data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 哈啰 api.hellobike.com
 (?i)^https:\/\/api\.hellobike\.com\/api\?(?:[^#?&]+&)*adx data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 微快递 api.kuaidihelp.com
 (?i)^https:\/\/api\.kuaidihelp\.com\/g_order_core\/v2\/mina\/User\/getBannerList data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 美柚 wxproj.seeyouyima.com
 (?i)^https:\/\/wxproj\.seeyouyima\.com\/data\/today_tips data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 快狗打车搬家 suyun-user.daojia.com
 (?i)^https:\/\/suyun-guest\.daojia\.com\/api\/kuaigou\/banjia\/review data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 易捷加油、石化易电 - 红包弹窗 @张军
 (?i)^https:\/\/ne\.gdsz\.sinopec\.com\/gateway\/api\/omp\/mt\/appAdvertising data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 货拉拉 qapi.huolala.cn,appuser-static.huolala.cn
 (?i)^https:\/\/qapi\.huolala\.cn\/ads data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/qapi\.huolala\.cn\/home_new_user data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -114,18 +156,23 @@ http-response-jq (?i)^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserInfo
 
 (?i)^https:\/\/appuser-static\.huolala\.cn\/imgs data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 广州地铁乘车码 apis.alenable.com
 (?i)^https:\/\/apis\.alenable\.com\/mall\/v1\/api\/mall\/skin\/user\/get data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/apis\.alenable\.com\/ycx\/v1\/api\/adPut data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 上海地铁Metro大都会乘车码 dock.tenchii.com
 (?i)^https:\/\/dock\.tenchii\.com\/DockCard\/api\/mini\/card\/list data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 申通快递 customer-app.sto.cn,sto-customer-app.oss-cn-shanghai.aliyuncs.co
 (?i)^https:\/\/customer-app\.sto\.cn\/api\/app\/banner\/banner data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/sto-customer-app\.oss-cn-shanghai\.aliyuncs\.com\/images data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 达达快送 supplier-api.imdada.cn
 (?i)^https:\/\/supplier-api\.imdada\.cn\/fe\/public\/ad\/spot\?(?:[^#?&]+&)*forwardServiceName=growth-activity data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 中通快递 @ArthasYZ
 (?i)^https:\/\/hdgateway\.zto\.com\/getApolloConfig data-type=text data="" status-code=404
 
 (?i)^https:\/\/hdgateway\.zto\.com\/track data-type=text data="" status-code=404
@@ -136,34 +183,47 @@ http-response-jq (?i)^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserInfo
 
 (?i)^https:\/\/fscdn\.zto\.com\/fs1 data-type=text data="" status-code=404
 
+# 来电 mobile-api.imlaidian.com
 (?i)^https:\/\/mobile-api\.imlaidian\.com\/api\/args data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜电充电 wxs-weixin.sd.zhumanggroup.com
 (?i)^https:\/\/wxs-weixin\.sd\.zhumanggroup\.com\/api\/v2\/ad data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 街电 s.jiediankeji.com
 (?i)^https:\/\/s\.jiediankeji\.com\/adv data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 小电充电 smarket.dian.so,file.dian.so
 (?i)^https:\/\/smarket\.dian\.so data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/file\.dian\.so\/c\/leto data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 怪兽充电 aag.enmonster.com
 (?i)^https:\/\/aag\.enmonster\.com\/apa\/index\/advert\/skin data-type=text data="" status-code=404
 
+# 小兔充充 ad.xiaotucc.com,mapi.xiaotucc.com
 (?i)^https:\/\/ad\.xiaotucc\.com\/advert data-type=text data="" status-code=404
 
+# U净 api-marketing.zhinengxiyifang.cn
 (?i)^https:\/\/api-marketing\.zhinengxiyifang\.cn\/api\/v2\/cloudcode\/wechat\/bid data-type=text data="" status-code=404
 
+# 松果出行 @Keywos api.songguo7.com
 (?i)^https:\/\/api\.songguo7\.com\/(\w{3})?mp\/v2\/misc\/(toast|user_operate_info|unlock_without_order|unlock_operate_info) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 乘车码 @jinlvei ccmsupport-sz.tenpay.com
 (?i)^https:\/\/ccmsupport-sz\.tenpay\.com\/cgi-bin\/common\/ccm_page_element.cgi data-type=text data="" status-code=404
 
+# 奈雪 tm-api.pin-dao.cn
 (?i)^https:\/\/tm-api\.pin-dao\.cn\/home\/api\/index\/activeConfig\/v2 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/tm-api\.pin-dao\.cn\/home\/api\/resource\/config\/homeBannerNodes data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 华住会 api-fouth-mem.huazhu.com
 (?i)^https:\/\/api-fouth-mem\.huazhu\.com\/api\/rights\/bannerList data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 锦江酒店 wxapp.bestwehotel.com
 (?i)^https:\/\/wxapp\.bestwehotel\.com\/gw3\/app-mini\/trip-hotel-banner\/activity\/getActivityInfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首旅如家 app.homeinns.com,wx.bthhotels.com
 (?i)^https:\/\/wx\.bthhotels\.com\/miniapp\/weixin\/v1\/home\/index_banner data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/app\.homeinns\.com\/api\/v6\/indexs data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -172,111 +232,178 @@ http-response-jq (?i)^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserInfo
 
 (?i)^https:\/\/app\.homeinns\.com\/api\/v5\/index data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 蜜雪冰城 mxsa.mxbc.net
 (?i)^https:\/\/mxsa\.mxbc\.net\/api\/v1\/adinfo\/adplace\/query data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 滴滴青桔 htwkop.xiaojukeji.com
 (?i)^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?(?:[^#?&]+&)*api=cms\.htw\.delivery data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?(?:[^#?&]+&)*api=hm\.fa\.combineHomepageInfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?(?:[^#?&]+&)*api=hm\.fa\.mallRecommend data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 罗森点点 lawsonapi.yorentown.com,plt.yorentown.com
 (?i)^https:\/\/lawsonapi\.yorentown\.com\/area\/sh-lawson\/app\/v1\/mina\/systemSetting data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/plt\.yorentown\.com\/pltapp\/v1\/banner data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 老乡鸡 member.lxjchina.com.cn
 (?i)^https:\/\/member\.lxjchina\.com\.cn\/mini-server\/home\/page\/banner data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 茶百道 cbd-gateway-service-applets.hualala.com
 (?i)^https:\/\/cbd-gateway-service-applets\.hualala\.com\/arch\/api\/banner\/QueryBannerImgList data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 一点点 cappapi.alittle-tea.com,alittle-tea.oss-cn-shanghai.aliyuncs.com
 (?i)^https:\/\/alittle-tea\.oss-cn-shanghai\.aliyuncs\.com\/images\/platform\/alittle data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# M Stand api.prod.dj.mstand.cn,api.prod.dj.mstand.cn
 (?i)^https:\/\/api\.prod\.dj\.mstand\.cn\/scrm\/app\/mdm\/index\/listAdv\?(?:[^#?&]+&)*types data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首汽约车 gw-passenger-wap.01zhuanche.com
 (?i)^https:\/\/gw-passenger-wap\.01zhuanche\.com\/gw-passenger-wap\/zhuanche-passenger-token\/commonSkipToken\/common\/getAdList data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 德邦快递 www.deppon.com
 (?i)^https:\/\/www\.deppon\.com\/gwapi\/memberService\/eco\/member\/grade\/commonInterface data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 享道出行 passengerapi.saicmobility.com
 (?i)^https:\/\/passengerapi\.saicmobility\.com\/(ad\/requestAd|pay\/v1\/queryOpenedCouponPackages) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# T3出行 passenger.t3go.cn
 (?i)^https:\/\/passenger\.t3go\.cn\/passenger-activity-api\/notoken\/api\/v1\/resource\/getSource data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 携程旅行 m.ctrip.com
 (?i)^https:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/tripAds data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/m\.ctrip\.com\/restapi\/soa2\/12673\/queryWeChatHotEvent data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 弹窗广告+横幅广告 # 主机名ad.maoyan.com
 (?i)^https:\/\/ad\.maoyan\.com\/api\/position\/detail data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 电竞赛事+热门赛事 # 主机名wx.maoyan.com
 (?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/api\/mobile\/(hotMatchList|eSportsIps) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 猫眼放映厅 # 主机名vod-movie.maoyan.com
 (?i)^https:\/\/vod-movie\.maoyan\.com\/vod\/video\/onlineMovies\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 精彩演出
 (?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/movie\/wonderShow data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 七日精选
 (?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/performances\/calendar\/0 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 今日必抢
 (?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/performances\/rob\/main data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 大咖新动态
 (?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/celebrityBasicList\/query data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 为你推荐
 (?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/recommend\/performances data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页底部推荐 # 主机名api.maoyan.com
 (?i)^https:\/\/api\.maoyan\.com\/sns\/common\/feed\/channel\/v2\/list\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 演出页面全部拦截
 (?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/ad\/detail data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 途虎养车小程序 @张军
 (?i)^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-scene-marketing-service\/api\/scene\/queryScheme data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 横店电影小程序 @张军
 (?i)^https:\/\/api\.hengdianfilm\.com\/\/cinema\/queryAvailableBannerInfo\/2\?(?:[^#?&]+&)*cid= data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/api\.hengdianfilm\.com\/\/cinema\/queryAvailableBannerInfo\/4\?(?:[^#?&]+&)*cid= data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 乐堡潮玩馆小程序
 (?i)^https:\/\/tbgapplet\.carlsberg\.asia\/tuborg\/banner\/(loading|index) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 收钱吧小程序 @可莉🅥
 (?i)^https:\/\/api\.pinduoduo\.com\/api\/ktt_gateway\/activity\/feeds\/personal_home_page\/ data-type=text data="" status-code=404
 
+# 顺丰速运+ @可莉🅥
 (?i)^https:\/\/ucmp\.sf-express\.com\/proxy\/operation-platform\/info-flow-adver\/query data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 滴滴代驾 daijia.kuaidadi.com,as.xiaojukeji.com
 (?i)^https:\/\/as\.xiaojukeji\.com\/ep\/as\/conf\?(?:[^#?&]+&)*ns=daijia-front&name= data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/daijia\.kuaidadi\.com\/gateway\?(?:[^#?&]+&)*api=prado\.cms\.delivery\.batch&apiVe data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 纷果出行 api.szbgcx.cn
 (?i)^https:\/\/api\.szbgcx\.cn\/account\/adv\/ data-type=text data="" status-code=404
 
+# 12306 - 广告
 (?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/appFrontEnd\/v2\/lounge\/open-smooth-common\/qrCode\/getAdvInfo$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 12306 - 旅游·热门产品
 (?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/tourism\/tourismBase\/api\/scenic\/getThemeProduct? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 12306 - 弹窗广告
 (?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/appFrontEnd\/v2\/lounge\/open-smooth-common\/carService\/getCivilzedSlogan data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 腾讯手机充值 - 充值付款页面推广 - 中国移动
 (?i)^https:\/\/wx\.online-cmcc\.cn\/contactpoint\/customer\/api\/list\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 腾讯手机充值 - 付款成功页面推广 - 中国移动
 (?i)^https:\/\/wx\.10086\.cn\/qwhdhub\/activity\/info data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 肯德基 orders.kfc.com.cn,dynamicad.kfc.com.cn,res.kfc.com.cn
+#^https:\/\/orders\.kfc\.com\.cn\/preorder-portal\/api\/v2\/coupon data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# ^https:\/\/orders\.kfc\.com\.cn\/preorder-portal\/api\/v2\/coupon reject-dict
+#^https:\/\/dynamicad\.kfc\.com\.cn\/api data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# ^https:\/\/dynamicad\.kfc\.com\.cn\/api reject-dict
+#^https:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/custom_v2\/wxapp data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# ^https:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/custom_v2\/wxapp reject-dict
+#^https:\/\/orders\.kfc\.com\.cn\/preorder-portal\/api\/v2\/activity data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# 花小猪打车 api.hongyibo.com.cn,res.hongyibo.com.cn
+#^https:\/\/api\.hongyibo\.com\.cn data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# ^https:\/\/api\.hongyibo\.com\.cn reject-dict
+#^https:\/\/res\.hongyibo\.com\.cn\/os\/gs\/resapi\/activity data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+# Manner triangle.wearemanner.com
+#^https:\/\/triangle\.wearemanner\.com\/mp-api\/v1\/ads data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
 [Script]
+# 企迈点单系统 webapi.qmai.cn,images.qmai.cn
 企迈点单系统去广告 = type=http-response, pattern=(?i)^https:\/\/webapi\.qmai\.cn\/web\/catering\/design\/homePage-Config, script-path=https://kelee.one/Resource/JavaScript/WexinMiniPrograms/kff/kff.js, requires-body=true
 
+# EMS中国邮政物流速递 @TEAXS ump.ems.com.cn
 EMS中国邮政物流速递去广告 = type=http-response, pattern=(?i)^https:\/\/ump\.ems\.com\.cn\/new-generation-extend\/redis\/pageInfoByChannel, script-path=https://kelee.one/Resource/JavaScript/WexinMiniPrograms/ems/ems.js, requires-body=true
 
+# 小兔充充 @TEAXS mapi.xiaotucc.com
 小兔充充去广告 = type=http-response, pattern=(?i)^https:\/\/mapi\.xiaotucc\.com\/(mall\/main|main_page\/index\/getActivity), script-path=https://kelee.one/Resource/JavaScript/WexinMiniPrograms/xiaotucc/xiaotucc.js, requires-body=true
 
+# 全家微会员 minifm.maxxipoint.com
 全家微会员去广告 = type=http-response, pattern=(?i)^https:\/\/minifm\.maxxipoint\.com\/banner\/list, script-path=https://kelee.one/Resource/JavaScript/WexinMiniPrograms/FamilyMart/FamilyMart.js, requires-body=true
 
+# 罗森点点 lawsonapi.yorentown.com,plt.yorentown.com
 罗森点点去广告 = type=http-response, pattern=(?i)^https:\/\/lawsonapi\.yorentown\.com\/area\/sh-lawson\/app\/v1\/home, script-path=https://kelee.one/Resource/JavaScript/WexinMiniPrograms/lawson/lawson.js, requires-body=true
 
+# 茶颜悦色 miniapp.sexytea2013.com
 茶颜悦色去广告 = type=http-response, pattern=(?i)^https:\/\/miniapp\.sexytea2013\.com\/cms\/slot\/queryByCodes\?(?:[^#?&]+&)*codes=INDEX_TOP_BANNER, script-path=https://kelee.one/Resource/JavaScript/WexinMiniPrograms/chayanyuese/chayanyuese_remove_ads.js, requires-body=true
 
+# COCO点单 coco-com.e.verystar.net
 COCO点单去广告 = type=http-response, pattern=(?i)^https:\/\/coco-com\.e\.verystar\.net\/v1\/home\/info, script-path=https://kelee.one/Resource/JavaScript/WexinMiniPrograms/coco/coco.js, requires-body=true
 
+# 滴滴青桔 htwkop.xiaojukeji.com
 滴滴青桔去广告 = type=http-response, pattern=(?i)^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?(?:[^#?&]+&)*api=hm\.fa\.homeConfig, script-path=https://kelee.one/Resource/JavaScript/WexinMiniPrograms/qingju/qingju.js, requires-body=true
 
+# 一点点+ cappapi.alittle-tea.com,alittle-tea.oss-cn-shanghai.aliyuncs.com
 一点点+去广告 = type=http-response, pattern=(?i)^https:\/\/cappapi\.alittle-tea\.com\/open\?(?:[^#?&]+&)*method=catering\.set\.ad, script-path=https://kelee.one/Resource/JavaScript/WexinMiniPrograms/alittle-tea/alittle-tea.js, requires-body=true
 
+# M Stand api.prod.dj.mstand.cn,api.prod.dj.mstand.cn
 M Stand去广告 = type=http-response, pattern=(?i)^https:\/\/api\.prod\.dj\.mstand\.cn\/scrm\/mini\/app\/index\/info, script-path=https://kelee.one/Resource/JavaScript/WexinMiniPrograms/M_Stand/M_Stand.js, requires-body=true
 
+# T3出行 passenger.t3go.cn
 T3出行去广告 = type=http-response, pattern=(?i)^https:\/\/passenger\.t3go\.cn\/(solution\-|common\-)?(passenger\-)?(activity\-|app\-)?api\/notoken\/(trip\/)?api\/(home\/|common\/)?(v[1-3]\/)?(ad\/getNegativescreen|solution\/passenger\/open\/getHomeMenu|leftmenu|getHomeInfoGlobal), script-path=https://kelee.one/Resource/JavaScript/WexinMiniPrograms/T3/T3.js, requires-body=true
 
+# 古茗 newton.gumingnc.com
 古茗去广告 = type=http-response, pattern=(?i)^https:\/\/newton\.gumingnc\.com\/newton-buyer\/newton\/buyer\/(ump|touch|external\/front), script-path=https://kelee.one/Resource/JavaScript/WexinMiniPrograms/ming/ming.js, requires-body=true
 
 [MITM]

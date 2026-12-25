@@ -1,6 +1,6 @@
 #!name=KOOK去广告
 #!desc=移除开屏广告、房间横幅推广、促销活动、精简发现页面频道及我的页面，移除底栏商城入口。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/KOOK.png
 #!openUrl=https://apps.apple.com/app/id1501289327
 #!category=去广告
@@ -9,14 +9,20 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 横幅推广
 http-response-jq (?i)^https:\/\/(m|www)\.kookapp\.cn\/api\/v\d\/user\/settings$ 'delpaths([["ad_banner"]])'
+# 横幅推广
 http-response-jq (?i)^https:\/\/(m|www)\.kookapp\.cn\/api\/v\d\/user\/settings$ 'delpaths([["advertise_on_off"]])'
+# 底栏商城入口
 http-response-jq (?i)^https:\/\/(m|www)\.kookapp\.cn\/api\/v\d\/user\/settings$ 'if ((getpath([]) // {}) | has("ios_mall_switch")) then (setpath(["ios_mall_switch"]; false)) else . end'
+# 发现 - 顶部频道
 http-response-jq (?i)^https:\/\/www\.kookapp\.cn\/api\/v3\/discover\/tab-list\? '.data.items |= map(select(.id == 472 or .id == 473 or .id == 475))'
 
 [Map Local]
+# 开屏广告
 (?i)^https:\/\/www\.kookapp\.cn\/api\/v3\/ad\/config$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 促销活动
 (?i)^https:\/\/www\.kookapp\.cn\/api\/v3\/promotion\/ongoing$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

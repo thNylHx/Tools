@@ -1,6 +1,6 @@
 #!name=米游社去广告
 #!desc=移除开屏广告、搜索栏热搜及资讯、青少年模式弹窗。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/miHoYoBBS.png
 #!openUrl=https://apps.apple.com/app/id1470182559
 #!category=去广告
@@ -9,8 +9,11 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 青少年模式弹窗
 http-response-jq (?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppStartupData$ 'delpaths([["data","resp_map","/teenager/api/info"]])'
+# 青少年模式弹窗
 http-response-jq (?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppStartupData$ 'delpaths([["data","resp_map","/apihub/api/getAppConfig","data","get_app_config_response","config","is_show_teenager_mode_btn"]])'
+# 青少年模式弹窗
 http-response-jq (?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppStartupData$ 'delpaths([["data","resp_map","/apihub/api/getAppConfig","data","get_app_config_response","config","teenager_popup_freq_type"]])'
 http-response-jq (?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppConfig$ 'if ((getpath(["data","config"]) // {}) | has("teenager_popup_freq_type")) then (setpath(["data","config","teenager_popup_freq_type"]; 0)) else . end'
 http-response-jq (?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppConfig$ 'if ((getpath(["data","config"]) // {}) | has("is_show_teenager_mode_btn")) then (setpath(["data","config","is_show_teenager_mode_btn"]; 0)) else . end'
@@ -19,8 +22,10 @@ http-response-jq (?i)^https:\/\/bbs-api-ab\.miyoushe\.com\/teenager\/api\/info$ 
 http-response-jq (?i)^https:\/\/bbs-api-ab\.miyoushe\.com\/teenager\/api\/info$ 'if ((getpath(["data"]) // {}) | has("is_force")) then (setpath(["data","is_force"]; false)) else . end'
 
 [Map Local]
+# 开屏广告
 (?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getAppSplash$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索栏
 (?i)^https:\/\/bbs-api(-ab)?\.miyoushe\.com\/apihub\/api\/getHotKeywordAndEvent$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/bbs-api-static\.miyoushe\.com\/search\/api\/search\/pre_keyword\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"

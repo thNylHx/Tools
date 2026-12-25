@@ -1,6 +1,6 @@
 #!name=百度贴吧去广告
 #!desc=移除开屏广告、信息流广告和帖内广告，精简侧拉抽屉及我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md], app2smile[https://github.com/app2smile]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md], app2smile[https://github.com/app2smile]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Tieba.png
 #!openUrl=https://apps.apple.com/app/id477927812
 #!category=去广告
@@ -16,53 +16,101 @@ DOMAIN,180.76.76.200,REJECT
 IP-CIDR,180.76.76.200/32,REJECT,no-resolve
 
 [Body Rewrite]
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["activity_switch"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["video_report_config"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["advertisement_config"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["next_start"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["push_strategy_new"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["live_activity_guide"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["h5_pop_ups"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["duxiaoman_url"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["is_need_remind_live_rooms"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["floating_icon"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["ad_stlog_switch"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["first_time_motivate"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["windowStrategyList"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["ad_adsense"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["ad_config"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["videoup_guide_pop"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["ad_origin_config_switch"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["needNewUserLead"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["h5_pop_ups_config"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["alaTabColor"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["search_guide"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["ad_sdk_priority"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["low_version_pop_config"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["ad_num_competition_frs"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["live_new_user_guide_day"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["screen_fill_data_result"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["yy_live_tab"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["ad_num_competition_personalize"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["complete_apk_url"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["user_activity"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["homepage_guide"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["bottom_bubble_config"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["home_screen_ad"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["afSearch_tab"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["recent_client_info"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["video_activity"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["namoaixud_url"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["yy_live_config"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["user_growth_task_list"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["cloud_control_data_info"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["wl_config","pb_banner_funad_cache_strategy"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["wl_config","pb_comment_asyncafd_cache_strategy"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["wl_config","download_edge_float"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["wl_config","download_pause_retain_dialog_conf"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["wl_config","download_mobile_dialog_conf"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["wl_config","download_fake_progress_config_a"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["wl_config","download_fake_progress_config_b"]])'
+# 配置文件
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'delpaths([["scheme_whitelist"]])'
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'if ((getpath(["wl_config"]) // {}) | has("home_ad_num")) then (setpath(["wl_config","home_ad_num"]; 0)) else . end'
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'if ((getpath(["wl_config"]) // {}) | has("frs_ad_num")) then (setpath(["wl_config","frs_ad_num"]; 0)) else . end'
@@ -72,39 +120,62 @@ http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'if ((getpath([
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'if ((getpath(["wl_config"]) // {}) | has("index_bear_first_floor_max")) then (setpath(["wl_config","index_bear_first_floor_max"]; 999999999)) else . end'
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ 'if ((getpath(["wl_config"]) // {}) | has("index_bear_first_floor_min")) then (setpath(["wl_config","index_bear_first_floor_min"]; 999999999)) else . end'
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/s\/sync$ '.index_tab_info |= map(select(.tab_name == "推荐")) | .top_level_navi |= {"推荐": .["推荐"], "侧边栏": .["侧边栏"], "关注": .["关注"]}'
+# 我的页面
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$ 'delpaths([["url_map"]])'
+# 我的页面
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$ 'delpaths([["user_agent_info"]])'
+# 我的页面
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$ 'delpaths([["bubble_info"]])'
+# 我的页面
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$ 'delpaths([["duxiaoman_entry"]])'
+# 我的页面
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$ 'delpaths([["uc_card"]])'
+# 我的页面
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$ 'delpaths([["finance_tab"]])'
+# 我的页面
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$ 'delpaths([["vip_banner"]])'
+# 我的页面
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$ 'delpaths([["ala_live_info"]])'
+# 我的页面
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$ 'delpaths([["recom_naws_list"]])'
+# 我的页面
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$ 'delpaths([["duxiaoman"]])'
+# 我的页面
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$ 'delpaths([["user","consume_info"]])'
+# 我的页面
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$ 'delpaths([["namoaixud_entry"]])'
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$ 'if ((getpath(["user","shake_ad_switch"]) // {}) | has("is_show")) then (setpath(["user","shake_ad_switch","is_show"]; 0)) else . end'
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile$ '.custom_grid |= map(select(.title != "游戏大厅" and .title != "预约管理" and .title != "领话费" and .title != "短故事")) | .zone_info |= map(.common_func |= (if .common_func_noraml then .common_func_noraml |= map(select(.name != "创建智能体")) else . end)) | .zone_info |= map(select(.type != "commerce" and .type != "banner" and .type != "game"))'
+# 进吧 - 搜索栏填充词
 http-response-jq (?i)^https?:\/\/tieba\.baidu\.com\/c\/f\/forum\/forumGuide$ 'delpaths([["hot_search"]])'
+# 吧内顶楼 - 更多板块活动推广
 http-response-jq (?i)^https?:\/\/tieba\.baidu\.com\/c\/f\/frs\/frsBottom\? 'delpaths([["card_activity"]])'
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/frs\/frsBottom$ 'delpaths([["card_activity"]])'
+# 侧边抽屉
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/sidebar\/home$ 'delpaths([["game_center"]])'
+# 侧边抽屉
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/sidebar\/home$ 'delpaths([["tools"]])'
+# 侧边抽屉
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/sidebar\/home$ 'delpaths([["task_list"]])'
+# 侧边抽屉
 http-response-jq (?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/sidebar\/home$ 'delpaths([["vip_banner"]])'
 
 [Map Local]
+# 兴趣选择
 (?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/forum\/getInterestClassList$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 搜索栏 - 搜索填充词
 (?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/search\/discover$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 搜索栏 - 热榜
 (?i)^https?:\/\/tieba\.baidu\.com\/mo\/q\/search\/startPage\? data-type=text data="{\"no\":0,\"error\":\"success\"}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https?:\/\/tieba\.baidu\.com\/c\/f\/search\/discover$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 吧单来袭
 (?i)^https:\/\/tieba\.baidu\.com\/c\/f\/forum\/getForumAlbum$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 帖内搜索填充词
 (?i)^http:\/\/c\.tieba\.baidu\.com\/c\/f\/forum\/hotforum$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]

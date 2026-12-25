@@ -1,6 +1,6 @@
 #!name=一刻相册去广告
 #!desc=移除开屏广告、横幅广告和弹窗推广。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BaiduPhoto.png
 #!openUrl=https://apps.apple.com/app/id1467852587
 #!category=去广告
@@ -9,12 +9,16 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 其他配置
 http-response-jq (?i)^https:\/\/mbd\.baidu\.com\/ccs\/v1\/start\/confsync\? 'delpaths([["data","service","config","advertisement"]])'
+# 其他配置
 http-response-jq (?i)^https:\/\/mbd\.baidu\.com\/ccs\/v1\/start\/confsync\? 'delpaths([["data","service","config","youa","pm_config_ad"]])'
 
 [Map Local]
+# 一刻核心经常变更的配置
 (?i)^https:\/\/pan\.baidu\.com\/act\/api\/conf\?.*conf_key=youa_core_config_ios data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 弹窗推广
 (?i)^https:\/\/pan\.baidu\.com\/youai\/material\/v1\/getbynavid\?.*nav_id=1 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

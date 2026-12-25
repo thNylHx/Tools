@@ -1,6 +1,6 @@
 #!name=掌上无畏契约去广告
 #!desc=移除开屏广告、弹窗推广、搜索热搜、搜索热榜。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ValorantBible.png
 #!openUrl=https://apps.apple.com/app/id6474118091
 #!category=去广告
@@ -9,10 +9,13 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 开屏广告
 (?i)^https:\/\/app\.mval\.qq\.com\/go\/recommend\/platflashbox\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 热搜
 (?i)^https:\/\/app\.mval\.qq\.com\/go\/mlol_news\/search\/varcache_hotV\d\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 热榜
 (?i)^https:\/\/app\.mval\.qq\.com\/go\/customize_search\/article_rank_tab\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

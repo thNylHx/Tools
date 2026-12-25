@@ -1,6 +1,6 @@
 #!name=雪球去广告
 #!desc=移除开屏广告、各类横幅广告、信息流广告、帖内广告、新用户定向广告、各类弹窗、股票精选推荐、基金精选推荐、聪明的投资者推荐、私募推荐、直播推荐。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Snowball.png
 #!openUrl=https://apps.apple.com/app/id492180369
 #!category=去广告
@@ -9,53 +9,82 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告
 http-response-jq (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name 'delpaths([["data","im_notice_show"]])'
+# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告
 http-response-jq (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name 'delpaths([["data","request_notice_show"]])'
+# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告
 http-response-jq (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name 'delpaths([["data","timeline_tab_name"]])'
+# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告
 http-response-jq (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name 'delpaths([["data","profileMenuConfig_anonymous_V12"]])'
+# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告
 http-response-jq (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name 'delpaths([["data","trade_open_account_promotion_url"]])'
+# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告
 http-response-jq (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name 'delpaths([["data","trade_unify_open_account_list"]])'
+# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告
 http-response-jq (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name 'delpaths([["data","community_ad_download_msg"]])'
+# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告
 http-response-jq (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name 'delpaths([["data","home_tab_dynamic"]])'
+# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告
 http-response-jq (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name 'delpaths([["data","home_tab_dynamic_before"]])'
+# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告
 http-response-jq (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name 'delpaths([["data","home_tab_dynamic_after"]])'
+# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告
 http-response-jq (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name 'delpaths([["data","isitor_page_login_config"]])'
+# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告
 http-response-jq (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name 'delpaths([["data","open_wechat_mini_app_config"]])'
+# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告
 http-response-jq (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name 'delpaths([["data","user_guide_contact_config"]])'
+# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告
 http-response-jq (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name 'delpaths([["data","brokers_router_config"]])'
+# 通知权限提醒、活动中心广告位（多条）、首页“开户”Tab广告、核心开户广告（平安证券）、多券商开户广告聚合、App下载广告、首页标签图登录转化广告、微信客服引流广告、微信小程序弹窗广告、券商开户路由（广告投放引擎）、用户分群标签（精准广告投放）、我的页面付费/活动入口广告
 http-response-jq (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.*timeline_tab_name 'delpaths([["data","my_page_right_items"]])'
 
 [Map Local]
+# 开屏广告、帖内广告、搜索页 - 横幅广告、雪球 - 推荐 - 横幅广告
 (?i)^https:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 自选 - 热门 - 横幅广告
 (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.+home_visitor_relation_config data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 信息流和帖内广告
 (?i)^https:\/\/api\.xueqiu\.com\/ucprofile\/api\/user\/batchGetUserBasicInfo\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 开户推广文字横幅
 (?i)^https:\/\/api\.xueqiu\.com\/lightsnow\/launch\/plan\/bee\/query\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 自选 - 热门 - 横幅广告
 (?i)^https:\/\/api\.xueqiu\.com\/lightsnow\/optional\/banner\/query\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 填充词
 (?i)^https:\/\/api\.xueqiu\.com\/snowflake-theme\/query\/v1\/hot_event\/rich_tag_new\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/api\.xueqiu\.com\/query\/search\/ai\/v2\/recommend_search\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/api\.xueqiu\.com\/query\/v1\/hot_event\/tag\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 股票开户 - 弹窗
 (?i)^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.+cube_detail_bottom_operation_trade_button data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 雪球股票精选、雪球基金精选、雪球聪明的投资者
 (?i)^https:\/\/api\.xueqiu\.com\/recommend-proxy\/card\/zj_card\.json\?(?:[^#?&]+&)*feed_id=207 data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 雪球高人气股票
 (?i)^https:\/\/api\.xueqiu\.com\/recommend-proxy\/card\/portfolio_tab_symbol\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 主动优选、精选私募FOF
 (?i)^https:\/\/stock\.xueqiu\.com\/v5\/stock\/group\/recommend\/default\/list\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 推荐直播
 (?i)^https:\/\/api\.xueqiu\.com\/livestream\/structure\/live\/hotCard\.json data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 私募 - 加群广告
 (?i)^https:\/\/fund\.xueqiu\.com\/fundx\/activity\/x\/web\/c\/index\/dataByCode\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 正文 - 文末相关ETF
 (?i)^https:\/\/api\.xueqiu\.com\/analysis\/status\/v4\/underlying_product\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 正文 - 大家都在问
 (?i)^https:\/\/api\.xueqiu\.com\/rainbow\/ai\/question\/generate\/status_question\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

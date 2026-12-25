@@ -1,6 +1,6 @@
 #!name=亲宝宝去广告
 #!desc=移除开屏广告、弹窗广告、广告下发、用户行为上报，精简搜索页、育儿页和我的页面，拦截商城页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Qbb.png
 #!openUrl=https://apps.apple.com/app/id672984826
 #!category=去广告
@@ -12,25 +12,34 @@
 DOMAIN,apimall.qbb6.com,REJECT
 
 [Map Local]
+# 开屏广告下发、悬浮/覆盖层广告下发、用户行为上报
 (?i)^https:\/\/api\.qbb6\.com\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 底部导航栏
 (?i)^https:\/\/api\.qbb6\.com\/commons\/main\/tab\/info\/get\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 育儿 - 社区 - 关注 - 你可能感兴趣的人
 (?i)^https:\/\/apicommunity\.qbb6\.com\/community\/recommend\/user\/get\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 育儿 - 兜底请求
 (?i)^https:\/\/apipt\.qbb6\.com\/parenting\/pt\/home\/post\/card\/get\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索
 (?i)^https:\/\/apipt\.qbb6\.com\/lib\/search\/hot\/keys\/v\d\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的 - 会员横幅
 (?i)^https:\/\/apiuser\.qbb6\.com\/user\/member\/info\/get\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 商城
 (?i)^https:\/\/apimall\.qbb6\.com\/mall\/v\d\/goods\/count\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/apimall\.qbb6\.com\/mall\/homepage\/data\/get\/v\d$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
+# 精简我的页面
 精简我的页面 = type=http-response, pattern=(?i)^https:\/\/api\.qbb6\.com\/commons\/self\/button\/group\/get\/v\d\?, script-path=https://kelee.one/Resource/JavaScript/Qbb/my.js, requires-body=true
 
+# 精简育儿页面
 精简育儿页面 = type=http-response, pattern=(?i)^https:\/\/apipt\.qbb6\.com\/parenting\/pt\/homepage\/get\/v\d\?, script-path=https://kelee.one/Resource/JavaScript/Qbb/homepage.js, requires-body=true
 
 [MITM]

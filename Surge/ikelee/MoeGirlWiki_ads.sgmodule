@@ -1,6 +1,6 @@
 #!name=萌娘百科去广告
 #!desc=移除开屏广告、弹窗、首页横幅。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/MoeGirlWiki.png
 #!openUrl=https://apps.apple.com/app/id1612184625
 #!category=去广告
@@ -9,10 +9,13 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 首页 - 横幅、弹窗
 (?i)^https:\/\/grpc\.moegirl\.org\.cn\/moegirl\.moepad\.MoepadAppMetaService\/GetAppInitialInfo$ data-type=text data="" status-code=404
 
+# 开屏广告
 (?i)^https:\/\/grpc\.moegirl\.org\.cn\/moegirl\.moepad\.MoepadService\/GetLaunchAdPage$ data-type=text data="" status-code=404
 
+# 信息流广告
 (?i)^https:\/\/grpc\.moegirl\.org\.cn\/moegirl\.moepad\.MoepadService\/GetFeedAdProbability$ data-type=text data="" status-code=404
 
 [MITM]

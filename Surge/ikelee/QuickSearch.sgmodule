@@ -1,14 +1,15 @@
 #!name=快捷搜索
 #!desc=为Safari提供快速切换搜索引擎的能力，在插件列表中点击此插件上的链接查看使用方法。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Safari.png
-#!openUrl=https://github.com/luestr/ProxyResource/blob/main/Resource/Markdown/QuickSearch/README.md
+#!openUrl=http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/Resource/Markdown/QuickSearch/README.md
 #!category=去广告
 #!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!date=2026-10-16 11:03:37
 
 [URL Rewrite]
+# 无快捷键则默认使用Google搜索
 (?i)^https:\/\/duckduckgo\.com\/\?(?:[^#?&]+&)*q=bd\+([^&]+).+ https://www.baidu.com/s?wd=$1 307
 (?i)^https:\/\/duckduckgo\.com\/\?(?:[^#?&]+&)*q=bdimg\+([^&]+).+ https://image.baidu.com/search/index?tn=baiduimage&word=$1 307
 (?i)^https:\/\/duckduckgo\.com\/\?(?:[^#?&]+&)*q=gimg\+([^&]+).+ https://www.google.com/search?&tbm=isch&q=$1 307

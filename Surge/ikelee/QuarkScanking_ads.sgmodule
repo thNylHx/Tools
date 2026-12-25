@@ -1,6 +1,6 @@
 #!name=夸克扫描王去广告
 #!desc=移除弹窗广告、横幅广告，精简我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QuarkScanking.png
 #!openUrl=https://apps.apple.com/app/id6450447757
 #!category=去广告
@@ -9,153 +9,299 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_sK_home_top_banner"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_member_banner"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_asset_activity_banner_list"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_asset_activity_banner"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_my_activity_banner"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_sk_home_top_svip_promotion"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_teachers_day_goods_banner"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camear_vip_retain_pop"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camear_svip_retain_pop"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_vip_lottie_coupon_modal"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_miaosha_keep_modal_show"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_asset_popup_activity"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_show_coupon_popup"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","scan_svip_refund_pop"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","scan_svip_first_buy_pop"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_vip_lottie_universal_popup"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_asset_pay_error_activity"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_dongfeng_common_config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_web_ad_mark_config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_adblock_rules"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_pay_scene_window"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_pay_huodong_toast"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_export_pay_guide_config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","scan_king_vip_label"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_vip_rights_and_interests_text"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_vip_default_goods"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_vip_year_goods_ctrl"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_skip_image_switch"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_cloud_pdf_office_pay_enable"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_trial_url"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_my_list_part_config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_search_welfare_config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_home_sign_url"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_member_lottery_on_off"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_vip_lottery_checked_goods"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_lottery_banner"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","sk_home_newbie_guide"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_scanking_home_bubble"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_home_appstore_comment"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_home_appstore_comment_native_item"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","encourage_config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_tips_dialog"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","export_file_tips"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_qrcode_title_msg"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_mobilize_external_app_config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_deeplink_back_desc"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","idfa_auth_config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_idfa_auth_enable"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_dongfeng_double_eleven_url"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","gaokao_nu_vip_grant"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_skip_button_switch"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","nu_grant_vip_pop_type"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","qkscan_member_coupon"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","qkscan_coupon_time"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_search_welfare_config_v2"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_search_welfare_url"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","qkscan_member_rights"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","qkscan_svip_member_rights"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_svip_member_center"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_member_center"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_vip_pay_url"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_vipplus_pay_url"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_scanking_pay_vip_retain_switch"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_asset_popup_activity_new"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_member_lottery_on_off_new"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_preview_right_bottom"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_share_link_config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_tool_set_pic"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_membership_new_style"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_first_purchase_dialog_interval"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_vip_pay_pre_render_url"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_assets_membership_url"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","qkscan_ios_vip_renew"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_startup_purchase_interval"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_membership_page_url"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_vip_price"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_repurchase_dialog_interval"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_pay_url"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_vip_year_goods_ctrl_new_logic"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_vip_venue_switch"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","enable_svip_tab"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_cloud_pdf_image_pay_enable"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_mini_login_panel"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_mobile_binding_config_new"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_scanking_login_retain_switch"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_login_thirdpart_entrance"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_menu_quick_login_func_enable"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_quark_login_before_share_enable"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_diamond_main_area"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_diamond_sub_area"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_feed_diamond_main_area"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","scan_king_home_tools_new"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_gather_tab"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_my_right_item_data"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","enable_popup_imediatly"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_new_guide_tab_list"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","query_scan_king_guidance_function"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","sk_full_screen_newbie_show"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_pcguide_qrcode"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_web_res_sniffer_enable"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cd_wk_blank_page_refresh_guide"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_border_poster"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_license_poster_list"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cartoon_templates"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_idphoto_dresses"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_selfie_template_res"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_selfie_smile_res"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_app_act_mgr_data"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","test_na_cms"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_ai_command_prompts"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","sk_camera_ai_tab_sample_list_data"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_doc_scan_filter_ui_config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_scandoc_filters"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","gaokao_zhiyuan_export_svip"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_idphoto_filters"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_paper_bottom_tools_config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","sk_enable_edit_page_recommend_data_opt"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","sk_disable_edit_page_recommend_data_supplement"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_skills"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","qk_camera_compass_urls"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_enable_channel_re_active"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","scan_write_free_num"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_web_sniff_float_tool_enable"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_custom_module_config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_quark_action_bar_config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_guide_pdfwater_days"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","scan_king_home_tools"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_idcard_show_cloud_print"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","sk_idphoto_show_cloud_print"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_album_content"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_question_config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_member_center_experiment"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_ios_my_member"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_ai_tools_navi_url"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","sk_home_imgtext_deeplink"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_file_picker_info_config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","chat_ai_camera_with__config"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cd_hot_group_list"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cd_hot_size_list"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_camera_share_miniframe_enable_tab"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","sk_enable_sharelink"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","camera_native_photo_search"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cms_search_prefetch_switch"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","cd_home_searchbar_camera_enable"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/open-cms-api\.uc\.cn\/open-cms\? 'delpaths([["result","ucdc_server_ip"]])'
 
 [Map Local]
+# 新用户首次引导购买弹窗 
 (?i)^https:\/\/scan-order\.quark\.cn\/api\/member\/v1\/center\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

@@ -1,6 +1,6 @@
 #!name=触站去广告
 #!desc=移除开屏广告、弹窗广告、各页面横幅推广，移除首页悬浮挂件。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Chuzhan.png
 #!openUrl=https://apps.apple.com/app/id1503129125
 #!category=去广告
@@ -9,21 +9,29 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 配置文件 - 各页面广告
 http-response-jq (?i)^https:\/\/app\.huashi6\.com\/app\/common\/config$ 'if ((getpath(["data"]) // {}) | has("disableAd")) then (setpath(["data","disableAd"]; true)) else . end'
+# 配置文件 - 各页面广告
 http-response-jq (?i)^https:\/\/app\.huashi6\.com\/app\/common\/config$ 'if ((getpath(["data"]) // {}) | has("showTopFloatAdvanceTips")) then (setpath(["data","showTopFloatAdvanceTips"]; false)) else . end'
 http-response-jq (?i)^https:\/\/app\.huashi6\.com\/app\/common\/config$ 'delpaths([["data","adsConfigIOS"]])'
 http-response-jq (?i)^https:\/\/app\.huashi6\.com\/app\/common\/config$ 'delpaths([["data","adsConfigAndroid"]])'
 http-response-jq (?i)^https:\/\/app\.huashi6\.com\/app\/common\/config$ 'delpaths([["data","url","tabMarket"]])'
+# 样式配置 - 各页面横幅
 http-response-jq (?i)^https:\/\/app\.huashi6\.com\/app\/common\/layouts$ '.data |= {CZ_MINE_MENUS: .CZ_MINE_MENUS}'
+# 精简底栏
 http-response-jq (?i)^https:\/\/app\.huashi6\.com\/app\/common\/themeConfig$ '.data.tabbars |= map(select(.title != "商城"))'
 
 [Map Local]
+# 广告配置
 (?i)^https:\/\/app\.huashi6\.com\/app\/index\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 猜你喜欢
 (?i)^https:\/\/app\.huashi6\.com\/app\/works\/relative$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 关注推荐
 (?i)^https:\/\/app\.huashi6\.com\/app\/index\/follow\/all_random\/list$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 右下角悬浮部件
 (?i)^https:\/\/app\.huashi6\.com\/app\/index\/csyxh\/icon$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

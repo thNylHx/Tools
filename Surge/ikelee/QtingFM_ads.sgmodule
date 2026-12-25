@@ -1,6 +1,6 @@
 #!name=蜻蜓FM去广告
 #!desc=移除开屏广告、信息流广告、各类相关内容推荐，精简我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QtingFM.png
 #!openUrl=https://apps.apple.com/app/id506685538
 #!category=去广告
@@ -13,36 +13,55 @@ DOMAIN,ad.qtfm.cn,REJECT
 DOMAIN,adlaunch.qtfm.cn,REJECT
 
 [Body Rewrite]
+# 首页 - 签到图标
 http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/signin\/show_homepage_icon$ 'if ((getpath(["data"]) // {}) | has("display_icon")) then (setpath(["data","display_icon"]; false)) else . end'
+# 首页 - 精简板块
 http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/recommendapi\/v\d\/hotpage\? '.data.head |= map(select(.type == "IconGrid")) | .data.feeds |= map(select(.type == "Channel" or .type == "Radio" or .type == "ListenListChannel"))'
+# 播放器 - 相关推荐
 http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/channel\/\d{6}\/playpage\/\d{8} 'delpaths([["data","related_recommend"]])'
+# 播放器 - 相关推荐
 http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/channel\/\d{6}\/playpage\/\d{8} 'delpaths([["data","recommend_bar"]])'
+# 我听 - 横幅推广
 http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/mylistenpage 'delpaths([["data","banner"]])'
+# 我听 - 已购 - 专辑 - 更多内容
 http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/subscribed_channels\? 'delpaths([["data","recommends"]])'
+# 专辑 - 会员推广横幅 
 http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v1\/channelpage\/\d+$ 'delpaths([["data","vip_recommend"]])'
+# 专辑 - 会员推广横幅 
 http-response-jq (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v1\/channelpage\/\d+$ 'delpaths([["data","recommend_delivery"]])'
 
 [Map Local]
+# AI助手
 (?i)^https:\/\/app\.qtfm\.cn\/recommendapi\/v8\/ai_assistant_point$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 签到图标
 (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v1\/signin\/show_homepage_icon$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 头图
 (?i)^https:\/\/app\.qtfm\.cn\/recommendapi\/v\d\/emotion$ data-type=text data="" status-code=404
 
+# 首页 - 搜索填充词
 (?i)^https:\/\/search\.qtfm\.cn\/v\d\/keyword\/default$ data-type=text data="" status-code=404
 
+# 播放器 - 积分任务
 (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v1\/user\/task\/play$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我听 - 猜你喜欢
 (?i)^https:\/\/app\.qtfm\.cn\/m-bff\/v\d\/i_listen\/guess_you_like\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我听 - 收藏 - 专辑
 (?i)^https:\/\/recpage-c\.qtfm\.cn\/v\d\/favorites$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我听 - 关注 - 推荐主播
 (?i)^https:\/\/user\.qtfm\.cn\/u\d\/api\/v\d\/user\/following_podcaster\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 我的页面
 (?i)^https:\/\/entry\.qtfm\.cn\/api\/v\d\/personal\/\?(?:[^#?&]+&)*carrier data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 搜索发现、热门搜索
 (?i)^https:\/\/search\.qtfm\.cn\/v3\/entry$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 会员推广配置
 (?i)^https:\/\/woqt2\.qtfm\.cn\/v2\/userConfig\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

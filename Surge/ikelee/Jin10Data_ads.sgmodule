@@ -1,6 +1,6 @@
 #!name=金十数据去广告
 #!desc=移除开屏广告、侧滑页面广告、消息广告、浮窗广告、横幅广告、信息流广告、弹窗广告。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Jin10Data.png
 #!openUrl=https://apps.apple.com/app/id901284508
 #!category=去广告
@@ -9,16 +9,21 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 广告接口 - 开屏广告、侧滑页面广告、消息广告、浮窗广告、横幅广告、信息流广告、弹窗广告
 (?i)^https:\/\/jad-api\.jin10\.com\/ad\d\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 大家都在搜、横幅
 (?i)^https:\/\/common-open-api\.jin10\.com\/configuration\/getById\?(?:[^#?&]+&)*id=1493$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/search-open-api\.jin10\.com\/search\/getHotWords$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 最热文章
 (?i)^https:\/\/cdn\.jin10\.com\/json\/index\/hits_rank\.json\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 热门数据
 (?i)^https:\/\/[0-9a-z]+\.z3c\.jin10\.com\/api\/home\/search\/hot$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 信息流
 (?i)^https:\/\/jad-api\.jin10\.com\/mult\/list_unread\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

@@ -1,6 +1,6 @@
 #!name=TeraBox去广告
 #!desc=移除开屏广告、应用内悬浮窗、弹窗广告及横幅广告。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TeraBox.png
 #!openUrl=https://apps.apple.com/app/id1509453185
 #!category=去广告
@@ -10,14 +10,18 @@
 
 [Rule]
 DOMAIN,ymg-api.terabox.com,REJECT
+#DOMAIN,s2.teraverseapp.com,REJECT
 
 [Map Local]
+# 广告下发
 (?i)^https:\/\/www\.terabox\.com\/adx\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/www\.terabox\.com\/api\/ad\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 活动配置
 (?i)^https:\/\/www\.terabox\.com\/api\/page\/tips\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 活动配置
 (?i)^https:\/\/www\.terabox\.com\/rest\/1\.0\/task\/common\/inttips\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

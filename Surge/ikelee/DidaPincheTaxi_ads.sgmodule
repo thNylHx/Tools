@@ -1,6 +1,6 @@
 #!name=滴答出行去广告
 #!desc=移除开屏广告、弹窗广告、横幅广告，精简底栏和我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/DidaPincheTaxi.png
 #!openUrl=https://apps.apple.com/app/id921478733
 #!category=去广告
@@ -10,6 +10,7 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 广告请求
 (?i)^https:\/\/capis\.didapinche\.com\/adbase\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

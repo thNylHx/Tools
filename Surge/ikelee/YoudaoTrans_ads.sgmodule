@@ -1,6 +1,6 @@
 #!name=有道翻译官去广告
 #!desc=移除开屏广告、横幅推广，精简首页。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YoudaoTrans.png
 #!openUrl=https://apps.apple.com/app/id576337924
 #!category=去广告
@@ -9,18 +9,22 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 开屏广告
 (?i)^https:\/\/gorgon\.youdao\.com\/gorgon\/v2\/request\.s data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/gorgon\.youdao\.com\/gorgon\/brand\/prefetch\.s data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 横幅广
 (?i)^https:\/\/gorgon\.youdao\.com\/gorgon\/request\.s data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/fanyiguan-server\.youdao\.com\/server\/banner\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/dict\.youdao\.com\/vip\/activity\/fanyiguan\/sevendayfree\/imei\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 今日计划
 (?i)^https:\/\/dict\.youdao\.com\/wordbook\/recommend\?(?:[^#?&]+&)*all=false data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 首页 - 学习标签
 (?i)^https:\/\/api-overmind\.youdao\.com\/openapi\/get\/luna\/dict\/trans_abtest\/online\/iOS\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

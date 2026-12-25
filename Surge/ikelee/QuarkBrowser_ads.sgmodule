@@ -1,6 +1,6 @@
 #!name=夸克去广告
 #!desc=移除阅读广告、各页面弹窗及横幅，精简我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/QuarkBrowser.png
 #!openUrl=https://apps.apple.com/app/id1160172628
 #!category=去广告
@@ -9,711 +9,1415 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_homepage_push_banner_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_as_home_capsule_entry"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_navi_category"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_shortcut"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_home_appstore_comment"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_home_festival_style_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_sK_home_top_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","scan_king_home_tools_new"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_skills"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_home_options"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_search_direct_link"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_maizeng_feature_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_buygive_home_modal_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_buygive_documentation_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_lottery_maizeng_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_activity_window"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_vip_pop_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qk_vip_pay_modal"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camear_vip_retain_pop"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_year_modal_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_lottery_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_member_lottery_on_off"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_login_dialog_privacy_alert_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_transport_download_pop"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_share_dialog_universal_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_pay_give30d_newstyle"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_asset_popup_activity_new"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_vip_url_panel"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_vip_member_page_basic"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_vip_product_skin"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_member_center_ai_card"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_video_app_grade_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_video_cloud_play_app_grade_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_video_quality_panel_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_worker_clouddrive_video_cloud_setting"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_transport_video_guide"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_transport_offline_backup_guide"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_normal_space_guide"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_realtime_ai_subtitle_tip_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_vip_pay_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","vip_half_recharge_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","quark_vipfull_recharge_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_vip_rights_and_interests_text"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_keep_wangpan_rights"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_action_bar_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_coupon_experiment"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qkscan_member_coupon"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_backup_free_benefit_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qk_novel_noah_sdk_slot_chapter_middle"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qk_novel_noah_sdk_slot_bottom_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qk_novel_noah_sdk_slot_chapter_middle_reward"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_member_activity"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_bookshelf_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_download_banner_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_speaker_page_banner_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_bookstore_top_tab_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_continue_read_tips_limit_per_day"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","novel_paid_book_ad_density_newuser"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_svipup_loop_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_svipup_loopani_show"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_rocket_ui_style"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_video_player_customize_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","video_player_applayer_url_tb_aac"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_reward_advideo_auto_trigger"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","webvideo_show_pay_before_login"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_home_nu_card_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_home_tool_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_file_page_share_backup_guide"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","quark_wenku_doc_activity_tpl"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_full_pan_new_year"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_planet_tab_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","h5_ai_studio_past_activity_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_user_center_welfare_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_user_center_welfare_farm_entry_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_babafarm_gray_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_utoken_direct_jump_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_ios_panel_alipay_coupon_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_share_benefit"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_bind_phone_fail_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_bind_conflict_guide"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_group_helper_guide_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_long_pic_share_operation_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","noah_search_mid_ad_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_search_page_input_history_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_push_lead_manage"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_limited_time_free_operating"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cloud_drive_tool_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_utoken_blocking_dialog_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_skip_button_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_offline_common_guide"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_video_player_preview_tips_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_vip_product_price_style"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","questionscpagebanner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qkscan_coupon_time"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_listen_act_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_vip_product_banner_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_as_zone_operation_banner_create"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_user_center_vip_page_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_pay_detention"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cps_pfc"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ucv_cloud_buoy_show_interval"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_novice_gift_strategy"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_ios_alipay_coupon_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_transport_offline_topbar_title"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qks_paisou_video_vip_type"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qks_ab_vip_year_default"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_homepage_abtest"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_export_pay_guide_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_tools_download_scanking_tips_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","book_bean_info_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_member_lottery_on_off_new"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","learning_home_popup_op_test"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_pullactive_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_user_year_sku"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ab_clouddrive_backup_free_share"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_doodle"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_asset_activity_banner_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_keep_modal"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_88vip_verify_modal"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_compress_pay_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_relate_live_book_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_svip_resolution_toast_count"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_enable_evo_search_recom_q_start_icon"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_tool_history_type_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_bookstore_home_toolbar_point"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_save_success_toast_ui"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_qkvip_panel_go_pay_success"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ucv_cloud_video_entry"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_app_act_mgr_data"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_member_center"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","minipg_ads_whitelist"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_clouddrive_background_lead_visible"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_video_app_grade_operaion_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_coin_reward_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","sk_quark_learning_logo_deeplink"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_alipay_marketing_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qks_vip_center_pay_ab"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qkscan_payment"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_bizentry_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_youku_ent"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_novel_notice_dialog"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","airship_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_cloud_yxxx_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_enable_cloud_drive_entrance_video"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_home_tool_new"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_bookstore_hottab_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_repurchase"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_trial_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","enable_miniframe_prefetch_ad"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_member_skin"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","walle_enable_regist_ecmodel"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_smart_toolbox_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qks_paisou_vip_charges_ab"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_zvip_tab_show_full"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_pre_order_on_agreement"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_big_float_window"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_svipup_enterani_show"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_history_login_banner_and_bubble_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","clouddrive_backup_benefit_config_album"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_secret_limit_label"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_vip_union_activity"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_booklist"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_panel_coupon_archive"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_spotlight_cms"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_qkvf_rec_request_inverse_pos"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_question_search_toolbar_op"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_video_player_cloud_toast_show_delay"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_user_center_feature_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_bookmarkAndHistory_banner_ad"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_write_operation_banner_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","novel_ad_flbanner_close"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_ultraman_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","noah_content_embed_ad_hc_vertical_scale_style"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_scanking_home_bubble"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_user_center"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_page_translate_enable_recommend"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_poplayer_main"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","sk_enable_edit_page_recommend_data_opt"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_big_float_window"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ucv_cloud_playback_operational"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_scanking_sign_in_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_vip_coupon_discount_test"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","idfa_auth_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_videoplayer_op_tips"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","webvideo_buffer_new_tips_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","h5_ai_studio_activity_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qks_tools_market"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_homepage_bubble_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_search_keyword_alter_link"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","novel_farm_reader_remain_dialog_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_counter_svipplus_monthly_price"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_scanking_pay_vip_retain_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_glasses_interceptor_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ai_quark_chat_ios_navbar_model_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","chat_toolbar_live_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_search_page_invitation_code_panel_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_move_home_navigation_digger_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qks_deep_souti_pop"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_share_link_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_share_link_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_user_center_renewal_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_home_ui_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_user_center_health_record_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_share_icon"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_search_result_card_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","export_file_tips"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_chat_vertical_instructions"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_diamond_navi_area_multipage"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_web_picture_long_click_menu"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qk_aidesign_member_rights"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qkscan_svip_member_rights"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_member_center_pay_success_card"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_newux_show_svip_entry_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","clouddrive_backup_benefit_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_reward_trace_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_push_lead_head_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_vip_lottery_checked_goods"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","pay_detainment_stack_bond_styles"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_home_backup_card_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_vip_url_full"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_video_ai_guide_setting"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_device_unbackup_text"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_audio_reward_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_luckin_coupon_text"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","as_publisher_activity_entry"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_nu_space_rights"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_vipupgrade"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_web_player_dml_enhance_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_backup_album_guide_control"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_web_content_type_price_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_reflow_activity_jump_deeplink"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_homepage_searchbar_left_btn_lottie"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_user_center_welfare_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","paisou_benefit_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_vip_price_not_use"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_share_detail_space_overrun_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","scan_svip_first_buy_pop"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_asr_equity_h5_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_djtest_choujiang"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_file_page_close_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_bucha"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_subscribre_renew_modal_experimental"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cloud_collect_fast_save_title"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_vip_full_page_text"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_border_poster"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_svipplus_pay_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_qurak_clouddrive_full_page_exit_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","copy_ab_clouddrive_nu_unzip_try"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_scan_card_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cloud_video_privilege_panel_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_mobile_binding_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_auto_buy"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_reward_video_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_clouddrive_vip_extra_pay_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","gaokao_zhiyuan_export_svip"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_vip_enable_new_pay_style"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_resolution_toast_count"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_djtest_tianmao"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_vip_product_activity_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_activity_id"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_home_user_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qks_paisou_ab_video_free_times"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_pay_full_page_first_modal_month"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","video_cloud_play_normal_loading_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_vip_venue_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_wenku_vip_pop_experiment"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_as_zone_operation_banner_creat"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_pdf_image_pay_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","appworker_offline_config_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_intelligent_protect_tip_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_home_appstore_comment_native_item"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_recommend_hot_search_tab"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_pay_scene_window"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_dialog_header"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_user_agreement_activity"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","minipg_ads_switch_quark"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_member_center_header"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","gaokao_nu_vip_grant"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_vip_product_price_style"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_free_ad_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_matrix_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_home_navi_shortcuts_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","novel_farm_welfare_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","as_home_idea_card_img_static"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_res_trial_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","copy_ab_bookcity_feed"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_space_growth"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qkscan_year_more_coupon"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_pdflimit"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_mini_login_panel"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ucv_cloud_drive_video_entry_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_right_fixed_resolution_list_show"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_coin_read_task_idle_interval"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ucv_cloud_buoy_start_interval"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_custom_module_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_home_menu_header_top"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","sk_home_vip_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_assets_membership_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_reader_insert_page_banner_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qks_paisou_vip_charges"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_pay_modal_down_taobao"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_top_bo_taobao_not_aac_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_file_tree_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_msfugou"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","quark_miaosha_c_test"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_2sku"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","not_in_use_jiasuquan"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_common_page_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_nvp_cloud_welcome_ui"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_cloud_paytypes_expect_zvip"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_home_toolbar_baby"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cloud_drive_share_notification_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ipad_lead"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","aidesign_svip_member_center"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_vip_superposition_ticket"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_clouddrive_aigc_pic_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_vip_ios_alipay"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qk_bookstore_rankpage_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_file_page_clean_guide"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_post_share_code"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_feed_bubble_in_home_page_bottom"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_home_operate_widget"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_sm_ad_request_handle_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_asr_main_activity_window"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_download_entry_show"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qkscan_member_rights"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","webvideo_content_type_price_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qkscan_member_style"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qk_correction_recommend_modal"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_none_space_control_new"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_backup_free_space_benefit"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_annual_repurchase_coupon"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","quark_study_enable_new_vip_pay_component"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qks_pay_strategy_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_player_av_quailty_88vip_uselimit"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_cloud_member_pay_qa"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","novel_ad_space_count"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","sk_idphoto_show_cloud_print"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","quark-countdown-2025"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_sug_card"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cloud_drive_home_tool_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_zvip_tab_show"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_Login_guide_encomcor"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_vip_price"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qks_ab_vip_pay_combo"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_savetonum"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_tool_set_pic"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_web_page_export_recom_tips_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_cuxiao"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_duguang_freetrial"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_navi_study_bubble_booklist"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_navi_add_operation_new"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_hot_search_type"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_vip_year_goods_ctrl"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_search_ai_tool_recommend_word_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_bookstore_tab_blue_dot_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","webvideo_toast_save_click_return"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_djtest_zc"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_home_navigation_olduser"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_zvip_pay_update_operation"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_web_picmode_guide_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_pdf_office_pay_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_pay_panel_video_banner_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","vip_half_experience_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_share_subtitle"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_anniversary_2023_main"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_paint_free_count"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_qkvip_go_pay_success"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_miaosha_test"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_max_menu_widgets_center_guide_dis_times"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_dongfeng_common_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_djtest_shougou"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qks_feedback_lottery_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","duguang_word_2sku"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qks_vip_index_state"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_navi_business_operation"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","webvideo_content_type_price_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_tools_navi_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_agent_list_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_home_navigation_alter"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_mobilize_external_app_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_comic_video_home_page_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_homepage_ai_tool_dynamic_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_chat_default_welcome"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_cloud_tool"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_navi_intelligence_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_transport_header_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_alltools_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_search_page_ai_image_genneration"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_download_scanking_app_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_user_center_welfare_farm_new_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_member_center_bannerList"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_my_list_part_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_audio_tree_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_search_page_ai_scholarship_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_teachers_day_goods_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","chat_ai_chat_with_uvlckfargcmaqryx_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ai_camera_wjk_act"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_share_bookmark_black_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_navisync_blacklist"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_web_page_print_pdf_render_allow_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_video_detect_t0_js"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","noah_search_mid_page_ad_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qk_novel_noah_sdk_chapter_middle_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","webvideo_thread_speed_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_vip_member_panel_header_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_none_space_guide"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_chat_enable_alg_recommend_paa"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","quark_study_home_cards_style"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_home_navigation"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","test_zhifubao_miaosha"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_video_upload_vip_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_alltools_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_share_pc_guide"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","sk_export_frombiz_homeurl"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_bind_conflict_guide_v2"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","sk_bilingual_comparison_page_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_table_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_sgi_search_web_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_home_novel"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","picture_editor_entrance"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_pc_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_as_creator_tabs"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_tips_dialog"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_user_center_login_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ai_generate_bar_global_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_offline_save_trace_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_search_entry_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_toolbar_lottie"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_trytab_default"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_homepage_navigation_ai_tool_config_v2"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_navi_modify_operation"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_video_resolution_download_select"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_download_play_video_replace"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","as_cut_option_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","sk_assets_editor_ocr_page_url_new"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_pan_stay"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_sniffer_float_view_action_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_common_prefetch_proxy_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cloud_drive_document_pdf_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_unsupport_book_tips"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_user_center_message_landing_page_key"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_client_verify_time_stamp_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_editor_lottie_res"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_cloud_anniversary_modal_show"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_clouddrive_nologin_header"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_sgi_web_window_pars_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_shortcut_game_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","sk_translate_view_time_count"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_app_monitor_event_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","system_short_web_middlware_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_shelf_pre_load"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_cloud_drive_first_screen_monthly_popup_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_sniff_compliance_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qk_bookstore_homepage_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_intercept_switch_new"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_reader_user_no_ad_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_publish_success_jump"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_sgi_container_pars_config_v2"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","chat_ai_chat_with__config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_nvp_dolby_vision_black_fmt"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_novel_livebg_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_login_bind_phone"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_search_page_input_hint"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","enable_url_security_sign"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_word_use_app_state"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_clean_backup_dump_file_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_appllo_peload_wwan_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_reader_nav_search_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_backup_guide"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","web_perf_whitescreen_detechtime"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_web_sniffer_ui_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_aivqa_history_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","study_camera_correct_sample_list_data"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","vc_transcode_video_playlet_ctrl"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_asr_feedback_group_num"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","voice_speech_abtest"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_search_page_ai_writer_config_v2"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_chat_enable_welcome_recommend_paa"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_empty_tingji_realtime"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","chat_aicam_upload_in_ahead"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_web_verify_itms_service_link_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ucdc_probe_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_float_view"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","unet_tcp_socket_send_buffer_hosts"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_subtab_default_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","test_for_platform_v2"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","quark_study_xuanfuchuangsouti_guide"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","short_cut_new_covid_news"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qk_enable_quarkbaby_hint"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_enable_study_main_page_open_itcp"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cloud_drive_referer"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qk_planet_detail_native"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","uccv_episode_autoplay_preload"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_tts_speaker_default"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_debug_task_name"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_cutting_on_cloud"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_word_enbale_demand_ocr"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_delete_download_directly_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","apollo_cloud_play_race_speed_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","no_effect_quarkcd_paixu5"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_sandbox_scan_max_dir_maxDirHierarchy"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_studio_tem_h5_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_dl_low_speed_detect_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_sgi_search_perfetch_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_asr_manaual_stream_stop"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_auto_translate_tip_display_time"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_bookmark_prefetch_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","miracast_start_pos_impl_on_sdk"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_web_link_long_click_menu"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_web_load_stat_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_tool_history_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_common_prefetch_white_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cloud_drive_backup_invalid_record_clear"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_idphoto_filters"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_show_loading_toast_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_djtest_cms_player_top_bo_taobao_not_aac_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","general_search_user_research_survey"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","video_player_appworker_host_black_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","nvp_ai_vision_use_mode"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_universal_use_app_state_data"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_home_page_navi_editor_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","u_vsibkre"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_enable_flutter_scanking_photo_sniffer"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qk_player_disable_apollo"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_cloud_drive_downgrade_code_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_boost_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_search_version_202512"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_apollo_pip_auto_start"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_search_page_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_agreement_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_audiobook_cover_square"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_enable_sandbox_space_scan"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_idcard_show_cloud_print"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","sk_camera_office_in_all"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","web_video_apollo_detect_play_info_params"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_new_doc_preview_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_wk_net_thread_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","upaas_stat_self_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_upgrade_download_content"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","pre_words"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_as_zone_operation_banner_feed"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_read_time_guide_nu_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_read_mode_ts_transcode"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ulive_msg_cache_purge_count"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_enable_online_table"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","u_vsibkrh"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_svip_pay_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_feiNU"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_chat_live_prerender_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_home_chat_guide_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloudrive_presuccess_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","web_video_detect_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_js_common_white_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quick_translate_badge_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ucv_webvideo_buoy_show_interval"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_save_manual_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_qkaccount_appeal"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_clouddrive_delete_check_option_dialog"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_user_center_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_titlepage_turn_animate_key"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_novel_chat_realname_auth"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_my_activity_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_web_preload_forward_limit"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_navi_choice_lottie"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","clouddrive_share_new_version_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_tab_funcs_list_auto_show"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","chat_ai_health_with__config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ucv_cloud_buoy_operational"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","navi_dynamic_operation"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_aieditor_toolbar"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_user_center_message_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_home_toolbar"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_word_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_download_zero_timelimit"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_gather_tab_v2"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_bookstore_tab_new"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","webvideo_ignore_ts_hash_when_save"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ai_studio_search_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cast_use_flutter_page_e"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_enable_smartwipe_screenshot_sheild"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_book_barcode_assistant_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_bookmark_user_data_isolation_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_deeplink_mapper"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","clouddrive_album_category_card_style"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_web_smart_toolbox_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_home_doodle_res_font"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","not_in_use_fgtest2"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_mobile_auth_global_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ulive_preload_liveroom_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_flutter_bookstore_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","asr_model_type"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_html_extract_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_panel_acitve_onoff"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_keep_default_ua_biz_host_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_search_enable_cache"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_membership_page_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","upgrade_notify_control"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_offline_to_cloud_exit_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_apollo_core_config_str"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_web_video_global_hybrider_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_setting_usercenter_mode_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_uiapplication_openurl_hook_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_chat_tab_container_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_enhance_entry_bef_prepard"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","personal_folder_env"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_proxy_report_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ucdc_server_ip"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_init_weex_checkupdate_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ta_embedwebview_white_domain_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","webvideo_apollo_str_hp_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_aieditor_panel"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_wk_net_agency_mode_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","webvideo_ignore_download_hash_when_apollo"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_unet_enable_fail_fast"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_enable_web_video_emabed_play"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qks_souti_ai_video_option"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_search_page_ai_writer_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ai_chat_image_query_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_myhistory_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_img_history_forward_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_browser_3d_nu"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_send_page_to_pc_blacklist"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_float_screenshoot_answer_guide_page"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_asset_host"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ucv_backup_series_to_dj_player"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_as_create_req_edit_content"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_web_href_load_guard_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_as_inputbar"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","file_detect_strategy"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_ocr_pdf_2_txt_way"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_group_active_days_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","sniff_float_ball_anim_repeat_count"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_http_scheme_intercept_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_request_cloud_save_permission_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_new_player_stop_last_video"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_album_content"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_user_agreement"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_pan_scene"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_user_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_new_user_guide"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_novice_gift_pack"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_clouddrive_member_anniversay"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_pan_activity"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_qkvip_act_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_qkvip_full_only_selected"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_svip_panel_ui_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_cloudsave_tip_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_player_cloud_hdtrial_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_sniffer_bar_freezes_speed_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ucv_cloud_drive_video_freewatch_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_video_ai_guide_setting1"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_end_recommend_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_end_recommend_clouddrive_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_tts_ad_cover_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_tts_cover_ad_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_read_tips_show_seconds"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_reader_webnovel_recommend_switch"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_novel_book_score_tip_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_member_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_asset_activity_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_asset_popup_activity"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_show_coupon_popup"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_vip_lottie_universal_popup"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_vip_year_goods_ctrl_new_logic"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_camera_scandoc_filters"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","camera_footer_study_tips_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_vip_product_floating_angle"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_aieditor_user_guide"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_quarkman_entry_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_ai_tool_login_guide_time"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","aidesign_homepage_bigtool"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_navi_delete_operation_new"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_navi_delete_operation_new2"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_home_navigation_new"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_transport_svip_banner_show_top"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_offline_backup_sheet"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_single_backup_guide"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_drive_live_photo_backup_guide"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_cloud_main_hot_search_tab"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_user_center_bussiness_banner_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_pay_update_banner"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_cloud_pay_types_list"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_cloud_avg_price_display"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_subscribe_entry"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_show_toolbox_upgrade_banner_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_sc_ad_request_handle_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","noah_content_embed_ad_vertical_scale_style"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_modal_year_modal_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_keep_modal_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_entity_migration_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","glass_bluetooth_scan"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_bubble"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cloud_drive_home_user_guide_text"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cloud_series_video_play_guide_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_web_sniff_float_tool_enable"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","ab_clouddrive_backup_free_cloudsave"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_not_in_use_counter_lottery"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_quark_alipay_tag"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cd_tinyapp_share_url"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_web_accs_err_guide_config"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","cms_link_search_direct"]])'
+# 精简配置 - 我的页面活动、网盘横幅
 http-response-jq (?i)^https:\/\/open-cms-api\.quark\.cn\/open-cms\? 'delpaths([["result","qks_ab_paisou_sc_entry"]])'
 
 [Map Local]
+# 小说 - 底部会员推广文案
 (?i)^https:\/\/stars\.shuqireader\.com\/kkios\/render\/load\/resource\/app$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 (?i)^https:\/\/stars\.shuqireader\.com\/kkios\/render\/load\/resource\/appConfig$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"

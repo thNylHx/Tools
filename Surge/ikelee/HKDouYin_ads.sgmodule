@@ -1,6 +1,6 @@
 #!name=香港抖音去广告
 #!desc=精简左右侧边栏、移除底栏切换，其余内容后续再完善。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TikTok.png
 #!openUrl=https://apps.apple.com/app/id1142110895
 #!category=去广告
@@ -17,19 +17,29 @@ AND,((IP-CIDR,220.243.141.0/32,no-resolve),(DEST-PORT,6443)),REJECT
 AND,((OR,((DOMAIN-SUFFIX,bytegecko.com),(DOMAIN-SUFFIX,byteeffecttos.com))),(DOMAIN-KEYWORD,ncdn)),REJECT
 
 [Body Rewrite]
+# 左侧边栏 - 常用小程序、常访问的人
 http-response-jq (?i)^https:\/\/((aweme\.snssdk\.com|api5-normal-m\.amemv\.com)|api5-normal-m\.amemv\.com)\/aweme\/homepage\/sidebar_data\/\? 'delpaths([["data_map","recently_apps"]])'
+# 左侧边栏 - 常用小程序、常访问的人
 http-response-jq (?i)^https:\/\/((aweme\.snssdk\.com|api5-normal-m\.amemv\.com)|api5-normal-m\.amemv\.com)\/aweme\/homepage\/sidebar_data\/\? 'delpaths([["data_map","recently_users"]])'
+# 底栏切换
 http-response-jq (?i)^https:\/\/(aweme\.snssdk\.com|api5-normal-m\.amemv\.com)\/aweme\/homepage\/render\/\? 'delpaths([["data","tab_config"]])'
+# 左侧边栏、首页顶部标签
 http-response-jq (?i)^https:\/\/(aweme\.snssdk\.com|api5-normal-m\.amemv\.com)\/aweme\/homepage\/render\/\? '.data.tab_list[]? |= (if .extra.side_bar.modules != null then .extra.side_bar.modules[]?.items[]? |= (if .data.first_page_module?.module_title == "常用功能" then .data={} else . end) else . end) | .data.tab_list |= map(if .extra.tab_list != null then .extra.tab_list |= map(select(.tab_id | IN("homepage_tablive", "homepage_follow", "homepage_hot_container"))) else . end) | .data.tab_list |= map(select(.extra.tab_list != null and (.extra.tab_list | length > 0)))'
+# 底栏皮肤
 http-response-jq (?i)^https:\/\/(aweme\.snssdk\.com|api5-normal-m\.amemv\.com)\/tfe\/api\/request_combine\/v1\/\?(?:[^#?&]+&)*need_personal_recommend 'if ((getpath(["data","/service/settings/v3/","body","data","settings"]) // {}) | has("homepage_two_session_tab_skin_2025")) then (setpath(["data","/service/settings/v3/","body","data","settings","homepage_two_session_tab_skin_2025"]; false)) else . end'
+# 底栏皮肤
 http-response-jq (?i)^https:\/\/(aweme\.snssdk\.com|api5-normal-m\.amemv\.com)\/tfe\/api\/request_combine\/v1\/\?(?:[^#?&]+&)*need_personal_recommend 'if ((getpath(["data","/service/settings/v3/","body","data","settings"]) // {}) | has("homepage_tab_skin_enable")) then (setpath(["data","/service/settings/v3/","body","data","settings","homepage_tab_skin_enable"]; false)) else . end'
 
 [Map Local]
+# 广告下发
 (?i)^https:\/\/api5-normal-lq\.amemv\.com\/api\/ad\/ data-type=text data="" status-code=404
 
 (?i)^https:\/\/(aweme\.snssdk\.com|api5-normal-m\.amemv\.com)\/api\/ad\/ data-type=text data="" status-code=404
 
 (?i)^https:\/\/zlink\.ugsdk\.cn\/ad\/ data-type=text data="" status-code=404
+
+[Script]
+body_rewrite_28 = type=http-response, pattern=#^https:\/\/(aweme\.snssdk\.com|api5-normal-m\.amemv\.com)\/service\/settings\/v3\/\?(?:[^#?&]+&)*need_personal_recommend, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/body-rewrite.js, requires-body=true, max-size=-1, timeout=30, argument=%5B%5B%22json-del%22%2C%5B%22data.key_vids_mp.tab_bar_background_use_server_time%22%2C%22data.key_vids_mp.dynamic_plus_icon_config%22%2C%22data.key_vids_mp.tabbar_config%22%2C%22data.key_vids_mp.homepage_two_session_tab_skin_2025%22%2C%22data.key_vids_mp.homepage_tab_skin_enable%22%5D%5D%5D
 
 [MITM]
 hostname = %APPEND% aweme.snssdk.com, api5-normal-m.amemv.com

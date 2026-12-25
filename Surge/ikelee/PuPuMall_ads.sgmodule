@@ -1,12 +1,16 @@
 #!name=朴朴超市去广告
 #!desc=移除超市去开屏广告，移除首页顶部轮播图和图标广告、启动小弹图广告、首页右下角悬浮动画、搜索热搜榜、搜索建议词、搜索发现热词、订单页面商，精简我的页面。
-#!author=kelv1n1n[https://github.com/kelv1n1n], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=kelv1n1n[https://github.com/kelv1n1n], 可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PuPuMall.png
 #!openUrl=https://apps.apple.com/app/id1144025167
 #!category=去广告
 #!loon_version=3.5.1(998)
 #!homepage=https://hub.kelee.one
 #!date=2026-10-02 13:57:49
+
+[URL Rewrite]
+# 旧版应用的主页实惠卡
+#^https:\/\/j1\.pupuapi\.com\/client\/member_card\/index\/my - reject
 
 [Map Local]
 (?i)^https:\/\/j1\.pupuapi\.com\/client\/account\/discount\/order data-type=text data="" status-code=404

@@ -1,6 +1,6 @@
 #!name=直播吧去广告
 #!desc=移除信息流广告、横幅广告、弹窗广告、皮肤配置、悬浮挂件、热门搜索，移除青少年模式，精简我的页面。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Zhibo8.png
 #!openUrl=https://apps.apple.com/app/id1228058501
 #!category=去广告
@@ -9,38 +9,62 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 主页 - 信息流广告
 http-response-jq (?i)^https:\/\/headline\.qiumibao\.com\/recommend\/list\? '.news|=map(select(.model=="news" or .model=="video"))'
+# 我的
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/found\/\? 'map(select(.is_game != true))'
+# 配置 - 移除皮肤、广告、商城、HTTPDNS、奖励、游戏、角标、直播商店、主题、弹窗、青少年模式、实时活动推送
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? 'delpaths([["skin"]])'
+# 配置 - 移除皮肤、广告、商城、HTTPDNS、奖励、游戏、角标、直播商店、主题、弹窗、青少年模式、实时活动推送
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? 'delpaths([["advert"]])'
+# 配置 - 移除皮肤、广告、商城、HTTPDNS、奖励、游戏、角标、直播商店、主题、弹窗、青少年模式、实时活动推送
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? 'delpaths([["advert_config"]])'
+# 配置 - 移除皮肤、广告、商城、HTTPDNS、奖励、游戏、角标、直播商店、主题、弹窗、青少年模式、实时活动推送
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? 'delpaths([["mall"]])'
+# 配置 - 移除皮肤、广告、商城、HTTPDNS、奖励、游戏、角标、直播商店、主题、弹窗、青少年模式、实时活动推送
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? 'delpaths([["httpdns"]])'
+# 配置 - 移除皮肤、广告、商城、HTTPDNS、奖励、游戏、角标、直播商店、主题、弹窗、青少年模式、实时活动推送
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? 'delpaths([["reward"]])'
+# 配置 - 移除皮肤、广告、商城、HTTPDNS、奖励、游戏、角标、直播商店、主题、弹窗、青少年模式、实时活动推送
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? 'delpaths([["pgame"]])'
+# 配置 - 移除皮肤、广告、商城、HTTPDNS、奖励、游戏、角标、直播商店、主题、弹窗、青少年模式、实时活动推送
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? 'delpaths([["corner_mark"]])'
+# 配置 - 移除皮肤、广告、商城、HTTPDNS、奖励、游戏、角标、直播商店、主题、弹窗、青少年模式、实时活动推送
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? 'delpaths([["liveshop"]])'
+# 配置 - 移除皮肤、广告、商城、HTTPDNS、奖励、游戏、角标、直播商店、主题、弹窗、青少年模式、实时活动推送
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? 'delpaths([["theme"]])'
+# 配置 - 移除皮肤、广告、商城、HTTPDNS、奖励、游戏、角标、直播商店、主题、弹窗、青少年模式、实时活动推送
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? 'delpaths([["pop"]])'
+# 配置 - 移除皮肤、广告、商城、HTTPDNS、奖励、游戏、角标、直播商店、主题、弹窗、青少年模式、实时活动推送
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? 'delpaths([["live_activity_push"]])'
+# 配置 - 移除游戏频道
 http-response-jq (?i)^https:\/\/a\.qiumibao\.com\/ios\/config\/\? '.all_sections.match_sections.labels |= (if . then (.blacks_disable |= if . then map(select(. != "游戏")) else . end) | (.show |= if . then map(select(. != "游戏")) else . end) else . end)'
 http-response-jq (?i)^https:\/\/guess\.qiumibao\.com\/api\/n\/rcd$ 'delpaths([["data","banner"]])'
 http-response-jq (?i)^https:\/\/pre-match\.qiumibao\.com\/pre_match_data\/v\d\/\d+-\d+-\d+\/\d+_fund\.htm\? 'del(.data[] | select(.type == "guide"))'
+# 首页 - 专家 - 横幅
 http-response-jq (?i)^https:\/\/guess\.qiumibao\.com\/api\/c\/menu$ 'delpaths([["data","banner"]])'
+# 免费视频推荐
 http-response-jq (?i)^https:\/\/s\.qiumibao\.com\/m\/ios\/json\/zhibo\/zuqiu\/\d+\/match\d+vl\.htm\? 'delpaths([["ep_v2"]])'
+# 免费视频推荐
 http-response-jq (?i)^https:\/\/s\.qiumibao\.com\/m\/ios\/json\/zhibo\/zuqiu\/\d+\/match\d+vl\.htm\? 'delpaths([["ep_live"]])'
 
 [Map Local]
+# 相关文章
 (?i)^https:\/\/rn\.qiumibao\.com\/news\/relation\.php$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# # 首页 - 全部 - 弹窗
 (?i)^https:\/\/guess\.qiumibao\.com\/api\/c\/notice$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 专家 - 弹窗
 (?i)^https:\/\/guess\.qiumibao\.com\/api\/c\/pop$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 未知弹窗
 (?i)^https:\/\/guess\.qiumibao\.com\/api\/ep\/pop$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 直播 - 横幅
 (?i)^https:\/\/guess\.qiumibao\.com\/api\/c\/banner$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索
 (?i)^https:\/\/search\.qiumibao\.com\/hot\/word_list$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

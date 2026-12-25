@@ -9,6 +9,7 @@
 #!date=2026-10-02 13:57:49
 
 [Rule]
+# 开屏广告
 DOMAIN,zlsdk.1rtb.net,REJECT
 DOMAIN,jp.ad.gameley.com,REJECT
 DOMAIN,toblog.ctobsnssdk.com,REJECT
@@ -18,6 +19,7 @@ DOMAIN,qh-material.taobao.com,REJECT
 DOMAIN-SUFFIX,admobile.top,REJECT
 
 [Body Rewrite]
+# 开屏广告
 http-response-jq (?i)^https:?\/\/switch.jumpvg.com\/jump\/getlaunchad\/v2$ 'del(.data.adList)|.data.launchAd.showType=0'
 http-response-jq (?i)^https:?\/\/switch.jumpvg.com\/jump\/recommend\/ad_conf$ '.data=[]'
 

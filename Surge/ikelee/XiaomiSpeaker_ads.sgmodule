@@ -1,6 +1,6 @@
 #!name=小米音箱去广告
 #!desc=移除开屏广告、应用内横幅广告及弹窗广告。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/XiaomiSpeaker.png
 #!openUrl=https://apps.apple.com/app/id1270594280
 #!category=去广告
@@ -9,10 +9,13 @@
 #!date=2026-10-02 13:57:49
 
 [Map Local]
+# 开屏广告、首页横幅推广、音源弹窗推广
 (?i)^https:\/\/marketing-aibox\.v\.mitvos\.com\/advertise\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 促销弹窗
 (?i)^https:\/\/marketing-aibox\.v\.mitvos\.com\/payGuide\/halfScreenMulti\/(home|cache)\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 音源标签页 - 促销横幅
 (?i)^https:\/\/marketing-aibox\.v\.mitvos\.com\/payGuide\/tabPage\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

@@ -1,6 +1,6 @@
 #!name=5EPlay去广告
 #!desc=移除开屏广告、弹窗广告、活动角标、商城。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/5EPlay.png
 #!openUrl=https://apps.apple.com/app/id1149334962
 #!category=去广告
@@ -9,24 +9,41 @@
 #!date=2026-10-02 13:57:49
 
 [Body Rewrite]
+# 配置精简
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'delpaths([["data","function_configs","startup_ad_switch"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'delpaths([["data","function_configs","startup_ad_timeout"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'delpaths([["data","function_configs","startup_ad_day_max"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'delpaths([["data","function_configs","app_bar_guide_width"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'delpaths([["data","function_configs","app_bar_guide_height"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'delpaths([["data","function_configs","app_bar_guide_url"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'delpaths([["data","function_configs","app_bar_guide_time"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'delpaths([["data","function_configs","home_tab_event_tag"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'delpaths([["data","function_configs","home_tab_event_tag_ext"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'delpaths([["data","function_configs","home_tab_player_tag"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'delpaths([["data","function_configs","home_tab_player_tag_ext"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'delpaths([["data","function_configs","task_center_entrance"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'delpaths([["data","function_configs","store_go"]])'
+# 配置精简
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/app\/dync_config\? 'delpaths([["data","function_configs","wall_closed"]])'
+# 悬浮广告
 http-response-jq (?i)^https:\/\/app\.5eplay\.com\/api\/index\/tab_v\d\?(?:[^#?&]+&)*category_id=tab_1&page=\d$ 'delpaths([["data","float_advertise"]])'
+# 搜索 - 兜底填充词
 http-response-jq (?i)^https:\/\/ya-api-app\.5eplay\.com\/v\d\/search\/config$ 'delpaths([["data","placeholder"]])'
 
 [Map Local]
+# 搜索 - 热搜榜
 (?i)^https:\/\/ya-api-app\.5eplay\.com\/v\d\/search\/kwd_top$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

@@ -1,6 +1,6 @@
 #!name=36氪去广告
 #!desc=移除开屏广告、首页右上角运营位、信息流广告、文末广告，移除相关文章推荐、大家都在看及皮肤配置，精简搜索页面、我的页面及底栏。
-#!author=可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
+#!author=可莉🅥[http://10.0.0.5:3100/isous/ProxyResource/src/branch/main/README.md]
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/36Kr.png
 #!openUrl=https://apps.apple.com/app/id593394038
 #!category=去广告
@@ -10,34 +10,53 @@
 
 [Rule]
 DOMAIN,adx.36kr.com,REJECT
+# 界面新闻
 DOMAIN,ad.jiemian.com,REJECT
 
 [Body Rewrite]
+# 配置修改 - 开屏广告、签到任务、积分商城、分销图标、顶部导航右侧运营位
 http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\? 'delpaths([["data","contentConfig"]])'
+# 配置修改 - 开屏广告、签到任务、积分商城、分销图标、顶部导航右侧运营位
 http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\? 'delpaths([["data","positionConfigList"]])'
+# 配置修改 - 开屏广告、签到任务、积分商城、分销图标、顶部导航右侧运营位
 http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\? 'delpaths([["data","switchConfig","ios","sunrise_sign"]])'
+# 配置修改 - 开屏广告、签到任务、积分商城、分销图标、顶部导航右侧运营位
 http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\? 'delpaths([["data","switchConfig","ios","sunrise_sunit_task"]])'
+# 配置修改 - 开屏广告、签到任务、积分商城、分销图标、顶部导航右侧运营位
 http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\? 'delpaths([["data","switchConfig","ios","sunrise_sunit_mall"]])'
+# 配置修改 - 开屏广告、签到任务、积分商城、分销图标、顶部导航右侧运营位
 http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\? 'delpaths([["data","switchConfig","ios","sunrise_distribution_icon"]])'
+# 配置修改 - 开屏广告、签到任务、积分商城、分销图标、顶部导航右侧运营位
 http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/config\? 'delpaths([["data","secondFloorConfig"]])'
+# 禁用SDK
 http-response-jq (?i)^https:\/\/36kr\.com\/global\/sensors\/config\/iOS\.conf\? 'if ((getpath(["configs"]) // {}) | has("disableSDK")) then (setpath(["configs","disableSDK"]; true)) else . end'
+# 底栏精简
 http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\? '.data.navList |= [ .[] | select(.navNick == "home" or .navNick == "newsflash" or .navNick == "me") ]'
+# 首页 - 轮播图广告
 http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\/home\/subnav\/recom\? '.data.bannerList |= map(select(.itemType != 0))'
+# 首页 - 信息流广告
 http-response-jq (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\/home\/subnav\/flow\/ 'delpaths([["data","adItemList"]])'
 
 [Map Local]
+# 我的 - 横幅
 (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\/me\/recom\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 热词
 (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\/search\/hotword\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 搜索 - 精选专题
 (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/nav\/search\/topicListV2\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 文末广告
 (?i)^https:\/\/gateway\.36kr\.com\/api\/adx\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 文末相关文章推荐、机器人舆情分析
 (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/page\/article\/recom\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 快讯 - 文末大家都在看
 (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/page\/newsflash\/recom\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+# 皮肤
 (?i)^https:\/\/gateway\.36kr\.com\/api\/mis\/sys\/skin\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
