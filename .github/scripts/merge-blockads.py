@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # 把 Surge/ikelee 下文件名带 ads 的模块按固定格式合并成 Surge/Module/Blockads.sgmodule
 # 格式依据：应用名取模块内 #!name 去「去广告」，按拼音/字母/数字排序分组，
-# 脚本名统一为应用名，参数键名加应用名前缀，MITM 域名合并去重。
+# 脚本名统一为应用名，参数键名加应用名前缀，MITM 域名合并去重，
+# 上游内部说明注释不带入，只留应用名与分组标题。
 # 内容无变化时不改文件（含 #!date），避免无意义提交。
 # 依赖：pypinyin（pip install pypinyin==0.55.0）
 
@@ -102,7 +103,8 @@ def parse_source(path):
             current = m.group(1)
             sections.setdefault(current, [])
             continue
-        if current and line.strip():
+        # 上游内部说明注释和注释掉的规则不带入
+        if current and line.strip() and not line.lstrip().startswith("#"):
             sections[current].append(line)
     return app, arguments, arguments_desc, sections
 
