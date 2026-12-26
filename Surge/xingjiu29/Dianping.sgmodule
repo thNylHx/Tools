@@ -1,51 +1,56 @@
-#!name=大众点评去广告
-#!desc=此插件需搭配 @Zenmofishi 的美团去广告才可使用；移除开屏广告、精简首页、支持自定义首页、精简我的页、支持自定义我的页、精简搜索页、移除搜索框填充词
-#!author=SummerSun
-#!icon=https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.png
-#!category=去广告
-#!loon_version=3.5.3(1014)
-#!arguments=home_hide_feed:true,hide_tab_city:false,hide_tab_hottopic:true,hide_tab_nearby:true,hide_tab_follow:true,my_hide_wallet_row:true
-#!arguments-desc=home_hide_feed: 隐藏首页信息流\n开启后隐藏首页信息流瀑布；关闭则恢复原信息流\n\nhide_tab_city: 隐藏城市频道\n默认保留城市频道；四个频道全开时会自动保留\n\nhide_tab_hottopic: 隐藏热点频道\n默认隐藏首页顶部「热点」频道\n\nhide_tab_nearby: 隐藏附近频道\n默认隐藏首页顶部「附近」频道\n\nhide_tab_follow: 隐藏关注频道\n默认隐藏首页顶部「关注」频道\n\nmy_hide_wallet_row: 我的页隐藏「卡券/钱包」行\n隐藏卡券、钱包、免费试、大众评审等
+#!name = 大众点评去广告
+#!desc = 移除开屏广告、精简首页、支持自定义首页、精简我的页、支持自定义我的页、精简搜索页、移除搜索框填充词
+#!author = SummerSun
+#!icon = https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.png
+#!arguments=home_hide_feed:false,hide_tab_city:false,hide_tab_hottopic:true,hide_tab_nearby:true,hide_tab_follow:true,hide_tab_pocket:true,hide_tab_waimai:true,hide_tab_weekend:true,hide_tab_travel:true,hide_sidebar_float:true,my_hide_wallet_row:true,hide_note_center:true,hide_checkin_review_cards:true,hide_king_meishi:false,hide_king_xiuxian:false,hide_king_jiudian:true,hide_king_jingdian:true,hide_king_waimai:true,hide_king_yiliao:true,hide_king_tejia:true,hide_king_shangchang:true,hide_king_yangche:true,hide_king_dianying:false,hide_king_shenghuo:true,hide_king_shangou:true,hide_king_xiaoxiang:true,hide_king_kanbing:true,hide_king_lifa:true,hide_king_anmo:true,hide_king_xiyu:true,hide_king_ktv:true,hide_king_yimei:true,hide_king_jiuba:true,hide_king_jianshen:true,hide_king_qinzi:true,hide_king_spa:true,hide_king_zizhi:true,hide_king_all:false,hide_king_yuangongcan:true,hide_king_yuangongchalv:true,hide_king_chongwu:true,hide_king_liren:true
+#!arguments-desc=全部 42 个开关统一逻辑：true = 隐藏 false = 显示/恢复；默认保留首页瀑布流（仅去广告）、城市频道及金刚区「美食/休闲玩乐/电影演出/全部服务」单行 4 项 任意开关改 false 即可恢复对应模块或图标
 
 [Rule]
-AND,((DOMAIN,mapi.dianping.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN,shark-dp.meituan.com,REJECT
+DOMAIN,shark.dianping.com,REJECT
+DOMAIN,shark-default.meituan.com,REJECT
+AND,((DOMAIN-SUFFIX,dianping.com),(DOMAIN-KEYWORD,mquic-)),REJECT
+AND,((DOMAIN-SUFFIX,dianping.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,mapi.dianping.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+DOMAIN,httpdns.meituan.com,REJECT
+DOMAIN,httpdnsvip.meituan.com,REJECT
+DOMAIN,httpdnsmultiapi.meituan.com,REJECT
+DOMAIN,httpdnsmultiapivip.meituan.com,REJECT
+DOMAIN,dnspod.meituan.httpdns.qcloud.com,REJECT
+DOMAIN,dnspod.meituan.httpdns.start.qcloud.com,REJECT
+IP-CIDR,202.90.108.68/32,REJECT,no-resolve
+IP-CIDR,202.90.110.48/32,REJECT,no-resolve
+IP-CIDR,103.63.160.63/32,REJECT,no-resolve
+IP-CIDR,101.50.8.36/32,REJECT,no-resolve
+IP-CIDR,103.63.160.27/32,REJECT,no-resolve
+IP-CIDR,101.50.8.64/32,REJECT,no-resolve
+IP-CIDR,103.63.160.64/32,REJECT,no-resolve
+IP-CIDR,103.37.152.92/32,REJECT,no-resolve
+IP-CIDR,103.37.152.97/32,REJECT,no-resolve
+IP-CIDR,103.37.152.224/32,REJECT,no-resolve
+IP-CIDR,103.37.155.60/32,REJECT,no-resolve
+IP-CIDR,101.236.69.43/32,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:303d::303d/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:3044::3044/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:300f::300f/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:400c::400c/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:303f::303f/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:2000:3::5/128,REJECT,no-resolve
 
-[Map Local]
-(?i)^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin data-type=text data="" status-code=404
+[URL Rewrite]
+^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\/ - reject
+^http:\/\/103\.37\.155\.60\/fetch - reject
+^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin - reject
+^https?:\/\/mapi\.dianping\.com\/mapi\/useroperation\/activity\/visualpage\/ - reject
+
+[Header Rewrite]
+http-request ^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/(?:index|oversea)feeds\.bin header-replace pragma-compress gzip
+http-request ^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/(?:index|oversea)feeds\.bin header-del zstd-v
 
 [Script]
-点评-去首页签到入口与顶部频道开关 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/homeframe\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, engine=webview, argument=hide_tab_city="{{{hide_tab_city}}}"&hide_tab_hottopic="{{{hide_tab_hottopic}}}"&hide_tab_nearby="{{{hide_tab_nearby}}}"&hide_tab_follow="{{{hide_tab_follow}}}"
-
-点评-去点评榜单免费试 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, engine=webview
-
-点评-去首页侧边栏 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/operationcomponents\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, engine=webview
-
-点评-去我的页四宫格 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/mytabfeedpromotev2\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, engine=webview
-
-点评-去我的页四宫格新版 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/mytabfeedpromote\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, engine=webview
-
-点评-我的页工具与笔记 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelementsv2\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, engine=webview, argument=my_hide_wallet_row="{{{my_hide_wallet_row}}}"
-
-点评-我的页工具与笔记v3 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelementsv3\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, engine=webview, argument=my_hide_wallet_row="{{{my_hide_wallet_row}}}"
-
-点评-我的页工具与笔记新版 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelements\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, engine=webview, argument=my_hide_wallet_row="{{{my_hide_wallet_row}}}"
-
-点评-生活家计划 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/noble\/mytablifeartistcard\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, engine=webview
-
-点评-打卡足迹 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/user\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, engine=webview
-
-点评-去收藏浏览区 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/halo\/halo\.newparam, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Halo.js, requires-body=true, binary-body-mode=true, engine=webview
-
-点评-首页搜索热词 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/searchindexprompt\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Search.js, requires-body=true, binary-body-mode=true, engine=webview
-
-点评-搜索热点空响应 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/hotsuggest\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Search.js, requires-body=true, binary-body-mode=true, engine=webview
-
-点评-搜索发现空响应 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/searchdirectsuggest\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Search.js, requires-body=true, binary-body-mode=true, engine=webview
-
-点评-去首页信息流 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/indexfeeds\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Feed.js, requires-body=true, binary-body-mode=true, engine=webview, argument=home_hide_feed="{{{home_hide_feed}}}"
-
-点评-去境外首页信息流 = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/overseafeeds\.bin, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Feed.js, requires-body=true, binary-body-mode=true, engine=webview, argument=home_hide_feed="{{{home_hide_feed}}}"
+Dianping Purify = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/(?:dphomepage\/(?:homeframe|operationcomponents)|mytabfeedpromote(?:v2)?|getmytabelements(?:v2|v3)?|noble\/mytablifeartistcard|friendship\/mynobleuser|user|searchindexprompt|hotsuggest|searchdirectsuggest|guesslike\/(?:index|oversea)feeds)\.bin, requires-body=1, binary-body-mode=1, max-size=-1, timeout=15, argument="home_hide_feed={{{home_hide_feed}}}&hide_tab_city={{{hide_tab_city}}}&hide_tab_hottopic={{{hide_tab_hottopic}}}&hide_tab_nearby={{{hide_tab_nearby}}}&hide_tab_follow={{{hide_tab_follow}}}&hide_tab_pocket={{{hide_tab_pocket}}}&hide_tab_waimai={{{hide_tab_waimai}}}&hide_tab_weekend={{{hide_tab_weekend}}}&hide_tab_travel={{{hide_tab_travel}}}&hide_sidebar_float={{{hide_sidebar_float}}}&my_hide_wallet_row={{{my_hide_wallet_row}}}&hide_note_center={{{hide_note_center}}}&hide_checkin_review_cards={{{hide_checkin_review_cards}}}", script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.js
+Dianping KingKong = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin, requires-body=1, binary-body-mode=1, max-size=-1, timeout=15, argument="hide_king_meishi={{{hide_king_meishi}}}&hide_king_xiuxian={{{hide_king_xiuxian}}}&hide_king_jiudian={{{hide_king_jiudian}}}&hide_king_jingdian={{{hide_king_jingdian}}}&hide_king_waimai={{{hide_king_waimai}}}&hide_king_yiliao={{{hide_king_yiliao}}}&hide_king_tejia={{{hide_king_tejia}}}&hide_king_shangchang={{{hide_king_shangchang}}}&hide_king_yangche={{{hide_king_yangche}}}&hide_king_dianying={{{hide_king_dianying}}}&hide_king_shenghuo={{{hide_king_shenghuo}}}&hide_king_shangou={{{hide_king_shangou}}}&hide_king_xiaoxiang={{{hide_king_xiaoxiang}}}&hide_king_kanbing={{{hide_king_kanbing}}}&hide_king_lifa={{{hide_king_lifa}}}&hide_king_anmo={{{hide_king_anmo}}}&hide_king_xiyu={{{hide_king_xiyu}}}&hide_king_ktv={{{hide_king_ktv}}}&hide_king_yimei={{{hide_king_yimei}}}&hide_king_jiuba={{{hide_king_jiuba}}}&hide_king_jianshen={{{hide_king_jianshen}}}&hide_king_qinzi={{{hide_king_qinzi}}}&hide_king_spa={{{hide_king_spa}}}&hide_king_zizhi={{{hide_king_zizhi}}}&hide_king_all={{{hide_king_all}}}&hide_king_yuangongcan={{{hide_king_yuangongcan}}}&hide_king_yuangongchalv={{{hide_king_yuangongchalv}}}&hide_king_chongwu={{{hide_king_chongwu}}}&hide_king_liren={{{hide_king_liren}}}", script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.js
+Dianping Halo = type=http-response, pattern=^https?:\/\/mapi\.dianping\.com\/mapi\/halo\/halo\.newparam, requires-body=1, binary-body-mode=0, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.js
 
 [MITM]
-hostname = %APPEND% mapi.dianping.com
-
+hostname = %APPEND% mapi.dianping.com, httpdns.meituan.com, httpdnsvip.meituan.com, httpdnsmultiapi.meituan.com, httpdnsmultiapivip.meituan.com
