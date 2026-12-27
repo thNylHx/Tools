@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Convert-Loon.yml
-# desc   : ikelee 插件用 Script-Hub beta 转 Surge 模块，xingjiu29 新仓库自动加清单、原生模块优先，Hey-sayiwanna 原生模块直拉同步
-# date   : 2026-12-27 10:41:13
+# desc   : ikelee 插件用 Script-Hub beta 转 Surge 模块，xingjiu29 新仓库自动加清单、原生模块优先，Hey-sayiwanna 与 zhiaon 原生模块直拉同步
+# date   : 2026-12-27 11:06:30
 # author : Muse
-# ver    : 0.1.15
+# ver    : 0.1.16
 # ----------------------------------------
 
 name: Loon 插件转换成 Surge 模块
@@ -19,7 +19,7 @@ on:
       - '.github/xingjiu29-sources.conf'
       - '.github/scripts/convert-loon.py'
       - '.github/scripts/discover-xingjiu29.py'
-      - '.github/scripts/sync-hey-sayiwanna.py'
+      - '.github/scripts/sync-upstream-modules.py'
       - '.github/scripts/update-ikelee-readme.py'
       - '.github/workflows/Convert-Loon.yml'
 
@@ -140,7 +140,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
-          python3 .github/scripts/sync-hey-sayiwanna.py
+          python3 .github/scripts/sync-upstream-modules.py Hey-sayiwanna/Surge-Modules Surge/Hey-sayiwanna Hey-sayiwanna
           rc=$?
           echo "hey_rc=${rc}" >> "$GITHUB_ENV"
           if [[ "$rc" -eq 1 ]]; then
@@ -148,12 +148,26 @@ jobs:
               echo "failure_reason=Hey-sayiwanna 模块全部同步失败" >> "$GITHUB_ENV"
           fi
 
+      - name: 同步 zhiaon 模块
+        id: zhiaon
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          python3 .github/scripts/sync-upstream-modules.py zhiaon/Modules Surge/zhiaon zhiaon
+          rc=$?
+          echo "zhiaon_rc=${rc}" >> "$GITHUB_ENV"
+          if [[ "$rc" -eq 1 ]]; then
+              echo "::error::zhiaon 模块全部同步失败"
+              echo "failure_reason=zhiaon 模块全部同步失败" >> "$GITHUB_ENV"
+          fi
+
       - name: 提交并推送更新
         run: |
           set -Eeuo pipefail
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- Surge/ikelee Surge/xingjiu29 Surge/Hey-sayiwanna .github/xingjiu29-sources.conf
+          git add -A -- Surge/ikelee Surge/xingjiu29 Surge/Hey-sayiwanna Surge/zhiaon .github/xingjiu29-sources.conf
           if git diff --cached --quiet; then
               echo "模块无变更，跳过提交"
               {
@@ -169,7 +183,7 @@ jobs:
               echo '__FILES_EOF__'
           } >> "$GITHUB_ENV"
           git diff --cached --stat
-          git commit -m "Auto Convert ikelee + xingjiu29 + Hey-sayiwanna Surge modules $(date +'%Y-%m-%d %H:%M:%S')"
+          git commit -m "Auto Convert ikelee + xingjiu29 + Hey-sayiwanna + zhiaon Surge modules $(date +'%Y-%m-%d %H:%M:%S')"
           pushed=0
           for attempt in 1 2 3; do
               git rebase --abort >/dev/null 2>&1 || true
@@ -190,7 +204,7 @@ jobs:
           echo "转换结果已推送"
 
       - name: 有失败时标记运行失败
-        if: env.discover_rc != '0' || env.ikelee_rc != '0' || env.ikelee_readme_rc != '0' || env.convert_rc != '0' || env.hey_rc != '0'
+        if: env.discover_rc != '0' || env.ikelee_rc != '0' || env.ikelee_readme_rc != '0' || env.convert_rc != '0' || env.hey_rc != '0' || env.zhiaon_rc != '0'
         run: |
           if [[ -z "${failure_reason:-}" ]]; then
               echo "failure_reason=有同步失败（成功的已推送），详见步骤日志" >> "$GITHUB_ENV"
@@ -228,6 +242,14 @@ jobs:
           HEY_UPDATED_FILES: ${{ steps.hey.outputs.updated_files }}
           HEY_DELETED_FILES: ${{ steps.hey.outputs.deleted_files }}
           HEY_FAILED_FILES: ${{ steps.hey.outputs.failed_files }}
+          ZHIAON_ADDED: ${{ steps.zhiaon.outputs.added_count }}
+          ZHIAON_UPDATED: ${{ steps.zhiaon.outputs.updated_count }}
+          ZHIAON_DELETED: ${{ steps.zhiaon.outputs.deleted_count }}
+          ZHIAON_FAILURES: ${{ steps.zhiaon.outputs.failures }}
+          ZHIAON_ADDED_FILES: ${{ steps.zhiaon.outputs.added_files }}
+          ZHIAON_UPDATED_FILES: ${{ steps.zhiaon.outputs.updated_files }}
+          ZHIAON_DELETED_FILES: ${{ steps.zhiaon.outputs.deleted_files }}
+          ZHIAON_FAILED_FILES: ${{ steps.zhiaon.outputs.failed_files }}
         run: |
           set -Eeuo pipefail
           if [[ -n "${START_EPOCH:-}" ]] && (( START_EPOCH > 0 )); then
@@ -238,13 +260,15 @@ jobs:
           fi
           # 变更详细：哪个来源有新增/更新/失败才显示哪项，全为 0 的来源不显示
           detail_lines=()
-          for src in ikelee xingjiu29 Hey-sayiwanna; do
+          for src in ikelee xingjiu29 Hey-sayiwanna zhiaon; do
               if [[ "$src" == "ikelee" ]]; then
                   a="${IKELEE_ADDED:-0}"; u="${IKELEE_UPDATED:-0}"; d="${IKELEE_DELETED:-0}"; f="${IKELEE_FAILURES:-0}"
               elif [[ "$src" == "xingjiu29" ]]; then
                   a="${XJ_ADDED:-0}"; u="${XJ_UPDATED:-0}"; d="${XJ_DELETED:-0}"; f="${XJ_FAILURES:-0}"
-              else
+              elif [[ "$src" == "Hey-sayiwanna" ]]; then
                   a="${HEY_ADDED:-0}"; u="${HEY_UPDATED:-0}"; d="${HEY_DELETED:-0}"; f="${HEY_FAILURES:-0}"
+              else
+                  a="${ZHIAON_ADDED:-0}"; u="${ZHIAON_UPDATED:-0}"; d="${ZHIAON_DELETED:-0}"; f="${ZHIAON_FAILURES:-0}"
               fi
               [[ "$a" =~ ^[0-9]+$ ]] || a=0
               [[ "$u" =~ ^[0-9]+$ ]] || u=0
@@ -264,16 +288,16 @@ jobs:
           file_lines=()
           while IFS= read -r name; do
               [[ -n "$name" ]] && file_lines+=("➕ ${name}")
-          done <<< "${IKELEE_ADDED_FILES:-}"$'\n'"${XJ_ADDED_FILES:-}"$'\n'"${HEY_ADDED_FILES:-}"
+          done <<< "${IKELEE_ADDED_FILES:-}"$'\n'"${XJ_ADDED_FILES:-}"$'\n'"${HEY_ADDED_FILES:-}"$'\n'"${ZHIAON_ADDED_FILES:-}"
           while IFS= read -r name; do
               [[ -n "$name" ]] && file_lines+=("🔄 ${name}")
-          done <<< "${IKELEE_UPDATED_FILES:-}"$'\n'"${XJ_UPDATED_FILES:-}"$'\n'"${HEY_UPDATED_FILES:-}"
+          done <<< "${IKELEE_UPDATED_FILES:-}"$'\n'"${XJ_UPDATED_FILES:-}"$'\n'"${HEY_UPDATED_FILES:-}"$'\n'"${ZHIAON_UPDATED_FILES:-}"
           while IFS= read -r name; do
               [[ -n "$name" ]] && file_lines+=("🗑️ ${name}")
-          done <<< "${IKELEE_DELETED_FILES:-}"$'\n'"${XJ_DELETED_FILES:-}"$'\n'"${HEY_DELETED_FILES:-}"
+          done <<< "${IKELEE_DELETED_FILES:-}"$'\n'"${XJ_DELETED_FILES:-}"$'\n'"${HEY_DELETED_FILES:-}"$'\n'"${ZHIAON_DELETED_FILES:-}"
           while IFS= read -r name; do
               [[ -n "$name" ]] && file_lines+=("⚠️ ${name}")
-          done <<< "${IKELEE_FAILED_FILES:-}"$'\n'"${XJ_FAILED_FILES:-}"$'\n'"${HEY_FAILED_FILES:-}"
+          done <<< "${IKELEE_FAILED_FILES:-}"$'\n'"${XJ_FAILED_FILES:-}"$'\n'"${HEY_FAILED_FILES:-}"$'\n'"${ZHIAON_FAILED_FILES:-}"
           {
               echo "changed=${changed:-unknown}"
               if (( ${#detail_lines[@]} > 0 )); then

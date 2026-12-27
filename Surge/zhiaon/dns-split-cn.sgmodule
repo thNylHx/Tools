@@ -1,0 +1,45 @@
+#!name=国内外DNS分流
+#!desc=国内外 DNS 分流：公共 DoH 引导地址置顶；使用 Sukka 规则集与 Loyalsoldier direct 列表将国内域名指向阿里/腾讯 DoH，局域网与联网认证走系统解析，其余海外域名由「海外DNS」参数指定的加密 DNS 解析。纯 [Host] 映射，无脚本、无 MITM、不改代理规则。
+#!author=zhiaon
+#!version=v1.1.1
+#!system=ios
+#!arguments=海外DNS:https://1.1.1.1/dns-query
+#!arguments-desc=【海外DNS】\n功能说明：指定未命中国内规则集的海外域名所使用的 DNS 服务器。\n配置方法：填写当前网络可直连的单个加密 DNS 地址（DoH/DoT 等，形如 https://域名/dns-query），整段替换默认值；不要留空或带逗号。\n取值示例：\n· https://1.1.1.1/dns-query：Cloudflare DoH\n· https://dns.google/dns-query：Google DoH\n· https://你的域名/dns-query：自建或订阅的加密 DNS\n注意事项：该 DNS 由 Surge 直连访问，必须当前网络能连通；若公共 DoH 无法直连，请改填现有可用的加密 DNS 地址。修改后重新加载配置生效。
+
+[Host]
+# ── 加密 DNS 主机引导（必须置顶，避免解析 DNS 服务自身时递归/污染） ──
+dns.alidns.com = 223.5.5.5, 223.6.6.6, 2400:3200::1, 2400:3200:baba::1
+doh.alidns.com = 223.5.5.5, 223.6.6.6
+doh.pub = 1.12.12.12, 120.53.53.53
+dot.pub = 1.12.12.12, 120.53.53.53
+dns.pub = 1.12.12.12, 120.53.53.53
+doh.360.cn = 101.198.192.33, 101.198.193.29
+dns.google = 8.8.8.8, 8.8.4.4
+cloudflare-dns.com = 104.16.248.249, 104.16.249.249
+
+# ── 本机 / 局域网 / 联网认证：走系统解析 ──
+localhost = server:system
+*.local = server:system
+*.lan = server:system
+*.arpa = server:system
+*.home.arpa = server:system
+*.bogon = server:system
+captive.apple.com = server:system
+www.msftconnecttest.com = server:system
+www.msftncsi.com = server:system
+connectivitycheck.gstatic.com = server:system
+connectivitycheck.android.com = server:system
+detectportal.firefox.com = server:system
+RULE-SET:https://ruleset.skk.moe/List/non_ip/direct.conf = server:system
+
+# ── 国内 CDN 下载域名：Sukka 规则集（DNSPod DoH） ──
+RULE-SET:https://ruleset.skk.moe/List/non_ip/domestic_cdn.conf = server:https://doh.pub/dns-query
+
+# ── 国内常用域名：Sukka 规则集（AliDNS DoH） ──
+RULE-SET:https://ruleset.skk.moe/List/non_ip/domestic.conf = server:https://dns.alidns.com/dns-query
+
+# ── 国内直连域名兜底：Loyalsoldier direct 列表（AliDNS 优先，DNSPod 兜底） ──
+DOMAIN-SET:https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt = server:https://dns.alidns.com/dns-query,https://doh.pub/dns-query
+
+# ── 其余（海外）域名：使用模块参数「海外DNS」 ──
+* = server:{{{海外DNS}}}

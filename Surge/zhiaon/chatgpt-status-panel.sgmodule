@@ -1,0 +1,13 @@
+#!name=ChatGPT 状态面板
+#!desc=面板实时显示当前出口节点的 ChatGPT 可用性：地区、节点、IP、延迟，以及网页/会话/接口三项探测结果，并给出可直接照做的建议。图标随状态变色。
+#!author=zhiaon
+#!version=v1.3.0
+#!system=ios
+#!arguments=标题:ChatGPT 状态,刷新间隔:300,显示IP:true,显示节点:true,精简模式:false,图标风格:GPT
+#!arguments-desc=【标题】\n功能说明：面板卡片顶部显示的标题文字。\n配置方法：填任意文字，不要包含英文逗号与竖线。\n取值示例：\n· ChatGPT 状态（默认）\n· ChatGPT 可用性\n· 节点检测\n注意事项：留空则使用默认「ChatGPT 状态」。\n\n【刷新间隔】\n功能说明：面板自动更新的间隔秒数。\n配置方法：填整数秒，1 到 86400 之间。\n取值示例：\n· 300：每 5 分钟检查一次（默认）\n· 60：每 1 分钟，适合切换节点频繁时\n· 1：每次打开策略面板都刷新\n注意事项：数值越小请求越频繁；Surge 只在你打开策略面板或点刷新时才检查是否到时间，不会常驻后台请求。\n\n【显示IP】\n功能说明：控制面板里是否显示当前出口 IP。\n配置方法：填 true 或 false。\n取值示例：\n· true：显示（默认，已做脱敏，只保留前 3 段）\n· false：隐藏 IP 行\n注意事项：IP 来自 chatgpt.com 的 Cloudflare trace 接口，代表访问 ChatGPT 时的真实出口；脱敏后无法还原完整地址。\n\n【显示节点】\n功能说明：控制面板里是否显示 Cloudflare 节点代码（colo）。\n配置方法：填 true 或 false。\n取值示例：\n· true：显示（默认），如 SIN、HKG、NRT\n· false：隐藏节点行\n注意事项：该代码是 Cloudflare 边缘节点位置，不等于你的机场落地城市，两者可能不同。\n\n【精简模式】\n功能说明：控制面板内容长度。开启后只显示状态、地区、三项探测结果与时间，共 4 行。\n配置方法：填 true 或 false。\n取值示例：\n· false：完整面板，含出口详情、逐项耗时与建议（默认）\n· true：精简为 4 行，适合屏幕小或不想看细节时\n注意事项：精简模式仍会执行全部探测，只是少显示内容；两者判定逻辑完全一致。\n\n【图标风格】\n功能说明：控制卡片左上角图标的造型，风格只影响外观，不影响任何判定结果。\n配置方法：填气泡、星火或经典。\n取值示例：\n· GPT：六边形网格标志，贴合 ChatGPT 形象（默认）；连不上时自动改为描边版\n· 气泡：对话气泡 + 对应状态符号\n· 星火：可用时显示 sparkles，更有 AI 感\n· 经典：勾选徽章样式，更醒目\n注意事项：填其他值将回落到「GPT」。\n\n————\n整体备注：\n· 数据来源：chatgpt.com/cdn-cgi/trace（地区、节点、IP、协议、延迟）、chatgpt.com 首页、chatgpt.com/api/auth/session、api.openai.com/v1/models\n· 判定逻辑：会话接口返回 403 判为地区受限；首页与会话均通判为可用；首页通但会话不通判为部分可用；全部超时判为连不上\n· 刷新机制：按「刷新间隔」自动更新，或点卡片右上角立即刷新；本次结果不会写入任何远端\n· 执行方式：generic 脚本，仅由面板触发；四个请求并发，6 秒单请求超时，9 秒整体兜底\n· 异常处理：任一探测失败只影响对应行，不会让面板空白；渲染异常时显示错误摘要\n· 隐私安全：不读取、不上传任何账号信息；不请求登录态；IP 默认脱敏\n· 兼容性：需要在 Surge iOS 4.9.3+ 使用（面板功能要求）；无需 MITM 与证书\n· 图标说明：默认 GPT 六边形网格——可用绿、部分可用橙、地区受限红、连不上灰且改描边；可在「图标风格」切换为气泡、星火或经典
+
+[Panel]
+ChatGPT 状态 = title="ChatGPT 状态",content="正在检测当前节点…\n\n点右上角可立即刷新",script-name=ChatGPT 状态,update-interval={{{刷新间隔}}}
+
+[Script]
+ChatGPT 状态 = type=generic,script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/chatgpt-status-panel.js,script-update-interval=86400,timeout=10,engine=jsc,argument="title={{{标题}}}&interval={{{刷新间隔}}}&showip={{{显示IP}}}&shownode={{{显示节点}}}&compact={{{精简模式}}}&iconstyle={{{图标风格}}}"

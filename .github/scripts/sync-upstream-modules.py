@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# 把 Hey-sayiwanna/Surge-Modules 的 Surge 模块同步到 Surge/Hey-sayiwanna/
+# 把上游仓库的 Surge 模块同步到本地目录（Hey-sayiwanna、zhiaon 共用）
 # 扫上游 Git 树找 .sgmodule：新增自动拉、内容变了更新、上游删了删本地，README 表格同步重生成
 # 只拉 .sgmodule，上游的插件、圈 X 配置、脚本和图片不拉；模块扁平存放，同名冲突中止不覆盖
-# 用法：sync-hey-sayiwanna.py [输出目录]
+# 用法：sync-upstream-modules.py <上游仓库 owner/repo> <输出目录> <显示名>
 # 退出码：0 全部成功，2 部分失败（成功的已落盘，失败的保留旧版），1 全部失败或上游清单不可用
 
 import http.client
@@ -17,11 +17,19 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
 
-OUTPUT_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("Surge/Hey-sayiwanna")
-UPSTREAM = "Hey-sayiwanna/Surge-Modules"
+if len(sys.argv) != 4:
+    print("用法：sync-upstream-modules.py <上游仓库 owner/repo> <输出目录> <显示名>")
+    sys.exit(1)
+UPSTREAM = sys.argv[1]
+OUTPUT_DIR = Path(sys.argv[2])
+DISPLAY = sys.argv[3]
 BRANCH = "main"
-API_URL = os.environ.get("HEY_API_URL", "https://api.github.com")
-RAW_URL = os.environ.get("HEY_RAW_URL", "https://raw.githubusercontent.com")
+API_URL = os.environ.get(
+    "UPSTREAM_API_URL", os.environ.get("HEY_API_URL", "https://api.github.com")
+)
+RAW_URL = os.environ.get(
+    "UPSTREAM_RAW_URL", os.environ.get("HEY_RAW_URL", "https://raw.githubusercontent.com")
+)
 SECTION_RE = re.compile(
     r"^\[(Rule|URL Rewrite|Header Rewrite|Body Rewrite|Map Local|Script|"
     r"MITM|Panel|General|Host)\]\s*$",
@@ -149,11 +157,11 @@ def write_readme(paths):
             )
     rows.sort(key=lambda row: row[0].lower())
     lines = [
-        "# Hey-sayiwanna Surge 模块",
+        f"# {DISPLAY} Surge 模块",
         "",
         (
-            f"Hey-sayiwanna 的 {len(rows)} 个 Surge 模块，由 Actions 自动同步上游 "
-            f"[Hey-sayiwanna/Surge-Modules](https://github.com/{UPSTREAM}) 的 "
+            f"{DISPLAY} 的 {len(rows)} 个 Surge 模块，由 Actions 自动同步上游 "
+            f"[{UPSTREAM}](https://github.com/{UPSTREAM}) 的 "
             ".sgmodule 文件。上游新增、更新、删除会自动同步到这里，"
             "不要手动改本目录文件，改了会被下次同步覆盖或删除。"
         ),

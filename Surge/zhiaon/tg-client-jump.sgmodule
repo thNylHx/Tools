@@ -1,0 +1,15 @@
+#!name=TG链接跳转客户端
+#!desc=打开 t.me 链接时交给指定的第三方 Telegram 客户端。参数里填客户端名字即可自动识别对应 scheme，支持 Nicegram、Swiftgram、Turrit、iMe、Plus、Telegram X 等；留空则不拦截，原样放行。
+#!author=zhiaon
+#!version=v1.0.0
+#!category=工具
+#!system=ios
+#!homepage=https://github.com/zhiaon/Modules
+#!arguments=跳转客户端:-,跳转方式:自动,保留原链接参数:true,附加参数:-
+#!arguments-desc=【跳转客户端】\n功能说明：指定把 t.me 链接交给哪个客户端打开，填客户端名字即可，模块会自动识别对应 scheme，不需要记 xxx:// 这种写法。\n配置方法：默认值 - 表示不启用跳转；要启用就填客户端名字，大小写、空格、连字符与 Messenger/Client/App 这类后缀都不影响，也可以直接填 scheme。\n取值示例：\n· -：不跳转，链接原样放行（默认）\n· Nicegram：填 Nicegram，对应 scheme ng\n· Swiftgram：对应 sg，并自动附上 swiftgram 作为备用候选\n· Turrit：对应 turrit\n· iMe：对应 ime\n· Lingogram：对应 lingo\n· Plus：对应 plus\n· Telegram X：对应 tgx\n· Telegram：对应 tg，即官方客户端\n注意事项：Nagram 与官方 Telegram 共用 tg:// 这一个 scheme，iOS 对一个 scheme 只认一个处理者，因此填 Nagram 时实际打开哪个由系统决定，无法通过链接指定。\n\n【跳转方式】\n功能说明：决定直接重定向，还是先给一个可点的过渡页。\n配置方法：填写「自动」或「直接」，也可写 redirect 或 off。\n取值示例：\n· 自动：返回过渡页，依次尝试候选 scheme，并给出第三方与官方两个按钮（默认）\n· 直接：直接 302 到客户端 scheme\n· off：完全不处理，链接原样放行\n注意事项：iOS 上 302 到自定义 scheme 有时会被浏览器拦成打不开，日常建议用「自动」。\n\n【保留原链接参数】\n功能说明：控制是否把原链接的查询参数（如 single、ref）一并带到客户端。\n配置方法：填写 true 或 false。\n取值示例：\n· true：保留（默认）\n· false：只保留频道与帖子编号\n注意事项：单条消息、话题这类参数依赖它，一般保持 true。\n\n【附加参数】\n功能说明：给每次跳转额外追加固定参数，形如 key=value。\n配置方法：留空或填 - 表示不加；多个参数用 & 连接，不要带前导问号。\n取值示例：\n· -\n· ref=abc\n· ref=abc&utm=surge\n注意事项：只追加到 resolve 类链接，不改变频道与帖子本身。\n\n————\n整体备注：\n· 客户端识别：内置常见第三方客户端映射，与公开规则一致；大小写、空格、连字符与常见后缀自动归一化；未收录名称按名字本身推导\n· 拦截范围：t.me、telegram.me、telegram.dog 的网页请求；telegram.org、预览页 /s/、分享页 /share/、图片与静态资源一律放行\n· 链接翻译：支持频道主页、帖子、评论锚点、邀请链接（+与 joinchat）、私有频道 c/、贴纸包、表情包、代理链接\n· 生效条件：需开启脚本与 MITM；本模块已在 [MITM] 段用 %APPEND% 追加所需域名，不影响原有 MITM 列表\n· 执行方式：命中即改写跳转，2 秒冷却期内重复请求放行，避免客户端内反复弹跳；过渡页唤起成功后自动停止后续尝试\n· 隐私安全：不读取、不记录、不上传任何链接内容，全部在本机完成\n· 兼容说明：填写的客户端必须已安装并注册了对应 scheme，未安装时过渡页的官方按钮可兜底
+
+[Script]
+TG链接跳转客户端 = type=http-request,pattern=^https?://(?:t\.me|telegram\.me|telegram\.dog)/,script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tg-client-jump.js,script-update-interval=86400,argument="jump={{{跳转客户端}}}|{{{跳转方式}}}|{{{保留原链接参数}}}|{{{附加参数}}}",timeout=10,engine=jsc
+
+[MITM]
+hostname = %APPEND% t.me, telegram.me, telegram.dog, www.t.me

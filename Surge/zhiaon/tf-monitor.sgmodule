@@ -1,0 +1,9 @@
+#!name=TestFlight 多链接名额监控
+#!desc=TestFlight 名额监控：按分钟步进检查多个公开 TF 链接，名额重新开放或状态变化时通知；多链接独立去重，不强制唤醒，不自动报名。
+#!version=v1.0.2
+#!author=zhiaon
+#!arguments=tf_links:-,interval_minutes:10
+#!arguments-desc=【tf_links】\n功能说明：要监控的 TestFlight 公开链接列表。\n配置方法：填写多个完整 TF 链接，用英文逗号分隔，最多 10 个；填 - 表示不联网。\n取值示例：\n· https://testflight.apple.com/join/abcdefgh\n· https://testflight.apple.com/join/abcdefgh,https://testflight.apple.com/join/12345678\n· - 不检查任何链接（默认）\n注意事项：不要添加名称、引号或说明文字；链接写错时该条只记为未知，不影响其他链接。\n\n【interval_minutes】\n功能说明：检查间隔，按分钟步进触发。\n配置方法：填写 1 到 59 的整数，默认 10。\n取值示例：\n· 10 每小时 00、10、20、30、40、50 分触发（默认）\n· 15 每小时 00、15、30、45 分触发\n· 30 每小时 00、30 分触发\n注意事项：40 这类不能均分一小时的值会从每小时 00 分重新计数，跨小时只隔 20 分钟；1 至 5 每小时超过 10 次，可能触发 Surge 耗电警告，建议至少 6。\n\n————\n\n整体备注：\n· 数据来源：TestFlight 公开加入页的页面状态，不登录、不报名。\n· 刷新机制：按分钟步进轮询，多链接各自记录上次检查时间并独立去重。\n· 执行方式：Surge cron 脚本，wake-system 关闭，后台或锁屏可能延迟。\n· 异常处理：页面未知或请求失败时保留上次状态，不误报为开放。
+
+[Script]
+tf-monitor = type=cron, cronexp="*/{{{interval_minutes}}} * * * *", script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tf-monitor.js, script-update-interval=86400, engine=jsc, timeout=55, wake-system=false, argument="schedule=native&interval_minutes={{{interval_minutes}}}&tf_links={{{tf_links}}}"

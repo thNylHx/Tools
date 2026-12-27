@@ -1,0 +1,154 @@
+#!name=番茄小说去广告
+#!desc=番茄小说去广告：拦截广告素材、广告 SDK 与统计回传域名，保留正文、书架与抖音商城等共享电商链路。番茄存在证书固定，模块以域名与规则集为主，不依赖脚本改写接口。
+#!author=zhiaon
+#!version=v1.27.2
+#!category=去广告
+
+[Rule]
+# 统一标准：按广告链路的域名家族与 SNI/Host 拦截，不追随可变 CDN IP，避免误伤头像/图片 CDN
+# 抖音/番茄底部推荐位与埋点
+DOMAIN,frontier-aweme.snssdk.com,REJECT,extended-matching
+DOMAIN,mon.snssdk.com,REJECT,extended-matching
+DOMAIN,toblog.ctobsnssdk.com,REJECT,extended-matching
+DOMAIN,mssdk.zijieapi.com,REJECT,extended-matching
+# 番茄/穿山甲心跳、PCDN 与电商辅助主机不硬拦，避免密集重试刷 Surge
+DOMAIN,aweme.snssdk.com,DIRECT,extended-matching
+DOMAIN,i.snssdk.com,DIRECT,extended-matching
+DOMAIN,is.snssdk.com,DIRECT,extended-matching
+DOMAIN,vas.snssdk.com,DIRECT,extended-matching
+# 共享电商入口交由主配置分流，避免误伤抖音商城（V1.26）
+DOMAIN,effect.snssdk.com,DIRECT,extended-matching
+DOMAIN,gurd.snssdk.com,DIRECT,extended-matching
+# 关键登录/内容接口保留直连，避免误伤正文
+DOMAIN,security.snssdk.com,DIRECT,extended-matching
+DOMAIN,reading.snssdk.com,DIRECT,extended-matching
+DOMAIN,ichannel.snssdk.com,DIRECT,extended-matching
+# 视频 CDN 不硬拦截，避免广告位黑框反复重试导致 Surge 请求风暴
+# 广告位改由上游广告配置/接口与响应体清理处理
+# 宿主真实形态为 log0-applog-lf.fqnovel.com / mon11-misc-lf.fqnovel.com，
+# 原写法 applog.fqnovel.com 永远匹配不到，改成家族关键词
+DOMAIN-KEYWORD,applog-lf.fqnovel.com,REJECT,extended-matching
+DOMAIN-KEYWORD,applog-hl.fqnovel.com,REJECT,extended-matching
+DOMAIN-KEYWORD,applog-lq.fqnovel.com,REJECT,extended-matching
+DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT,extended-matching
+DOMAIN-KEYWORD,misc-hl.fqnovel.com,REJECT,extended-matching
+DOMAIN-KEYWORD,misc-lq.fqnovel.com,REJECT,extended-matching
+# 番茄新宿主：amemv（抖音系埋点）、zijieapi 的 applog 家族，纯埋点拦了无风险
+# 实测仍在直连：log0-misc-lf.amemv.com / applog.zijieapi.com
+DOMAIN-KEYWORD,applog.zijieapi.com,REJECT,extended-matching
+DOMAIN-KEYWORD,-misc-lf.amemv.com,REJECT,extended-matching
+DOMAIN-KEYWORD,applog-lf.amemv.com,REJECT,extended-matching
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT,extended-matching
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT,extended-matching
+DOMAIN-SUFFIX,toutiaocloud.com,REJECT,extended-matching
+DOMAIN-SUFFIX,toutiaocloud.net,REJECT,extended-matching
+# 短剧/直播广告源关键词必须放在下面的 bytegecko 整域 DIRECT 之前
+# （Surge 按顺序匹配，先命中就定；放在后面等于白写）
+# 整族关键词：实测 App 会在 gr/dy/normal、lf/gl2/m-zjg 等变体间轮换，逐主机列举永远漏
+DOMAIN-KEYWORD,webcast-gr-sourcecdn,REJECT,extended-matching
+DOMAIN-KEYWORD,gr-sourcecdn,REJECT,extended-matching
+DOMAIN-KEYWORD,dy-sourcecdn,REJECT,extended-matching
+DOMAIN-KEYWORD,webcastcdn-tos,REJECT,extended-matching
+DOMAIN-KEYWORD,webcast-cdn-tos,REJECT,extended-matching
+# ===== V1.27 章间视频广告（2026-11-29 12:43 实测）=====
+# 12:43:05 单次拉取 11.2 MB 广告视频；12:43:09 落地页资源 304 KB
+# 仅拦实测命中的具体主机，不整族拦 bytegecko，避免正文/封面资源被一起打掉
+DOMAIN,lf26-cdn-tos.bytegecko.com,REJECT,extended-matching
+DOMAIN-SUFFIX,sjxydc.com,REJECT,extended-matching
+# ===== V1.27.2 章间视频广告素材（2026-11-30 09:18 实测）=====
+# 广告出现时该域单次下载 1.7 MB；正文图片走 fqnovelpic，不依赖此域
+DOMAIN-SUFFIX,fqnovelvod.com,REJECT,extended-matching
+# ByteGecko 是资源/热更新 CDN，硬拦截会触发番茄反复重试，改为直连降噪
+DOMAIN-SUFFIX,bytegecko.com,DIRECT,extended-matching
+DOMAIN,p6-ad-sign.byteimg.com,REJECT-DROP,extended-matching
+DOMAIN,p9-ad-sign.byteimg.com,REJECT-DROP,extended-matching
+DOMAIN,zlink.ugsdk.cn,REJECT-DROP,extended-matching
+DOMAIN,dig.bdurl.net,REJECT-DROP,extended-matching
+DOMAIN,activity-ag.awemeughun.com,REJECT,extended-matching
+# 底部横幅/书页底栏推荐位
+# 只拦原始精确域名。曾试过 DOMAIN-KEYWORD,frontier-aweme 做家族覆盖，
+# 结果 frontier-aweme-jj-ipainner.amemv.com（段评/评论接口）被一起打掉，
+# 段评白屏「网络出错」——这是实测踩过的坑，不要改回关键词。
+DOMAIN,frontier-aweme.snssdk.com,REJECT,extended-matching
+# 通用商品图 CDN 交由主配置分流，仅保留明确的广告素材家族。
+DOMAIN-KEYWORD,-ad.ecombdimg.com,REJECT,extended-matching
+DOMAIN,ads5-normal-hl.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads3-normal-hl.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads5-normal.zijieapi.com,REJECT,extended-matching
+DOMAIN,ads3-normal.zijieapi.com,REJECT,extended-matching
+DOMAIN,abtest3-misc.zijieapi.com,REJECT,extended-matching
+DOMAIN,abtest3-misc-hl.zijieapi.com,REJECT,extended-matching
+# -lf 后缀漏了：实测 abtest3-misc-lf.zijieapi.com 仍在直连（AB 实验位下发）
+DOMAIN,abtest3-misc-lf.zijieapi.com,REJECT,extended-matching
+# luckycat 是字节广告素材平台（p3/p6-luckycat.byteimg.com），实测单次拉 3KB+ 素材
+DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT,extended-matching
+# mgsdk-sign 是小游戏/广告推广素材（p3/p6/p9-mgsdk-sign.byteimg.com），
+# 实测底部推广卡片一次拉 3 张共 327KB，与 ad-sign 同族
+DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT,extended-matching
+DOMAIN,mssdk.zijieapi.com,REJECT,extended-matching
+DOMAIN,mssdk3-normal-lf.zijieapi.com,REJECT-DROP,extended-matching
+DOMAIN,ads5-normal-lf.zijieapi.com,REJECT-DROP,extended-matching
+DOMAIN,ads3-normal-lf.zijieapi.com,REJECT-DROP,extended-matching
+DOMAIN,ma.zijieapi.com,DIRECT,extended-matching
+DOMAIN,imapi5-oth-lf.zijieapi.com,DIRECT,extended-matching
+DOMAIN,gecko5-hj.zijieapi.com,DIRECT,extended-matching
+# 额外广告 SDK / 京东金融创意与落地页
+DOMAIN-SUFFIX,ad.toutiao.com,REJECT,extended-matching
+DOMAIN-SUFFIX,ad.zijieapi.com,REJECT,extended-matching
+DOMAIN-SUFFIX,ads.zijieapi.com,REJECT,extended-matching
+DOMAIN-SUFFIX,mon.zijieapi.com,REJECT,extended-matching
+DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao.com,REJECT,extended-matching
+DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao-b.com,REJECT,extended-matching
+DOMAIN-SUFFIX,gromore.pangolin-sdk-toutiao.com,REJECT,extended-matching
+DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao1.com,REJECT,extended-matching
+DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao-b.com,REJECT,extended-matching
+DOMAIN-SUFFIX,pangolin.snssdk.com,REJECT,extended-matching
+# 京东金融 / 京准通 / 开普勒 / 图片 CDN
+# 不再整域拦截京东主站与主站图片，避免误伤商品页；只保留高置信广告 SDK / 广告素材域名
+DOMAIN-SUFFIX,jdjr.jd.com,REJECT,extended-matching
+DOMAIN-SUFFIX,jr.jd.com,REJECT,extended-matching
+DOMAIN-SUFFIX,ccc-x.jd.com,REJECT,extended-matching
+DOMAIN-SUFFIX,knicks.jd.com,REJECT,extended-matching
+DOMAIN-SUFFIX,p3-ad-sign.byteimg.com,REJECT,extended-matching
+# ===== V1.18 阅读页两条常驻广告链路 =====
+# 1) 正文中间的「短剧推荐卡」（播放全集 / 全90集）：广告投放 + 短剧开放平台 + 封面素材
+DOMAIN,frontier100-toutiao-lf.fqnovel.com,REJECT,extended-matching
+# douyin 开放平台整族：webcast-open / webcast3-open-lf / webcast5-open-lf / content-open 全覆盖
+DOMAIN-KEYWORD,-open.douyin.com,REJECT,extended-matching
+DOMAIN-KEYWORD,-open-lf.douyin.com,REJECT,extended-matching
+# 图片统一交由主配置放行，避免误伤抖音评论头像。
+# 2) 底部常驻浮层（互动剧 / 查看详情）：仅保留独立广告落地页
+# V1.26：电商 API / 静态资源与抖音商城共用，不再按整族拦截。
+DOMAIN-SUFFIX,yingt.fun,REJECT,extended-matching
+DOMAIN-SUFFIX,ndcpp.com,REJECT,extended-matching
+# ===== V1.24 阅读页「番茄送你惊喜电商券」运营弹窗 =====
+# 实测弹窗弹出那一刻拉了一次 lf-fe.fqnovelstatic.com 共 1.1 MB（该域本月总量才 336 KB），
+# 是其 H5 活动页前端资源包；fe = frontend，同族还有 lf-fe2 / lf-fe-lq。
+# 该域平时几乎不承载正文资源（正文图走 fqnovelpic / byteimg），拦这族风险低。
+DOMAIN-WILDCARD,lf-fe*.fqnovelstatic.com,REJECT,pre-matching,extended-matching
+USER-AGENT,ttplayer*,REJECT
+
+[URL Rewrite]
+# 章末广告 / 广告 SDK
+^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ _ reject
+^https?:\/\/api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ _ reject
+
+# pglstatp / pstatp 广告素材，限定广告路径，避免宽泛误伤正常图片
+^https?:\/\/.+\.pglstatp-toutiao\.com\/.+\/toutiao\.mp4 _ reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/(ad-app-package|ad)\/.+ _ reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/web\.business\.image\/.+ _ reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/obj\/ad-pattern\/renderer _ reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(ad-app-package|ad)\/.+ _ reject
+^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from\=ad _ reject
+^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track_log\/src\/.+ _ reject
+
+# snssdk 广告与热更包
+^https?:\/\/gurd\.snssdk\.com\/src\/server\/v3\/package _ reject
+^https?:\/\/.+\.snssdk\.com\/video\/play\/1\/toutiao\/.+\/mp4 _ reject
+^https?:\/\/.+\.snssdk\.com\/api\/ad\/.+ _ reject
+^https?:\/\/.+?\.snssdk\.com\/motor\/operation\/activity\/display\/config\/V2\/ _ reject
+
+# 番茄视频 CDN 不在此处硬拒绝，避免黑框广告位反复重试
+
+[MITM]
+hostname = %APPEND% reading.snssdk.com, ichannel.snssdk.com, *.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao.com, *.pglstatp-toutiao.com, *.pstatp.com

@@ -1,0 +1,16 @@
+#!name=拼多多打卡积分
+#!desc=百亿补贴会员页每日自动打卡：在拼多多 App 打开一次会员打卡页即可自动抓取并保存本机 AccessToken 与 Cookie 等登录凭证，按设定时间先查状态再提交打卡并复查积分与连续天数；支持修改执行时间、手动填写 Token、关闭自动打卡或失败通知。
+#!author=zhiaon
+#!version=v1.0.1
+#!date=2026-12-19
+#!category=工具
+#!system=ios
+#!arguments=开启自动打卡:true,开启Token抓取:true,打卡执行时间:0 8 * * *,开启失败通知:true,手动填写Token:填写PDDAccessToken（留空用抓取）
+#!arguments-desc=【开启自动打卡】\n功能说明：控制定时任务是否执行每日打卡。\n配置方法：填写 true 开启，false 关闭；默认开启。\n取值示例：\n· true：按设定时间自动查询并打卡\n· false：关闭定时打卡，不发送任何打卡请求\n注意事项：关闭后仍可长按脚本手动运行一次；每个北京时间自然日打卡成功后，重复调度会静默跳过。\n\n【开启Token抓取】\n功能说明：从拼多多 App 内经过 Surge 的请求里自动保存 AccessToken、Cookie、anti-token、User-Agent 与会员页 Referer 等登录凭证。\n配置方法：填 true 后，打开拼多多 App → 百亿补贴 → 会员打卡页一次；收到「Token 获取成功」通知后即可，保持开启可自动更新。\n取值示例：\n· true：允许自动抓取和更新凭证（默认）\n· false：停止抓取，已保存的凭证不删除\n注意事项：须开启 Surge 脚本、HTTPS 解密（MITM）并信任证书；抓取不代表登录态一定有效，以 App 内页面为准；换账号或重新登录时会重置当日跳过标记并提示「Token 已更新」。\n\n【打卡执行时间】\n功能说明：设置自动打卡任务的执行时间。\n配置方法：填写 5 段或 6 段 Cron，常用「分钟 小时 * * *」；修改后保存并重载模块生效。\n取值示例：\n· 0 8 * * *：每天 08:00（默认）\n· 30 7 * * *：每天 07:30\n· 5 0 * * *：每天 00:05\n注意事项：时间按设备时区；格式错误时定时任务不会触发；后台唤醒受 iOS 调度限制，不保证绝对准点。\n\n【开启失败通知】\n功能说明：控制未获取到 Token、凭证失效、被风控、网络异常与打卡失败时的本机通知。\n配置方法：填写 true 开启，false 关闭；默认开启。\n取值示例：\n· true：失败时发送 Surge 通知\n· false：失败时静默，仍写入本机状态\n注意事项：抓取成功/更新提示与打卡成功、今日已打卡通知不受此开关影响；须允许 Surge 系统通知权限。\n\n【手动填写Token】\n功能说明：直接填写 PDDAccessToken（或包含 PDDAccessToken 的完整 Cookie）替代自动抓取。\n配置方法：粘贴单行 Token，或粘贴形如 PDDAccessToken=xxx; pdd_user_id=123 的单行 Cookie；保持默认的「填写PDDAccessToken（留空用抓取）」即表示使用自动抓取。\n取值示例：\n· 填写PDDAccessToken（留空用抓取）：使用自动抓取的凭证（默认）\n· 粘贴纯 Token：只覆盖 PDDAccessToken，pdd_user_id 等仍用已抓取值\n· PDDAccessToken=xxx; pdd_user_id=123; pdd_user_uin=abc：完整 Cookie，整段替换默认文案\n注意事项：手动值优先于抓取值，但不会写入本机抓取状态；不能含换行或竖线 |；仅填纯 Token 且从未抓取到 pdd_user_id 时无法打卡；请勿把含真实值的截图或参数分享出去。\n\n————\n\n整体备注：\n· 数据来源：拼多多会员页接口 m.pinduoduo.net/proxy/api/api/brand-burberry/bybt_point/index 与 manual_sign（会员页前端公开业务接口）。\n· 执行方式：先查询当日状态，仅在可打卡时提交 manual_sign，提交后等待 1 秒复查积分与连续打卡天数；抽奖日不自动抽奖。\n· 刷新机制：每个北京时间自然日成功打卡一次后，重复调度静默跳过；Token 更新会重置当日跳过标记。\n· 异常处理：凭证失效、被风控或网络失败仅通知，不自动重试；不重放已确认的打卡请求。\n· 隐私安全：Token、Cookie、anti-token 与 UA 仅保存在本机 Surge persistentStore，不写入日志或通知，也不发送给该接口之外的第三方。\n· 兼容性：需要 Surge iOS、脚本、Cron 与 MITM 可用；实际打卡结果以拼多多 App 内页面为准。
+
+[Script]
+拼多多打卡积分 = type=cron,cronexp="{{{打卡执行时间}}}",wake-system=true,script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pdd-checkin-points.js,script-update-interval=86400,argument="cron|{{{开启自动打卡}}}|{{{开启Token抓取}}}|{{{打卡执行时间}}}|{{{开启失败通知}}}|{{{手动填写Token}}}",timeout=60
+拼多多打卡积分Token抓取 = type=http-request,pattern=^https:\/\/(?:m\.pinduoduo\.net|api\.pinduoduo\.com|mobile\.yangkeduo\.com)\/,script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pdd-checkin-points.js,script-update-interval=86400,argument="capture|{{{开启自动打卡}}}|{{{开启Token抓取}}}|{{{打卡执行时间}}}|{{{开启失败通知}}}|{{{手动填写Token}}}",timeout=5
+
+[MITM]
+hostname = %APPEND% m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com

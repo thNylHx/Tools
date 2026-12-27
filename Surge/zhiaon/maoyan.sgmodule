@@ -1,0 +1,16 @@
+#!name=猫眼票房与影讯
+#!desc=查看实时票房、热映和待映影片；可填写活动名称、开售时间及猫眼购票链接，开启开售前提醒，并从通知直达官方页面。自动下单未接入；auto_ticket仅作默认关闭的状态标记，不会提交订单或支付。
+#!author=zhiaon
+#!version=v1.0.2
+#!arguments=city_id:-,top:5,ticket_name:-,sale_time:-,ticket_url:-,lead_minutes:20,reminder:false,auto_ticket:false
+#!arguments-desc=每个参数独立说明：\n【city_id】\n功能说明：设置热映及待映文案使用的城市编号；票房榜不受此参数影响。\n配置方法：填写正整数；本模块不自带城市默认值，未填写时热映与待映面板会提示补填。\n取值示例：\n· 20\n· 1\n注意事项：城市编号是否有效由猫眼接口决定；无效编号可能影响场次文案。\n\n【top】\n功能说明：设置每个影片面板显示的条数。\n配置方法：填写 1–10 的整数，默认 5。\n取值示例：\n· 5\n· 10\n注意事项：热映接口只提供首批 12 条，待映最多显示接口返回的 10 条；本参数不能翻页。\n\n【ticket_name】\n功能说明：提醒通知展示的影片或演出名称。\n配置方法：填写文本，默认 -（未填写活动）。\n取值示例：\n· -\n· 活动名称\n注意事项：只作为通知标签，不会查询或验证具体场次。\n\n【sale_time】\n功能说明：你指定的本地开售提醒时间。\n配置方法：填写北京时间 YYYY-MM-DD HH:mm 或 YYYY-MM-DD HH:mm:ss；默认 -。\n取值示例：\n· 2026-12-31 12:00\n· 2026-12-31 12:00:30\n注意事项：提醒由定时任务检查，不代表猫眼官方开售状态。\n\n【ticket_url】\n功能说明：通知点击后打开的购票入口。\n配置方法：填写猫眼官方 HTTPS 页面链接，默认 -。\n取值示例：\n· -\n· https://m.maoyan.com/\n注意事项：只校验域名格式，不验证链接对应的具体活动。\n\n【lead_minutes】\n功能说明：设置开售前的提前提醒分钟数。\n配置方法：填写 0–1440 的整数，默认 20；0 表示不发提前提醒、仅在设定时刻提醒。\n取值示例：\n· 20\n· 30\n注意事项：提醒精度受定时任务调度影响；开售后的补发窗口为 20 分钟。\n\n【reminder】\n功能说明：开启或关闭本地开售提醒。\n配置方法：true 开启，false 关闭，默认 false。\n取值示例：\n· false\n· true\n注意事项：启用需同时填写开售时间和猫眼购票链接；请允许 Surge 通知。\n\n【auto_ticket】\n功能说明：自动下单功能状态预留开关。\n配置方法：仅接受 true 或 false，默认 false。\n取值示例：\n· false\n· true\n注意事项：自动下单未接入；设为 true 只显示提示，不会查询余票、选座、提交订单或付款。\n\n————\n\n整体备注：\n· 数据来源：猫眼公开票房、热映及待映 JSON GET；无需登录。\n· 刷新机制：面板缓存 60 秒／5 分钟／15 分钟；手动刷新发起新请求。\n· 执行方式：提醒定时检查；iOS 后台调度可能影响准时性。\n· 异常处理：请求失败时，最多使用 24 小时缓存。\n· 隐私安全：不收集账号或凭据；购票链接只用于通知跳转。\n· 兼容性：Surge iOS；面板需有效订阅。
+
+[Panel]
+票房 = title="猫眼票房",content="点击刷新查看实时票房",style=info,script-name=maoyan-panel,update-interval=60
+热映 = title="猫眼热映",content="点击刷新查看正在热映",style=info,script-name=maoyan-panel,update-interval=300
+待映 = title="猫眼待映",content="点击刷新查看即将上映",style=info,script-name=maoyan-panel,update-interval=900
+开售提醒 = title="猫眼开售提醒",content="填写活动、开售时间与购票链接后使用",style=info,script-name=maoyan-panel
+
+[Script]
+maoyan-panel = type=generic,script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/maoyan.js,script-update-interval=86400,argument="mode=box|city_id={{{city_id}}}|top={{{top}}}|ticket_name={{{ticket_name}}}|sale_time={{{sale_time}}}|ticket_url={{{ticket_url}}}|lead_minutes={{{lead_minutes}}}|reminder={{{reminder}}}|auto_ticket={{{auto_ticket}}}",timeout=20
+maoyan-reminder = type=cron,cronexp="*/10 * * * *",wake-system=true,script-path=https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/maoyan.js,script-update-interval=86400,argument="mode=remind|city_id={{{city_id}}}|top={{{top}}}|ticket_name={{{ticket_name}}}|sale_time={{{sale_time}}}|ticket_url={{{ticket_url}}}|lead_minutes={{{lead_minutes}}}|reminder={{{reminder}}}|auto_ticket={{{auto_ticket}}}",timeout=20
