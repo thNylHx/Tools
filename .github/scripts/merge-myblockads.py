@@ -19,8 +19,9 @@ TARGET = REPO / "Surge/Module/MyBlockads.sgmodule"
 DATE_PLACEHOLDER = "#!date = __DATE__"
 
 # 勿合并：两域名京东金融 App 自身在用，拦截会让基金页打不开。
-# 后 8 条为重复规则：天猫 acs 三域名被淘宝段 extended-matching 版覆盖，
-# tanx 被腾讯视频段覆盖；菜鸟 amdc 被高德/淘宝段 pre-matching 版覆盖。
+# 后 8 条为重复规则：淘宝/天猫 acs 三域名的 AND 版两边都排除，
+# 靠淘宝段 QUIC/TCP IP 段与脚本处理；tanx 被腾讯视频段覆盖，
+# 菜鸟 amdc 被高德段 pre-matching 版覆盖。
 EXCLUDED_LINES = {
     "DOMAIN-SUFFIX,jdjr.jd.com,REJECT,extended-matching",
     "DOMAIN-SUFFIX,jr.jd.com,REJECT,extended-matching",
@@ -55,6 +56,7 @@ ARG_PREFIX = {
     "拼多多": "拼多多_",
     "瑞幸咖啡": "瑞幸咖啡_",
     "腾讯视频": "腾讯视频_",
+    "淘宝": "淘宝_",
     "天猫": "天猫_",
     "微博": "微博_",
     "希尔顿": "希尔顿_",

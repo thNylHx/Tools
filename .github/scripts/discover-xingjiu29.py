@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # 查 xingjiu29 新仓库，自动加进 xingjiu29-sources.conf 并更新 Surge/xingjiu29/README.md
 # 只加带 Loon 插件或原生 Surge 模块的仓库；MyBlockads 合并来源不自动加
+# 已知仓库每轮复查原生模块标记：上游补齐原生且参数不落后就标原生，落后或删了就去掉
 # 退出码：0 成功（含无新增），1 有仓库没加成或查询失败（已加成的照常写入）
 
 import http.client
@@ -15,18 +16,18 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 REPO = Path(__file__).resolve().parents[2]
-CONF = REPO / ".github/xingjiu29-sources.conf"
-README = REPO / "Surge/xingjiu29/README.md"
+CONF = Path(os.environ.get("XINGJIU_CONF", REPO / ".github/xingjiu29-sources.conf"))
+README = Path(os.environ.get("XINGJIU_README", REPO / "Surge/xingjiu29/README.md"))
 OWNER = "xingjiu29"
-API = "https://api.github.com"
-RAW = "https://raw.githubusercontent.com"
+API = os.environ.get("XINGJIU_API_URL", "https://api.github.com")
+RAW = os.environ.get("XINGJIU_RAW_URL", "https://raw.githubusercontent.com")
 REPO_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 NAME_RE = re.compile(r"^#!name[^\S\n]*=[^\S\n]*(.+)$", re.MULTILINE)
 PLUGIN_ARG_RE = re.compile(r"^([\w]+)\s*=\s*(?:switch|input|select)\b", re.MULTILINE)
 MODULE_ARG_RE = re.compile(r"^#!arguments[^\S\n]*=[^\S\n]*(.+)$", re.MULTILINE)
-CONF_REPO_RE = re.compile(rf"{RAW}/{OWNER}/([^/]+)/")
+CONF_REPO_RE = re.compile(rf"/{OWNER}/([^/]+)/")
 README_COUNT_RE = re.compile(r"(xingjiu29 的 )\d+( 个 Surge 模块)")
-README_ROW_RE = re.compile(r"^\| (\S+\.sgmodule) \|")
+README_ROW_RE = re.compile(r"^\| (\S+\.sgmodule) \| ([^|]+) \| ([^|]+) \|$")
 
 
 class DiscoverError(Exception):
@@ -191,6 +192,36 @@ def update_readme(text, output, app, repo, native_mark, total):
     return "\n".join(lines) + "\n"
 
 
+def check_native(repo):
+    # 与 convert-loon 同口径：有原生模块且参数不落后于插件才算原生在用
+    files = root_files(repo)
+    source_file, native_only, native_file = pick_source(repo, files)
+    if source_file is None:
+        raise DiscoverError(f"{repo} 没有插件或原生模块")
+    if native_only:
+        return True
+    if not native_file:
+        return False
+    plugin_text = fetch_text(raw_url(repo, source_file))
+    native_text = fetch_text(raw_url(repo, native_file))
+    if plugin_text is None or native_text is None:
+        raise DiscoverError(f"{repo} 来源文件取不到")
+    return native_is_current(plugin_text, native_text)
+
+
+def refresh_readme_marks(text, marks, repo_by_output):
+    lines = []
+    for line in text.splitlines():
+        match = README_ROW_RE.match(line)
+        if match and match.group(1) in marks:
+            output, app = match.group(1), match.group(2).strip()
+            repo = repo_by_output[output]
+            source = f"{OWNER}/{repo}" + ("（原生模块）" if marks[output] else "")
+            line = f"| {output} | {app} | {source} |"
+        lines.append(line)
+    return "\n".join(lines) + "\n"
+
+
 def main():
     conf_text = CONF.read_text(encoding="utf-8")
     readme_text = README.read_text(encoding="utf-8")
@@ -202,6 +233,14 @@ def main():
         for line in conf_text.splitlines()
         if line.strip() and not line.strip().startswith("#")
     }
+    repo_by_output = {}
+    for line in conf_text.splitlines():
+        if not line.strip() or line.strip().startswith("#"):
+            continue
+        output, _, url = line.partition("|")
+        match = CONF_REPO_RE.search(url.strip())
+        if match:
+            repo_by_output[output.strip()] = unquote(match.group(1))
     total = len(known_outputs)
 
     try:
@@ -212,11 +251,21 @@ def main():
 
     added = []
     errors = []
+    marks = {}
     for repo in repos:
         name = repo.get("name", "")
         if repo.get("fork") or repo.get("archived"):
             continue
         if name.lower() in known_repos:
+            output = next(
+                (o for o, r in repo_by_output.items() if r.lower() == name.lower()),
+                None,
+            )
+            if output:
+                try:
+                    marks[output] = check_native(name)
+                except DiscoverError as exc:
+                    errors.append(str(exc))
             continue
         if not REPO_NAME_RE.fullmatch(name):
             errors.append(f"{name} 仓库名不合规，跳过")
@@ -259,14 +308,19 @@ def main():
         added.append(name)
         print(f"新增仓库 {name}，已加入清单（{'原生模块' if native_mark else '转换插件'}）")
 
+    if marks:
+        readme_text = refresh_readme_marks(readme_text, marks, repo_by_output)
+        print(f"原生模块 {sum(marks.values())}/{len(marks)} 个")
     if added:
         CONF.write_text(conf_text, encoding="utf-8")
-        README.write_text(readme_text, encoding="utf-8")
         print(f"清单更新：新增 {len(added)} 个，共 {total} 个")
     elif errors:
         print(f"有仓库没加成，清单共 {total} 个")
     else:
         print(f"无新增仓库，清单共 {total} 个")
+    if readme_text != README.read_text(encoding="utf-8"):
+        README.write_text(readme_text, encoding="utf-8")
+        print("README 已更新")
 
     output_env = os.environ.get("GITHUB_OUTPUT")
     if output_env:

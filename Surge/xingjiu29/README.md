@@ -11,15 +11,15 @@ xingjiu29 的 32 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 
 | BaiduMap.sgmodule | 百度地图 | xingjiu29/BaiduMap（原生模块） |
 | Cainiao.sgmodule | 菜鸟 | xingjiu29/Cainiao（原生模块） |
 | Damai.sgmodule | 大麦 | xingjiu29/Damai |
-| Dianping.sgmodule | 大众点评 | xingjiu29/Dianping |
+| Dianping.sgmodule | 大众点评 | xingjiu29/Dianping（原生模块） |
 | Fliggy.sgmodule | 飞猪 | xingjiu29/Fliggy |
-| Freshippo.sgmodule | 盒马 | xingjiu29/Freshippo |
+| Freshippo.sgmodule | 盒马 | xingjiu29/Freshippo（原生模块） |
 | H-Would-Group.sgmodule | 华住会 | xingjiu29/H-Would-Group（原生模块） |
 | Haidilao.sgmodule | 海底捞 | xingjiu29/Haidilao |
 | Hilton.sgmodule | 希尔顿荣誉客会 | xingjiu29/Hilton（原生模块） |
 | Jin-Jiang-Hotels.sgmodule | 锦江荟 | xingjiu29/Jin-Jiang-Hotels（原生模块） |
-| KFC.sgmodule | 肯德基 | xingjiu29/KFC（插件文件名为 KFC） |
-| LuckinCoffee.sgmodule | 瑞幸咖啡 | xingjiu29/LuckinCoffee |
+| KFC.sgmodule | 肯德基 | xingjiu29/KFC（原生模块） |
+| LuckinCoffee.sgmodule | 瑞幸咖啡 | xingjiu29/LuckinCoffee（原生模块） |
 | Maoyan.sgmodule | 猫眼 | xingjiu29/Maoyan（原生模块） |
 | McDonalds.sgmodule | 麦当劳 | xingjiu29/McDonalds |
 | Meruki.sgmodule | 挖煤姬 | xingjiu29/Meruki |
@@ -29,7 +29,7 @@ xingjiu29 的 32 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 
 | RT-MART.sgmodule | 大润发优鲜 | xingjiu29/RT-MART（原生模块） |
 | SamsClub.sgmodule | 山姆 | xingjiu29/SamsClub |
 | Starbucks.sgmodule | 星巴克中国 | xingjiu29/Starbucks |
-| Taobao.sgmodule | 淘宝 | xingjiu29/Taobao |
+| Taobao.sgmodule | 淘宝 | xingjiu29/Taobao（原生模块） |
 | Tmall.sgmodule | 天猫 | xingjiu29/Tmall |
 | Umetrip.sgmodule | 航旅纵横 | xingjiu29/Umetrip |
 | Walmart.sgmodule | 沃尔玛 | xingjiu29/Walmart |
@@ -41,6 +41,5 @@ xingjiu29 的 32 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 
 
 - 脚本路径、MITM 域名、参数占位符已逐个核对，无缺失；未真机测试。
 - 得物源插件的 2 条 `DOMAIN-SUFFIX,PROXY` 规则被 Script-Hub 丢弃（Surge 策略名不通用）。
-- 淘宝的原生 sgmodule 参数比插件少、还没跟上插件更新，按最新插件转换；等原生模块参数补齐会自动改用原生的。
 - xingjiu29 新建带插件或原生模块的仓库会自动加进清单并同步，不用手动添加。
 - 更新由 Actions 每日自动同步（`.github/workflows/Convert-Loon.yml`，每天香港时间 02:07，也可手动触发）：先探测上游同名原生 sgmodule，有且参数不落后于插件就直拉，否则拉 Script-Hub 最新 main、用 beta 版转换插件。校验通过才覆盖，单个失败保留旧版。不要用正式版手动转换。
