@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Pull-Surge-Rules.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则，清洗后提交并推送
-# date   : 2026-12-24 21:18:39
+# date   : 2026-12-27 11:20:16
 # author : ChatGPT JK789
-# ver    : 0.1.34
+# ver    : 0.1.35
 # ----------------------------------------
 
 name: Surge 上游规则拉取
@@ -17,6 +17,7 @@ on:
     paths:
       - '.github/ruleset-sources.conf'
       - '.github/workflows/Pull-Surge-Rules.yml'
+      - '.github/scripts/ruleset-fuse.py'
 
 permissions: {}
 
@@ -37,6 +38,10 @@ env:
   DOWNLOAD_PARALLEL: '8'
   # 正文保留比例下限（%），低于判定格式变化；0 关闭
   MIN_KEEP_RATIO: '60'
+  # 熔断观察期自动接受的保留比例下限（%），低于永不自动接受
+  FUSE_AUTO_FLOOR: '40'
+  # 熔断观察天数（首次触发日加此天数后自动接受，含首日共 3 个日历日）
+  FUSE_OBSERVE_DAYS: '2'
   # 未知类型占比上限（%），超过判定格式变化；0 为出现即中止
   MAX_UNKNOWN_RATIO: '5'
 
@@ -58,6 +63,8 @@ jobs:
       failures: ${{ steps.collect.outputs.failures }}
       skipped: ${{ steps.collect.outputs.skipped }}
       skipped_files: ${{ steps.collect.outputs.skipped_files }}
+      auto_accepted: ${{ steps.collect.outputs.auto_accepted }}
+      auto_accepted_files: ${{ steps.collect.outputs.auto_accepted_files }}
       pushed: ${{ steps.collect.outputs.pushed }}
       failure_reason: ${{ steps.collect.outputs.failure_reason }}
       elapsed: ${{ steps.collect.outputs.elapsed }}
@@ -70,6 +77,7 @@ jobs:
           # 先置 unknown，统计后覆盖
           echo "failures=unknown" >> "$GITHUB_ENV"
           echo "skipped_count=unknown" >> "$GITHUB_ENV"
+          echo "auto_accepted_count=0" >> "$GITHUB_ENV"
 
       - name: 检出仓库
         # 固定 SHA；行尾版本注释勿删，Dependabot 靠它识别
@@ -600,21 +608,19 @@ jobs:
               exit 1
           fi
 
-          # 复制骤降熔断，基线取快照旧行数
+          # 复制骤降熔断观察期判定，基线取快照旧行数
           snapshot="${SNAPSHOT:-}"
-
-          # 正文行数（不含注释空行）
-          body_lines() {
-              awk '!/^[[:space:]]*#/ && !/^[[:space:]]*$/' "$1" | wc -l | tr -d ' '
-          }
 
           copied=0
           missing=0
           fuse_skipped=0
+          auto_accepted=0
           kept_ts=0
           # 跳过日志与合并步骤共用
           skipped_log="${RUNNER_TEMP}/ruleset-skipped.tsv"
           touch "$skipped_log"
+          auto_log="${RUNNER_TEMP}/ruleset-auto-accepted.tsv"
+          : > "$auto_log"
           while IFS= read -r dest; do
               [[ -n "$dest" ]] || continue
               src="Ruleset/Surge/Temporary/$(basename "$dest")"
@@ -625,21 +631,48 @@ jobs:
                   missing=$((missing + 1))
                   continue
               fi
-              # 骤降保留旧成品不复制
-              if [[ -f "$dest" && -n "$snapshot" && -f "$snapshot" \
-                    && "$MIN_KEEP_RATIO" -gt 0 ]]; then
+              # 骤降先保留旧版进观察期，稳定满期才自动接受（判定见 ruleset-fuse.py）
+              old_lines=0
+              if [[ -n "$snapshot" && -f "$snapshot" ]]; then
                   old_lines="$(awk -F'\t' -v p="$dest" '$1==p{print $4; exit}' "$snapshot")"
-                  if [[ -n "$old_lines" && "$old_lines" -gt 0 ]]; then
-                      new_lines="$(body_lines "$src")"
-                      # 整数比较
-                      if (( new_lines * 100 < old_lines * MIN_KEEP_RATIO )); then
-                          note="正文行数从 ${old_lines} 骤降至 ${new_lines}（低于 ${MIN_KEEP_RATIO}%），已保留旧版并跳过复制"
-                          echo "::warning::${dest} ${note}"
-                          printf '%s\t%s\n' "$dest" "$note" >> "$skipped_log"
-                          fuse_skipped=$((fuse_skipped + 1))
-                          continue
-                      fi
+                  [[ "$old_lines" =~ ^[0-9]+$ ]] || old_lines=0
+              fi
+              decision="pass"
+              warn=0
+              note=""
+              if ! fuse_out="$(python3 .github/scripts/ruleset-fuse.py \
+                      --dest "$dest" --src "$src" --old-lines "$old_lines" \
+                      --state .github/ruleset-fuse-state.tsv \
+                      --today "$(date +%F)" --min-keep "$MIN_KEEP_RATIO" \
+                      --auto-floor "$FUSE_AUTO_FLOOR" \
+                      --observe-days "$FUSE_OBSERVE_DAYS")"; then
+                  # 判定脚本失败时保留旧版，不让整轮挂掉
+                  decision="skip"
+                  warn=1
+                  note="熔断判定脚本失败，已保留旧版并跳过复制"
+              else
+                  while IFS='=' read -r key value; do
+                      case "$key" in
+                          decision) decision="$value" ;;
+                          warn) warn="$value" ;;
+                          note) note="$value" ;;
+                      esac
+                  done <<< "$fuse_out"
+              fi
+              if [[ "$decision" == "skip" ]]; then
+                  fuse_skipped=$((fuse_skipped + 1))
+                  if [[ "$warn" == "1" ]]; then
+                      echo "::warning::${dest} ${note}"
+                      printf '%s\t%s\n' "$dest" "$note" >> "$skipped_log"
+                  else
+                      echo "熔断观察中（不重复警告）：${dest} ${note}"
                   fi
+                  continue
+              fi
+              if [[ "$decision" == "accept" ]]; then
+                  echo "::warning::${dest} ${note}"
+                  printf '%s\t%s\n' "$dest" "$note" >> "$auto_log"
+                  auto_accepted=$((auto_accepted + 1))
               fi
               mkdir -p "$(dirname "$dest")"
               # 正文未变沿用旧时间戳
@@ -656,14 +689,18 @@ jobs:
               copied=$((copied + 1))
           done < "$copy_map"
           skipped_total="$(wc -l < "$skipped_log" | tr -d ' ')"
-          echo "已复制 ${copied} 个文件（沿用旧时间戳 ${kept_ts} 个）；因分片缺失跳过 ${missing} 个；因正文骤降保留旧版 ${fuse_skipped} 个；跳过合计 ${skipped_total} 个（含合并保留旧版）"
+          echo "已复制 ${copied} 个文件（沿用旧时间戳 ${kept_ts} 个）；因分片缺失跳过 ${missing} 个；因正文骤降保留旧版 ${fuse_skipped} 个（观察期满自动接受 ${auto_accepted} 个）；跳过合计 ${skipped_total} 个（含合并保留旧版，观察中不重复警告的不计）"
 
-          # 跳过统计写 env 供通知
+          # 跳过与自动接受统计写 env 供通知
           {
               echo "skipped_count=${skipped_total}"
               echo "skipped_files<<__SKIPPED_FILES_EOF_9f3a__"
               awk -F'\t' '{print "- "$1"："$2}' "$skipped_log"
               echo "__SKIPPED_FILES_EOF_9f3a__"
+              echo "auto_accepted_count=${auto_accepted}"
+              echo "auto_accepted_files<<__AUTO_FILES_EOF_9f3a__"
+              awk -F'\t' '{print "- "$1"："$2}' "$auto_log"
+              echo "__AUTO_FILES_EOF_9f3a__"
           } >> "$GITHUB_ENV"
 
       - name: 生成 Surge 广告模块
@@ -773,8 +810,8 @@ jobs:
               \( -name '*.part' -o -name '*.sorted' -o -name '*.dedup' -o -name '*.tmp' \) \
               -delete 2>/dev/null || true
 
-          # 只暂存 Ruleset、Surge；新增输出目录同步改这里
-          git add -A -- Ruleset Surge
+          # 只暂存 Ruleset、Surge 与熔断状态文件；新增输出目录同步改这里
+          git add -A -- Ruleset Surge .github/ruleset-fuse-state.tsv
 
           if git diff --cached --quiet; then
               echo "规则文件无变更，跳过提交"
@@ -793,9 +830,10 @@ jobs:
 
           echo "changed=true" >> "$GITHUB_ENV"
 
-          # --no-renames 拆 D+A 统计
+          # --no-renames 拆 D+A 统计；熔断状态文件不进通知清单
           # awk 防 grep 无匹配触发 pipefail
-          name_status="$(git diff --cached --name-status --no-renames)"
+          name_status="$(git diff --cached --name-status --no-renames \
+              | awk -F'\t' '$2 != ".github/ruleset-fuse-state.tsv"')"
           added="$(awk -F'\t' '$1=="A"' <<< "$name_status" | wc -l | tr -d ' ')"
           modified="$(awk -F'\t' '$1=="M"' <<< "$name_status" | wc -l | tr -d ' ')"
           deleted="$(awk -F'\t' '$1=="D"' <<< "$name_status" | wc -l | tr -d ' ')"
@@ -866,6 +904,7 @@ jobs:
               # 未写入（早期失败/超时）时报 unknown，不报假的 0。
               echo "failures=${failures:-unknown}"
               echo "skipped=${skipped_count:-unknown}"
+              echo "auto_accepted=${auto_accepted_count:-0}"
               echo "pushed=${pushed:-unreached}"
               echo "failure_reason=${failure_reason:-}"
               echo "elapsed=${elapsed}"
@@ -883,6 +922,9 @@ jobs:
               echo 'skipped_files<<__SKIPPED_EOF_9f3a__'
               echo "${skipped_files:-}"
               echo '__SKIPPED_EOF_9f3a__'
+              echo 'auto_accepted_files<<__AUTO_EOF_9f3a__'
+              echo "${auto_accepted_files:-}"
+              echo '__AUTO_EOF_9f3a__'
           } >> "$GITHUB_OUTPUT"
 
   # 通知 Job：只用 Telegram 凭据
@@ -910,6 +952,8 @@ jobs:
           FAILURES: ${{ needs.sync.outputs.failures }}
           SKIPPED: ${{ needs.sync.outputs.skipped }}
           SKIPPED_FILES: ${{ needs.sync.outputs.skipped_files }}
+          AUTO_ACCEPTED: ${{ needs.sync.outputs.auto_accepted }}
+          AUTO_ACCEPTED_FILES: ${{ needs.sync.outputs.auto_accepted_files }}
           FAILURE_REASON: ${{ needs.sync.outputs.failure_reason }}
         run: |
           set -Eeuo pipefail
@@ -922,9 +966,16 @@ jobs:
           num="${ADDED:-0}"
           if [[ "$num" == "unknown" ]]; then parts+=("➕ 新增 未知")
           elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("➕ 新增 ${num}"); fi
+          # 自动接受的文件已单列，更新数里扣除免得重复计数
           num="${MODIFIED:-0}"
           if [[ "$num" == "unknown" ]]; then parts+=("🔄 修改 未知")
-          elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("🔄 更新 ${num}"); fi
+          elif [[ "$num" =~ ^[0-9]+$ ]]; then
+              if [[ "${AUTO_ACCEPTED:-0}" =~ ^[0-9]+$ ]]; then
+                  num=$((num - AUTO_ACCEPTED))
+                  (( num < 0 )) && num=0
+              fi
+              (( num > 0 )) && parts+=("🔄 更新 ${num}")
+          fi
           num="${DELETED:-0}"
           if [[ "$num" == "unknown" ]]; then parts+=("🗑️ 删除 未知")
           elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("🗑️ 删除 ${num}"); fi
@@ -934,6 +985,8 @@ jobs:
           num="${SKIPPED:-0}"
           if [[ "$num" == "unknown" ]]; then parts+=("⚠️ 跳过 未知")
           elif [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("⚠️ 跳过 ${num}"); fi
+          num="${AUTO_ACCEPTED:-0}"
+          if [[ "$num" =~ ^[0-9]+$ ]] && (( num > 0 )); then parts+=("✅ 自动接受 ${num}"); fi
           if (( ${#parts[@]} > 0 )); then
               joined="$(IFS='/' ; echo "${parts[*]}")"
               {
@@ -948,17 +1001,28 @@ jobs:
               echo "detail_text=" >> "$GITHUB_OUTPUT"
           fi
 
-          # 变更文件：➕ 新增、🔄 修改、🗑️ 删除、⚠️ 跳过/失败，最多列 50 个
+          # 变更文件：➕ 新增、🔄 修改、🗑️ 删除、✅ 自动接受、⚠️ 跳过/失败，最多列 50 个
+          # 自动接受的文件只列 ✅ 一行，不再重复列 🔄
+          declare -A auto_paths=()
+          while IFS= read -r name; do
+              [[ -n "$name" ]] || continue
+              auto_path="${name#- }"
+              auto_paths["${auto_path%%：*}"]=1
+          done <<< "${AUTO_ACCEPTED_FILES:-}"
           file_lines=()
           while IFS= read -r name; do
               [[ -n "$name" ]] && file_lines+=("➕ ${name}")
           done <<< "${ADDED_FILES:-}"
           while IFS= read -r name; do
-              [[ -n "$name" ]] && file_lines+=("🔄 ${name}")
+              [[ -n "$name" ]] || continue
+              [[ -v auto_paths["$name"] ]] || file_lines+=("🔄 ${name}")
           done <<< "${MODIFIED_FILES:-}"
           while IFS= read -r name; do
               [[ -n "$name" ]] && file_lines+=("🗑️ ${name}")
           done <<< "${DELETED_FILES:-}"
+          while IFS= read -r name; do
+              [[ -n "$name" ]] && file_lines+=("✅ ${name}")
+          done <<< "${AUTO_ACCEPTED_FILES:-}"
           while IFS= read -r name; do
               [[ -n "$name" ]] && file_lines+=("⚠️ ${name}")
           done <<< "${SKIPPED_FILES:-}"
