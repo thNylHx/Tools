@@ -1,0 +1,60 @@
+#!name=Hey闲鱼！
+#!desc=v10：支持闲鱼 7.29.60。新增：去掉消息页底部「你感兴趣」推荐玩家。自定义：我的 → 去广告设置。
+#!author=Hey-sayiwanna
+#!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+#!category=Surge去广告
+#!date=2026-12-26
+#!version=10
+
+[Rule]
+# 1. 逼闲鱼核心 MTOP 网关走标准 HTTPS（仅限 goofish.com，不碰图片通道）
+AND,((DOMAIN-SUFFIX,goofish.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,acs.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,g-acs.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,h5.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+
+# 2. 仅精准点杀抓包实锤的 3 个闲鱼中心网关单点 /32 裸 IP 私有协议（克制不封大段）
+AND,((IP-CIDR,59.82.113.36/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.9.241/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.121.221/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.9.241/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.121.221/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+# 反馈用户 Wi-Fi 缓存省网单点 IP（仅限 Surge 单点 /32）
+AND,((IP-CIDR,223.242.32.2/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,223.242.32.3/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,221.231.83.17/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,221.231.83.18/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,223.242.32.2/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+AND,((IP-CIDR,223.242.32.3/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+
+# 3. 阿里调度中心（AMDC）、HTTPDNS 与广告统计埋点秒断
+DOMAIN,amdc.m.goofish.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,amdc.alibabachengdun.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,httpdns.alicdn.com,REJECT-NO-DROP,extended-matching,pre-matching
+IP-CIDR,47.246.103.9/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,47.246.103.10/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,59.82.113.10/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,59.82.113.219/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,59.82.14.161/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,59.82.34.147/32,REJECT-NO-DROP,no-resolve,pre-matching
+URL-REGEX,^https?:\/\/(?:\d+\.\d+\.\d+\.\d+|\[[0-9a-fA-F:]+\])(?::\d+)?\/amdc\/mobileDispatch,REJECT-NO-DROP
+DOMAIN,adashx.m.taobao.com,REJECT-NO-DROP,pre-matching
+DOMAIN,adashxgc.ut.taobao.com,REJECT-NO-DROP,pre-matching
+DOMAIN,h-adashx.ut.taobao.com,REJECT-NO-DROP,pre-matching
+DOMAIN,fourier.taobao.com,REJECT-NO-DROP,pre-matching
+DOMAIN,s-gm.mmstat.com,REJECT-NO-DROP,pre-matching
+DOMAIN,gm.mmstat.com,REJECT-NO-DROP,pre-matching
+
+# 4. 闲鱼域名直连快速通道
+DOMAIN-SUFFIX,goofish.com,DIRECT
+
+[Map Local]
+^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.(?:idle\.idleadv\.scene\.restore|idle\.mini\.game\.recommend\.user\.profile)\/ data-type=text data="{\"api\":\"\",\"data\":{},\"ret\":[\"SUCCESS::调用成功\"],\"v\":\"1.0\"}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+XianyuPure-UI = type=http-request,pattern=^https?:\/\/h5\.m\.goofish\.com\/hey-xianyu-settings,requires-body=0,max-size=524288,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v10.js,script-update-interval=86400
+XianyuPure-Core = type=http-response,pattern=^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.(?:taobao\.idlecommerce\.splash\.(?:async\.)?ads|taobao\.idlehome\.home\.(?:nextfresh|circle\.list)|taobao\.idle\.local\.home|taobao\.idle\.user\.strategy\.(?:list|get)|idle\.user\.page\.my\.adapter|taobao\.idle\.item\.buy\.feeds|taobao\.idle\.awesome\.detail\.unit|taobao\.idlemtopsearch\.(?:search|search\.shade|item\.search\.activate|search\.activate\.(?:tablist|trendlist)|search\.discover)|taobao\.idle\.ai\.apps\.(?:buyer\.agent\.gray|abtest\.buyer\.assistant\.hit\.check)|taobao\.idlemessage\.(?:super\.top\.session\.query|session\.sync|profile\.notice\.list)|taobao\.idle\.playboy\.recommend|taobao\.idle\.publish\.button\.list)\/,requires-body=1,max-size=2097152,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Xianyu/XianyuPure.v10.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% acs.m.goofish.com, g-acs.m.goofish.com, h5.m.goofish.com

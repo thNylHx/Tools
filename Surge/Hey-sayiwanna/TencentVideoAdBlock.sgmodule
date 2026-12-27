@@ -1,0 +1,57 @@
+#!name=Hey腾讯视频！
+#!desc=v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数 tabbar。
+#!arguments=tabbar:自动
+#!arguments-desc=tabbar＝底栏：\n· 自动（默认）：按腾讯视频版本自动选——9.04.66 及以前冷启动两次后，底栏只有「首页 · 会员 · 我的」三个图标，之后的版本把「好物」换成「好片」；\n· 好片：只把「好物」换成「好片」；\n· 首页+会员+我的：底栏只有这三个图标（只在 9.04.66 及以前有效）；\n· 全部：底栏原样。\n（参数名只能用英文，这是 Surge 的规定，值照样写中文。）
+
+[Rule]
+# 腾讯 HTTPDNS（119.29.29.98）：立即拒绝，App 马上改用系统 DNS，不卡启动（和 HD 版一样）
+IP-CIDR,119.29.29.98/32,REJECT-NO-DROP,no-resolve,pre-matching
+# 阻断 QAdSDK 开屏单点裸 IP QUIC 旁路（61.181.203.226 默认裸 IP / 113.108.28.233 缓存裸 IP）与核心解密域名 QUIC，强制回落 HTTPS 进 MITM
+AND,((IP-CIDR,61.181.203.226/32,no-resolve),(PROTOCOL,QUIC)),REJECT-NO-DROP,pre-matching
+AND,((IP-CIDR,113.108.28.233/32,no-resolve),(PROTOCOL,QUIC)),REJECT-NO-DROP,pre-matching
+AND,((DOMAIN,i.video.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,iacc.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,pbaccess.video.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,tpbaccess.video.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,config.ab.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,rdelivery.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,l.qq.com,extended-matching),(NOT,((DOMAIN,fairplay.l.qq.com,extended-matching))),(PROTOCOL,QUIC)),REJECT-NO-DROP
+# 私有旁路调度域名：用 REJECT-NO-DROP 立即断开；普通 REJECT 被频繁命中后会被 Surge 升级成静默丢包，App 要干等超时
+DOMAIN,iacc.stgw.qq.com,REJECT-NO-DROP
+DOMAIN,tacc.video.qq.com,REJECT-NO-DROP
+DOMAIN,v6-accvideo.wns.qq.com,REJECT-NO-DROP
+DOMAIN,accvideo.wns.qq.com,REJECT-NO-DROP
+DOMAIN,disp-qryapi.3g.qq.com,REJECT-NO-DROP
+DOMAIN,iacc.rec.qq.com,REJECT-NO-DROP
+DOMAIN,dp3.qq.com,REJECT-NO-DROP
+# 广点通 / AMS 互动开屏图标 / 阿里 Tanx 程序化开屏素材、互动手势浮层（wa.gtimg.com QAPS）与第三方曝光监测秒断
+DOMAIN-SUFFIX,gdt.qq.com,REJECT-NO-DROP,pre-matching
+DOMAIN,pgdt.gtimg.cn,REJECT-NO-DROP,pre-matching
+DOMAIN,pgdt.ugdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,adsmind.gdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,adsmind.ugdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,qzs.gdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,wa.gtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,ugd.gtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,review.gdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,tanx.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,reachmax.cn,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,miaozhen.com,REJECT-NO-DROP,pre-matching
+
+[Map Local]
+# 暂停/贴片/开屏兜底上报域名本地 0ms 返回空 JSON（严格豁免 fairplay.l.qq.com 会员 DRM 授权）
+^https?:\/\/(?!fairplay\.)[^\/]+\.l\.qq\.com\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 仅精准拦截 ossgw.alicdn.com 下的 /creatives-assets/ 第三方 DSP 开屏广告图与 shiply 冷启动互动开屏 / AMS 闪屏动态模板包
+^https?:\/\/ossgw\.alicdn\.com\/creatives-assets\/ data-type=text data=" " status-code=404
+^https?:\/\/video-(?:mobile-tech|public)-1258344701\.shiply-cdn\.qq\.com\/reshub\/qqvideo\/(?:app_cold_launch_home_splash_|ams_immediate_wns\/) data-type=text data=" " status-code=404
+
+[Script]
+TxVideo-tRPC-Req = type=http-request,pattern=^https?:\/\/(?:i|t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)(?:\?.*)?$,requires-body=1,binary-body-mode=1,max-size=524288,timeout=10,argument="tabbar={{{tabbar}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js,script-update-interval=86400
+TxVideo-Binary-Resp = type=http-response,pattern=^https?:\/\/(?:i\.video\.qq\.com\/|(?:t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/(?:GetTabRemoteConfig|GetTabToggle))(?:\?.*)?$,requires-body=1,binary-body-mode=1,max-size=2097152,timeout=10,argument="tabbar={{{tabbar}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js,script-update-interval=86400
+TxVideo-RDelivery-Resp = type=http-response,pattern=^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$,requires-body=1,max-size=262144,timeout=10,argument="tabbar={{{tabbar}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% -fairplay.l.qq.com,i.video.qq.com,pbaccess.video.qq.com,tpbaccess.video.qq.com,iacc.qq.com,config.ab.qq.com,rdelivery.qq.com,*.l.qq.com,ossgw.alicdn.com,video-mobile-tech-1258344701.shiply-cdn.qq.com,video-public-1258344701.shiply-cdn.qq.com
+h2 = true
+auto-quic-block = true

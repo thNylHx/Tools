@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Merge-MyBlockads.yml
 # desc   : 按 myblockads-sources.conf 拉取各软件模块，自动合并成 MyBlockads
-# date   : 2026-12-24 21:18:39
+# date   : 2026-12-27 10:15:04
 # author : Muse
-# ver    : 0.1.9
+# ver    : 0.1.10
 # ----------------------------------------
 
 name: 合并 MyBlockads 模块
@@ -19,6 +19,7 @@ on:
       - '.github/scripts/merge-myblockads.py'
       - 'Surge/ikelee/**'
       - 'Surge/xingjiu29/**'
+      - 'Surge/Hey-sayiwanna/**'
       - '.github/workflows/Merge-MyBlockads.yml'
 
 permissions: {}

@@ -1,0 +1,63 @@
+#!name=Hey淘宝Global！
+#!desc=v14：支持淘宝 10.69.16，使用前必须在淘宝「我的淘宝 → 设置 → 国家与地区/语言/货币」把地区改成「全球」。优化：撤除国内大网段拦截，并将全球版图片裸 IP CDN（155.102/163.181）与 tao.co 直连防绕行代理慢节点，仅精准拦截关键单点裸 IP 与 AMDC 调度。自定义：「我的淘宝」订单下方「去广告设置」或「设置」最上方。
+#!author=Hey-sayiwanna
+#!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+#!category=Surge去广告
+#!date=2026-12-19
+#!version=14
+
+[Rule]
+# 1. 逼淘宝核心接口走 HTTPS（只拦 taobao.com 的 QUIC，不碰图片 CDN）
+AND,((DOMAIN-SUFFIX,taobao.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,guide-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,trade-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+
+# 2. 国内网关只精准点杀抓包实锤的单点 /32 裸 IP 私有协议（克制不封国内大段，不伤图片与其他阿里 App）
+AND,((IP-CIDR,106.11.232.233/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.9.210/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,203.119.204.182/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.121.181/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,203.119.204.182/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+AND,((IP-CIDR,59.82.121.181/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+# 反馈用户 Wi-Fi 缓存省网单点 IP（仅限 Surge 单点 /32）
+AND,((IP-CIDR,223.242.32.2/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,223.242.32.3/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT-NO-DROP
+AND,((IP-CIDR,223.242.32.2/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+AND,((IP-CIDR,223.242.32.3/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+
+# 3. 淘宝（全球地区）海外接口网关两段地址（沿用 v12 范围，正常带域名 HTTPS 不受影响）
+AND,((IP-CIDR,47.246.0.0/16,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))),(NOT,((DOMAIN-SUFFIX,co,extended-matching)))),REJECT-NO-DROP
+AND,((IP-CIDR,47.251.0.0/16,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))),(NOT,((DOMAIN-SUFFIX,co,extended-matching)))),REJECT-NO-DROP
+AND,((IP-CIDR,47.246.0.0/16,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+AND,((IP-CIDR,47.251.0.0/16,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+
+# 4. 阿里调度中心（AMDC）、HTTPDNS 与阿里妈妈广告打点拦截
+DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,amdc.alibabachengdun.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,httpdns.alicdn.com,REJECT-NO-DROP,extended-matching,pre-matching
+DOMAIN,ifs.tanx.com,REJECT-NO-DROP,pre-matching
+IP-CIDR,47.246.103.9/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,47.246.103.10/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,59.82.113.10/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,59.82.113.219/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,59.82.14.161/32,REJECT-NO-DROP,no-resolve,pre-matching
+IP-CIDR,59.82.34.147/32,REJECT-NO-DROP,no-resolve,pre-matching
+URL-REGEX,^https?:\/\/(?:\d+\.\d+\.\d+\.\d+|\[[0-9a-fA-F:]+\])(?::\d+)?\/amdc\/mobileDispatch,REJECT-NO-DROP
+
+# 5. 淘宝全球版商品图裸 IP CDN（155.102/163.181 无域名图片流）与 tao.co 直连加速（防止漏进 FINAL 代理绕远路导致刷图灰块卡 1.8 秒）
+DOMAIN-SUFFIX,tao.co,DIRECT
+DOMAIN-SUFFIX,unifycarbon.com,DIRECT
+AND,((IP-CIDR,155.102.0.0/16,no-resolve),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,org,extended-matching))),(NOT,((DOMAIN-SUFFIX,io,extended-matching)))),DIRECT
+AND,((IP-CIDR,163.181.0.0/16,no-resolve),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,org,extended-matching))),(NOT,((DOMAIN-SUFFIX,io,extended-matching)))),DIRECT
+
+[Script]
+# 去广告设置页（我的淘宝 → 设置 → 去广告设置）
+TaobaoGlobal-Settings = type=http-request,pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/heyglobal\/,requires-body=0,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v9.js,script-update-interval=86400
+# 购物车 / 订单列表 / 我的淘宝底部商品推荐、闪购频道红包条与悬浮红包：请求阶段本地回空，不下载
+TaobaoGlobal-Feeds = type=http-request,pattern=^https?:\/\/(?:(?:guide-|trade-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.(?:ovs\.compass\.cn\.page\.ultron\.get|taobao\.wireless\.home\.awesome\.recommend)|waimai-guide\.ele\.me\/gw\/mtop\.alsc\.upp\.tbet\.floatrodassetquery)\/,requires-body=1,max-size=262144,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v9.js,script-update-interval=86400
+# 首页（全球版）、我的淘宝、购物车、设置页入口
+TaobaoGlobal-Home = type=http-response,pattern=^https?:\/\/(?:guide-|trade-)?acs\.m\.taobao\.com(?:\.[\w.-]+)?\/gw\/mtop\.(?:taobao\.(?:wireless\.home\.newface\.awesome\.(?:get|newget)|reborn\.mclaren(?:\.pageback)?|mclaren\.menue\.get)|trade\.(?:query|update)\.bag|relationrecommend\.wirelessrecommend\.recommend)\/,requires-body=1,max-size=3145728,timeout=10,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoGlobal/TaobaoGlobal.v9.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% guide-acs.m.taobao.com, acs.m.taobao.com, trade-acs.m.taobao.com, waimai-guide.ele.me

@@ -1,0 +1,86 @@
+#!name=Hey腾讯视频HD！
+#!desc=v1.25：支持腾讯视频 HD（iPad）9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：模块参数里可隐藏个人中心「更多功能」、切换脚本引擎。
+#!arguments=drop_more:1,engine:jsc
+#!arguments-desc=drop_more: 是否隐藏个人中心底部“更多功能”区域（1=隐藏，0=保留）\nengine: 脚本引擎（jsc=默认，最快，每个请求少排队约 0.2–0.4 秒；webview=稳妥。如果 Surge 提示脚本内存过多或去广告失效，改成 webview 即可，不用重新推送）
+
+[Rule]
+# 腾讯 HTTPDNS（119.29.29.98）：立即拒绝，App 马上回退系统 DNS，不卡启动
+IP-CIDR,119.29.29.98/32,REJECT-NO-DROP,no-resolve,pre-matching
+# 阻断 QAdSDK 开屏单点裸 IP QUIC 旁路（61.181.203.226 默认裸 IP / 113.108.28.233 缓存裸 IP）与核心解密域名 QUIC
+AND,((IP-CIDR,61.181.203.226/32,no-resolve),(PROTOCOL,QUIC)),REJECT-NO-DROP,pre-matching
+AND,((IP-CIDR,113.108.28.233/32,no-resolve),(PROTOCOL,QUIC)),REJECT-NO-DROP,pre-matching
+AND,((DOMAIN,i.video.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,iacc.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,pbaccess.video.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,tpbaccess.video.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,bypass.video.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,config.ab.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,l.qq.com,extended-matching),(NOT,((DOMAIN,fairplay.l.qq.com,extended-matching))),(PROTOCOL,QUIC)),REJECT-NO-DROP
+# 私有旁路调度与日志实锤超时黑洞域名：使用 REJECT-NO-DROP 立即复位连接（0ms）
+DOMAIN,iacc.stgw.qq.com,REJECT-NO-DROP
+DOMAIN,tacc.video.qq.com,REJECT-NO-DROP
+DOMAIN,v6-accvideo.wns.qq.com,REJECT-NO-DROP
+DOMAIN,accvideo.wns.qq.com,REJECT-NO-DROP
+DOMAIN,disp-qryapi.3g.qq.com,REJECT-NO-DROP
+DOMAIN,omgid.qq.com,REJECT-NO-DROP
+DOMAIN,apd-pcdnvodstat.teg.tencent-cloud.net,REJECT-NO-DROP
+DOMAIN,iacc.rec.qq.com,REJECT-NO-DROP
+DOMAIN,dp3.qq.com,REJECT-NO-DROP
+DOMAIN,trace.inlong.qq.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,gdt.qq.com,REJECT-NO-DROP,pre-matching
+DOMAIN,pgdt.gtimg.cn,REJECT-NO-DROP,pre-matching
+DOMAIN,pgdt.ugdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,adsmind.gdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,adsmind.ugdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,qzs.gdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,reachmax.cn,REJECT-NO-DROP,pre-matching
+DOMAIN,wa.gtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,ugd.gtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,review.gdtimg.com,REJECT-NO-DROP,pre-matching
+DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,tanx.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,miaozhen.com,REJECT-NO-DROP,pre-matching
+# 腾讯视频核心接口、鉴权起播与流媒体 CDN 免 DNS 直连快速通道
+DOMAIN,i.video.qq.com,DIRECT
+DOMAIN,iacc.qq.com,DIRECT
+DOMAIN,pbaccess.video.qq.com,DIRECT
+DOMAIN,tpbaccess.video.qq.com,DIRECT
+DOMAIN,bypass.video.qq.com,DIRECT
+DOMAIN,svv.video.qq.com,DIRECT
+DOMAIN,vv.video.qq.com,DIRECT
+DOMAIN,vv6.video.qq.com,DIRECT
+DOMAIN,h5vv.video.qq.com,DIRECT
+DOMAIN,defaultts.tc.qq.com,DIRECT
+DOMAIN,ltscsy.qq.com,DIRECT
+DOMAIN,rdelivery.qq.com,DIRECT
+DOMAIN,config.ab.qq.com,DIRECT
+DOMAIN,vip.video.qq.com,DIRECT
+DOMAIN,film.video.qq.com,DIRECT
+DOMAIN,v.qq.com,DIRECT
+DOMAIN,dm.video.qq.com,DIRECT
+DOMAIN,tab.video.qq.com,DIRECT
+DOMAIN,tv6.video.qq.com,DIRECT
+DOMAIN,tv6.ott.video.qq.com,DIRECT
+DOMAIN,vv6.play.ott.video.qq.com,DIRECT
+DOMAIN,playproxy.video.qq.com,DIRECT
+DOMAIN,persist-conn.video.qq.com,DIRECT
+DOMAIN,cache.wuji.qq.com,DIRECT
+DOMAIN,api.wuji.qq.com,DIRECT
+DOMAIN,vmall.gtimg.com,DIRECT
+DOMAIN,vpic.cms.qq.com,DIRECT
+DOMAIN,beacon.cdn.qq.com,DIRECT
+DOMAIN,galileotelemetry.tencent.com,DIRECT
+
+[Map Local]
+# 暂停/贴片广告 HTTP 直连兜底域名本地 0ms 返回空 JSON，无需唤醒 JS 引擎
+^https?:\/\/(?!fairplay\.)[^\/]+\.l\.qq\.com\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/ossgw\.alicdn\.com\/creatives-assets\/ data-type=text data=" " status-code=404
+^https?:\/\/video-(?:mobile-tech|public)-1258344701\.shiply-cdn\.qq\.com\/reshub\/qqvideo\/(?:app_cold_launch_home_splash_|ams_immediate_wns\/) data-type=text data=" " status-code=404
+
+[Script]
+TxVideoHD-Binary-Resp = type=http-response,pattern=^https?:\/\/(?:i\.video\.qq\.com\/|(?:t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)|iacc\.qq\.com\/|bypass\.video\.qq\.com\/[^?]*|config\.ab\.qq\.com\/tab\/(?:GetTabRemoteConfig|GetTabToggle))(?:\?.*)?$,requires-body=1,binary-body-mode=1,max-size=1048576,timeout=8,engine={{{engine}}},argument="drop_more={{{drop_more}}}&own_splash=0",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.ipad.v1.25.js,script-update-interval=86400
+
+[MITM]
+hostname = %INSERT% -fairplay.l.qq.com, i.video.qq.com, pbaccess.video.qq.com, tpbaccess.video.qq.com, iacc.qq.com, bypass.video.qq.com, config.ab.qq.com, *.l.qq.com, ossgw.alicdn.com, video-mobile-tech-1258344701.shiply-cdn.qq.com, video-public-1258344701.shiply-cdn.qq.com
+h2 = true
+auto-quic-block = true

@@ -1,0 +1,30 @@
+#!name=Hey News！
+#!desc=v7：支持 Apple News（iOS / iPadOS / macOS，含普通新闻稿与 News+ 杂志）。修复：大图不再触发「响应超过上限」警告。自定义：模块参数（繁体中文、翻译引擎、出口策略、译文样式、脚本引擎）。
+#!author=Hey-sayiwanna
+#!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+#!category=Surge去广告
+#!date=2026-12-24
+#!version=7
+#!arguments=繁体中文:0,翻译引擎:microsoft,翻译出口策略:跟随规则,译文样式:双语精排,脚本引擎:jsc
+#!arguments-desc=1. 繁体中文：0=翻译为简体中文（默认），1=翻译为繁体中文\n2. 翻译引擎：microsoft（默认，微软 Edge 优先失败自动切谷歌）、google（谷歌优先失败自动切微软）\n3. 翻译出口策略：默认「跟随规则」（如需指定策略组如 YouTube 直接填名字，自动兼容大小写）\n4. 译文样式：双语精排（默认，中文自动缩字号配次级灰，标题不傻大黑粗）、双语原样、双语空行、仅译文\n5. 脚本引擎：jsc（默认，起得快，图片几乎不用等）、webview（备用；翻成中文后文章打开异常时再切回）
+
+[Rule]
+# 1. Apple News 核心双广告域名（iadsdk.apple.com 含 news.iadsdk.apple.com + iadcontent.apple.com）及 iAd 配套广告接口秒断
+DOMAIN-SUFFIX,iadsdk.apple.com,REJECT-NO-DROP,pre-matching
+DOMAIN,iadcontent.apple.com,REJECT-NO-DROP,pre-matching
+DOMAIN,iadmoo.apple.com,REJECT-NO-DROP,pre-matching
+DOMAIN,iadworkbench.apple.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,iad.apple.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,iad-apple.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,advp.apple.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,qwapi.com,REJECT-NO-DROP,pre-matching
+DOMAIN,qwapi.apple.com,REJECT-NO-DROP,pre-matching
+DOMAIN,banners.itunes.apple.com,REJECT-NO-DROP,pre-matching
+# 2. 阻止正文 CDN 走 QUIC，确保走 HTTP/2 由下方脚本解密翻译
+AND,((DOMAIN,c.apple.news),(PROTOCOL,QUIC)),REJECT-NO-DROP
+
+[Script]
+AppleNewsBilingual = type=http-response,pattern=^https?:\/\/c\.apple\.news\/(?:(?!AgEk)AgE[A-Za-z0-9_-]+|P\/1\/[^/?#]+\/imgfile(?:\?|$)),requires-body=1,binary-body-mode=1,max-size=1048576,timeout=15,engine={{{脚本引擎}}},argument="繁体中文={{{繁体中文}}}&翻译引擎={{{翻译引擎}}}&翻译出口策略={{{翻译出口策略}}}&译文样式={{{译文样式}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleNews/AppleNewsBilingual.v4.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% c.apple.news
