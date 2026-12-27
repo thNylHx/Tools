@@ -140,7 +140,9 @@ def write_readme(paths):
     for path in paths:
         local = OUTPUT_DIR / Path(path).name
         if local.exists():
-            rows.append((Path(path).name, module_name(local), path))
+            rows.append(
+                (Path(path).name, module_name(local), path.replace("|", "\\|"))
+            )
     rows.sort(key=lambda row: row[0].lower())
     lines = [
         "# Hey-sayiwanna Surge 模块",
@@ -205,14 +207,17 @@ def main():
             elif status == "fail":
                 failed.append(name)
 
-    upstream_names = {Path(p).name for p in paths}
-    for name in sorted(local_names - upstream_names):
-        (OUTPUT_DIR / name).unlink()
-        deleted.append(name)
-
-    write_readme(paths)
-
     ok = len(paths) - len(failed)
+    # 全部下载失败说明上游或网络整体不可用，这时清单缩减也先不删本地，
+    # README 也不重生成，整目录保持旧版，等下轮恢复再同步删除
+    if ok == 0:
+        print("::error::全部下载失败，本地模块和 README 保持旧版，不执行删除")
+    else:
+        upstream_names = {Path(p).name for p in paths}
+        for name in sorted(local_names - upstream_names):
+            (OUTPUT_DIR / name).unlink()
+            deleted.append(name)
+        write_readme(paths)
     print(
         f"同步完成：成功 {ok}/{len(paths)}，新增 {len(added)}，"
         f"更新 {len(updated)}，删除 {len(deleted)}，失败 {len(failed)}"
