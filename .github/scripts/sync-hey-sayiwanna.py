@@ -141,7 +141,11 @@ def write_readme(paths):
         local = OUTPUT_DIR / Path(path).name
         if local.exists():
             rows.append(
-                (Path(path).name, module_name(local), path.replace("|", "\\|"))
+                (
+                    Path(path).name.replace("|", "\\|"),
+                    module_name(local),
+                    path.replace("|", "\\|"),
+                )
             )
     rows.sort(key=lambda row: row[0].lower())
     lines = [

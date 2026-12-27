@@ -56,7 +56,7 @@ def main():
             missing.append(name)
             continue
         plugin = unquote(url.rsplit("/", 1)[-1]).replace("|", "\\|")
-        rows.append((name, app_name(local), plugin))
+        rows.append((name.replace("|", "\\|"), app_name(local), plugin))
     if not rows:
         print("::error::ikelee 模块一个都找不到，README 不动")
         return 1
