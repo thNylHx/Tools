@@ -1,12 +1,12 @@
 # ----------------------------------------
 # name   : Pull-Surge-Rules.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则，清洗后提交并推送
-# date   : 2026-12-27 11:20:16
+# date   : 2026-12-27 11:32:44
 # author : ChatGPT JK789
-# ver    : 0.1.35
+# ver    : 0.1.36
 # ----------------------------------------
 
-name: Surge 上游规则拉取
+name: 拉取 Surge 上游规则
 
 on:
   workflow_dispatch:
@@ -1065,7 +1065,7 @@ jobs:
           message: |
             📢 <b>GitHub Actions 自动化任务通知</b>
 
-            ✉️ 标题：Surge 上游规则拉取
+            ✉️ 标题：拉取 Surge 上游规则
             📦 仓库：${{ github.repository }}
             ⏰ 时间：${{ steps.notice.outputs.time || 'N/A' }}
             ⏱️ 耗时：${{ steps.notice.outputs.elapsed || '0' }}秒
