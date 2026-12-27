@@ -7,9 +7,10 @@
 #!arguments-desc=home_hide_zgc:首页-隐藏顶栏「找工厂」\nhome_hide_gyp:首页-隐藏顶栏「工业品」\ntab_hide_maozi:首页-隐藏频道「帽子/头巾」\ntab_hide_shoushi:首页-隐藏频道「手饰」\ntab_hide_gongzai:首页-隐藏频道「公仔玩偶」\ntab_hide_chufang:首页-隐藏频道「厨房工具」\ntab_hide_jujia:首页-隐藏频道「居家日用」\ntab_hide_jiajufu:首页-隐藏频道「家居服」\ntab_hide_gaodian:首页-隐藏频道「糕点点心」\ntab_hide_shipin:首页-隐藏频道「饰品配件」\ntab_hide_zhuomian:首页-隐藏频道「桌面用品」\ntab_hide_qingjie:首页-隐藏频道「身体清洁」\ntab_hide_zhipin:首页-隐藏频道「纸品湿巾」\ntab_hide_nvxie:首页-隐藏频道「女鞋」\ntab_hide_fashi:首页-隐藏频道「发饰/头饰」\ntab_hide_shouna:首页-隐藏频道「收纳防尘」\ntab_hide_baodai:首页-隐藏频道「女士包袋」\ntab_hide_other:首页-隐藏其余动态频道\nhome_hide_newuser_card:首页-隐藏新人专享与0元拿样\nhome_hide_doorway:首页-隐藏常逛频道\nhome_hide_maybe_like:首页-隐藏信息流「你可能喜欢的」\nsearch_hide_hotword:搜索-隐藏搜索框滚动热词\nsearch_hide_discovery:搜索-隐藏搜索发现\nsearch_hide_hotrank:搜索-隐藏热搜榜单\nmine_hide_newuser_card:我的-隐藏新人专享限时福利\nzgc_hide_modules:找工厂-隐藏顶部金刚位与榜单\ngyp_hide_modules:工业品-隐藏顶部商家与采购卡片
 
 [Rule]
-AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-AND,((DOMAIN,acs.m.taobao.com.gds.alibabadns.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-AND,((PROTOCOL,UDP),(DEST-PORT,443),(OR,((IP-CIDR,59.82.0.0/16,no-resolve),(IP-CIDR,203.119.0.0/16,no-resolve),(IP-CIDR,106.11.0.0/16,no-resolve),(IP-CIDR,140.205.0.0/16,no-resolve),(IP-CIDR,47.246.0.0/16,no-resolve)))),REJECT
+AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,acs.m.taobao.com.gds.alibabadns.com),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,acs.m.taobao.com.gds.alibabadns.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
 DOMAIN,dj.1688.com,REJECT
 DOMAIN,gm.mmstat.com,REJECT
 DOMAIN,s-gm.mmstat.com,REJECT
@@ -38,4 +39,4 @@ http-request ^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/(?:mtop\.
 1688净化 = type=http-response,pattern=^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.upp\.service\.gateway\/2\.0|alibaba\.cbu\.(?:rehoboam\.(?:getprotocol|taskinstance\.makedecision)|app\.(?:homepage\.(?:protocol|startup)|page\.protocol\.ssrgateway\/(?:1|2)\.0|workbench\.tpp))|alibaba\.(?:cybert\.getlayoutprotocols|wcs\.getpurecomponentdata)|1688\.(?:wirelesscenter\.recommend\.getpokerirecomcard|buyerservice\.promotion\.qomolangma\.card\.build|industry\.app\.homepage\.v5\.topcontrol)|relationrecommend\.wirelessrecommend\.recommend\/(?:1|2)\.0)\/,requires-body=1,max-size=-1,timeout=15,script-path=https://raw.githubusercontent.com/xingjiu29/1688/refs/heads/main/1688.js,argument="home_hide_zgc={{{home_hide_zgc}}}&home_hide_gyp={{{home_hide_gyp}}}&tab_hide_maozi={{{tab_hide_maozi}}}&tab_hide_shoushi={{{tab_hide_shoushi}}}&tab_hide_gongzai={{{tab_hide_gongzai}}}&tab_hide_chufang={{{tab_hide_chufang}}}&tab_hide_jujia={{{tab_hide_jujia}}}&tab_hide_jiajufu={{{tab_hide_jiajufu}}}&tab_hide_gaodian={{{tab_hide_gaodian}}}&tab_hide_shipin={{{tab_hide_shipin}}}&tab_hide_zhuomian={{{tab_hide_zhuomian}}}&tab_hide_qingjie={{{tab_hide_qingjie}}}&tab_hide_zhipin={{{tab_hide_zhipin}}}&tab_hide_nvxie={{{tab_hide_nvxie}}}&tab_hide_fashi={{{tab_hide_fashi}}}&tab_hide_shouna={{{tab_hide_shouna}}}&tab_hide_baodai={{{tab_hide_baodai}}}&tab_hide_other={{{tab_hide_other}}}&home_hide_newuser_card={{{home_hide_newuser_card}}}&home_hide_doorway={{{home_hide_doorway}}}&home_hide_maybe_like={{{home_hide_maybe_like}}}&search_hide_hotword={{{search_hide_hotword}}}&search_hide_discovery={{{search_hide_discovery}}}&search_hide_hotrank={{{search_hide_hotrank}}}&mine_hide_newuser_card={{{mine_hide_newuser_card}}}&zgc_hide_modules={{{zgc_hide_modules}}}&gyp_hide_modules={{{gyp_hide_modules}}}"
 
 [MITM]
-hostname = %APPEND% *.gds.alibabadns.com, acs.m.taobao.com, amdc.m.taobao.com
+hostname = %APPEND% acs.m.taobao.com.gds.alibabadns.com, acs.m.taobao.com, amdc.m.taobao.com
