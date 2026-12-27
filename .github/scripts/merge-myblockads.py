@@ -210,7 +210,7 @@ def build_arguments(apps, parsed):
                 "值照样写中文。",
             )
             desc_parts.append(desc)
-        elif app in ("知乎", "优酷视频"):
+        elif app in ("知乎", "优酷视频", "淘宝"):
             desc_parts.append(f"{app}参数（{prefix} 开头）：{desc}")
         elif app in ("大众点评", "盒马", "IT之家", "京东", "猫眼", "拼多多", "瑞幸咖啡", "天猫", "微博", "希尔顿"):
             # desc 里行首的参数名加前缀。
