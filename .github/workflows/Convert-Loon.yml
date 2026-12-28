@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Convert-Loon.yml
-# desc   : ikelee 插件用 Script-Hub beta 转 Surge 模块，xingjiu29 新仓库自动加清单、原生模块优先，Hey-sayiwanna 与 zhiaon 原生模块直拉同步
-# date   : 2026-12-27 11:32:44
+# desc   : ikelee 新插件自动发现加清单并用 Script-Hub beta 转 Surge 模块，xingjiu29 新仓库自动加清单、原生模块优先，Hey-sayiwanna 与 zhiaon 原生模块直拉同步
+# date   : 2026-12-28 09:07:32
 # author : Muse
-# ver    : 0.1.17
+# ver    : 0.1.18
 # ----------------------------------------
 
 name: 转换 Loon 插件成 Surge 模块
@@ -19,6 +19,8 @@ on:
       - '.github/xingjiu29-sources.conf'
       - '.github/scripts/convert-loon.py'
       - '.github/scripts/discover-xingjiu29.py'
+      - '.github/scripts/discover-ikelee.py'
+      - '.github/ikelee-excluded.conf'
       - '.github/scripts/sync-upstream-modules.py'
       - '.github/scripts/update-ikelee-readme.py'
       - '.github/workflows/Convert-Loon.yml'
@@ -96,6 +98,18 @@ jobs:
               echo "failure_reason=xingjiu29 新增仓库检查失败，详见检查步骤日志" >> "$GITHUB_ENV"
           fi
 
+      - name: 检查 ikelee 新增插件
+        id: discover-ikelee
+        run: |
+          set -uo pipefail
+          python3 .github/scripts/discover-ikelee.py
+          rc=$?
+          echo "discover_ikelee_rc=${rc}" >> "$GITHUB_ENV"
+          if [[ "$rc" -ne 0 ]]; then
+              echo "::error::ikelee 新增插件检查失败"
+              echo "failure_reason=ikelee 新增插件检查失败，详见检查步骤日志" >> "$GITHUB_ENV"
+          fi
+
       - name: 转换 ikelee 插件
         id: ikelee
         run: |
@@ -167,7 +181,7 @@ jobs:
           set -Eeuo pipefail
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- Surge/ikelee Surge/xingjiu29 Surge/Hey-sayiwanna Surge/zhiaon .github/xingjiu29-sources.conf
+          git add -A -- Surge/ikelee Surge/xingjiu29 Surge/Hey-sayiwanna Surge/zhiaon .github/xingjiu29-sources.conf .github/ikelee-sources.conf
           if git diff --cached --quiet; then
               echo "模块无变更，跳过提交"
               {
@@ -204,7 +218,7 @@ jobs:
           echo "转换结果已推送"
 
       - name: 有失败时标记运行失败
-        if: env.discover_rc != '0' || env.ikelee_rc != '0' || env.ikelee_readme_rc != '0' || env.convert_rc != '0' || env.hey_rc != '0' || env.zhiaon_rc != '0'
+        if: env.discover_rc != '0' || env.discover_ikelee_rc != '0' || env.ikelee_rc != '0' || env.ikelee_readme_rc != '0' || env.convert_rc != '0' || env.hey_rc != '0' || env.zhiaon_rc != '0'
         run: |
           if [[ -z "${failure_reason:-}" ]]; then
               echo "failure_reason=有同步失败（成功的已推送），详见步骤日志" >> "$GITHUB_ENV"
@@ -218,6 +232,7 @@ jobs:
         if: always()
         env:
           START_EPOCH: ${{ steps.start.outputs.epoch }}
+          IKELEE_DISCOVERED: ${{ steps.discover-ikelee.outputs.discovered_count }}
           IKELEE_ADDED: ${{ steps.ikelee.outputs.added_count }}
           IKELEE_UPDATED: ${{ steps.ikelee.outputs.updated_count }}
           IKELEE_DELETED: ${{ steps.ikelee.outputs.deleted_count }}
@@ -284,6 +299,9 @@ jobs:
                   detail_lines+=("- ${src}：${joined//\// / }")
               fi
           done
+          if [[ "${IKELEE_DISCOVERED:-0}" =~ ^[0-9]+$ ]] && (( IKELEE_DISCOVERED > 0 )); then
+              detail_lines+=("- ikelee 新增发现：➕ 新增 ${IKELEE_DISCOVERED}")
+          fi
           # 变更文件：新增 ➕、更新 🔄、失败 ⚠️，最多列 50 个
           file_lines=()
           while IFS= read -r name; do
