@@ -3,6 +3,8 @@
 # 只加新增不自动删；手动删过的记进 ikelee-excluded.conf，不会加回来
 # MyBlockads 合并来源不自动加；新 ads 插件转换后经 merge-blockads 进 Blockads
 # 索引异常（结构变、条目骤减、一次新增过多）中止并保留旧清单
+# 新插件地址只认 https://hub.kelee.one/plugins/<文件名>，白名单外拦截中止
+# 同一轮候选映射到同一输出文件互撞时中止，不写清单
 # --report-only 只报候选不写清单，首次上线或人工核对时用
 # 退出码：0 成功（含无新增），1 查询或校验失败（清单未改）
 
@@ -65,13 +67,24 @@ def parse_index(data):
         url = item.get("url", "") if isinstance(item, dict) else ""
         match = re.search(r"plugin=([^&]+)", url)
         plugin_url = urllib.parse.unquote(match.group(1)) if match else url
-        filename = plugin_url.rsplit("/", 1)[-1]
+        filename = urllib.parse.urlsplit(plugin_url).path.rsplit("/", 1)[-1]
         if not FILENAME_RE.fullmatch(filename):
             raise DiscoverError(f"索引条目不合规：{url!r}，中止")
         if filename.lower() in plugins:
             raise DiscoverError(f"索引里有重名插件：{filename}，中止")
         plugins[filename.lower()] = (filename, plugin_url)
     return plugins
+
+
+def check_plugin_url(filename, plugin_url):
+    parts = urllib.parse.urlsplit(plugin_url)
+    if (parts.scheme != "https" or parts.netloc != "hub.kelee.one"
+            or parts.path != f"/plugins/{filename}"
+            or parts.query or parts.fragment):
+        raise DiscoverError(
+            f"{filename} 地址不在白名单内：{plugin_url!r}，"
+            "只认 https://hub.kelee.one/plugins/<文件名>，拦截中止"
+        )
 
 
 def read_conf(text):
@@ -148,10 +161,19 @@ def main():
             raise DiscoverError(
                 f"一次新增 {len(candidates)} 个，超过上限 {MAX_NEW}，疑似索引异常，中止"
             )
-        for filename, _ in candidates:
-            if output_name(filename).lower() in outputs:
+        seen_outputs = {}
+        for filename, plugin_url in candidates:
+            check_plugin_url(filename, plugin_url)
+            output = output_name(filename)
+            if output.lower() in seen_outputs:
                 raise DiscoverError(
-                    f"{filename} 输出文件名 {output_name(filename)} 已存在，中止"
+                    f"候选互撞：{seen_outputs[output.lower()]} 与 {filename} "
+                    f"都映射到 {output}，中止不写清单"
+                )
+            seen_outputs[output.lower()] = filename
+            if output.lower() in outputs:
+                raise DiscoverError(
+                    f"{filename} 输出文件名 {output} 已存在，中止"
                 )
     except DiscoverError as exc:
         print(f"::error::{exc}")

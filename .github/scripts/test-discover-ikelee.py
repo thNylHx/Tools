@@ -90,6 +90,30 @@ def main():
         result, conf = run(payload)
         ok &= check(f"索引异常-{name}", result.returncode == 1 and conf == CONF,
                     result.stdout + result.stderr)
+    # URL 白名单：新插件地址不是 hub.kelee.one 的 https /plugins/ 地址，拦截不入清单
+    for name, plugin_url in [
+        ("外站域名", "https://evil.example/plugins/Zeta_remove_ads.lpx"),
+        ("仿冒子域名", "https://hub.kelee.one.evil.example/plugins/Zeta_remove_ads.lpx"),
+        ("userinfo仿冒", "https://hub.kelee.one@evil.example/plugins/Zeta_remove_ads.lpx"),
+        ("http协议", "http://hub.kelee.one/plugins/Zeta_remove_ads.lpx"),
+        ("路径不符", "https://hub.kelee.one/other/Zeta_remove_ads.lpx"),
+        ("带查询串", "https://hub.kelee.one/plugins/Zeta_remove_ads.lpx?x=1"),
+    ]:
+        payload = index(*BASE)
+        payload["lists"].append(
+            {"name": "Zeta", "url": f"loon://import?plugin={plugin_url}"})
+        result, conf = run(payload)
+        ok &= check(f"URL白名单-{name}", result.returncode == 1 and conf == CONF
+                    and "白名单" in result.stdout,
+                    result.stdout + result.stderr)
+    # 候选互撞：Zeta_ads.lpx 与 Zeta_remove_ads.lpx 都映射 Zeta_ads.sgmodule，中止不写
+    result, conf = run(index(*BASE, "Zeta_ads.lpx", "Zeta_remove_ads.lpx"))
+    ok &= check("候选互撞", result.returncode == 1 and conf == CONF
+                and "互撞" in result.stdout, result.stdout + result.stderr)
+    # 候选互撞（大小写不同也算撞）
+    result, conf = run(index(*BASE, "Zeta_ads.lpx", "zeta_remove_ads.lpx"))
+    ok &= check("候选互撞-大小写", result.returncode == 1 and conf == CONF
+                and "互撞" in result.stdout, result.stdout + result.stderr)
     # 上游消失：只报告不删
     result, conf = run(index(*BASE[:-1]))
     ok &= check("消失不删", result.returncode == 0 and conf == CONF
