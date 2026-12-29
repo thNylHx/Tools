@@ -1,8 +1,8 @@
 # 规则名称: Ads_Block
 # 仓库作者: thNylHx
 # 仓库地址: https://github.com/thNylHx/Tools
-# 规则数量: 109478
-# 更新时间: 2026-12-28 06:40:40
+# 规则数量: 109504
+# 更新时间: 2026-12-29 10:05:56
 
 DOMAIN,118.89.204.198
 DOMAIN,1500020991.vodplayer.wxamedia.com
@@ -184,7 +184,6 @@ DOMAIN,ads.dahlmessenger.com
 DOMAIN,ads.daydaycook.com.cn
 DOMAIN,ads.finance.yahoo.com
 DOMAIN,ads.flurry.com
-DOMAIN,ads.google.cn
 DOMAIN,ads.huan.tv
 DOMAIN,ads.huantest.com
 DOMAIN,ads.icloseli.cn
@@ -243,7 +242,6 @@ DOMAIN,adse.wsa.ximalaya.com
 DOMAIN,adse.ximalaya.com
 DOMAIN,adsebs.ximalaya.com
 DOMAIN,adsehera.ximalaya.com
-DOMAIN,adsense.google.cn
 DOMAIN,adserver.pandora.com
 DOMAIN,adserver.unityads.unity3d.com
 DOMAIN,adservice.google.com
@@ -370,6 +368,7 @@ DOMAIN,analytics-api.samsunghealthcn.com
 DOMAIN,analytics-stage.wildberries.ru
 DOMAIN,analytics.adjust.cn
 DOMAIN,analytics.google.com
+DOMAIN,analytics.map.qq.com
 DOMAIN,analytics.mobile.yandex.net
 DOMAIN,analytics.oceanengine.com
 DOMAIN,analytics.pinterest.com
@@ -379,6 +378,7 @@ DOMAIN,analytics.rayjump.com
 DOMAIN,analytics.s3.amazonaws.com
 DOMAIN,analytics.slashdotmedia.com
 DOMAIN,analytics.tiktok.com
+DOMAIN,analytics.us.tiktok.com
 DOMAIN,analytics.vk.ru
 DOMAIN,analytics.wildberries.ru
 DOMAIN,analytics.woozooo.com
@@ -491,6 +491,7 @@ DOMAIN,bdapi-ads.realmemobile.com
 DOMAIN,bdapi-in-ads.realmemobile.com
 DOMAIN,bdapi.ads.oppomobile.com
 DOMAIN,bdcdncnc.inter.71edge.com
+DOMAIN,bdlog.tanx.com
 DOMAIN,beacon-api.aliyuncs.com
 DOMAIN,beacon.qq.com
 DOMAIN,beaconcdn.qq.com
@@ -501,14 +502,15 @@ DOMAIN,bes-mtj.baidu.com
 DOMAIN,bgg.baidu.com
 DOMAIN,bianxian.com
 DOMAIN,bid.shanghailingye.cn
-DOMAIN,biz.weibo.com
 DOMAIN,bj-td-menta-01-callback.advlion.com
 DOMAIN,bj.ad.track.66mobi.com
 DOMAIN,bloodhound.spotify.com
 DOMAIN,books-analytics-events.apple.com
 DOMAIN,boost-cmp.hismarttv.com
 DOMAIN,bootpreload.uve.weibo.com
+DOMAIN,bootrealtime.uve.weibo.com
 DOMAIN,brandadsstatic.vivo.com.cn
+DOMAIN,brandvideo.biz.weibo.com
 DOMAIN,browser-intake-datadoghq.com
 DOMAIN,browser.events.data.msn.cn
 DOMAIN,browser.events.data.msn.com
@@ -557,6 +559,7 @@ DOMAIN,cdndns.kwd.inkuai.com
 DOMAIN,cf-ads.pinger.com
 DOMAIN,cfg.imtt.qq.com
 DOMAIN,chat1.jd.com
+DOMAIN,cheka.biz.weibo.com
 DOMAIN,chiq-cloud.com
 DOMAIN,ck.ads.oppomobile.com
 DOMAIN,clck.yandex.com
@@ -679,6 +682,7 @@ DOMAIN,events-drcn.op.dbankcloud.cn
 DOMAIN,events.reddit.com
 DOMAIN,events.redditmedia.com
 DOMAIN,eventv1.leidong.rayenergytech.com
+DOMAIN,ex.m.jd.com
 DOMAIN,exp.360in.com
 DOMAIN,extlog.snssdk.com
 DOMAIN,fancyapi.com
@@ -712,7 +716,6 @@ DOMAIN,galaxy.bjcathay.com
 DOMAIN,game.loveota.com
 DOMAIN,gather.colorfulclouds.net
 DOMAIN,gdfp.gifshow.com
-DOMAIN,gemini.yahoo.com
 DOMAIN,geo.yahoo.com
 DOMAIN,geo2.adobe.com
 DOMAIN,getui.cn
@@ -884,6 +887,7 @@ DOMAIN,js.users.51.la
 DOMAIN,jswebcollects.kugou.com
 DOMAIN,juggler.services.disqus.com
 DOMAIN,kad.gotokeep.com
+DOMAIN,kadmimage.biz.weibo.com
 DOMAIN,kde.qq.com
 DOMAIN,kepler.jd.com
 DOMAIN,kgmobilestat.kugou.com
@@ -1172,6 +1176,8 @@ DOMAIN,pos.baidu.com
 DOMAIN,pr.da.netease.com
 DOMAIN,pre-acs.youku.com
 DOMAIN,pre-xpis-xcdn.youku.com
+DOMAIN,preload-click.uve.weibo.com
+DOMAIN,preload-impression.uve.weibo.com
 DOMAIN,pro.bugly.qq.com
 DOMAIN,prod-mediate-events.applovin.com
 DOMAIN,prodvizhenie-adv.ozon.ru
@@ -1287,10 +1293,13 @@ DOMAIN,sdk.mobads.adwangmai.com
 DOMAIN,sdk.ssp.admobile.top
 DOMAIN,sdk.verification.jiguang.cn,DIRECT
 DOMAIN,sdk.zhangyuyidong.cn
+DOMAIN,sdkaction.biz.weibo.com
 DOMAIN,sdkapi.cloooud.com
 DOMAIN,sdkapi.sms.mob.com,DIRECT
 DOMAIN,sdkapp.uve.weibo.com
 DOMAIN,sdkauth.hpplay.cn
+DOMAIN,sdkclick.biz.weibo.com
+DOMAIN,sdkclick.uve.weibo.com
 DOMAIN,sdkconf.avlyun.com
 DOMAIN,sdkconfig.ad.intl.xiaomi.com
 DOMAIN,sdkconfig.ad.xiaomi.com
@@ -1298,6 +1307,7 @@ DOMAIN,sdkconfig.play.aiseet.atianqi.com
 DOMAIN,sdkconfig.video.qq.com
 DOMAIN,sdkg.fancyapi.com
 DOMAIN,sdklog.zhangyuyidong.cn
+DOMAIN,sdkmonitor.biz.weibo.com
 DOMAIN,sdkoptedge.chinanetcenter.com
 DOMAIN,sdkreport.e.qq.com
 DOMAIN,sdktmp.hubcloud.com.cn
@@ -1308,6 +1318,7 @@ DOMAIN,search5-search-hl.ixigua.com
 DOMAIN,search5-search.ixigua.com
 DOMAIN,securemetrics.apple.com
 DOMAIN,securepubads.g.doubleclick.net
+DOMAIN,seeds-sina.xycdn.com
 DOMAIN,sensors-log.dongqiudi.com
 DOMAIN,sentry-ng.g.smailru.net
 DOMAIN,sentry.dev-my.com
@@ -1331,6 +1342,7 @@ DOMAIN,sf16-static.i18n-pglstatp.com
 DOMAIN,sf3-fe-tos.pglstatp-toutiao.com
 DOMAIN,sf3-ttcdn-tos.pstatp.com
 DOMAIN,sf6-fe-tos.pglstatp-toutiao.com
+DOMAIN,sh.jd.com
 DOMAIN,shihuo-new.log.shihuocdn.cn
 DOMAIN,shihuo.log.shihuocdn.cn
 DOMAIN,shouji.sogou.com
@@ -1452,6 +1464,7 @@ DOMAIN,tnc3-bjlgy.snssdk.com
 DOMAIN,tnc3-bjlgy.toutiaoapi.com
 DOMAIN,tobapplog.ctobsnssdk.com
 DOMAIN,toblog.ctobsnssdk.com
+DOMAIN,toblog.volceapplog.com
 DOMAIN,token.safebrowsing.apple
 DOMAIN,toots-a.akamaihd.net
 DOMAIN,top-staging.mail.ru
@@ -1563,6 +1576,7 @@ DOMAIN,virusinfo-cloudscan-cn.heytapmobi.com
 DOMAIN,visor.sberbank.ru
 DOMAIN,vlive.qqvideo.tc.qq.com
 DOMAIN,volc.bj.ad.track.66mobi.com
+DOMAIN,vs.biz.weibo.com
 DOMAIN,vs6.bj2ct.u3.ucweb.com
 DOMAIN,vungle.com
 DOMAIN,vv6.video.qq.com
@@ -1573,6 +1587,8 @@ DOMAIN,w1.kskwai.com
 DOMAIN,wa.gtimg.com
 DOMAIN,watson.microsoft.com
 DOMAIN,watson.telemetry.microsoft.com
+DOMAIN,wbapp.mobile.sina.cn
+DOMAIN,wbapp.uve.weibo.com
 DOMAIN,wc.51.la
 DOMAIN,wcp.taobao.com
 DOMAIN,weather-analytics-events.apple.com
@@ -2264,6 +2280,7 @@ DOMAIN-SUFFIX,1e03d2091a.com
 DOMAIN-SUFFIX,1e2hyl3b.wq42211.com
 DOMAIN-SUFFIX,1e3ddf28e0.com
 DOMAIN-SUFFIX,1e90.pandasuite.io
+DOMAIN-SUFFIX,1ea6hxuvxo.com
 DOMAIN-SUFFIX,1ebda33434.com
 DOMAIN-SUFFIX,1ecjbovmygj6ph8.cfd
 DOMAIN-SUFFIX,1ehioxpqe.com
@@ -2313,6 +2330,7 @@ DOMAIN-SUFFIX,1k1bd77k9.com
 DOMAIN-SUFFIX,1k2uh20wr.com
 DOMAIN-SUFFIX,1k5vz1ejbcx.staging.probemas.com
 DOMAIN-SUFFIX,1kb5alcna8.com
+DOMAIN-SUFFIX,1kbo6pgdp.com
 DOMAIN-SUFFIX,1kiaxb3kl.com
 DOMAIN-SUFFIX,1kmb.cn
 DOMAIN-SUFFIX,1knhg4mmq.de
@@ -12326,6 +12344,7 @@ DOMAIN-SUFFIX,aiwkfysbjrhxu.website
 DOMAIN-SUFFIX,aiwsdkxqizteg.online
 DOMAIN-SUFFIX,aixcdn.com
 DOMAIN-SUFFIX,aixkmxfejbsvb.online
+DOMAIN-SUFFIX,aiyangquans8.cn
 DOMAIN-SUFFIX,aiyrmwheuqzla.website
 DOMAIN-SUFFIX,aizaruzyzipdj.website
 DOMAIN-SUFFIX,aizhantj.com
@@ -41661,6 +41680,7 @@ DOMAIN-SUFFIX,graduateamazingly.com
 DOMAIN-SUFFIX,graduateangeles.com
 DOMAIN-SUFFIX,graduatedfreezing.com
 DOMAIN-SUFFIX,graduatedoutside.com
+DOMAIN-SUFFIX,graduation34.com
 DOMAIN-SUFFIX,graduationpaltryherbal.com
 DOMAIN-SUFFIX,gradwcntoprvn.online
 DOMAIN-SUFFIX,grafana-agent.cuboxx.io
@@ -63056,6 +63076,7 @@ DOMAIN-SUFFIX,mspbgqloewpmm.space
 DOMAIN-SUFFIX,msphoneclick.kuwo.cn
 DOMAIN-SUFFIX,mspurksuduwog.online
 DOMAIN-SUFFIX,msr.p-antiaging.com
+DOMAIN-SUFFIX,msrg1wh3k.com
 DOMAIN-SUFFIX,msrnwqmoqkzkn.online
 DOMAIN-SUFFIX,msrvt.net
 DOMAIN-SUFFIX,mssdk-bu.bytedance.com
@@ -71165,6 +71186,7 @@ DOMAIN-SUFFIX,pop800.com
 DOMAIN-SUFFIX,popads.media
 DOMAIN-SUFFIX,popads.net
 DOMAIN-SUFFIX,popadshop.com
+DOMAIN-SUFFIX,popailhncb.icu
 DOMAIN-SUFFIX,popblockergold.com
 DOMAIN-SUFFIX,popbounty.com
 DOMAIN-SUFFIX,popbutler.com
@@ -76306,6 +76328,7 @@ DOMAIN-SUFFIX,rlzfjqzecrgrw.website
 DOMAIN-SUFFIX,rlzxejmnaxkht.website
 DOMAIN-SUFFIX,rm.sina.com.cn
 DOMAIN-SUFFIX,rm358.com
+DOMAIN-SUFFIX,rm6e90ktz.com
 DOMAIN-SUFFIX,rmads.eu.msn.com
 DOMAIN-SUFFIX,rmads.msn.com
 DOMAIN-SUFFIX,rmajfshtdeoko.space
@@ -96871,6 +96894,7 @@ DOMAIN-SUFFIX,u6421d8aqt.com
 DOMAIN-SUFFIX,u652.myplainview.com
 DOMAIN-SUFFIX,u655vlo5.xyz
 DOMAIN-SUFFIX,u67qpnaexu.com
+DOMAIN-SUFFIX,u6gfrh3p5.com
 DOMAIN-SUFFIX,u6uy9lzdcj.com
 DOMAIN-SUFFIX,u6vlqrwcv.com
 DOMAIN-SUFFIX,u6xpn4qn5b.com
@@ -99325,6 +99349,7 @@ DOMAIN-SUFFIX,v1.taksh.cn
 DOMAIN-SUFFIX,v1.wphonelife.com
 DOMAIN-SUFFIX,v11-reading-ad.qznovelvod.com
 DOMAIN-SUFFIX,v13-reading-ad.qznovelvod.com
+DOMAIN-SUFFIX,v15j7fju9.com
 DOMAIN-SUFFIX,v16.56.com
 DOMAIN-SUFFIX,v16m-default.akamaized.net.iberostar.com
 DOMAIN-SUFFIX,v1d.szbdyd.com
@@ -103311,6 +103336,7 @@ DOMAIN-SUFFIX,wpyirxebjtvdh.site
 DOMAIN-SUFFIX,wpymvtahjqlxv.site
 DOMAIN-SUFFIX,wpyvue.idealwine.com
 DOMAIN-SUFFIX,wq26xa0tr.com
+DOMAIN-SUFFIX,wq8rvjdy7.com
 DOMAIN-SUFFIX,wqahdceczbxar.com
 DOMAIN-SUFFIX,wqbghtlchfeir.online
 DOMAIN-SUFFIX,wqcbmrvlvrmwb.com
