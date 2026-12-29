@@ -1,0 +1,25 @@
+#!name=霸王茶姬去广告
+#!desc=适配霸王茶姬微信/支付宝小程序、CHAGEE HK 及 CHAGEE 移除开屏广告、弹窗广告、悬浮挂件、首页轮播与活动横幅、点单页横幅、我的页腰部横幅及数据埋点 (不推荐大陆APP使用本插件）
+#!author=杏九
+#!homepage=https://t.me/XinG9102
+#!icon=https://raw.githubusercontent.com/xingjiu29/CHAGEE/main/CHAGEE.png
+#!category=去广告
+
+[Rule]
+DOMAIN,upload-tracking-cn.chagee.com,REJECT
+DOMAIN,logger.qmai.cn,REJECT
+AND,((DOMAIN,gw.chagee.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,api-sea.chagee.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,miniapp.qmai.cn),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,webapiga.qmai.cn),(PROTOCOL,QUIC)),REJECT
+
+[URL Rewrite]
+^https?:\/\/(?:miniapp|webapiga)\.qmai\.cn\/web\/catering(?:2-apiserver)?\/advertising\/ad\/advertiseExpose(\?|$) - reject-200
+
+[Script]
+CHAGEE = type=http-response, pattern=^https?:\/\/gw\.chagee\.com\/(?:chagee-navigation-web\/api\/navigation\/decoration\/(?:adslot\/query|pageInfo)|chagee-airhub-config-server\/chagee-airhub-config-server\/config\/queryList)(\?|$), requires-body=1, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/CHAGEE/refs/heads/main/CHAGEE.js
+CHAGEE HK = type=http-response, pattern=^https?:\/\/(?:miniapp|webapiga)\.qmai\.cn\/web\/(?:catering(?:2-apiserver)?\/(?:advertising\/(?:ad\/advertiseInfo(?:-bw)?|pop-coupon\/detail)|design\/(?:homePage-Config|config-profile))|account-center\/design\/config-profile|cmk-center\/marketing\/canvas\/advert-status)(\?|$), requires-body=1, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/CHAGEE/refs/heads/main/CHAGEE.js
+CHAGEE Global = type=http-response, pattern=^https?:\/\/api-sea\.chagee\.com\/api\/(?:promotion-web\/(?:adv\/page-show|newcomer\/show-img)|navigation\/shoppingGuide\/homePage|marketing-activity-web\/collection-activity\/show-activity)(\?|$), requires-body=1, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/CHAGEE/refs/heads/main/CHAGEE.js
+
+[MITM]
+hostname = %APPEND% gw.chagee.com, api-sea.chagee.com, miniapp.qmai.cn, webapiga.qmai.cn

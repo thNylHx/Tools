@@ -1,6 +1,6 @@
 # xingjiu29（杏九）Surge 模块
 
-xingjiu29 的 33 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 自动更新）。上游有原生 Surge 模块的直接用原生的，没有的把 Loon 插件经 Script-Hub **beta** 转换。
+xingjiu29 的 35 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 自动更新）。上游有原生 Surge 模块的直接用原生的，没有的把 Loon 插件经 Script-Hub **beta** 转换。
 
 | 模块 | 应用 | 源插件 |
 |---|---|---|
@@ -10,6 +10,7 @@ xingjiu29 的 33 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 
 | BTG-Homeinns.sgmodule | 首旅如家 | xingjiu29/BTG-Homeinns（原生模块） |
 | BaiduMap.sgmodule | 百度地图 | xingjiu29/BaiduMap（原生模块） |
 | BurgerKing.sgmodule | 汉堡王中国 | xingjiu29/BurgerKing（原生模块） |
+| CHAGEE.sgmodule | 霸王茶姬 | xingjiu29/CHAGEE（原生模块） |
 | Cainiao.sgmodule | 菜鸟 | xingjiu29/Cainiao（原生模块） |
 | Damai.sgmodule | 大麦 | xingjiu29/Damai |
 | Dianping.sgmodule | 大众点评 | xingjiu29/Dianping（原生模块） |
@@ -23,6 +24,7 @@ xingjiu29 的 33 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 
 | LuckinCoffee.sgmodule | 瑞幸咖啡 | xingjiu29/LuckinCoffee（原生模块） |
 | Maoyan.sgmodule | 猫眼 | xingjiu29/Maoyan（原生模块） |
 | McDonalds.sgmodule | 麦当劳 | xingjiu29/McDonalds |
+| Meituan-Waimai.sgmodule | 美团外卖 | xingjiu29/Meituan-Waimai（原生模块） |
 | Meruki.sgmodule | 挖煤姬 | xingjiu29/Meruki |
 | Paijitang.sgmodule | 拍机堂 | xingjiu29/Paijitang |
 | PizzaHut.sgmodule | 必胜客 | xingjiu29/PizzaHut（原生模块） |
