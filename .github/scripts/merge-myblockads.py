@@ -53,6 +53,7 @@ ARG_PREFIX = {
     "盒马": "盒马_",
     "京东": "京东_",
     "猫眼": "猫眼_",
+    "美团外卖": "美团外卖_",
     "拼多多": "拼多多_",
     "瑞幸咖啡": "瑞幸咖啡_",
     "腾讯视频": "腾讯视频_",
@@ -212,7 +213,7 @@ def build_arguments(apps, parsed):
             desc_parts.append(desc)
         elif app in ("知乎", "优酷视频", "淘宝"):
             desc_parts.append(f"{app}参数（{prefix} 开头）：{desc}")
-        elif app in ("大众点评", "盒马", "IT之家", "京东", "猫眼", "拼多多", "瑞幸咖啡", "天猫", "微博", "中国移动"):
+        elif app in ("大众点评", "盒马", "IT之家", "京东", "猫眼", "美团外卖", "拼多多", "瑞幸咖啡", "天猫", "微博", "中国移动"):
             # desc 里行首的参数名加前缀。
             for name, _default in pairs:
                 desc = re.sub(
