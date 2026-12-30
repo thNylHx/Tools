@@ -1,9 +1,9 @@
 #!name=Hey京东！
-#!desc=v23：支持京东 16.2.0、京东外卖 16.1.83。优化：启动时不再干等一个不存在的地址；编辑参数全部去掉，开关统一放进 App。自定义：京东「我的 → 设置 → 去广告设置」。
+#!desc=v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。
 #!author=Hey-sayiwanna
 #!category=Surge去广告
-#!date=2026-12-29
-#!version=23
+#!date=2026-12-31
+#!version=30
 
 [Rule]
 # v9：api-ai.jd.com 不再拦（搜索要用，且它从不退回普通 HTTPS）。仅在已纳入 MITM 的核心 API 网关上阻断 443 私有非 TLS 长连接（Surge 未解密的普通子域在日常关抓包时协议均为 TCP，严禁扩大到整个 jd.com，否则会误杀 h5.m / item.m / u.jd / waapdg 等 155+ 正常网页与加购风控子域）
@@ -83,6 +83,9 @@ DOMAIN-SUFFIX,jingxi.com,DIRECT
 # v20：订单页顶部「送您 500 元个人补贴金 · 去领取」横幅（订单列表的增长营销位）本地回空
 ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=obtainBffGrowingInfo(?:&|$) data-type=text data="{\"code\":0,\"data\":{\"floorList\":[]},\"success\":true,\"message\":\"success\"}" status-code=200 header="Content-Type:application/json"
 
+# v27：「我的」页资产栏顶上「新到 X 元券」横条和优惠券上的动画，由异步接口 personInfoAsync 推下来；没东西可推时京东自己回的就是这个
+^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=personInfoAsync(?:&|$) data-type=text data="{\"code\":0,\"data\":{},\"message\":\"success\"}" status-code=200 header="Content-Type:application/json"
+
 # 消息页图标靠左用的 1×1 透明图（这个地址京东上不存在，只在本地返回）
 ^https?:\/\/storage\.360buyimg\.com\/jdpure\/blank\.png data-type=base64 data="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNgYGBgAAAABQABeqhXUAAAAABJRU5ErkJggg==" status-code=200 header="Content-Type:image/png"
 
@@ -96,11 +99,13 @@ DOMAIN-SUFFIX,jingxi.com,DIRECT
 
 [Script]
 # v11：只认 URL 里带 functionId 的目标接口（京东主接口、api-ai、秒送的 color.jddj.com 都算），startup / strategy 这类不带 functionId 的请求不再进脚本
-JDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$),requires-body=1,max-size=2097152,timeout=8,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v24.js,script-update-interval=86400
+JDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$),requires-body=1,max-size=2097152,timeout=8,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js,script-update-interval=86400
 # v10：京东「设置 → 去广告设置」打开的本地开关页面（不连京东服务器，脚本直接返回网页；保存写进 Surge 本地存储）
-JDPure-Settings = type=http-request,pattern=^https?:\/\/pro\.m\.jd\.com\/jdpure\/,requires-body=1,max-size=65536,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v24.js,script-update-interval=86400
-# v12：H5 活动页——秒送「购物」页藏顶部两排图标；新品页只留商品流
-JDPure-H5 = type=http-response,pattern=^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/,requires-body=1,max-size=2097152,timeout=8,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v24.js,script-update-interval=86400
+JDPure-Settings = type=http-request,pattern=^https?:\/\/pro\.m\.jd\.com\/jdpure\/,requires-body=1,max-size=65536,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js,script-update-interval=86400
+# v12：H5 活动页——秒送「购物」页藏顶部两排图标；新品页只留商品流；v30：收藏页、关注页藏悬浮窗
+JDPure-H5 = type=http-response,pattern=^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs|3DNQ5L4CdX3wSLa8ZdzjNM11eapj|2WUEUPEgJ6bMgeW6CatRVTViJ9xU)\/,requires-body=1,max-size=2097152,timeout=8,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js,script-update-interval=86400
+# v30：「我的」页资产卡片的备用模板包，手机下载时把顶上那条收掉（只认脚本自己加了 ?hey=1 的地址，平时用不到）
+JDPure-Card = type=http-response,pattern=^https?:\/\/storage\.jd\.com\/mpaas2-public\/[^?#]+\.zip\?hey=1$,requires-body=1,binary-body-mode=1,max-size=524288,timeout=8,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js,script-update-interval=86400
 
 [Host]
 # v14：京东随机子域名的调试探测（xxxx.jddebug.com），日志里常见 DNS 超时；直接给 0.0.0.0，App 立刻失败，不用等

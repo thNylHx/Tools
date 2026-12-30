@@ -1,0 +1,16 @@
+#!name=神州租车去广告
+#!desc=移除开屏广告、首页弹窗、推荐瀑布流、轮播推广及我的页推广模块
+#!author=杏九
+#!homepage=https://t.me/XinG9102
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ab/20/b0/ab20b0ad-96cf-de77-cc4f-25558e894bd8/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg
+
+[Rule]
+DOMAIN,lcweb.zuche.com,REJECT
+DOMAIN,dualstack-logs.amap.com,REJECT
+
+[Script]
+神州租车请求净化 = type=http-request, pattern=^https:\/\/apiproxy\.zuche\.com\/(resource\/common\/refreshKey|resource\/cardes\/toufang\/marketing\/v\d+|resource\/carrctapi\/(home\/(newUserPopup|carlifeTile|topOrderModelList)\/v\d+|homeButton\/couponTips\/v\d+|homeBookCardButton\/smartDriveTips\/v\d+|order\/(homeFeed|smartDriveHomeFeed)\/v\d+|earlybird\/suspension\/packet\/v\d+|bi\/sendBiMsg\/v\d+)|action\/carrctapi\/brand\/area\/advertising\/v\d+|resource\/cucapi\/app\/(base\/homePagePopup|nps\/homePagePop|goods\/marketing)), requires-body=1, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/CAR-Inc./refs/heads/main/CAR%20Inc.js
+神州租车响应净化 = type=http-response, pattern=^https:\/\/apiproxy\.zuche\.com\/(resource\/common\/refreshKey|resource\/carrctapi\/(order\/homeCommonTips\/v\d+|home\/(quickLink|theme)\/v\d+|account\/commonService\/v\d+|homeTabInfo\/v\d+)|action\/carrctapi\/(order\/hometab\/v\d+|account\/personal\/Info\/v\d+)), requires-body=1, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/CAR-Inc./refs/heads/main/CAR%20Inc.js
+
+[MITM]
+hostname = %APPEND% apiproxy.zuche.com

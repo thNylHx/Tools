@@ -1,0 +1,54 @@
+#!name = 小象超市去广告
+#!desc = 移除开屏广告、全量弹窗与福利中心浮标、底栏会员红球与活动底图、首页金刚位角标/年货节大横幅/限时秒杀/严选好物/信息流轮播广告卡、搜索框轮播词/搜索发现/热搜榜单、购物车与我的页你可能想买、我的页会员卡/资产行/运营推广/企业采购批发价角标/中部横幅
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!icon = https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/main/Xiaoxiang%20Supermarket.png
+
+[Rule]
+DOMAIN,shark.dianping.com,REJECT
+DOMAIN,shark-mt.meituan.com,REJECT
+DOMAIN,shark-default.meituan.com,REJECT
+DOMAIN,mquic-mt.meituan.com,REJECT
+DOMAIN,mquic-default.meituan.com,REJECT
+AND,((DOMAIN-SUFFIX,meituan.com),(DOMAIN-KEYWORD,mquic-)),REJECT
+AND,((DOMAIN-SUFFIX,meituan.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,mall.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,maicai.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+DOMAIN,httpdns.meituan.com,REJECT
+DOMAIN,httpdnsvip.meituan.com,REJECT
+DOMAIN,httpdnsmultiapi.meituan.com,REJECT
+DOMAIN,httpdnsmultiapivip.meituan.com,REJECT
+DOMAIN,dnspod.meituan.httpdns.qcloud.com,REJECT
+DOMAIN,dnspod.meituan.httpdns.start.qcloud.com,REJECT
+IP-CIDR,101.50.8.60/32,REJECT,no-resolve
+IP-CIDR,101.50.8.64/32,REJECT,no-resolve
+IP-CIDR,101.50.8.65/32,REJECT,no-resolve
+IP-CIDR,103.63.160.60/32,REJECT,no-resolve
+IP-CIDR,103.63.160.64/32,REJECT,no-resolve
+IP-CIDR,103.63.160.65/32,REJECT,no-resolve
+IP-CIDR,103.63.160.69/32,REJECT,no-resolve
+IP-CIDR,103.37.152.97/32,REJECT,no-resolve
+IP-CIDR,103.37.155.60/32,REJECT,no-resolve
+IP-CIDR,103.37.155.77/32,REJECT,no-resolve
+IP-CIDR,103.202.146.30/32,REJECT,no-resolve
+IP-CIDR,203.76.217.51/32,REJECT,no-resolve
+IP-CIDR,203.76.217.241/32,REJECT,no-resolve
+IP-CIDR,203.76.217.243/32,REJECT,no-resolve
+IP-CIDR,119.29.48.215/32,REJECT,no-resolve
+IP-CIDR,42.193.128.160/32,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:303b::303b/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:303f::303f/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:3000:400b::400b/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:1000:3::1e/128,REJECT,no-resolve
+IP-CIDR6,2405:1480:2000:3::5/128,REJECT,no-resolve
+
+[URL Rewrite]
+^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\/ - reject
+^http:\/\/103\.37\.155\.60\/fetch - reject
+
+[Script]
+小象超市协议降级 = type=http-response,pattern=^https?:\/\/(?:portal-portm|h)\.meituan\.com\/horn_ios\/mergeRequest,script-path=https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/refs/heads/main/Xiaoxiang%20Supermarket.js,requires-body=true,max-size=-1
+小象超市主接口净化 = type=http-response,pattern=^https?:\/\/mall\.meituan\.com\/api\/c\/(?:home\/prefetch|homepage\/(?:\d+\/home\/v3|splash\/show\/v2|bubble\/operate\/info|special\/area\/spot\/\d+)|poi\/\d+\/(?:sku\/guesslike\/v3|direct\/sku\/list\/v4)|pit\/poi\/\d+\/card\/list|mallmember\/member\/(?:v1\/(?:myselfMemberGuideBar|queryFreeVegetableBubble|unclaimed_coupon_bubble|expiringRemind)|v2\/getPopupStatus)|malluser\/usercenter\/(?:templates|servicedatas)|personal\/center\/templates|banner\/poi\/\d+\/spot\/7|spu\/(?:searchtipV2|dynamic\/word\/recommend)|search\/hotwords|menu\/bottom\/tab\/recommend\/\d+|popup\/v2|privatedomain\/entrance\/getBottomFloat|jigsaw\/code\/(?:category-banner-500|category-list-search-default-words|shopping-cart-festival-guide-bubbles)\/poi\/\d+)(?:\?|$),script-path=https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/refs/heads/main/Xiaoxiang%20Supermarket.js,requires-body=true,max-size=-1
+
+[MITM]
+hostname = %APPEND% portal-portm.meituan.com, h.meituan.com, mall.meituan.com, httpdns.meituan.com, httpdnsvip.meituan.com, httpdnsmultiapi.meituan.com, httpdnsmultiapivip.meituan.com

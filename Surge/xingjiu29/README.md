@@ -1,6 +1,6 @@
 # xingjiu29（杏九）Surge 模块
 
-xingjiu29 的 35 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 自动更新）。上游有原生 Surge 模块的直接用原生的，没有的把 Loon 插件经 Script-Hub **beta** 转换。
+xingjiu29 的 37 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 自动更新）。上游有原生 Surge 模块的直接用原生的，没有的把 Loon 插件经 Script-Hub **beta** 转换。
 
 | 模块 | 应用 | 源插件 |
 |---|---|---|
@@ -10,6 +10,7 @@ xingjiu29 的 35 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 
 | BTG-Homeinns.sgmodule | 首旅如家 | xingjiu29/BTG-Homeinns（原生模块） |
 | BaiduMap.sgmodule | 百度地图 | xingjiu29/BaiduMap（原生模块） |
 | BurgerKing.sgmodule | 汉堡王中国 | xingjiu29/BurgerKing（原生模块） |
+| CAR-Inc..sgmodule | 神州租车 | xingjiu29/CAR-Inc.（原生模块） |
 | CHAGEE.sgmodule | 霸王茶姬 | xingjiu29/CHAGEE（原生模块） |
 | Cainiao.sgmodule | 菜鸟 | xingjiu29/Cainiao（原生模块） |
 | Damai.sgmodule | 大麦 | xingjiu29/Damai |
@@ -36,6 +37,7 @@ xingjiu29 的 35 个 Surge 模块（2026-12-14 首次转换，此后由 Actions 
 | Tmall.sgmodule | 天猫 | xingjiu29/Tmall |
 | Umetrip.sgmodule | 航旅纵横 | xingjiu29/Umetrip |
 | Walmart.sgmodule | 沃尔玛 | xingjiu29/Walmart |
+| Xiaoxiang-Supermarket.sgmodule | 小象超市 | xingjiu29/Xiaoxiang-Supermarket（原生模块） |
 | Youku.sgmodule | 优酷 | xingjiu29/Youku（原生模块） |
 | Zhihu.sgmodule | 知乎 | xingjiu29/Zhihu（原生模块） |
 | foodpanda.sgmodule | foodpanda | xingjiu29/foodpanda |
