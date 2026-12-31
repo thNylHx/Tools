@@ -3,18 +3,21 @@
 # 只加带 Loon 插件或原生 Surge 模块的仓库；MyBlockads 合并来源不自动加
 # 手动删过的记进 xingjiu29-excluded.conf，自动发现时跳过，不会加回来
 # 已知仓库每轮复查原生模块标记：上游补齐原生且参数不落后就标原生，落后或删了就去掉
-# 退出码：0 成功（含无新增），1 有仓库没加成或查询失败（已加成的照常写入）
+# README 每轮按清单全量重建，缺行/重复/孤儿/计数分歧当轮自愈；清单与 README 原子写
+# 退出码：0 成功（含无新增），1 有仓库没加成或查询失败（已加成的照常写入；
+# README 结构坏了除外，清单与 README 均不写）
 
 import http.client
 import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
-from urllib.parse import quote, unquote
+from urllib.parse import quote, unquote, urlsplit
 
 REPO = Path(__file__).resolve().parents[2]
 CONF = Path(os.environ.get("XINGJIU_CONF", REPO / ".github/xingjiu29-sources.conf"))
@@ -39,25 +42,99 @@ class DiscoverError(Exception):
 
 
 def read_excluded():
+    # 每行一个仓库名；BOM/行内注释/完整 URL/多余后缀等不合规写法
+    # 能规范化的规范化后照常命中，不能的警告并跳过，不静默失效
     if not EXCLUDED.exists():
         return set()
-    return {
-        line.strip().lower()
-        for line in EXCLUDED.read_text(encoding="utf-8").splitlines()
-        if line.strip() and not line.strip().startswith("#")
-    }
+    raw = EXCLUDED.read_bytes()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        print(f"::warning::{EXCLUDED} 带 BOM，已按 utf-8-sig 规范化读取")
+    excluded = set()
+    for lineno, raw_line in enumerate(
+        raw.decode("utf-8-sig", errors="replace").splitlines(), 1
+    ):
+        line = raw_line.strip().strip("\ufeff").strip()
+        if not line or line.startswith("#"):
+            continue
+        original = line
+        reasons = []
+        if "#" in line:
+            line = line.split("#", 1)[0].strip()
+            reasons.append("行内注释")
+        if len(line) >= 2 and line[0] == line[-1] and line[0] in "\"'`":
+            line = line[1:-1].strip()
+            reasons.append("带引号")
+        if "://" in line:
+            parts = [unquote(p) for p in urlsplit(line).path.split("/") if p]
+            if OWNER in parts and parts.index(OWNER) + 1 < len(parts):
+                line = parts[parts.index(OWNER) + 1]
+                reasons.append("完整 URL")
+            else:
+                print(
+                    f"::warning::{EXCLUDED}:{lineno} 排除名单格式不合规：{original!r}，"
+                    f"URL 里找不到 {OWNER}/<仓库名>，本行不命中，已跳过"
+                )
+                continue
+        elif "/" in line:
+            parts = [unquote(p) for p in line.split("/") if p]
+            line = parts[1] if parts and parts[0] == OWNER and len(parts) > 1 else parts[0]
+            reasons.append("带路径")
+        for suffix in (".sgmodule", ".plugin", ".git"):
+            if line.lower().endswith(suffix):
+                line = line[: -len(suffix)]
+                reasons.append(f"多余 {suffix} 后缀已去掉")
+                break
+        if not REPO_NAME_RE.fullmatch(line) or line in (".", ".."):
+            print(
+                f"::warning::{EXCLUDED}:{lineno} 排除名单格式不合规：{original!r}，"
+                "不是仓库名，本行不命中，已跳过"
+            )
+            continue
+        if reasons:
+            print(
+                f"::warning::{EXCLUDED}:{lineno} 排除名单格式不合规"
+                f"（{'、'.join(reasons)}）：{original!r}，已规范化为 {line}"
+            )
+        excluded.add(line.lower())
+    return excluded
+
+
+class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    # urllib 默认重定向会把 Authorization 原样带到新地址，跨 host 或
+    # https 降级 http 时剥掉，免得 token 漏给跳转目标
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is None:
+            return None
+        old, target = urlsplit(req.full_url), urlsplit(new.full_url)
+        same_host = (
+            (old.hostname or "").lower() == (target.hostname or "").lower()
+            and old.port == target.port
+        )
+        if not same_host or (old.scheme == "https" and target.scheme != "https"):
+            for store in (new.headers, new.unredirected_hdrs):
+                for key in [k for k in store if k.lower() == "authorization"]:
+                    del store[key]
+        return new
+
+
+OPENER = urllib.request.build_opener(SafeRedirectHandler())
 
 
 def request(url, accept):
     headers = {"User-Agent": "Mozilla/5.0", "Accept": accept}
     token = os.environ.get("GITHUB_TOKEN")
-    if token and url.startswith(API):
+    url_parts, api_parts = urlsplit(url), urlsplit(API)
+    if token and url_parts.scheme == api_parts.scheme and (
+        (url_parts.hostname or "").lower() == (api_parts.hostname or "").lower()
+        and url_parts.port == api_parts.port
+    ):
         headers["Authorization"] = f"Bearer {token}"
     last_error = None
     for attempt in range(3):
         try:
             req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=30) as response:
+            with OPENER.open(req, timeout=30) as response:
                 return response.read()
         except urllib.error.HTTPError as exc:
             if exc.code == 404:
@@ -184,26 +261,115 @@ def insert_conf_line(text, output, url):
     return "\n".join(lines) + "\n"
 
 
-def update_readme(text, output, app, repo, native_mark, total):
+def write_atomic(path, text):
+    # 同目录临时文件写完 fsync 后 os.replace，崩溃/断电不留半截文件
+    data = text.encode("utf-8") if isinstance(text, str) else text
+    fd, temp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        try:
+            mode = path.stat().st_mode & 0o7777
+        except FileNotFoundError:
+            mode = 0o644
+        os.chmod(temp, mode)
+        os.replace(temp, path)
+    except BaseException:
+        try:
+            os.unlink(temp)
+        except OSError:
+            pass
+        raise
+
+
+def rebuild_readme(text, conf_text, marks, added_apps, errors):
+    # 每轮按清单全量重建表格：conf 与 README 分歧（缺行/重复/孤儿/计数错）
+    # 当轮自愈，不等下次新增。应用名优先本轮新查/已有行，缺行才回源取；
+    # 原生标记优先本轮复查结果，查不到的保留已有行标记
     if not README_COUNT_RE.search(text):
         raise DiscoverError("README 里找不到模块数量，结构变了，中止")
-    text = README_COUNT_RE.sub(rf"\g<1>{total}\g<2>", text, count=1)
-    source = f"{OWNER}/{repo}" + ("（原生模块）" if native_mark else "")
-    row = f"| {output} | {app} | {source} |"
-    lines = text.splitlines()
-    last_row = None
-    for index, line in enumerate(lines):
+    existing = {}
+    for line in text.splitlines():
         match = README_ROW_RE.match(line)
         if not match:
             continue
-        last_row = index
-        if output < match.group(1):
-            lines.insert(index, row)
-            return "\n".join(lines) + "\n"
-    if last_row is None:
-        raise DiscoverError("README 里找不到模块表格，中止")
-    lines.insert(last_row + 1, row)
-    return "\n".join(lines) + "\n"
+        output, app, source = match.group(1), match.group(2).strip(), match.group(3).strip()
+        if output in existing:
+            print(f"::warning::README 重复行 {output}，重建时去重")
+            continue
+        native = source.endswith("（原生模块）")
+        if native:
+            source = source[: -len("（原生模块）")].strip()
+        repo = source[len(OWNER) + 1:] if source.startswith(f"{OWNER}/") else None
+        existing[output] = (app, repo, native)
+
+    rows = []
+    entry_outputs = set()
+    for line in conf_text.splitlines():
+        if not line.strip() or line.strip().startswith("#"):
+            continue
+        output, _, url = line.partition("|")
+        output, url = output.strip(), url.strip()
+        if output.lower() in {name.lower() for name in entry_outputs}:
+            errors.append(f"清单输出文件名重复 {output}，README 只保留首行")
+            continue
+        match = CONF_REPO_RE.search(url)
+        if not match:
+            errors.append(f"清单行无法解析仓库 {output}，不进 README")
+            continue
+        repo = unquote(match.group(1))
+        entry_outputs.add(output)
+        old = existing.get(output)
+        if output in added_apps:
+            app = added_apps[output]
+        elif old and old[1] and old[1].lower() == repo.lower():
+            app = old[0]
+        else:
+            if old:
+                print(f"::warning::README 行 {output} 来源与清单不符，重建时修正")
+            else:
+                print(f"::warning::README 缺行 {output}，按清单补齐")
+            try:
+                source_text = fetch_text(url)
+            except DiscoverError as exc:
+                source_text = None
+                errors.append(str(exc))
+            if source_text is None:
+                errors.append(f"{output} README 缺行且来源取不到，应用名暂用仓库名")
+                app = repo
+            else:
+                app = app_name(source_text, repo)
+        native = marks[output] if output in marks else bool(old and old[2])
+        rows.append((output, app, repo, native))
+    for output in existing:
+        if output not in entry_outputs:
+            print(f"::warning::README 孤儿行 {output} 清单里没有，重建时删除")
+    rows.sort(key=lambda row: row[0])
+    row_lines = [
+        f"| {output} | {app} | {OWNER}/{repo}"
+        + ("（原生模块）" if native else "") + " |"
+        for output, app, repo, native in rows
+    ]
+    lines = text.splitlines()
+    first_row = next(
+        (i for i, line in enumerate(lines) if README_ROW_RE.match(line)), None
+    )
+    if first_row is None:
+        separator = next(
+            (i for i, line in enumerate(lines)
+             if re.match(r"^\|[\s:|-]+\|$", line)),
+            None,
+        )
+        if separator is None:
+            raise DiscoverError("README 里找不到模块表格，中止")
+        lines[separator + 1:separator + 1] = row_lines
+    else:
+        lines = [line for line in lines if not README_ROW_RE.match(line)]
+        lines[first_row:first_row] = row_lines
+    text = "\n".join(lines) + "\n"
+    return README_COUNT_RE.sub(rf"\g<1>{len(rows)}\g<2>", text, count=1)
 
 
 def check_native(repo):
@@ -221,19 +387,6 @@ def check_native(repo):
     if plugin_text is None or native_text is None:
         raise DiscoverError(f"{repo} 来源文件取不到")
     return native_is_current(plugin_text, native_text)
-
-
-def refresh_readme_marks(text, marks, repo_by_output):
-    lines = []
-    for line in text.splitlines():
-        match = README_ROW_RE.match(line)
-        if match and match.group(1) in marks:
-            output, app = match.group(1), match.group(2).strip()
-            repo = repo_by_output[output]
-            source = f"{OWNER}/{repo}" + ("（原生模块）" if marks[output] else "")
-            line = f"| {output} | {app} | {source} |"
-        lines.append(line)
-    return "\n".join(lines) + "\n"
 
 
 def main():
@@ -265,6 +418,8 @@ def main():
 
     excluded = read_excluded()
     added = []
+    added_apps = {}
+    added_marks = {}
     errors = []
     marks = {}
     skipped = []
@@ -308,45 +463,53 @@ def main():
                 native_mark = bool(native_text) and native_is_current(
                     source_text, native_text
                 )
-            new_conf = insert_conf_line(conf_text, output, raw_url(name, source_file))
-            new_readme = update_readme(
-                readme_text,
-                output,
-                app_name(source_text, name),
-                name,
-                native_mark,
-                total + 1,
-            )
-            conf_text, readme_text = new_conf, new_readme
+            conf_text = insert_conf_line(conf_text, output, raw_url(name, source_file))
+            added_apps[output] = app_name(source_text, name)
+            added_marks[output] = native_mark
             total += 1
         except DiscoverError as exc:
             errors.append(str(exc))
             continue
         known_repos.add(name.lower())
         known_outputs.add(output.lower())
+        repo_by_output[output] = name
         added.append(name)
         print(f"新增仓库 {name}，已加入清单（{'原生模块' if native_mark else '转换插件'}）")
 
     if skipped:
         print(f"排除名单跳过 {len(skipped)} 个：{'、'.join(skipped)}")
     if marks:
-        readme_text = refresh_readme_marks(readme_text, marks, repo_by_output)
         print(f"原生模块 {sum(marks.values())}/{len(marks)} 个")
-    if added:
-        CONF.write_text(conf_text, encoding="utf-8")
-        print(f"清单更新：新增 {len(added)} 个，共 {total} 个")
-    elif errors:
-        print(f"有仓库没加成，清单共 {total} 个")
+    # 每轮按清单全量重建 README 自愈分歧；结构坏了两边都不写，
+    # 免得清单先行、README 永久落后。两文件各自原子写，写一半崩溃
+    # 留下的分歧下一轮重建补齐
+    try:
+        new_readme = rebuild_readme(
+            readme_text, conf_text, {**marks, **added_marks}, added_apps, errors
+        )
+    except DiscoverError as exc:
+        errors.append(str(exc))
+        new_readme = None
+    written_added = 0
+    if new_readme is None:
+        print("README 结构异常，清单与 README 均未写入")
     else:
-        print(f"无新增仓库，清单共 {total} 个")
-    if readme_text != README.read_text(encoding="utf-8"):
-        README.write_text(readme_text, encoding="utf-8")
-        print("README 已更新")
+        if added:
+            write_atomic(CONF, conf_text)
+            written_added = len(added)
+            print(f"清单更新：新增 {len(added)} 个，共 {total} 个")
+        elif errors:
+            print(f"有仓库没加成，清单共 {total} 个")
+        else:
+            print(f"无新增仓库，清单共 {total} 个")
+        if new_readme != readme_text:
+            write_atomic(README, new_readme)
+            print("README 已更新")
 
     output_env = os.environ.get("GITHUB_OUTPUT")
     if output_env:
         with open(output_env, "a", encoding="utf-8") as handle:
-            handle.write(f"discovered_count={len(added)}\n")
+            handle.write(f"discovered_count={written_added}\n")
 
     for error in errors:
         print(f"::error::{error}")

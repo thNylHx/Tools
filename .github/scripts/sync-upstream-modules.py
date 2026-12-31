@@ -10,12 +10,13 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 if len(sys.argv) not in (4, 5):
     print(
@@ -56,16 +57,42 @@ class SyncError(Exception):
     pass
 
 
+class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    # urllib 默认重定向会把 Authorization 原样带到新地址，跨 host 或
+    # https 降级 http 时剥掉，免得 token 漏给跳转目标
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is None:
+            return None
+        old, target = urlsplit(req.full_url), urlsplit(new.full_url)
+        same_host = (
+            (old.hostname or "").lower() == (target.hostname or "").lower()
+            and old.port == target.port
+        )
+        if not same_host or (old.scheme == "https" and target.scheme != "https"):
+            for store in (new.headers, new.unredirected_hdrs):
+                for key in [k for k in store if k.lower() == "authorization"]:
+                    del store[key]
+        return new
+
+
+OPENER = urllib.request.build_opener(SafeRedirectHandler())
+
+
 def request(url, accept):
     headers = {"User-Agent": "Mozilla/5.0", "Accept": accept}
     token = os.environ.get("GITHUB_TOKEN")
-    if token and url.startswith(API_URL):
+    url_parts, api_parts = urlsplit(url), urlsplit(API_URL)
+    if token and url_parts.scheme == api_parts.scheme and (
+        (url_parts.hostname or "").lower() == (api_parts.hostname or "").lower()
+        and url_parts.port == api_parts.port
+    ):
         headers["Authorization"] = f"Bearer {token}"
     last_error = None
     for attempt in range(3):
         try:
             req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=30) as response:
+            with OPENER.open(req, timeout=30) as response:
                 return response.read()
         except urllib.error.HTTPError as exc:
             if exc.code in (403, 429):
@@ -132,6 +159,30 @@ def normalize_github_raw_urls(data):
     return GITHUB_RAW_RE.sub(rb"https://raw.githubusercontent.com/\1/\2/", data)
 
 
+def write_atomic(path, data):
+    # 同目录临时文件写完 fsync 后 os.replace，崩溃/断电不留半截文件
+    if isinstance(data, str):
+        data = data.encode("utf-8")
+    fd, temp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        try:
+            mode = path.stat().st_mode & 0o7777
+        except FileNotFoundError:
+            mode = 0o644
+        os.chmod(temp, mode)
+        os.replace(temp, path)
+    except BaseException:
+        try:
+            os.unlink(temp)
+        except OSError:
+            pass
+        raise
+
+
 def save_module(name, dest, data):
     # 上游带 BOM 就剥掉再落盘，免得 #!name 认不出来
     data = data.removeprefix(b"\xef\xbb\xbf")
@@ -147,7 +198,7 @@ def save_module(name, dest, data):
         if old_size > 0 and len(data) < old_size * 0.5:
             return None
     existed = dest.exists()
-    dest.write_bytes(data)
+    write_atomic(dest, data)
     return "updated" if existed else "added"
 
 
@@ -224,7 +275,7 @@ def write_readme(paths):
     text = "\n".join(lines)
     readme = OUTPUT_DIR / "README.md"
     if not readme.exists() or readme.read_text(encoding="utf-8") != text:
-        readme.write_text(text, encoding="utf-8")
+        write_atomic(readme, text)
 
 
 def main():

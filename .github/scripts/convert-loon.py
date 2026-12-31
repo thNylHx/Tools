@@ -8,6 +8,7 @@ import http.client
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -22,8 +23,35 @@ SECTION_RE = re.compile(
     r"MITM|Panel|General|Host)\]\s*$",
     re.MULTILINE,
 )
-NAME_RE = re.compile(r"^#!name[^\S\n]*=[^\S\n]*\S", re.MULTILINE)
-PLUGIN_ARG_RE = re.compile(r"^([\w]+)\s*=\s*(?:switch|input|select)\b", re.MULTILINE)
+NAME_RE = re.compile(r"^#!name[^\S\n]*=[^\S\n]*(\S.*)$", re.MULTILINE)
+PLUGIN_ARG_RE = re.compile(r"^([\w-]+)\s*=\s*(?:switch|input|select)\b")
+# 骤降绝对下限：旧文件不小于它时，新内容不得小于它，
+# 免得每轮只缩不到一半、逐轮把文件缩没绕过比例护栏
+MIN_SIZE = 256
+
+
+def atomic_write_bytes(dest, data):
+    # 临时文件 + os.replace 原子落盘，写一半崩了也不毁旧文件
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=dest.parent, prefix=dest.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.chmod(tmp, dest.stat().st_mode & 0o777 if dest.exists() else 0o644)
+        os.replace(tmp, dest)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def atomic_write_text(dest, text):
+    atomic_write_bytes(dest, text.encode("utf-8"))
+
+
 MODULE_ARG_RE = re.compile(r"^#!arguments[^\S\n]*=[^\S\n]*(.+)$", re.MULTILINE)
 
 
@@ -83,7 +111,19 @@ def native_url(url):
 
 
 def plugin_arguments(text):
-    return set(PLUGIN_ARG_RE.findall(text))
+    # 只认 [Argument] 段里的参数定义，参数名可带连字符
+    names = set()
+    in_argument = False
+    for line in text.splitlines():
+        header = re.match(r"^\[([^\]]+)\]\s*(?:#.*)?$", line)
+        if header:
+            in_argument = header.group(1).strip().lower() == "argument"
+            continue
+        if in_argument:
+            match = PLUGIN_ARG_RE.match(line.strip())
+            if match:
+                names.add(match.group(1))
+    return names
 
 
 def split_arguments(text):
@@ -116,7 +156,9 @@ def native_is_current(name, native_data, plugin_url):
     # 原生模块参数少于插件说明没跟上插件更新，改走转换
     plugin_data, _status = fetch_url(plugin_url)
     if plugin_data is None:
-        return True
+        # 插件拉取失败就判不了原生模块新不新，返回 None 让调用方
+        # 保留旧版报失败，不默认用原生模块覆盖
+        return None
     plugin_args = plugin_arguments(plugin_data.decode("utf-8-sig", errors="replace"))
     if not plugin_args:
         return True
@@ -129,22 +171,28 @@ def native_is_current(name, native_data, plugin_url):
 
 
 def upstream_deleted(url):
-    # 上游插件已删除（404）才算删除，其他情况算失败保留旧版
+    # 上游插件已删除（404）才算删除，要重试确认；其他情况算失败保留旧版
     req = urllib.request.Request(
         url, headers={"User-Agent": "Loon/860 CFNetwork/3826.500.111.2.2 Darwin/24.4.0"}
     )
-    try:
-        with urllib.request.urlopen(req, timeout=30):
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=30):
+                return False
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                return False
+            if attempt == 2:
+                return True
+        except Exception:
             return False
-    except urllib.error.HTTPError as e:
-        return e.code == 404
-    except Exception:
-        return False
+        time.sleep(3)
+    return False
 
 
 def fail_or_deleted(name, url, dest):
+    # 先不删本地，等 main 过数量骤降护栏后统一删
     if upstream_deleted(url):
-        dest.unlink(missing_ok=True)
         return name, "deleted"
     return name, "fail"
 
@@ -164,20 +212,28 @@ def save_module(name, dest, data, shrink_ratio=0.5):
     # 上游带 BOM 就剥掉再落盘，免得 #!name 认不出来
     data = data.removeprefix(b"\xef\xbb\xbf")
     data = normalize_github_raw_urls(data)
+    old_data = dest.read_bytes() if dest.exists() else None
     # 与现有文件逐字一致就不用再校验（个别插件转换后只有头部，如 DNS防泄露）
-    if dest.exists() and dest.read_bytes() == data:
+    if old_data == data:
         return name, "same"
     text = data.decode("utf-8-sig", errors="replace")
     # 校验：有名称、有 section，拦错误页和残缺产物
-    if not NAME_RE.search(text) or not SECTION_RE.search(text):
+    match = NAME_RE.search(text)
+    if not match or not SECTION_RE.search(text):
         return None
-    if dest.exists():
-        old_size = dest.stat().st_size
-        if old_size > 0 and len(data) < old_size * shrink_ratio:
+    if old_data is not None:
+        # 名称与旧版对不上多半是转错了文件，保留旧版
+        old_match = NAME_RE.search(old_data.decode("utf-8-sig", errors="replace"))
+        if old_match and old_match.group(1).strip() != match.group(1).strip():
+            print(f"::warning::{name} 名称由「{old_match.group(1).strip()}」"
+                  f"变成「{match.group(1).strip()}」，保留旧版")
             return name, "fail"
-    existed = dest.exists()
-    dest.write_bytes(data)
-    return name, "updated" if existed else "added"
+        if len(old_data) > 0 and len(data) < len(old_data) * shrink_ratio:
+            return name, "fail"
+        if len(old_data) >= MIN_SIZE and len(data) < MIN_SIZE:
+            return name, "fail"
+    atomic_write_bytes(dest, data)
+    return name, "updated" if old_data is not None else "added"
 
 
 def convert_one(name, url):
@@ -198,7 +254,11 @@ def convert_one(name, url):
     if native:
         data, status = fetch_url(native)
         if data is not None:
-            if native_is_current(name, data, url):
+            current = native_is_current(name, data, url)
+            if current is None:
+                print(f"::warning::{name} 插件拉取失败，判不了原生模块新旧，保留旧版")
+                return name, "fail"
+            if current:
                 # 原生模块本就比转换版精简，骤降门槛放宽到四分之一，
                 # 只拦坏成残件的情况
                 result = save_module(name, dest, data, shrink_ratio=0.25)
@@ -232,6 +292,7 @@ def convert_one(name, url):
 def main():
     sources = read_conf()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    existing = {name for name, _u in sources if (OUTPUT_DIR / name).exists()}
     added, updated, deleted, failed = [], [], [], []
     with ThreadPoolExecutor(max_workers=8) as pool:
         for name, status in pool.map(lambda s: convert_one(*s), sources):
@@ -243,6 +304,22 @@ def main():
                 deleted.append(name)
             elif status == "fail":
                 failed.append(name)
+    # 全删/大面积删多半是上游或网络异常，标红保留本地、不提交，
+    # 等人工确认上游真删了再处理
+    actual_deleted = [name for name in deleted if name in existing]
+    guard = bool(deleted) and (
+        len(deleted) == len(sources)
+        or (len(sources) >= 4 and len(deleted) * 2 > len(sources))
+        or (len(existing) >= 4 and len(actual_deleted) * 2 > len(existing))
+    )
+    if guard:
+        print(f"::error::上游删除 {len(deleted)}/{len(sources)} 个模块，"
+              "数量骤降，保留本地不删除，中止提交")
+        failed = failed + deleted
+        deleted = []
+    else:
+        for name in deleted:
+            (OUTPUT_DIR / name).unlink(missing_ok=True)
     ok = len(sources) - len(failed)
     print(
         f"同步完成：成功 {ok}/{len(sources)}，新增 {len(added)}，"
@@ -274,7 +351,7 @@ def main():
             f.write("".join(f"{n}\n" for n in sorted(failed)))
             f.write("__FAILED_EOF__\n")
 
-    if ok == 0:
+    if guard or ok == 0:
         return 1
     if failed:
         return 2

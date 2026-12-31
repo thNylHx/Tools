@@ -11,6 +11,7 @@
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -49,6 +50,39 @@ ARG_DEF_RE = re.compile(r"^(\w+)\s*=\s*(?:switch|input|select)\b")
 
 class MergeError(Exception):
     pass
+
+
+def atomic_write_bytes(dest, data):
+    # 临时文件 + os.replace 原子落盘，写一半崩了也不毁旧文件
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=dest.parent, prefix=dest.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.chmod(tmp, dest.stat().st_mode & 0o777 if dest.exists() else 0o644)
+        os.replace(tmp, dest)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def atomic_write_text(dest, text):
+    atomic_write_bytes(dest, text.encode("utf-8"))
+
+
+def parse_mitm_hosts(line):
+    # hostname 行统一解析：%APPEND% 在域名前/中/后都认，剥行尾 # 注释；
+    # 不是 hostname 行返回 None
+    match = re.match(r"\s*hostname\s*=\s*(.*)$", line, re.IGNORECASE)
+    if not match:
+        return None
+    value = match.group(1).split("#", 1)[0]
+    value = re.sub(r"%APPEND%", ",", value, flags=re.IGNORECASE)
+    return [host.strip() for host in value.split(",") if host.strip()]
 
 
 def load_sources():
@@ -162,7 +196,7 @@ def parse(app, data):
         line = raw.rstrip()
         if line.startswith("#!"):
             continue
-        match = re.match(r"^\[(.+)\]\s*$", line)
+        match = re.match(r"^\[([^\]]+)\]\s*(?:#.*)?$", line)
         if match:
             name = match.group(1).strip()
             current = SECTION_ALIASES.get(name.lower(), name)
@@ -209,34 +243,34 @@ def rename_references(line, app, names):
     name_set = set(names)
 
     def brace_list(match):
-        items = [item.strip() for item in match.group(1).split(",")]
-        return "argument={" + ",".join(
+        items = [item.strip() for item in match.group(2).split(",")]
+        return match.group(1) + "{" + ",".join(
             prefix + item if item in name_set else item for item in items
         ) + "}"
 
-    line = re.sub(r"argument=\{([^}]*)\}", brace_list, line)
+    line = re.sub(r"(argument\s*=\s*)\{([^}]*)\}", brace_list, line)
     line = re.sub(
-        r"\{\{\{(\w+)\}\}\}",
+        r"\{\{\{\s*(\w+)\s*\}\}\}",
         lambda m: "{{{" + prefix + m.group(1) + "}}}"
         if m.group(1) in name_set else m.group(0),
         line,
     )
     line = re.sub(
-        r"\$\{(\w+)\}",
+        r"\$\{\s*(\w+)\s*\}",
         lambda m: "${" + prefix + m.group(1) + "}"
         if m.group(1) in name_set else m.group(0),
         line,
     )
     def brace_array(match):
         inner = re.sub(
-            r"\{(\w+)\}",
+            r"\{\s*(\w+)\s*\}",
             lambda m: "{" + prefix + m.group(1) + "}"
             if m.group(1) in name_set else m.group(0),
-            match.group(1),
+            match.group(2),
         )
-        return "argument=[" + inner + "]"
+        return match.group(1) + "[" + inner + "]"
 
-    line = re.sub(r"argument=\[([^\]]*)\]", brace_array, line)
+    line = re.sub(r"(argument\s*=\s*)\[([^\]]*)\]", brace_array, line)
     return line
 
 
@@ -246,14 +280,14 @@ def used_arguments(sections):
         if section == "Argument":
             continue
         for line in lines:
-            for group in re.findall(r"argument=\{([^}]*)\}", line):
+            for group in re.findall(r"argument\s*=\s*\{([^}]*)\}", line):
                 used.update(
                     item.strip() for item in group.split(",") if item.strip()
                 )
-            used.update(re.findall(r"\{\{\{(\w+)\}\}\}", line))
-            used.update(re.findall(r"\$\{(\w+)\}", line))
-            for group in re.findall(r"argument=\[([^\]]*)\]", line):
-                used.update(re.findall(r"\{(\w+)\}", group))
+            used.update(re.findall(r"\{\{\{\s*(\w+)\s*\}\}\}", line))
+            used.update(re.findall(r"\$\{\s*(\w+)\s*\}", line))
+            for group in re.findall(r"argument\s*=\s*\[([^\]]*)\]", line):
+                used.update(re.findall(r"\{\s*(\w+)\s*\}", group))
     return used
 
 
@@ -372,24 +406,52 @@ def build(apps, parsed):
         for line in sections.get("MitM", []):
             if not line.strip() or line.lstrip().startswith("#"):
                 continue
-            match = re.match(r"\s*hostname\s*=\s*(.*)$", line, re.IGNORECASE)
-            if not match:
+            hosts = parse_mitm_hosts(line)
+            if hosts is None:
                 raise MergeError(f"{app} MitM 行无法解析：{line}")
-            value = match.group(1).replace("%APPEND%", " ")
-            for host in value.split(","):
-                host = host.strip()
-                if host and host.lower() not in seen_hosts:
+            for host in hosts:
+                if host.lower() not in seen_hosts:
                     seen_hosts.add(host.lower())
                     hostnames.append(host)
     hostnames.sort(key=lambda host: host.lstrip("*.").lower())
     stats["MitM hostnames"] = (len(hostnames), len(hostnames))
-    body.append("[MitM]")
-    body.append("hostname = " + ", ".join(hostnames))
-    body.append("")
+    if hostnames:
+        body.append("[MitM]")
+        body.append("hostname = " + ", ".join(hostnames))
+        body.append("")
 
     text = normalize_github_raw_urls("\n".join(header + [""] + body))
     if not text.endswith("\n"):
         text += "\n"
+
+    # 成品核对：参数不重名（去重会吞掉重复定义行，按来源名单先查），
+    # 定义与引用一一对应（url 是内置变量）
+    defined_list = [f"{app}_{name}" for app, _k, _s in apps
+                    for name in parsed[app][1]]
+    dup = sorted({n for n in defined_list if defined_list.count(n) > 1})
+    if dup:
+        raise MergeError(f"参数重名 {dup}，中止")
+    final_sections = {}
+    current = None
+    for line in text.splitlines():
+        header_match = re.match(r"^\[([^\]]+)\]\s*(?:#.*)?$", line)
+        if header_match:
+            current = header_match.group(1).strip()
+            final_sections.setdefault(current, [])
+            continue
+        if current is not None:
+            final_sections[current].append(line)
+    defined = set()
+    for line in final_sections.get("Argument", []):
+        match = ARG_DEF_RE.match(line.strip())
+        if match:
+            defined.add(match.group(1))
+    used = used_arguments(final_sections) - {"url"}
+    if defined != used:
+        raise MergeError(
+            f"参数与引用对不上，未定义 {sorted(used - defined)}，"
+            f"未使用 {sorted(defined - used)}，中止"
+        )
     return text, stats, removed, argument_count, len(hostnames)
 
 
@@ -400,7 +462,7 @@ def app_fingerprints(text):
     section = None
     app = None
     for line in text.splitlines():
-        match = re.match(r"^\[(.+)\]\s*$", line)
+        match = re.match(r"^\[([^\]]+)\]\s*(?:#.*)?$", line)
         if match:
             section = match.group(1).strip()
             app = None
@@ -487,8 +549,7 @@ def main():
 
     beijing = timezone(timedelta(hours=8))
     date = datetime.now(beijing).strftime("%Y-%m-%d %H:%M:%S")
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_text(text.replace(DATE_PLACEHOLDER, f"#!date = {date}"), encoding="utf-8")
+    atomic_write_text(TARGET, text.replace(DATE_PLACEHOLDER, f"#!date = {date}"))
     print(f"Loon MyBlockads 已重新合并：{len(apps)} 个软件，参数 {argument_count} 个，#!date = {date}")
     for section, (total, unique) in stats.items():
         print(f"[{section}] lines={total} unique={unique}")

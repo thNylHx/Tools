@@ -4,8 +4,10 @@
 # 用法：update-ikelee-readme.py [来源清单] [模块目录]
 # 退出码：0 成功，1 清单有误或一个模块都找不到（README 不动）
 
+import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -13,6 +15,29 @@ REPO = Path(__file__).resolve().parents[2]
 CONF = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / ".github/ikelee-sources.conf"
 MODULE_DIR = Path(sys.argv[2]) if len(sys.argv) > 2 else REPO / "Surge/ikelee"
 NAME_RE = re.compile(r"^#!name[^\S\n]*=[^\S\n]*(.+)$", re.MULTILINE)
+
+
+def write_atomic(path, text):
+    # 同目录临时文件写完 fsync 后 os.replace，崩溃/断电不留半截文件
+    data = text.encode("utf-8") if isinstance(text, str) else text
+    fd, temp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        try:
+            mode = path.stat().st_mode & 0o7777
+        except FileNotFoundError:
+            mode = 0o644
+        os.chmod(temp, mode)
+        os.replace(temp, path)
+    except BaseException:
+        try:
+            os.unlink(temp)
+        except OSError:
+            pass
+        raise
 
 
 def read_conf():
@@ -102,7 +127,7 @@ def main():
     if readme.exists() and readme.read_text(encoding="utf-8") == text:
         print(f"ikelee README 无变化（{len(rows)} 个模块）")
     else:
-        readme.write_text(text, encoding="utf-8")
+        write_atomic(readme, text)
         print(f"ikelee README 已更新（{len(rows)} 个模块）")
     return 0
 

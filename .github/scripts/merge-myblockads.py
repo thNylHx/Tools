@@ -7,6 +7,7 @@ import http.client
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -34,6 +35,9 @@ EXCLUDED_LINES = {
     "DOMAIN-SUFFIX,tanx.com,REJECT",
     "DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP",
 }
+
+# 排除名单比较时去掉空格，规则写法带不带空格都认得出
+EXCLUDED_LINES_NOSPACE = {re.sub(r"\s+", "", line) for line in EXCLUDED_LINES}
 
 SECTION_ORDER = [
     "Rule",
@@ -69,6 +73,39 @@ ARG_PREFIX = {
 
 class MergeError(Exception):
     pass
+
+
+def atomic_write_bytes(dest, data):
+    # 临时文件 + os.replace 原子落盘，写一半崩了也不毁旧文件
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=dest.parent, prefix=dest.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.chmod(tmp, dest.stat().st_mode & 0o777 if dest.exists() else 0o644)
+        os.replace(tmp, dest)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def atomic_write_text(dest, text):
+    atomic_write_bytes(dest, text.encode("utf-8"))
+
+
+def parse_mitm_hosts(line):
+    # hostname 行统一解析：%APPEND% 在域名前/中/后都认，剥行尾 # 注释；
+    # 不是 hostname 行返回 None
+    match = re.match(r"\s*hostname\s*=\s*(.*)$", line, re.IGNORECASE)
+    if not match:
+        return None
+    value = match.group(1).split("#", 1)[0]
+    value = re.sub(r"%APPEND%", ",", value, flags=re.IGNORECASE)
+    return [host.strip() for host in value.split(",") if host.strip()]
 
 
 def load_sources():
@@ -146,7 +183,7 @@ def parse(app, data):
                 name, value = body.split("=", 1)
                 meta[name.strip()] = value.strip()
             continue
-        match = re.match(r"^\[(.+)\]\s*$", line)
+        match = re.match(r"^\[([^\]]+)\]\s*(?:#.*)?$", line)
         if match:
             current = match.group(1).strip()
             sections.setdefault(current, [])
@@ -316,7 +353,7 @@ def build(apps, parsed):
             kept = []
             for line in lines:
                 stripped = line.strip()
-                if stripped in EXCLUDED_LINES:
+                if re.sub(r"\s+", "", stripped) in EXCLUDED_LINES_NOSPACE:
                     removed.append((section, app, f"EXCLUDED {stripped}"))
                     continue
                 if stripped and not stripped.startswith("#"):
@@ -359,12 +396,10 @@ def build(apps, parsed):
         for line in sections.get("MITM", []):
             if not line.strip() or line.lstrip().startswith("#"):
                 continue
-            if re.match(r"\s*hostname\s*=", line, re.IGNORECASE):
-                if "%APPEND%" not in line:
-                    raise MergeError(f"{app} MITM hostname 行无法解析：{line}")
-                for host in line.split("%APPEND%", 1)[1].split(","):
-                    host = host.strip()
-                    if host and host.lower() not in seen_hosts:
+            hosts = parse_mitm_hosts(line)
+            if hosts is not None:
+                for host in hosts:
+                    if host.lower() not in seen_hosts:
                         seen_hosts.add(host.lower())
                         hostnames.append(host)
             elif re.match(r"\s*(h2|auto-quic-block)\s*=", line,
@@ -376,7 +411,8 @@ def build(apps, parsed):
     hostnames.sort(key=lambda host: host.lstrip("*.").lower())
     stats["MITM hostnames"] = (len(hostnames), len(hostnames))
     body.append("[MITM]")
-    body.append("hostname = %APPEND% " + ", ".join(hostnames))
+    if hostnames:
+        body.append("hostname = %APPEND% " + ", ".join(hostnames))
     body.append("h2 = true")
     body.append("auto-quic-block = true")
     body.append("")
@@ -415,7 +451,7 @@ def app_fingerprints(text):
                         apps.setdefault(owner, []).append(("arguments", item))
                         break
             continue
-        match = re.match(r"^\[(.+)\]\s*$", line)
+        match = re.match(r"^\[([^\]]+)\]\s*(?:#.*)?$", line)
         if match:
             section = match.group(1).strip()
             app = None
@@ -496,7 +532,7 @@ def main():
 
     beijing = timezone(timedelta(hours=8))
     date = datetime.now(beijing).strftime("%Y-%m-%d %H:%M:%S")
-    TARGET.write_text(text.replace(DATE_PLACEHOLDER, f"#!date = {date}"), encoding="utf-8")
+    atomic_write_text(TARGET, text.replace(DATE_PLACEHOLDER, f"#!date = {date}"))
     print(f"MyBlockads 已重新合并：{len(apps)} 个软件，参数 {argument_count} 个，#!date = {date}")
     for section, (total, unique) in stats.items():
         print(f"[{section}] lines={total} unique={unique}")

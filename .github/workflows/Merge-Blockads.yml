@@ -14,6 +14,7 @@ on:
     # cron 是 UTC，对应香港 02:27
     - cron: '27 18 * * *'
   push:
+    branches: [main]
     paths:
       - 'Surge/ikelee/**'
       - '.github/scripts/merge-blockads.py'
@@ -24,6 +25,8 @@ permissions: {}
 # 与 Pull-Surge-Rules、Convert-Loon 共用并发组，防同时推 main 冲突
 concurrency:
   group: ruleset-sync
+  # queue: max：默认 single 只留 1 running + 1 pending，第三个运行会静默取消排队中的；max 最多 100 个 pending 排队依次跑。不可与 cancel-in-progress: true 同用（GitHub 校验报错）。
+  queue: max
   cancel-in-progress: false
 
 defaults:
@@ -57,13 +60,19 @@ jobs:
         # 固定 SHA；行尾版本注释勿删，Dependabot 靠它识别
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # ref 与 Pull-Surge-Rules 对齐：检出目标分支本身（定时为 main，手动 dispatch 为所选分支），不检出触发提交的游离 HEAD
+          ref: ${{ env.TARGET_BRANCH }}
+          # 凭据不持久化到 .git/config，防后续第三方代码（Script-Hub/pip）读到；令牌只在提交步注入
+          persist-credentials: false
           fetch-depth: 1
 
       - name: 安装拼音库并合并 Blockads
         id: merge
         run: |
           set +e -uo pipefail
-          pip install --quiet pypinyin==0.55.0
+          # pypinyin 精确版本 pin（==0.55.0）：拼音排序随词库版本变，升级须人工改版本并复核排序产出。
+          # 未加 --hash：离线未核到可信的 wheel/sdist 哈希，宁缺勿错；--only-binary 禁 sdist 构建脚本，只装 wheel。
+          pip install --quiet --only-binary=:all: pypinyin==0.55.0
           pip_rc=$?
           if [[ "$pip_rc" -ne 0 ]]; then
               echo "failure_reason=依赖 pypinyin 安装失败，详见 Actions 日志" >> "$GITHUB_ENV"
@@ -77,8 +86,16 @@ jobs:
           fi
 
       - name: 提交并推送更新
+        env:
+          # 令牌只注入提交步，前面转换/合并步骤拿不到
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -Eeuo pipefail
+          # checkout 已 persist-credentials: false，凭据不落 .git/config；只在本步用 extraheader 注入令牌拉/推。
+          # 注：GITHUB_TOKEN 推送的提交不会触发下游 workflow（GitHub 防递归），下游靠定时错峰而非 push 链式触发；不要为此扩 actions:write 手动 dispatch。
+          git_auth() {
+              git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 -w0)" "$@"
+          }
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- Surge/Module/Blockads.sgmodule
@@ -96,7 +113,7 @@ jobs:
           pushed=0
           for attempt in 1 2 3; do
               git rebase --abort >/dev/null 2>&1 || true
-              if git pull --rebase origin "${TARGET_BRANCH}" && git push origin "HEAD:${TARGET_BRANCH}"; then
+              if git_auth pull --rebase origin "${TARGET_BRANCH}" && git_auth push origin "HEAD:${TARGET_BRANCH}"; then
                   pushed=1
                   break
               fi

@@ -1,0 +1,86 @@
+# ----------------------------------------
+# name   : CI.yml
+# desc   : 轻量只读检查：actionlint、YAML 解析、脚本 py_compile、两个 discover 离线测试
+# date   : 2026-12-31
+# author : Muse
+# ver    : 0.1.0
+# ----------------------------------------
+
+name: CI（只读检查）
+
+on:
+  workflow_dispatch:
+  push:
+    # push 只限 main，与四个同步 workflow 的 push 口径一致，不在功能分支上重复跑
+    branches: [main]
+    paths:
+      - '.github/**'
+  pull_request:
+    # PR（含 Dependabot 的 action 升版）也跑，合并前先验 workflow 语法
+    paths:
+      - '.github/**'
+
+# 只读：不写仓库、不推提交
+permissions:
+  contents: read
+
+# 独立并发组，不进 ruleset-sync，不阻塞也不被同步 workflow 取消；同 ref 新运行取消旧检查
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - name: 检出仓库
+        # 固定 SHA；行尾版本注释勿删，Dependabot 靠它识别
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: YAML 解析检查
+        run: |
+          set -Eeuo pipefail
+          # 优先 PyYAML，缺失时退到 ruby/yq（均为 runner 预装），都没有则失败不跳过
+          if python3 -c 'import yaml' 2>/dev/null; then
+              python3 -c 'import sys, yaml; [yaml.safe_load(open(f, encoding="utf-8")) for f in sys.argv[1:]]; print("YAML 解析通过:", len(sys.argv) - 1, "个文件")' .github/workflows/*.yml .github/dependabot.yml
+          elif command -v ruby >/dev/null; then
+              ruby -ryaml -e 'ARGV.each { |f| YAML.load_file(f) }; puts "YAML 解析通过: #{ARGV.size} 个文件"' .github/workflows/*.yml .github/dependabot.yml
+          elif command -v yq >/dev/null; then
+              for f in .github/workflows/*.yml .github/dependabot.yml; do yq eval '.' "$f" >/dev/null; done
+              echo "YAML 解析通过（yq）"
+          else
+              echo "::error::无可用 YAML 解析器（PyYAML/ruby/yq 均缺失）"
+              exit 1
+          fi
+
+      - name: actionlint 检查 workflow
+        run: |
+          set -Eeuo pipefail
+          # actionlint 版本 pin，go install 经 Go module sumdb 校验。
+          # 1.7.12 尚不识 queue: max 与 ubuntu-26.04 标签（GitHub 均已支持），只对这两条已知误报做窄忽略，升级 actionlint 后删除。
+          # -shellcheck=/-pyflakes= 关闭外部集成，只查 workflow 语法/表达式，避免存量 run 脚本噪音淹没信号。
+          GOBIN="${RUNNER_TEMP}/bin" go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          "${RUNNER_TEMP}/bin/actionlint" -shellcheck= -pyflakes= \
+              -ignore 'unexpected key "queue" for "concurrency" section' \
+              -ignore 'label "ubuntu-26.04" is unknown' \
+              .github/workflows/*.yml
+
+      - name: 脚本 py_compile 检查
+        run: |
+          set -Eeuo pipefail
+          python3 -m py_compile .github/scripts/*.py
+          echo "py_compile 通过"
+
+      - name: discover 离线测试
+        run: |
+          set -Eeuo pipefail
+          python3 .github/scripts/test-discover-ikelee.py
+          python3 .github/scripts/test-discover-xingjiu29.py

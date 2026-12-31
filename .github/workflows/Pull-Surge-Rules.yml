@@ -14,6 +14,7 @@ on:
     # cron 是 UTC，对应香港 02:45
     - cron: '45 18 * * *'
   push:
+    branches: [main]
     paths:
       - '.github/ruleset-sources.conf'
       - '.github/workflows/Pull-Surge-Rules.yml'
@@ -24,6 +25,8 @@ permissions: {}
 # 防并发 push 冲突
 concurrency:
   group: ruleset-sync
+  # queue: max：默认 single 只留 1 running + 1 pending，第三个运行会静默取消排队中的；max 最多 100 个 pending 排队依次跑。不可与 cancel-in-progress: true 同用（GitHub 校验报错）。
+  queue: max
   cancel-in-progress: false
 
 defaults:
@@ -44,6 +47,10 @@ env:
   FUSE_OBSERVE_DAYS: '2'
   # 未知类型占比上限（%），超过判定格式变化；0 为出现即中止
   MAX_UNKNOWN_RATIO: '5'
+  # 部分失败阈值：下载失败超过此数，成功部分推送后仍标红；0=有即标红
+  PARTIAL_FAILURE_LIMIT: '0'
+  # 跳过阈值：跳过（含熔断保留旧版、分片缺失）超过此数同样标红；0=有即标红
+  SKIPPED_LIMIT: '0'
 
 jobs:
   sync:
@@ -85,7 +92,8 @@ jobs:
         with:
           ref: ${{ env.TARGET_BRANCH }}
           path: Tools-repo
-          token: ${{ secrets.GITHUB_TOKEN }}
+          # 凭据不持久化到 .git/config；令牌只在提交步注入（checkout 内部拉取仍用默认令牌）
+          persist-credentials: false
           fetch-depth: 1
 
       - name: 读取规则来源
@@ -345,6 +353,7 @@ jobs:
           fi
           if [[ "$failures" -gt 0 ]]; then
               echo "::warning::共有 ${failures}/${total} 个上游文件下载失败"
+              # 部分失败先不中止（成功部分照常合并推送），阈值判定在推送后统一标红，见「部分失败或熔断跳过超阈值」步
               awk -F'\t' '{printf "  - %s (%s)\n", $1, $3}' "$fail_log"
           else
               echo "全部上游规则下载成功（共 ${total} 个）"
@@ -694,6 +703,8 @@ jobs:
           # 跳过与自动接受统计写 env 供通知
           {
               echo "skipped_count=${skipped_total}"
+              echo "fuse_skipped_count=${fuse_skipped}"
+              echo "missing_count=${missing}"
               echo "skipped_files<<__SKIPPED_FILES_EOF_9f3a__"
               awk -F'\t' '{print "- "$1"："$2}' "$skipped_log"
               echo "__SKIPPED_FILES_EOF_9f3a__"
@@ -799,8 +810,16 @@ jobs:
 
       - name: 提交并推送更新
         working-directory: ${{ github.workspace }}/Tools-repo
+        env:
+          # 令牌只注入提交步，前面下载/合并步骤拿不到
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -Eeuo pipefail
+          # checkout 已 persist-credentials: false，凭据不落 .git/config；只在本步用 extraheader 注入令牌拉/推。
+          # 注：GITHUB_TOKEN 推送的提交不会触发下游 workflow（GitHub 防递归），下游靠定时错峰而非 push 链式触发；不要为此扩 actions:write 手动 dispatch。
+          git_auth() {
+              git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 -w0)" "$@"
+          }
 
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -862,8 +881,8 @@ jobs:
           for attempt in 1 2 3; do
               # 重试前清未完成的 rebase
               git rebase --abort >/dev/null 2>&1 || true
-              if git pull --rebase origin "${TARGET_BRANCH}" \
-                    && git push origin "HEAD:${TARGET_BRANCH}"; then
+              if git_auth pull --rebase origin "${TARGET_BRANCH}" \
+                    && git_auth push origin "HEAD:${TARGET_BRANCH}"; then
                   pushed=1
                   break
               fi
@@ -881,6 +900,23 @@ jobs:
               exit 1
           fi
           echo "规则同步并推送成功"
+
+      # 成功部分已推送后才标红，不丢产出；阈值见 env PARTIAL_FAILURE_LIMIT / SKIPPED_LIMIT
+      - name: 部分失败或熔断跳过超阈值时标记运行失败
+        working-directory: ${{ github.workspace }}/Tools-repo
+        run: |
+          set -Eeuo pipefail
+          failures_count="${failures:-0}"
+          skipped_total_count="${skipped_count:-0}"
+          [[ "$failures_count" =~ ^[0-9]+$ ]] || failures_count=0
+          [[ "$skipped_total_count" =~ ^[0-9]+$ ]] || skipped_total_count=0
+          if (( failures_count > PARTIAL_FAILURE_LIMIT || skipped_total_count > SKIPPED_LIMIT )); then
+              msg="部分成功但有失败/跳过（成功部分已推送）：下载失败 ${failures_count} 个（阈值 ${PARTIAL_FAILURE_LIMIT}），跳过 ${skipped_total_count} 个（阈值 ${SKIPPED_LIMIT}，含熔断保留旧版/分片缺失），详见步骤日志与通知明细"
+              echo "failure_reason=${msg}" >> "$GITHUB_ENV"
+              echo "::error::${msg}"
+              exit 1
+          fi
+          echo "无部分失败/跳过超阈值（下载失败 ${failures_count}，跳过 ${skipped_total_count}）"
 
       # 失败也汇总
       - name: 汇总同步状态
@@ -1070,7 +1106,7 @@ jobs:
             ⏰ 时间：${{ steps.notice.outputs.time || 'N/A' }}
             ⏱️ 耗时：${{ steps.notice.outputs.elapsed || '0' }}秒
 
-            🎯 状态：${{ needs.sync.result == 'success' && '成功' || (needs.sync.result == 'failure' && '失败' || (needs.sync.result == 'cancelled' && '已取消' || '未执行')) }}
+            🎯 状态：${{ needs.sync.result == 'failure' && (needs.sync.outputs.pushed == 'true' || needs.sync.outputs.pushed == 'skip') && ((needs.sync.outputs.failures != '0' && needs.sync.outputs.failures != 'unknown' && needs.sync.outputs.failures != '') || (needs.sync.outputs.skipped != '0' && needs.sync.outputs.skipped != 'unknown' && needs.sync.outputs.skipped != '')) && '部分成功（有失败/跳过）' || needs.sync.result == 'success' && ((needs.sync.outputs.failures != '0' && needs.sync.outputs.failures != 'unknown' && needs.sync.outputs.failures != '') || (needs.sync.outputs.skipped != '0' && needs.sync.outputs.skipped != 'unknown' && needs.sync.outputs.skipped != '')) && '成功（有失败/跳过）' || needs.sync.result == 'success' && '成功' || needs.sync.result == 'failure' && '失败' || needs.sync.result == 'cancelled' && '已取消' || '未执行' }}
             📊 更新：${{ needs.sync.outputs.changed == 'true' && '本次有更新' || (needs.sync.outputs.changed == 'false' && '本次无更新' || '未执行到提交阶段') }}
             🚀 推送：${{ needs.sync.outputs.pushed == 'true' && '推送成功' || (needs.sync.outputs.pushed == 'false' && '推送失败' || (needs.sync.outputs.pushed == 'skip' && '无变更，未推送' || '未执行到推送阶段')) }}${{ steps.notice.outputs.detail_text }}${{ steps.notice.outputs.files_text }}${{ steps.notice.outputs.reason_text }}
 
