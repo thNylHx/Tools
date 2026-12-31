@@ -2,13 +2,16 @@
 # 规则复制熔断的观察期判定：正文骤降先保留旧版，稳定满观察期才自动接受
 # 首次触发记录上游指纹与日期；满观察期且有新增、未知类型为 0、保留不低于下限才接受
 # 纯删减、保留过低或含未知类型永不自动接受，只首次警告，等手动处理
+# 状态条目超 30 天过期作废（成品已不在复制清单或长期未处理），坏行警告后清理
 # 用法：ruleset-fuse.py --dest 成品 --src 分片 --old-lines 旧正文行数 --state 状态文件
 # 输出 key=value：decision=pass|skip|accept，warn=0|1，added/deleted 条数，note 说明
 
 import argparse
 import hashlib
+import os
 import re
 import sys
+import tempfile
 from datetime import date
 from pathlib import Path
 
@@ -26,6 +29,11 @@ STATE_HEADER = (
     "# 由 Pull-Surge-Rules 自动维护，无条目表示没有文件在观察期，不要手动改\n"
 )
 
+# 观察期只有几天，条目留过 30 天说明成品已不在复制清单、或永不自动
+# 接受的骤降一直没手动处理；过期作废后仍在触发的当轮重新记录并警告，
+# 不会因旧日期直接放行
+STATE_TTL_DAYS = 30
+
 
 def body_lines(path):
     if not path.is_file():
@@ -38,21 +46,82 @@ def body_lines(path):
     return lines
 
 
-def read_state(path):
+def read_state(path, today):
+    # 坏行/重复/未来日期/过期条目都警告后清理，不静默丢；警告走 stderr，
+    # stdout 留给 workflow 解析的 key=value 判定结果
     entries = {}
-    if path.is_file():
-        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-            parts = line.split("\t")
-            if len(parts) != 3 or line.startswith("#"):
-                continue
-            dest, digest, first_seen = parts
-            try:
-                date.fromisoformat(first_seen)
-            except ValueError:
-                continue
-            if re.fullmatch(r"[0-9a-f]{64}", digest):
-                entries[dest] = (digest, first_seen)
+    if not path.is_file():
+        return entries
+    for lineno, line in enumerate(
+        path.read_text(encoding="utf-8", errors="replace").splitlines(), 1
+    ):
+        if not line.strip() or line.startswith("#"):
+            continue
+        parts = [part.strip() for part in line.split("\t")]
+        if len(parts) != 3 or not all(parts):
+            print(
+                f"::warning::{path}:{lineno} 熔断状态坏行已清理：{line[:120]!r}",
+                file=sys.stderr,
+            )
+            continue
+        dest, digest, first_seen = parts
+        try:
+            first_date = date.fromisoformat(first_seen)
+        except ValueError:
+            print(
+                f"::warning::{path}:{lineno} 熔断状态日期不合规已清理：{line[:120]!r}",
+                file=sys.stderr,
+            )
+            continue
+        if not re.fullmatch(r"[0-9a-f]{64}", digest):
+            print(
+                f"::warning::{path}:{lineno} 熔断状态指纹不合规已清理：{line[:120]!r}",
+                file=sys.stderr,
+            )
+            continue
+        if first_date > today:
+            print(
+                f"::warning::{path}:{lineno} 熔断状态日期在未来已清理：{dest} {first_seen}",
+                file=sys.stderr,
+            )
+            continue
+        if (today - first_date).days > STATE_TTL_DAYS:
+            print(
+                f"::warning::{path}:{lineno} 熔断状态条目过期作废："
+                f"{dest} 首次触发 {first_seen}，已超 {STATE_TTL_DAYS} 天",
+                file=sys.stderr,
+            )
+            continue
+        if dest in entries:
+            print(
+                f"::warning::{path}:{lineno} 熔断状态条目重复：{dest}，保留末行",
+                file=sys.stderr,
+            )
+        entries[dest] = (digest, first_seen)
     return entries
+
+
+def write_atomic(path, text):
+    # 同目录临时文件写完 fsync 后 os.replace，崩溃/断电不留半截文件
+    data = text.encode("utf-8") if isinstance(text, str) else text
+    fd, temp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        try:
+            mode = path.stat().st_mode & 0o7777
+        except FileNotFoundError:
+            mode = 0o644
+        os.chmod(temp, mode)
+        os.replace(temp, path)
+    except BaseException:
+        try:
+            os.unlink(temp)
+        except OSError:
+            pass
+        raise
 
 
 def write_state(path, entries):
@@ -61,7 +130,7 @@ def write_state(path, entries):
         for dest, (digest, first_seen) in sorted(entries.items())
     )
     if not path.is_file() or path.read_text(encoding="utf-8") != text:
-        path.write_text(text, encoding="utf-8")
+        write_atomic(path, text)
 
 
 def main():
@@ -84,7 +153,7 @@ def main():
     new_lines = len(new_body)
     added = len(set(new_body) - set(old_body))
     deleted = len(set(old_body) - set(new_body))
-    entries = read_state(state)
+    entries = read_state(state, today)
 
     def emit(decision, warn, note):
         write_state(state, entries)

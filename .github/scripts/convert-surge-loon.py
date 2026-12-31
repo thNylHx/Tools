@@ -3,13 +3,15 @@
 # 上游只有 .sgmodule、没有 Loon 插件时走这条；扫上游 Git 树找 .sgmodule 逐个转换
 # 新增自动转、内容变了更新、上游删了删本地，README 表格同步重生成；插件扁平存放，同名冲突中止
 # 用法：先起 Script-Hub beta 服务，再运行 convert-surge-loon.py <上游仓库 owner/repo> <输出目录> <显示名>
-# 退出码：0 全部成功，2 部分失败（成功的已落盘，失败的保留旧版），1 全部失败或上游清单不可用
+# 退出码：0 全部成功，2 部分失败（成功的已落盘，失败的保留旧版），
+# 1 全部失败、上游清单不可用或 skipped 大面积删除护栏触发（标红保留旧版）
 
 import http.client
 import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -31,12 +33,44 @@ SECTION_RE = re.compile(
     r"^\[(Argument|Rule|Rewrite|Script|Mitm|General)\]\s*$",
     re.MULTILINE | re.IGNORECASE,
 )
-NAME_RE = re.compile(r"^#!name[^\S\n]*=[^\S\n]*(.+)$", re.MULTILINE)
+NAME_RE = re.compile(r"^#!name[^\S\n]*=[^\S\n]*(\S.*)$", re.MULTILINE)
+# 骤降绝对下限：旧文件不小于它时，新内容不得小于它，
+# 免得每轮只缩不到一半、逐轮把文件缩没绕过比例护栏
+MIN_SIZE = 256
+
+
+def atomic_write_bytes(dest, data):
+    # 临时文件 + os.replace 原子落盘，写一半崩了也不毁旧文件
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=dest.parent, prefix=dest.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.chmod(tmp, dest.stat().st_mode & 0o777 if dest.exists() else 0o644)
+        os.replace(tmp, dest)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def atomic_write_text(dest, text):
+    atomic_write_bytes(dest, text.encode("utf-8"))
+
+
 # Loon 插件能承载的 Surge 段；只有 [Host]/[Panel]/[General] 的模块（如纯 DNS 分流）
 # 转过去没有对应功能，明确跳过不算失败
 CONVERTIBLE_SECTIONS = {"Rule", "URL Rewrite", "Header Rewrite",
                         "Body Rewrite", "Map Local", "Script", "MITM"}
-MODULE_SECTION_RE = re.compile(r"^\[(.+)\]\s*$", re.MULTILINE)
+MODULE_SECTION_RE = re.compile(r"^\[([^\]]+)\]\s*(?:#.*)?$", re.MULTILINE)
+# 段名大小写归一（[rule]/[mitm] 也认）
+CANONICAL_SECTIONS = {
+    section.lower(): section
+    for section in CONVERTIBLE_SECTIONS | {"Host", "Panel", "General"}
+}
 
 
 class SyncError(Exception):
@@ -119,20 +153,28 @@ def save_plugin(name, dest, data):
     # 转换产物带 BOM 就剥掉再落盘，免得 #!name 认不出来
     data = data.removeprefix(b"\xef\xbb\xbf")
     data = normalize_github_raw_urls(data)
+    old_data = dest.read_bytes() if dest.exists() else None
     # 与现有文件逐字一致就不用再校验（个别模块转换后只有头部）
-    if dest.exists() and dest.read_bytes() == data:
+    if old_data == data:
         return "same"
     text = data.decode("utf-8-sig", errors="replace")
     # 校验：有名称、有 section，拦错误页和残缺产物
-    if not NAME_RE.search(text) or not SECTION_RE.search(text):
+    match = NAME_RE.search(text)
+    if not match or not SECTION_RE.search(text):
         return None
-    if dest.exists():
-        old_size = dest.stat().st_size
-        if old_size > 0 and len(data) < old_size * 0.5:
+    if old_data is not None:
+        # 名称与旧版对不上多半是转错了文件，保留旧版
+        old_match = NAME_RE.search(old_data.decode("utf-8-sig", errors="replace"))
+        if old_match and old_match.group(1).strip() != match.group(1).strip():
+            print(f"::warning::{name} 名称由「{old_match.group(1).strip()}」"
+                  f"变成「{match.group(1).strip()}」，保留旧版")
             return None
-    existed = dest.exists()
-    dest.write_bytes(data)
-    return "updated" if existed else "added"
+        if len(old_data) > 0 and len(data) < len(old_data) * 0.5:
+            return None
+        if len(old_data) >= MIN_SIZE and len(data) < MIN_SIZE:
+            return None
+    atomic_write_bytes(dest, data)
+    return "updated" if old_data is not None else "added"
 
 
 def convert_one(path):
@@ -144,13 +186,13 @@ def convert_one(path):
     except SyncError:
         return name, "fail"
     sections = {
-        section.strip()
+        CANONICAL_SECTIONS.get(section.strip().lower(), section.strip())
         for section in MODULE_SECTION_RE.findall(
             module.decode("utf-8-sig", errors="replace")
         )
     }
     if not sections & CONVERTIBLE_SECTIONS:
-        dest.unlink(missing_ok=True)
+        # 先不删本地，等 main 过全失败护栏后统一删
         return name, "skipped"
     hub_url = (
         f"{SCRIPT_HUB_URL}/file/_start_/{raw_url}/_end_/{quote(name)}"
@@ -234,7 +276,7 @@ def write_readme(paths, skipped):
     text = "\n".join(lines)
     readme = OUTPUT_DIR / "README.md"
     if not readme.exists() or readme.read_text(encoding="utf-8") != text:
-        readme.write_text(text, encoding="utf-8")
+        atomic_write_text(readme, text)
 
 
 def main():
@@ -267,15 +309,30 @@ def main():
                 skipped.append(name)
 
     ok = len(paths) - len(failed) - len(skipped)
+    # skipped 全量/>半多半是上游段名格式变化被全判不可转换，
+    # 照删除护栏标红保留本地、不删不重生成 README，退出 1 等人工确认；
+    # 小清单（<4）只拦全删，单个模块真变不可转换仍可正常删
+    actual_skipped = [name for name in skipped if name in local_names]
+    skipped_guard = bool(skipped) and (
+        len(skipped) == len(paths)
+        or (len(paths) >= 4 and len(skipped) * 2 > len(paths))
+        or (len(local_names) >= 4 and len(actual_skipped) * 2 > len(local_names))
+    )
+    if skipped_guard:
+        print(f"::error::跳过不转换 {len(skipped)}/{len(paths)} 个模块，"
+              "大面积删除护栏触发，保留本地不删除，README 保持旧版")
     # 全部转换失败说明 Script-Hub 或上游整体不可用，这时不删本地、
     # README 也不重生成，整目录保持旧版，等下轮恢复再同步删除
     if ok == 0 and failed:
         print("::error::全部转换失败，本地插件和 README 保持旧版，不执行删除")
-    else:
+    elif not skipped_guard:
+        # 过了全失败护栏才删：上游已删的 + 跳过不转换的
         upstream_names = {plugin_name(p) for p in paths}
         for name in sorted(local_names - upstream_names):
             (OUTPUT_DIR / name).unlink()
             deleted.append(name)
+        for name in skipped:
+            (OUTPUT_DIR / name).unlink(missing_ok=True)
         write_readme(paths, skipped)
     print(
         f"同步完成：成功 {ok}/{len(paths) - len(skipped)}，新增 {len(added)}，"
@@ -311,7 +368,7 @@ def main():
             f.write("".join(f"{n}\n" for n in sorted(failed)))
             f.write("__FAILED_EOF__\n")
 
-    if ok == 0 and failed:
+    if skipped_guard or (ok == 0 and failed):
         return 1
     if failed:
         return 2

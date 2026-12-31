@@ -14,6 +14,7 @@ on:
     # cron 是 UTC，对应香港 02:07，赶在合并 Blockads/MyBlockads 之前
     - cron: '7 18 * * *'
   push:
+    branches: [main]
     paths:
       - '.github/ikelee-sources.conf'
       - '.github/xingjiu29-sources.conf'
@@ -33,6 +34,8 @@ permissions: {}
 # 与 Pull-Surge-Rules 共用并发组，防两个 workflow 同时推 main 冲突
 concurrency:
   group: ruleset-sync
+  # queue: max：默认 single 只留 1 running + 1 pending，第三个运行会静默取消排队中的；max 最多 100 个 pending 排队依次跑。不可与 cancel-in-progress: true 同用（GitHub 校验报错）。
+  queue: max
   cancel-in-progress: false
 
 defaults:
@@ -42,6 +45,8 @@ defaults:
 env:
   TZ: Asia/Hong_Kong
   TARGET_BRANCH: ${{ github.ref_name }}
+  # Script-Hub 固定提交（2026-12-31 核上游 main 当前提交）；升级时改此 SHA 并复核转换产出，勿改回浮动 main
+  SCRIPT_HUB_SHA: a9c513f46a40df5a4e08351d150dbabb73d037a5
 
 jobs:
   convert:
@@ -65,16 +70,36 @@ jobs:
         # 固定 SHA；行尾版本注释勿删，Dependabot 靠它识别
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # ref 与 Pull-Surge-Rules 对齐：检出目标分支本身（定时为 main，手动 dispatch 为所选分支），不检出触发提交的游离 HEAD
+          ref: ${{ env.TARGET_BRANCH }}
+          # 凭据不持久化到 .git/config，防后续第三方代码（Script-Hub/pip）读到；令牌只在提交步注入
+          persist-credentials: false
           fetch-depth: 1
 
-      - name: 拉取 Script-Hub 最新 main 并启动 beta 服务
+      - name: 拉取 Script-Hub 固定提交并启动 beta 服务
         run: |
           set -Eeuo pipefail
           node -v
-          git clone --depth 1 https://github.com/Script-Hub-Org/Script-Hub.git "${RUNNER_TEMP}/script-hub"
+          mkdir -p "${RUNNER_TEMP}/script-hub"
+          git -C "${RUNNER_TEMP}/script-hub" init -q
+          git -C "${RUNNER_TEMP}/script-hub" remote add origin https://github.com/Script-Hub-Org/Script-Hub.git
+          git -C "${RUNNER_TEMP}/script-hub" fetch -q --depth 1 origin "${SCRIPT_HUB_SHA}"
+          git -C "${RUNNER_TEMP}/script-hub" checkout -q --detach FETCH_HEAD
           cd "${RUNNER_TEMP}/script-hub"
+          # 断言实际检出就是固定 SHA，防上游漂移
+          test "$(git rev-parse HEAD)" = "${SCRIPT_HUB_SHA}"
           git log -1 --format='Script-Hub %h %ad %s' --date=short
-          npm install --no-audit --no-fund
+          # 依赖按锁文件冻结安装且不跑 install scripts（本 job 有 contents:write）：
+          # 上游固定提交只有 pnpm-lock.yaml、无 package-lock.json，npm ci 无锁可依会直接失败，
+          # 故有 npm 锁走 npm ci --ignore-scripts，有 pnpm 锁走等价的 --frozen-lockfile --ignore-scripts；无锁直接失败，不浮动安装。
+          if [[ -f package-lock.json ]]; then
+              npm ci --ignore-scripts --no-audit --no-fund
+          elif [[ -f pnpm-lock.yaml ]]; then
+              corepack pnpm install --frozen-lockfile --ignore-scripts
+          else
+              echo "::error::Script-Hub 无 package-lock.json / pnpm-lock.yaml，拒绝浮动安装依赖"
+              exit 1
+          fi
           HOST=127.0.0.1 nohup node service.js > "${RUNNER_TEMP}/script-hub.log" 2>&1 &
           for _ in $(seq 1 30); do
               if curl -fsS -o /dev/null http://127.0.0.1:9101/; then
@@ -233,8 +258,16 @@ jobs:
           fi
 
       - name: 提交并推送更新
+        env:
+          # 令牌只注入提交步，前面转换/合并步骤拿不到
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -Eeuo pipefail
+          # checkout 已 persist-credentials: false，凭据不落 .git/config；只在本步用 extraheader 注入令牌拉/推。
+          # 注：GITHUB_TOKEN 推送的提交不会触发下游 workflow（GitHub 防递归），下游靠定时错峰而非 push 链式触发；不要为此扩 actions:write 手动 dispatch。
+          git_auth() {
+              git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 -w0)" "$@"
+          }
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- Surge/ikelee Surge/xingjiu29 Surge/Hey-sayiwanna Surge/zhiaon Loon/ikelee Loon/xingjiu29 Loon/Hey-sayiwanna Loon/zhiaon .github/xingjiu29-sources.conf .github/ikelee-sources.conf
@@ -257,7 +290,7 @@ jobs:
           pushed=0
           for attempt in 1 2 3; do
               git rebase --abort >/dev/null 2>&1 || true
-              if git pull --rebase origin "${TARGET_BRANCH}" && git push origin "HEAD:${TARGET_BRANCH}"; then
+              if git_auth pull --rebase origin "${TARGET_BRANCH}" && git_auth push origin "HEAD:${TARGET_BRANCH}"; then
                   pushed=1
                   break
               fi

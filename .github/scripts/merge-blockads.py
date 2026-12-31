@@ -10,7 +10,9 @@ import glob
 import os
 import re
 import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from pypinyin import lazy_pinyin
 
@@ -39,6 +41,39 @@ SECTION_ORDER = [
     "General", "Rule", "Header Rewrite", "Host",
     "URL Rewrite", "Body Rewrite", "Map Local", "Script", "MITM",
 ]
+
+
+def atomic_write_bytes(dest, data):
+    # 临时文件 + os.replace 原子落盘，写一半崩了也不毁旧文件
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=dest.parent, prefix=dest.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.chmod(tmp, dest.stat().st_mode & 0o777 if dest.exists() else 0o644)
+        os.replace(tmp, dest)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def atomic_write_text(dest, text):
+    atomic_write_bytes(dest, text.encode("utf-8"))
+
+
+def parse_mitm_hosts(line):
+    # hostname 行统一解析：%APPEND% 在域名前/中/后都认，剥行尾 # 注释；
+    # 不是 hostname 行返回 None
+    match = re.match(r"\s*hostname\s*=\s*(.*)$", line, re.IGNORECASE)
+    if not match:
+        return None
+    value = match.group(1).split("#", 1)[0]
+    value = re.sub(r"%APPEND%", ",", value, flags=re.IGNORECASE)
+    return [host.strip() for host in value.split(",") if host.strip()]
 
 
 # 多音字按应用实际读音（pypinyin 默认读法不对的）
@@ -98,9 +133,9 @@ def parse_source(path):
         if m:
             arguments_desc = m.group(1).strip()
             continue
-        m = re.match(r"^\[(.+)\]$", line)
+        m = re.match(r"^\[([^\]]+)\]\s*(?:#.*)?$", line)
         if m:
-            current = m.group(1)
+            current = m.group(1).strip()
             sections.setdefault(current, [])
             continue
         # 上游内部说明注释和注释掉的规则不带入
@@ -191,15 +226,13 @@ def main():
     seen = set()
     for a in apps:
         for line in a["sections"].get("MITM", []):
-            m = re.match(r"\s*hostname\s*=\s*(?:%APPEND%\s*)?(.+)",
-                         line, re.IGNORECASE)
-            if not m:
+            hosts = parse_mitm_hosts(line)
+            if hosts is None:
                 print(f"::error::{a['file']} MITM 行无法解析：{line}")
                 return 1
-            for host in m.group(1).split(","):
-                host = host.strip()
-                if host and host not in seen:
-                    seen.add(host)
+            for host in hosts:
+                if host.lower() not in seen:
+                    seen.add(host.lower())
                     mitm_hosts.append(host)
 
     lines = list(HEADER)
@@ -265,8 +298,7 @@ def main():
     beijing = timezone(timedelta(hours=8))
     date = datetime.now(beijing).strftime("%Y-%m-%d %H:%M:%S")
     content = content.replace(date_placeholder, f"#!date = {date}")
-    with open(TARGET, "w", encoding="utf-8") as f:
-        f.write(content)
+    atomic_write_text(TARGET, content)
     print(f"Blockads 已重新合并：{len(apps)} 个应用，"
           f"MITM 域名 {len(mitm_hosts)} 个，#!date = {date}")
     app_changes = describe_app_changes(
@@ -282,9 +314,9 @@ def app_fingerprints(text):
     headers = []
     section = None
     for line in text.splitlines():
-        m = re.match(r"^\[(.+)\]$", line)
+        m = re.match(r"^\[([^\]]+)\]\s*(?:#.*)?$", line)
         if m:
-            section = m.group(1)
+            section = m.group(1).strip()
             continue
         if (section and section != "MITM" and line.startswith("# ")
                 and not line.startswith("# =")):
@@ -307,9 +339,9 @@ def app_fingerprints(text):
                         apps.setdefault(label, []).append(("arguments", item))
                         break
             continue
-        m = re.match(r"^\[(.+)\]$", line)
+        m = re.match(r"^\[([^\]]+)\]\s*(?:#.*)?$", line)
         if m:
-            section = m.group(1)
+            section = m.group(1).strip()
             app = None
             continue
         if section is None or section == "MITM":

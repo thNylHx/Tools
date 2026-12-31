@@ -102,13 +102,64 @@ def read_conf(text):
 
 
 def read_excluded():
+    # 每行一个 .lpx 文件名；BOM/行内注释/完整 URL/缺后缀等不合规写法
+    # 能规范化的规范化后照常命中，不能的警告并跳过，不静默失效
     if not EXCLUDED.exists():
         return set()
-    return {
-        line.strip().lower()
-        for line in EXCLUDED.read_text(encoding="utf-8").splitlines()
-        if line.strip() and not line.strip().startswith("#")
-    }
+    raw = EXCLUDED.read_bytes()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        print(f"::warning::{EXCLUDED} 带 BOM，已按 utf-8-sig 规范化读取")
+    excluded = set()
+    for lineno, raw_line in enumerate(
+        raw.decode("utf-8-sig", errors="replace").splitlines(), 1
+    ):
+        line = raw_line.strip().strip("\ufeff").strip()
+        if not line or line.startswith("#"):
+            continue
+        original = line
+        reasons = []
+        if "#" in line:
+            line = line.split("#", 1)[0].strip()
+            reasons.append("行内注释")
+        if len(line) >= 2 and line[0] == line[-1] and line[0] in "\"'`":
+            line = line[1:-1].strip()
+            reasons.append("带引号")
+        if "plugin=" in line:
+            line = urllib.parse.unquote(line.split("plugin=", 1)[1].split("&")[0])
+            reasons.append("导入链接")
+        if "://" in line:
+            line = urllib.parse.unquote(
+                urllib.parse.urlsplit(line).path.rsplit("/", 1)[-1]
+            )
+            reasons.append("完整 URL")
+        elif "/" in line:
+            line = urllib.parse.unquote(line.rsplit("/", 1)[-1])
+            reasons.append("带路径")
+        if "?" in line:
+            line = line.split("?", 1)[0]
+            reasons.append("带查询串")
+        if line.lower().endswith((".sgmodule", ".plugin", ".txt")):
+            print(
+                f"::warning::{EXCLUDED}:{lineno} 排除名单格式不合规：{original!r}，"
+                "应写 .lpx 源插件文件名，本行不命中，已跳过"
+            )
+            continue
+        if not line.lower().endswith(".lpx"):
+            line += ".lpx"
+            reasons.append("缺 .lpx 后缀已补")
+        if not FILENAME_RE.fullmatch(line):
+            print(
+                f"::warning::{EXCLUDED}:{lineno} 排除名单格式不合规：{original!r}，"
+                "不是 .lpx 文件名，本行不命中，已跳过"
+            )
+            continue
+        if reasons:
+            print(
+                f"::warning::{EXCLUDED}:{lineno} 排除名单格式不合规"
+                f"（{'、'.join(reasons)}）：{original!r}，已规范化为 {line}"
+            )
+        excluded.add(line.lower())
+    return excluded
 
 
 def output_name(filename):
@@ -133,12 +184,26 @@ def insert_conf_line(text, output, url):
 
 
 def write_atomic(path, text):
-    with tempfile.NamedTemporaryFile(
-        "w", encoding="utf-8", dir=path.parent, delete=False
-    ) as handle:
-        handle.write(text)
-        temp = Path(handle.name)
-    temp.replace(path)
+    # 同目录临时文件写完 fsync 后 os.replace，崩溃/断电不留半截文件
+    data = text.encode("utf-8") if isinstance(text, str) else text
+    fd, temp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        try:
+            mode = path.stat().st_mode & 0o7777
+        except FileNotFoundError:
+            mode = 0o644
+        os.chmod(temp, mode)
+        os.replace(temp, path)
+    except BaseException:
+        try:
+            os.unlink(temp)
+        except OSError:
+            pass
+        raise
 
 
 def main():
