@@ -76,8 +76,23 @@ def read_excluded():
                 )
                 continue
         elif "/" in line:
-            parts = [unquote(p) for p in line.split("/") if p]
-            line = parts[1] if parts and parts[0] == OWNER and len(parts) > 1 else parts[0]
+            parts = [unquote(p) for p in line.split("/") if p and p != "."]
+            # 取仓库名段，不取首段：xingjiu29/Zeta、someone/Zeta 都是 Zeta，
+            # Zeta/main/... 取分支标记前一段，其余裸路径取末段
+            if OWNER in parts and parts.index(OWNER) + 1 < len(parts):
+                line = parts[parts.index(OWNER) + 1]
+            else:
+                branch_at = next(
+                    (i for i, p in enumerate(parts)
+                     if p in ("main", "master", "raw", "blob", "tree", "refs")),
+                    None,
+                )
+                if branch_at:
+                    line = parts[branch_at - 1]
+                elif parts:
+                    line = parts[-1]
+                else:
+                    line = ""
             reasons.append("带路径")
         for suffix in (".sgmodule", ".plugin", ".git"):
             if line.lower().endswith(suffix):

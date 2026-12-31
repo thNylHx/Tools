@@ -84,3 +84,4 @@ jobs:
           set -Eeuo pipefail
           python3 .github/scripts/test-discover-ikelee.py
           python3 .github/scripts/test-discover-xingjiu29.py
+          python3 .github/scripts/test-convert-surge-loon.py

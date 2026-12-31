@@ -3,7 +3,8 @@
 # 上游只有 .sgmodule、没有 Loon 插件时走这条；扫上游 Git 树找 .sgmodule 逐个转换
 # 新增自动转、内容变了更新、上游删了删本地，README 表格同步重生成；插件扁平存放，同名冲突中止
 # 用法：先起 Script-Hub beta 服务，再运行 convert-surge-loon.py <上游仓库 owner/repo> <输出目录> <显示名>
-# 退出码：0 全部成功，2 部分失败（成功的已落盘，失败的保留旧版），1 全部失败或上游清单不可用
+# 退出码：0 全部成功，2 部分失败（成功的已落盘，失败的保留旧版），
+# 1 全部失败、上游清单不可用或 skipped 大面积删除护栏触发（标红保留旧版）
 
 import http.client
 import json
@@ -308,11 +309,23 @@ def main():
                 skipped.append(name)
 
     ok = len(paths) - len(failed) - len(skipped)
+    # skipped 全量/>半多半是上游段名格式变化被全判不可转换，
+    # 照删除护栏标红保留本地、不删不重生成 README，退出 1 等人工确认；
+    # 小清单（<4）只拦全删，单个模块真变不可转换仍可正常删
+    actual_skipped = [name for name in skipped if name in local_names]
+    skipped_guard = bool(skipped) and (
+        len(skipped) == len(paths)
+        or (len(paths) >= 4 and len(skipped) * 2 > len(paths))
+        or (len(local_names) >= 4 and len(actual_skipped) * 2 > len(local_names))
+    )
+    if skipped_guard:
+        print(f"::error::跳过不转换 {len(skipped)}/{len(paths)} 个模块，"
+              "大面积删除护栏触发，保留本地不删除，README 保持旧版")
     # 全部转换失败说明 Script-Hub 或上游整体不可用，这时不删本地、
     # README 也不重生成，整目录保持旧版，等下轮恢复再同步删除
     if ok == 0 and failed:
         print("::error::全部转换失败，本地插件和 README 保持旧版，不执行删除")
-    else:
+    elif not skipped_guard:
         # 过了全失败护栏才删：上游已删的 + 跳过不转换的
         upstream_names = {plugin_name(p) for p in paths}
         for name in sorted(local_names - upstream_names):
@@ -355,7 +368,7 @@ def main():
             f.write("".join(f"{n}\n" for n in sorted(failed)))
             f.write("__FAILED_EOF__\n")
 
-    if ok == 0 and failed:
+    if skipped_guard or (ok == 0 and failed):
         return 1
     if failed:
         return 2

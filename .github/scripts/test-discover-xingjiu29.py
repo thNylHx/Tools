@@ -127,6 +127,21 @@ def main():
                 and "xingjiu29 的 2 个 Surge 模块" in readme
                 and "| Gamma.sgmodule | Gamma | xingjiu29/Gamma |" in readme,
                 result.stdout + result.stderr)
+    # 裸路径取仓库名段：someone/Zeta 排除 Zeta，不误排除 someone
+    result, conf, readme = run(
+        ["Alpha", "Zeta", "someone"], excluded="someone/Zeta\n")
+    ok &= check("裸路径取仓库名段", result.returncode == 0
+                and "Zeta.sgmodule |" not in conf
+                and "someone.sgmodule |" in conf
+                and "排除名单跳过" in result.stdout
+                and "Zeta" in result.stdout,
+                result.stdout + result.stderr)
+    # owner 前缀路径仍排除仓库名段
+    result, conf, readme = run(
+        ["Alpha", "Eta"], excluded="xingjiu29/Eta\n")
+    ok &= check("owner路径取仓库名段", result.returncode == 0
+                and conf == CONF and "Eta" in result.stdout,
+                result.stdout + result.stderr)
     # 空名单与名单缺失：都无影响，非排除照常进
     for name, excluded in [("空名单", "# 只有注释\n"), ("名单缺失", None)]:
         result, conf, readme = run(["Alpha", "Gamma"], excluded=excluded)
