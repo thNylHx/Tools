@@ -109,6 +109,17 @@ def parse_source(path):
     return app, arguments, arguments_desc, sections
 
 
+# github.com/<owner>/<repo>/raw/... 会 302 跳转，Loon 下载插件资源不跟跳转会整包失败，
+# 合并成品统一换成 raw.githubusercontent.com 直链（raw/refs/heads/ 一并去掉 refs/heads/）
+GITHUB_RAW_RE = re.compile(
+    r"https://github\.com/([^/\s\"')\]]+)/([^/\s\"')\]]+)/raw/(?:refs/heads/)?"
+)
+
+
+def normalize_github_raw_urls(text):
+    return GITHUB_RAW_RE.sub(r"https://raw.githubusercontent.com/\1/\2/", text)
+
+
 def main():
     files = sorted(glob.glob(os.path.join(SOURCE_DIR, "*ads*.sgmodule")))
     apps = []
@@ -220,7 +231,7 @@ def main():
             for line in a["sections"][section]:
                 lines.append(transform(a, section, line))
 
-    content = "\n".join(lines) + "\n"
+    content = normalize_github_raw_urls("\n".join(lines) + "\n")
 
     # 核对：参数不重名（同名应用带同名参数会重复定义），占位符一一对应
     defined_list = [arg.partition(":")[0] for arg in merged_args]

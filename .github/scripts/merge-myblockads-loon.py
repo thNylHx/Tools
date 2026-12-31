@@ -277,6 +277,17 @@ def transform(app, section, lines, names):
     return out
 
 
+# github.com/<owner>/<repo>/raw/... 会 302 跳转，Loon 下载插件资源不跟跳转会整包失败，
+# 合并成品统一换成 raw.githubusercontent.com 直链（raw/refs/heads/ 一并去掉 refs/heads/）
+GITHUB_RAW_RE = re.compile(
+    r"https://github\.com/([^/\s\"')\]]+)/([^/\s\"')\]]+)/raw/(?:refs/heads/)?"
+)
+
+
+def normalize_github_raw_urls(text):
+    return GITHUB_RAW_RE.sub(r"https://raw.githubusercontent.com/\1/\2/", text)
+
+
 def build(apps, parsed):
     header = [
         "#!name = Block Ads | 自用去广告插件",
@@ -369,7 +380,7 @@ def build(apps, parsed):
     body.append("hostname = " + ", ".join(hostnames))
     body.append("")
 
-    text = "\n".join(header + [""] + body)
+    text = normalize_github_raw_urls("\n".join(header + [""] + body))
     if not text.endswith("\n"):
         text += "\n"
     return text, stats, removed, argument_count, len(hostnames)

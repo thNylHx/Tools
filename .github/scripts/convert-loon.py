@@ -149,9 +149,21 @@ def fail_or_deleted(name, url, dest):
     return name, "fail"
 
 
+# github.com/<owner>/<repo>/raw/... 会 302 跳转，Loon 下载插件资源不跟跳转会整包失败，
+# 落盘前统一换成 raw.githubusercontent.com 直链（raw/refs/heads/ 一并去掉 refs/heads/）
+GITHUB_RAW_RE = re.compile(
+    rb"https://github\.com/([^/\s\"')\]]+)/([^/\s\"')\]]+)/raw/(?:refs/heads/)?"
+)
+
+
+def normalize_github_raw_urls(data):
+    return GITHUB_RAW_RE.sub(rb"https://raw.githubusercontent.com/\1/\2/", data)
+
+
 def save_module(name, dest, data, shrink_ratio=0.5):
     # 上游带 BOM 就剥掉再落盘，免得 #!name 认不出来
     data = data.removeprefix(b"\xef\xbb\xbf")
+    data = normalize_github_raw_urls(data)
     # 与现有文件逐字一致就不用再校验（个别插件转换后只有头部，如 DNS防泄露）
     if dest.exists() and dest.read_bytes() == data:
         return name, "same"

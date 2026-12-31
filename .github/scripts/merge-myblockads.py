@@ -269,6 +269,17 @@ BODY_REWRITE_12306 = [
 ]
 
 
+# github.com/<owner>/<repo>/raw/... 会 302 跳转，Loon 下载插件资源不跟跳转会整包失败，
+# 合并成品统一换成 raw.githubusercontent.com 直链（raw/refs/heads/ 一并去掉 refs/heads/）
+GITHUB_RAW_RE = re.compile(
+    r"https://github\.com/([^/\s\"')\]]+)/([^/\s\"')\]]+)/raw/(?:refs/heads/)?"
+)
+
+
+def normalize_github_raw_urls(text):
+    return GITHUB_RAW_RE.sub(r"https://raw.githubusercontent.com/\1/\2/", text)
+
+
 def build(apps, parsed):
     arguments, desc_parts = build_arguments(apps, parsed)
     header = [
@@ -385,7 +396,7 @@ def build(apps, parsed):
             f"参数与占位符对不上，未定义 {sorted(used - defined)}，"
             f"未使用 {sorted(defined - used)}，中止"
         )
-    return text, stats, removed, len(arguments), len(hostnames)
+    return normalize_github_raw_urls(text), stats, removed, len(arguments), len(hostnames)
 
 
 # 按软件拆合并成品，供通知里报新增/删除/更新的是哪个软件。
