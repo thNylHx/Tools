@@ -1,0 +1,14 @@
+#!name=AdGuard Safari 扩展解锁
+#!desc=修改 AdGuard Safari 扩展收据校验响应，将产品状态设为 ACTIVE 以解锁高级功能
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1015.png
+#!tag=解锁
+#!version=v1.0.0
+#!homepage=https://github.com/chxm1023/Rewrite
+
+[Script]
+response if ${url} ~= /^https:\/\/mobile-api\.adguard\.org\/api\/.+\/ios_validate_receipt\//i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/adguard-safari.js") with tag="AdGuard解锁", timeout=30, requires_body=true
+
+[MITM]
+hostname = mobile-api.adguard.org
+

@@ -1,0 +1,13 @@
+#!name=TestFlight 多链接名额监控
+#!desc=TestFlight 名额监控：按分钟步进检查多个公开 TF 链接，名额重新开放或状态变化时通知；多链接独立去重，不强制唤醒，不自动报名。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1099.png
+#!version=v1.0.2
+
+[Argument]
+tf_links=input,"-",tag=tf_links, desc=tf_links
+interval_minutes=input,"10",tag=interval_minutes, desc=interval_minutes
+
+[Script]
+cron "*/{interval_minutes} * * * *" then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tf-monitor.js", {${interval_minutes}, ${tf_links}}) with tag="tf-monitor", timeout=55
+

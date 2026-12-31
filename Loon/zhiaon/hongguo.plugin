@@ -1,0 +1,142 @@
+#!name=红果短剧去广告
+#!desc=红果短剧去广告：域名与广告 SDK 规则，并对正常业务域内的 /api/ad/ 请求返回空 JSON。接口内下发的广告需该响应改写才能拦截，需开启 MITM；若遇证书固定导致异常可停用本模块。
+#!author=zhiaon
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/df/05/06/df050609-8be3-0daf-d35b-f29a143d0677/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/120x120bb.jpg
+#!tag=去广告
+#!version=v1.4.1
+#!openUrl=https://apps.apple.com/cn/app/id6451407032
+#!tag=去广告,红果短剧,短剧,字节
+#!homepage=https://github.com/zhiaon/Modules
+
+[Rule]
+# 剧集之间的贴片、插屏广告视频。正片走 v*-reading-video，是不同子域。
+DOMAIN-WILDCARD,v*-reading-ad.qznovelvod.com,REJECT
+DOMAIN-WILDCARD,v*-bd-daily-reading-ad.qznovelvod.com,REJECT
+DOMAIN-WILDCARD,v*-se-daily-reading-ad.qznovelvod.com,REJECT
+DOMAIN-WILDCARD,v*-se-sjy-daily-reading-ad.qznovelvod.com,REJECT
+# 广告图片签名：-ad-sign 是广告，-novel-sign 是正片签名，不要混
+DOMAIN-WILDCARD,p*-ad-sign.byteimg.com,REJECT
+DOMAIN-WILDCARD,p*-mgsdk-sign.byteimg.com,REJECT
+# 小游戏 / 广告素材平台（实测单次拉数 MB）
+DOMAIN-WILDCARD,p*-luckycat*.byteimg.com,REJECT
+DOMAIN-WILDCARD,p*-developer-sign.bytemaimg.com,REJECT
+# ============ ② 正片与功能保护（DIRECT 不支持 pre-matching）============
+DOMAIN-SUFFIX,qznovelvod.com,DIRECT
+DOMAIN-WILDCARD,*-novel-sign.byteimg.com,DIRECT
+DOMAIN-SUFFIX,byteimg.com,DIRECT
+DOMAIN-SUFFIX,fqnovelpic.com,DIRECT
+DOMAIN-SUFFIX,fqnovelstatic.com,DIRECT
+DOMAIN-SUFFIX,douyinvod.com,DIRECT
+DOMAIN-SUFFIX,idouyinvod.com,DIRECT
+DOMAIN-SUFFIX,douyinpic.com,DIRECT
+DOMAIN-SUFFIX,douyinstatic.com,DIRECT
+DOMAIN-SUFFIX,bytegecko.com,DIRECT
+# 埋点拦截（同开两个模块时实测被抢）。红果播放不走 amemv，交给主配置 Direct 规则集即可。
+DOMAIN-SUFFIX,hongguoduanju.com,DIRECT
+# 番茄/红果共用的业务 API：只放 apiN-normal 正式环境，埋点不在这里
+DOMAIN-WILDCARD,api*-normal.fqnovel.com,DIRECT
+DOMAIN-WILDCARD,api*-normal-*.fqnovel.com,DIRECT
+# 一条 pangolin 家族关键词覆盖 sdk / dsp / api-access / log-api 全部子域
+DOMAIN-KEYWORD,pangolin,REJECT
+DOMAIN-KEYWORD,pglstatp-toutiao,REJECT
+# 补充：SDK 直连入口与联盟接口（原 pangolin 关键词不含 toutiao 后缀这族）
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN-SUFFIX,ad.pangle.cn,REJECT
+DOMAIN-SUFFIX,ad.pangolin.cn,REJECT
+DOMAIN-SUFFIX,i18n-pglstatp.com,REJECT
+# 联盟 SDK 通用关键字（广告位请求都在这个路径下）
+DOMAIN-KEYWORD,ad-union-sdk,REJECT
+# ============ ③b 红果自身广告域（App 专属，不影响正片 CDN）============
+DOMAIN-SUFFIX,hongguoapp.com,REJECT
+DOMAIN-SUFFIX,hongguosdk.com,REJECT
+DOMAIN-KEYWORD,hongguo.ad,REJECT
+# ============ ④ 字节广告投放 / 小游戏广告位 ============
+DOMAIN-WILDCARD,ads*-normal.zijieapi.com,REJECT
+DOMAIN-WILDCARD,ads*-normal-*.zijieapi.com,REJECT
+DOMAIN-WILDCARD,minigame*-normal.zijieapi.com,REJECT
+DOMAIN-WILDCARD,minigame*-normal-*.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ad.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+DOMAIN-KEYWORD,live-player-log.zijieapi.com,REJECT
+# 兜底关键词：只匹配带 be-pack 字样的子域，不碰 api*/mon* 业务域
+DOMAIN-KEYWORD,be-pack,REJECT
+# ============ ⑤ 广告位调度 TNC（决定这个位置放哪条广告）============
+DOMAIN-WILDCARD,tnc*-alisc*.zijieapi.com,REJECT
+DOMAIN-WILDCARD,tnc*-aliec*.zijieapi.com,REJECT
+DOMAIN-WILDCARD,tnc*-bjlgy*.zijieapi.com,REJECT
+DOMAIN-WILDCARD,tnc*-alisc*.snssdk.com,REJECT
+DOMAIN-WILDCARD,tnc*-aliec*.snssdk.com,REJECT
+DOMAIN-WILDCARD,tnc*-bjlgy*.bytedance.com,REJECT
+# 模块内 pre-matching 会排在它之前，所以这里写上才能真拦住）
+DOMAIN,tnc.snssdk.com,REJECT
+# ============ ⑥ 广告弹窗 / 落地页 / 激励视频 ============
+DOMAIN,zlink.ugsdk.cn,REJECT
+DOMAIN-SUFFIX,praisewindow.ugsdk.cn,REJECT
+DOMAIN-SUFFIX,chengzijianzhan.com,REJECT
+DOMAIN,activity-ag.awemeughun.com,REJECT
+DOMAIN,dig.bdurl.net,REJECT
+DOMAIN,dig.zjurl.cn,REJECT
+DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT
+DOMAIN,l2-toutiao-quic-ipv6-ml.gslb.ksyuncdn.com,REJECT
+# ============ ⑦ 直播带货卡片信令（卡片数据的下发口）============
+DOMAIN-WILDCARD,webcast*-open*.douyin.com,REJECT
+# 连 CNAME 真身一起封，否则回源又通
+DOMAIN-WILDCARD,webcast*-open*.cdnbuild.net,REJECT
+DOMAIN-WILDCARD,webcast*-open*.cdn.dsa.cdnbuild.net,REJECT
+# ============ ⑨ 随机子域广告 CDN（伪装域名，实抓确认）============
+DOMAIN-SUFFIX,comfylink.com,REJECT
+DOMAIN-SUFFIX,ndcpp.com,REJECT
+DOMAIN-SUFFIX,ydycdn.com,REJECT
+DOMAIN-SUFFIX,qrstuvwxyzab.com,REJECT
+DOMAIN-SUFFIX,wuchuyun.com,REJECT
+DOMAIN-SUFFIX,xinqiucc.com,REJECT
+DOMAIN-SUFFIX,jomoxc.com,REJECT
+DOMAIN-SUFFIX,wmzfylgdsz.com,REJECT
+# ============ ⑩ 埋点 / 上报（不影响播放；金币异常时先注释本段）============
+DOMAIN,mon.toutiaocloud.net,REJECT
+DOMAIN,mon.toutiaocloud.com,REJECT
+DOMAIN,mon.zijieapi.com,REJECT
+DOMAIN,applog.zijieapi.com,REJECT
+# 金币/签到类入口实测会卡。真需要拦再单独取消注释。
+#DOMAIN,i.snssdk.com,REJECT
+#DOMAIN,i.snssdk.com,REJECT,extended-matching,pre-matching
+#DOMAIN,i-lq.snssdk.com,REJECT
+#DOMAIN,i-lq.snssdk.com,REJECT,extended-matching,pre-matching
+DOMAIN-WILDCARD,log*-applog*.fqnovel.com,REJECT
+DOMAIN-WILDCARD,rtlog*-applog*.fqnovel.com,REJECT
+DOMAIN-WILDCARD,mon*-misc*.fqnovel.com,REJECT
+DOMAIN-WILDCARD,log*-misc*.fqnovel.com,REJECT
+
+[Rewrite]
+# 开屏 / 活动素材包下发（需 MITM）
+#request if ${url} ~= /^https?:\/\/gurd\.snssdk\.com\/src\/server\/v\d\/package/i then reject(200)
+# 穿山甲广告接口（需 MITM）
+#request if ${url} ~= /^https?:\/\/[^\/]*pangolin[^\/]*\/api\/ad\//i then reject(200)
+# 纯 HTTP 不需要 MITM，开了立刻真生效；代价是抖音系全部直播一起断（同源）。
+#request if ${url} ~= /^https?:\/\/(?:[^\/]+\/)?pull-(?:flv|hls|q)[^\/]*\.douyincdn\.com\//i then reject(200)
+response if ${url} ~= /^https:\/\/[^\/]*\.snssdk\.com\/api\/ad\//i then response.body.mock("text", "{}", 200)
+response if ${url} ~= /^https:\/\/[^\/]*pangolin-sdk-toutiao[^\/]*\/api\/ad\/union\/sdk\//i then response.body.mock("text", "{}", 200)
+
+[Host]
+# 铁律：本节每一条都必须在 [Rule] 里有对应的 REJECT，否则就是拿 Host 代替分流，禁止。
+ads3-normal-lf.zijieapi.com = 127.0.0.1
+ads3-normal-hl.zijieapi.com = 127.0.0.1
+ads3-normal-lq.zijieapi.com = 127.0.0.1
+ads5-normal-lf.zijieapi.com = 127.0.0.1
+ads5-normal-hl.zijieapi.com = 127.0.0.1
+ads5-normal-lq.zijieapi.com = 127.0.0.1
+webcast-open.douyin.com = 127.0.0.1
+content-open.douyin.com = 127.0.0.1
+zlink.ugsdk.cn = 127.0.0.1
+praisewindow.ugsdk.cn = 127.0.0.1
+dig.bdurl.net = 127.0.0.1
+activity-ag.awemeughun.com = 127.0.0.1
+# V1.2 新增：与 [Rule] 中 hongguoapp / hongguosdk / hongguo.ad 的 REJECT 一一对应
+hongguoapp.com = 127.0.0.1
+hongguosdk.com = 127.0.0.1
+
+[MITM]
+hostname = *.snssdk.com, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao-b.com, *.pangolin-sdk-toutiao1.com
+

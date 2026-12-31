@@ -1,0 +1,21 @@
+#!name=今日入账
+#!desc=今日入账面板：显示今日收入、预计总额、计薪工时、工作进度、两段用餐休息与下班倒计时，以及本月累计与含本班合计；纯本地计算，每 60 秒刷新。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1020.png
+#!tag=工具
+#!version=v1.3.1
+
+[Argument]
+上班时间=input,"-",tag=上班时间, desc=上班时间
+午饭加休息开始=input,"-",tag=午饭加休息开始, desc=午饭加休息开始
+午饭加休息结束=input,"-",tag=午饭加休息结束, desc=午饭加休息结束
+晚饭加休息开始=input,"-",tag=晚饭加休息开始, desc=晚饭加休息开始
+晚饭加休息结束=input,"-",tag=晚饭加休息结束, desc=晚饭加休息结束
+下班时间=input,"-",tag=下班时间, desc=下班时间
+本月休息日=input,"-",tag=本月休息日, desc=本月休息日
+自定义记录=input,"-",tag=自定义记录, desc=自定义记录
+每小时工资=input,"-",tag=每小时工资, desc=每小时工资
+
+[Script]
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/salary-widget-panel.js", "WORK_START={上班时间}|LUNCH_START={午饭加休息开始}|LUNCH_END={午饭加休息结束}|DINNER_START={晚饭加休息开始}|DINNER_END={晚饭加休息结束}|WORK_END={下班时间}|REST_DAYS={本月休息日}|CUSTOM_DAYS={自定义记录}|HOURLY_WAGE={每小时工资}") with tag="salary-widget-remote", timeout=10
+

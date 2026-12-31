@@ -1,0 +1,25 @@
+#!name=WeTalk 自动助手
+#!desc=自动抓取账号凭据并按定时执行签到与刷视频奖励；运行后输出每个账号的余额、签到与视频结果，到结算时间推送当日汇总。
+#!author=zhiaon
+#!icon=https://upicon.iknn.eu.org/admin/wetalk_1779180231812.jpeg
+#!tag=签到
+#!version=v1.0.0
+#!homepage=https://github.com/6otho/Loon_tool
+
+[Argument]
+cron_time=input,"50 */2 * * *",tag=cron_time, desc=cron_time
+task_arg=input,"23:50",tag=task_arg, desc=task_arg
+enable_cookie=switch,true,false,tag=enable_cookie, desc=enable_cookie
+
+[Script]
+request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(?:queryBalanceAndBonus|checkIn)/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/wetalk-getcookie.js", {${enable_cookie}}) with tag="WeTalk获取Cookie", timeout=15, requires_body=true
+
+request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(?:log(?:in)?Out|sign[oO]ut|disconnect|exit|log?in|sign[iI]n|send(?:Code|_code|Sms)|register|signUp)/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/wetalk-unlocklogin.js") with tag="WeTalk解锁登录", timeout=20, requires_body=true
+
+cron ${cron_time} then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/wetalk-task.js", {${task_arg}}) with tag="WeTalk签到", timeout=1000
+
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/wetalk-clean.js") with tag="WeTalk清空账号", timeout=10
+
+[MITM]
+hostname = api.wetalkapp.com
+

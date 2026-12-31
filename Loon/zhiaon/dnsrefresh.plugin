@@ -1,0 +1,10 @@
+#!name=DNS 清理缓存
+#!desc=一键刷新 Surge DNS 缓存：卡片显示缓存条目数与上次刷新时间，点击后执行刷新并回读条目数核对，成功、未生效或失败都如实显示。
+#!author=zhiaon
+#!icon=arrow.triangle.2.circlepath
+#!tag=网络
+#!version=v1.0.1
+
+[Script]
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/dns-refresh.js") with tag="DNSCacheRefresh", timeout=20
+

@@ -1,0 +1,68 @@
+#!name = Hey腾讯视频！
+#!desc = v1.35：支持腾讯视频 9.05.06（兼容 9.04.66），基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：插件参数。
+#!author = Hey-sayiwanna
+#!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
+#!system = iOS
+#!loon_version = 3.2.1(734)
+#!date = 2026-12-20
+#!tag = 去广告
+
+[Argument]
+tabbar = select,"自动","好片","首页+会员+我的","全部",tag=底栏样式,desc=自动（默认）：9.04.66 及以前精简为三格，之后的版本把「好物」换成「好片」
+
+[Rule]
+# 1. 阻断需解密接口的 QUIC，防止 HTTP/3 绕过 MitM（统一用 REJECT-NO-DROP 防高频降级干等）
+AND,((DOMAIN,i.video.qq.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,iacc.qq.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,pbaccess.video.qq.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,tpbaccess.video.qq.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,config.ab.qq.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,rdelivery.qq.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,l.qq.com),(NOT,((DOMAIN,fairplay.l.qq.com))),(PROTOCOL,QUIC)),REJECT-NO-DROP
+
+# 2. 核心解密域名显式走 DIRECT 进 MitM，随后用 no-resolve 0ms 秒断 HTTPDNS 与开屏单点裸 IP QUIC 旁路（不查 DNS，零全局影响）
+DOMAIN,i.video.qq.com,DIRECT
+DOMAIN,iacc.qq.com,DIRECT
+DOMAIN,pbaccess.video.qq.com,DIRECT
+DOMAIN,tpbaccess.video.qq.com,DIRECT
+DOMAIN,config.ab.qq.com,DIRECT
+DOMAIN,rdelivery.qq.com,DIRECT
+IP-CIDR,119.29.29.98/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,61.181.203.226/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,113.108.28.233/32,REJECT-NO-DROP,no-resolve
+
+# 3. 私有旁路调度、广点通 / AMS 互动开屏图标 / 阿里 Tanx 开屏素材、互动手势浮层与第三方曝光监测秒断
+DOMAIN,iacc.stgw.qq.com,REJECT-NO-DROP
+DOMAIN,tacc.video.qq.com,REJECT-NO-DROP
+DOMAIN,v6-accvideo.wns.qq.com,REJECT-NO-DROP
+DOMAIN,accvideo.wns.qq.com,REJECT-NO-DROP
+DOMAIN,disp-qryapi.3g.qq.com,REJECT-NO-DROP
+DOMAIN,iacc.rec.qq.com,REJECT-NO-DROP
+DOMAIN,dp3.qq.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,gdt.qq.com,REJECT-NO-DROP
+DOMAIN,pgdt.gtimg.cn,REJECT-NO-DROP
+DOMAIN,pgdt.ugdtimg.com,REJECT-NO-DROP
+DOMAIN,adsmind.gdtimg.com,REJECT-NO-DROP
+DOMAIN,adsmind.ugdtimg.com,REJECT-NO-DROP
+DOMAIN,qzs.gdtimg.com,REJECT-NO-DROP
+DOMAIN,wa.gtimg.com,REJECT-NO-DROP
+DOMAIN,ugd.gtimg.com,REJECT-NO-DROP
+DOMAIN,review.gdtimg.com,REJECT-NO-DROP
+DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,tanx.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,reachmax.cn,REJECT-NO-DROP
+DOMAIN-SUFFIX,miaozhen.com,REJECT-NO-DROP
+
+[Rewrite]
+^http:\/\/119\.29\.29\.98(?::[0-9]+)?\/ reject
+^https?:\/\/(?!fairplay\.)[^\/]+\.l\.qq\.com\/ reject-dict
+^https?:\/\/ossgw\.alicdn\.com\/creatives-assets\/ reject
+^https?:\/\/video-(?:mobile-tech|public)-1258344701\.shiply-cdn\.qq\.com\/reshub\/qqvideo\/(?:app_cold_launch_home_splash_|ams_immediate_wns\/) reject
+
+[Script]
+http-request ^https?:\/\/(?:i|t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js, requires-body=true, binary-body-mode=true, timeout=10, argument=[{tabbar}], tag=腾讯视频请求去广告
+http-response ^https?:\/\/(?:i\.video\.qq\.com\/|(?:t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/(?:GetTabRemoteConfig|GetTabToggle))(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js, requires-body=true, binary-body-mode=true, timeout=10, argument=[{tabbar}], tag=腾讯视频二进制去广告
+http-response ^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js, requires-body=true, timeout=10, argument=[{tabbar}], tag=腾讯视频配置去广告
+
+[Mitm]
+hostname = i.video.qq.com, pbaccess.video.qq.com, tpbaccess.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, *.l.qq.com, -fairplay.l.qq.com, ossgw.alicdn.com, video-mobile-tech-1258344701.shiply-cdn.qq.com, video-public-1258344701.shiply-cdn.qq.com

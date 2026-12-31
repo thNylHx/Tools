@@ -1,0 +1,32 @@
+#!name=彩云天气VIP解锁
+#!desc=彩云天气净化与会员解锁：拦截广告请求，清空首页活动与推荐位，改写会员接口返回长期 SVIP，为卫星云图与 48 小时预报请求补充鉴权头。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1022.png
+#!tag=解锁
+#!version=v1.0.1
+#!homepage=https://github.com/6otho/Loon_tool
+
+[Rule]
+# 禁用行为上报，减少无用上行请求
+DOMAIN,gather.colorfulclouds.net,REJECT
+
+[Rewrite]
+# 普通版广告请求：等价 Loon 的 reject-dict，直接回空 JSON
+response if ${url} ~= /^https:\/\/ad\.cyapi\.cn\/v2\/req\?app_name=weather/i then response.body.mock("json", "e30=", 200, true)
+
+[Script]
+# 首页悬浮活动位
+response if ${url} ~= /^https:\/\/(?:biz|wrapper|starplucker)\.(?:cyapi|caiyunapp)\.(?:cn|com)\/v\d\/activity\?app_name=weather/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/caiyun-weather-clean.js") with tag="彩云活动净化", timeout=30, requires_body=true
+
+# 推荐位 / 亲友卡 / 试用卡 / 运营位 / 天气条件推广
+response if ${url} ~= /^https:\/\/(?:biz|wrapper|starplucker)\.(?:cyapi|caiyunapp)\.(?:cn|com)\/(?:.+\/)?v\d\/(?:trial_card\/info|entries|friend_cards|operation|banners)|(?:banners|conditions)\?app_name=weather/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/caiyun-weather-clean.js") with tag="彩云广告净化", timeout=30, requires_body=true
+
+# 会员信息（不含 entries / trial_card，避免与广告脚本重复改写）
+response if ${url} ~= /^https:\/\/(?:biz|wrapper|starplucker)\.(?:cyapi|caiyunapp)\.(?:cn|com)\/(?:v\d\/user\?app_name|.+\/v\d\/(?:vip_info|user_detail|user_info|privileges))/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/caiyun-weather-clean.js") with tag="彩云会员解锁", timeout=30, requires_body=true
+
+# 卫星云图 / 48 小时预报鉴权
+request if ${url} ~= /^https:\/\/(?:api|wrapper)\.(?:cyapi|caiyunapp)\.(?:cn|com)\/v\d\/(?:satellite|nafp\/origin_images)/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/caiyun-weather-clean.js") with tag="彩云云图鉴权", timeout=30
+
+[MITM]
+hostname = *.cyapi.cn, *.caiyunapp.com
+

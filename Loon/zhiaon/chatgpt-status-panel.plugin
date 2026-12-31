@@ -1,0 +1,18 @@
+#!name=ChatGPT 状态面板
+#!desc=面板实时显示当前出口节点的 ChatGPT 可用性：地区、节点、IP、延迟，以及网页/会话/接口三项探测结果，并给出可直接照做的建议。图标随状态变色。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1046.png
+#!version=v1.3.0
+#!system=ios
+
+[Argument]
+title=input,"ChatGPT 状态",tag=标题, desc=标题
+interval=input,"300",tag=刷新间隔, desc=刷新间隔
+showip=switch,true,false,tag=显示IP, desc=显示IP
+shownode=switch,true,false,tag=显示节点, desc=显示节点
+compact=switch,false,true,tag=精简模式, desc=精简模式
+iconstyle=input,"GPT",tag=图标风格, desc=图标风格
+
+[Script]
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/chatgpt-status-panel.js", {${title}, ${interval}, ${showip}, ${shownode}, ${compact}, ${iconstyle}}) with tag="ChatGPT 状态", timeout=10
+

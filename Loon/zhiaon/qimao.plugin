@@ -1,0 +1,123 @@
+#!name=七猫小说去广告
+#!desc=七猫小说去广告：拦截广告 SDK、广告素材与统计回传域名，保留正文与书籍数据。
+#!author=zhiaon
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/SevenCat.png
+#!tag=去广告
+#!version=v1.1.6
+#!openUrl=https://apps.apple.com/app/id1387717110
+#!tag=去广告
+#!homepage=https://github.com/zhiaon/qimao-novel-adblock
+#!date=2026-10-28
+
+[Rule]
+# 七猫自家广告 / 统计 / 风控域名（新增：七猫自建广告交换平台域名，见 DD-AD 七猫段）
+DOMAIN,ad.wtzw.com,REJECT
+DOMAIN,cdn-ad.wtzw.com,REJECT
+DOMAIN,cdn-new-ad.wtzw.com,REJECT
+DOMAIN,drs-ipv6.wtzw.com,REJECT
+DOMAIN,ad-drs.52qumao.com,REJECT
+DOMAIN,ad-drs-ipv6.52qumao.com,REJECT
+DOMAIN,api-adx.52qumao.com,REJECT
+DOMAIN,api-cfg.52qumao.com,REJECT
+DOMAIN,t-adx.52qumao.com,REJECT
+DOMAIN,t-cfg.52qumao.com,REJECT
+DOMAIN,api-eas.52qumao.com,REJECT
+DOMAIN,mkt.wtzw.com,REJECT
+DOMAIN,tj-adc.wtzw.com,REJECT
+DOMAIN,tjjs.wtzw.com,REJECT
+DOMAIN,dig-cfg.wtzw.com,REJECT
+DOMAIN,t-cfg.wtzw.com,REJECT
+DOMAIN,a-qmad.qm989.com,REJECT
+DOMAIN,a6-remad.qm989.com,REJECT
+DOMAIN,t-remad.qm989.com,REJECT
+DOMAIN,a-qmad.qimao.com,REJECT
+DOMAIN,t-qmad.qimao.com,REJECT
+DOMAIN,a-remad.qm989.com,REJECT
+# 峰控云设备风控域名，默认不拦截（可能影响 App 登录/风控校验），需要时取消下一行注释
+#DOMAIN,fp-it.fengkongcloud.com,REJECT
+#DOMAIN,fp-it.fengkongcloud.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,adxvip.com,REJECT
+DOMAIN-SUFFIX,ad.xelements.cn,REJECT
+DOMAIN-SUFFIX,yunxish.com,REJECT
+DOMAIN-SUFFIX,iggrowth.cn,REJECT
+DOMAIN-SUFFIX,58iclick.com,REJECT
+# 穿山甲 Pangolin（字节广告）—— 七猫主力广告 SDK，实测使用三个变体域名
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pstatp.com,REJECT
+# 优量汇 GDT（腾讯广告）—— sdk.e.qq.com 为优量汇 SDK 域名，实测七猫在用
+DOMAIN-SUFFIX,e.qq.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN,qzs.gdtimg.com,REJECT
+DOMAIN,pgdt.ugdtimg.com,REJECT
+# 阿里妈妈 Alimama（淘宝/天猫广告）—— 七猫插页"淘宝下载"广告来源，角标 AM
+DOMAIN-SUFFIX,alimama.com,REJECT
+DOMAIN-SUFFIX,tanx.com,REJECT
+DOMAIN-SUFFIX,mmstat.com,REJECT
+# 1RTB 广告聚合，实测七猫在用 sdk.1rtb.net
+DOMAIN-SUFFIX,1rtb.net,REJECT
+# UC 联盟广告，实测七猫在用（仅取广告子域，不影响神马搜索本身）
+DOMAIN,sdk-log.partner.sm.cn,REJECT
+DOMAIN-SUFFIX,huichuan.sm.cn,REJECT
+DOMAIN-SUFFIX,huichuan-mc.sm.cn,REJECT
+DOMAIN-SUFFIX,c.sm.cn,REJECT
+# UC / 汇川生态其他广告域名（与 huichuan.sm.cn 同列于公开广告规则表，非猜测）
+DOMAIN-SUFFIX,partner.sm.cn,REJECT
+DOMAIN-SUFFIX,iflow.sm.cn,REJECT
+DOMAIN,iflow.uczzd.cn,REJECT
+DOMAIN,m.uczzd.cn,REJECT
+DOMAIN,client.video.ucweb.com,REJECT
+DOMAIN,cms.ucweb.com,REJECT
+DOMAIN,dispatcher.upmc.uc.cn,REJECT
+DOMAIN,log.cs.pp.cn,REJECT
+DOMAIN,patriot.cs.pp.cn,REJECT
+DOMAIN,server.m.pp.cn,REJECT
+DOMAIN,u.uc123.com,REJECT
+# 汇川 SSP 与阿里广告（与 huichuan.sm.cn 同列于公开广告规则表，第 10 章淘宝双 11 汇川广告仍在后补查到）
+DOMAIN,hc-ssp.sm.cn,REJECT
+DOMAIN,ai.advertisement.alibabacorp.sm.cn,REJECT
+DOMAIN-SUFFIX,reachmax.cn,REJECT
+# adx-cfg-u1.ubixioe.com（配置）、adx-data-u1.ubixioe.com（数据）、entry-su1.ubixioe.com（入口）
+DOMAIN-SUFFIX,ubixioe.com,REJECT
+# 快手广告
+DOMAIN-SUFFIX,adukwai.com,REJECT
+DOMAIN-SUFFIX,kwaix.com,REJECT
+# 百度联盟 / 京东 DSP
+DOMAIN-SUFFIX,mobads.baidu.com,REJECT
+DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT
+DOMAIN-SUFFIX,adx.jd.com,REJECT
+DOMAIN,dsp-x.jd.com,REJECT
+
+[Rewrite]
+# 广告素材 / 激励视频 / 广告配置接口直接拒绝
+request if ${url} ~= /^https?:\/\/sf3-fe-tos\.pglstatp-toutiao\.com\/obj\/ad-pattern\//i then reject(200)
+request if ${url} ~= /^https?:\/\/api-access\.pangolin-sdk-toutiao-b\.com\/api\/ad\/union\/sdk\/get_ads/i then reject(200)
+request if ${url} ~= /^https?:\/\/api-access\.(pangolin-sdk-toutiao|pangolin-sdk-toutiao1)\.com\/api\/ad/i then reject(200)
+request if ${url} ~= /^https?:\/\/open\.e\.kuaishou\.cn\/rest\/e\/v3\/open\/univ/i then reject(200)
+request if ${url} ~= /^https?:\/\/p1-lm\.adukwai\.com\/bs2\/adUnionVideo/i then reject(200)
+request if ${url} ~= /^https?:\/\/lf-cdn-tos\.bytescm\.com\/obj\/static\/ad/i then reject(200)
+request if ${url} ~= /^https?:\/\/dsp-x\.jd\.com\/adx\/sdk/i then reject(200)
+request if ${url} ~= /^https?:\/\/api-cfg\.wtzw\.com\/v\d\/adv\//i then reject(200)
+request if ${url} ~= /^https?:\/\/api-cfg\.wtzw\.com\/v\d\/reward\//i then reject(200)
+request if ${url} ~= /^https?:\/\/api-cfg\.wtzw\.com\/v\d\/operation/i then reject(200)
+request if ${url} ~= /^https?:\/\/api-cfg\.wtzw\.com\/v\d\/splash\//i then reject(200)
+request if ${url} ~= /^https?:\/\/api-cfg\.wtzw\.com\/v\d\/offline-adv\/index/i then reject(200)
+# 返回空 JSON，保持 App 正常逻辑而非崩溃
+response if ${url} ~= /^https?:\/\/api-cfg\.wtzw\.com\/v\d\/operation\/index\?ad_personal_switch/i then response.body.mock("text", "{}", 200)
+response if ${url} ~= /^https?:\/\/api-bc\.wtzw\.com\/api\/v4\/search\/dispose/i then response.body.mock("text", "{}", 200)
+response if ${url} ~= /^https?:\/\/api-bc\.wtzw\.com\/api\/v\d\/book-store\/config/i then response.body.mock("text", "{}", 200)
+response if ${url} ~= /^https?:\/\/api-bc\.wtzw\.com\/api\/v\d\/book-store\/push-book/i then response.body.mock("text", "{}", 200)
+response if ${url} ~= /^https?:\/\/api-bc\.wtzw\.com\/api\/v\d\/operation/i then response.body.mock("text", "{}", 200)
+response if ${url} ~= /^https?:\/\/api-gw\.wtzw\.com\/welf\/app\/v\d\/task\/red-packet/i then response.body.mock("text", "{}", 200)
+response if ${url} ~= /^https?:\/\/cdn\.wtzw\.com\/bookimg\/free\/api\/v\d\/reader\/reader-copy-paragraph-all\.json/i then response.body.mock("text", "{}", 200)
+response if ${url} ~= /^https?:\/\/xiaoshuo\.wtzw\.com\/api\/v\d\/withdraw\/init/i then response.body.mock("text", "{}", 200)
+
+[Script]
+# 移除「我的」页面个人中心功能区中的广告位（等价于 luestr 的 jq delpaths func_area[1,2]）
+response if ${url} ~= /^https?:\/\/xiaoshuo\.wtzw\.com\/api\/v\d\/user\/my-center\?/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/qimao.js") with tag="qimao-mycenter", requires_body=true
+
+[MITM]
+hostname = api-cfg.wtzw.com, api-bc.wtzw.com, api-gw.wtzw.com, cdn.wtzw.com, xiaoshuo.wtzw.com, sf3-fe-tos.pglstatp-toutiao.com, api-access.pangolin-sdk-toutiao-b.com, api-access.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao1.com, open.e.kuaishou.cn, p1-lm.adukwai.com, lf-cdn-tos.bytescm.com, dsp-x.jd.com
+

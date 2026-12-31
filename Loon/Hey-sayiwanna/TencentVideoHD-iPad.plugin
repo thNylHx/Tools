@@ -1,0 +1,93 @@
+#!name = Hey腾讯视频HD！
+#!desc = v1.25：支持腾讯视频 HD（iPad）9.04.90，基于 TG@ZenMoFiShi 的腾讯视频去广告修改。修复：接管 GetTabToggle 关闭开屏裸 IP QUIC 旁路与 Mosaic 互动引擎，封堵 pbaccess 与单点裸 IP QUIC 漏出互动广告。自定义：插件参数里可隐藏个人中心「更多功能」。
+#!author = Hey-sayiwanna
+#!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
+#!system = iPadOS
+#!loon_version = 3.2.1(734)
+#!date = 2026-12-20
+#!tag = 去广告
+
+[Argument]
+drop_more = switch,true,tag=隐藏个人中心「更多功能」,desc=开启后隐藏腾讯视频 HD 个人中心底部「更多功能」推广区域；关闭则保留
+
+[Rule]
+# 阻断需解密接口的 QUIC（防止 HTTP/3 绕过 MitM，同时显式豁免 fairplay.l.qq.com 会员视频 DRM 授权）
+AND,((DOMAIN,i.video.qq.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,iacc.qq.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,pbaccess.video.qq.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,tpbaccess.video.qq.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,bypass.video.qq.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,config.ab.qq.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,l.qq.com),(NOT,((DOMAIN,fairplay.l.qq.com))),(PROTOCOL,QUIC)),REJECT-NO-DROP
+
+# 腾讯视频核心接口、鉴权起播与流媒体 CDN 直连快速通道（置顶于下方裸 IP 规则前）
+DOMAIN,i.video.qq.com,DIRECT
+DOMAIN,iacc.qq.com,DIRECT
+DOMAIN,pbaccess.video.qq.com,DIRECT
+DOMAIN,tpbaccess.video.qq.com,DIRECT
+DOMAIN,bypass.video.qq.com,DIRECT
+DOMAIN,svv.video.qq.com,DIRECT
+DOMAIN,vv.video.qq.com,DIRECT
+DOMAIN,vv6.video.qq.com,DIRECT
+DOMAIN,h5vv.video.qq.com,DIRECT
+DOMAIN,defaultts.tc.qq.com,DIRECT
+DOMAIN,ltscsy.qq.com,DIRECT
+DOMAIN,rdelivery.qq.com,DIRECT
+DOMAIN,config.ab.qq.com,DIRECT
+DOMAIN,vip.video.qq.com,DIRECT
+DOMAIN,film.video.qq.com,DIRECT
+DOMAIN,v.qq.com,DIRECT
+DOMAIN,dm.video.qq.com,DIRECT
+DOMAIN,tab.video.qq.com,DIRECT
+DOMAIN,tv6.video.qq.com,DIRECT
+DOMAIN,tv6.ott.video.qq.com,DIRECT
+DOMAIN,vv6.play.ott.video.qq.com,DIRECT
+DOMAIN,playproxy.video.qq.com,DIRECT
+DOMAIN,persist-conn.video.qq.com,DIRECT
+DOMAIN,cache.wuji.qq.com,DIRECT
+DOMAIN,api.wuji.qq.com,DIRECT
+DOMAIN,vmall.gtimg.com,DIRECT
+DOMAIN,vpic.cms.qq.com,DIRECT
+DOMAIN,beacon.cdn.qq.com,DIRECT
+DOMAIN,galileotelemetry.tencent.com,DIRECT
+
+# 腾讯私有 HTTPDNS、QAdSDK 开屏单点裸 IP QUIC 旁路与私有旁路调度 / 广点通 / 互动开屏素材拦截
+IP-CIDR,119.29.29.98/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,61.181.203.226/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,113.108.28.233/32,REJECT-NO-DROP,no-resolve
+DOMAIN,iacc.stgw.qq.com,REJECT-NO-DROP
+DOMAIN,tacc.video.qq.com,REJECT-NO-DROP
+DOMAIN,v6-accvideo.wns.qq.com,REJECT-NO-DROP
+DOMAIN,accvideo.wns.qq.com,REJECT-NO-DROP
+DOMAIN,disp-qryapi.3g.qq.com,REJECT-NO-DROP
+DOMAIN,omgid.qq.com,REJECT-NO-DROP
+DOMAIN,apd-pcdnvodstat.teg.tencent-cloud.net,REJECT-NO-DROP
+DOMAIN,iacc.rec.qq.com,REJECT-NO-DROP
+DOMAIN,dp3.qq.com,REJECT-NO-DROP
+DOMAIN,trace.inlong.qq.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,gdt.qq.com,REJECT-NO-DROP
+DOMAIN,pgdt.gtimg.cn,REJECT-NO-DROP
+DOMAIN,pgdt.ugdtimg.com,REJECT-NO-DROP
+DOMAIN,adsmind.gdtimg.com,REJECT-NO-DROP
+DOMAIN,adsmind.ugdtimg.com,REJECT-NO-DROP
+DOMAIN,qzs.gdtimg.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,reachmax.cn,REJECT-NO-DROP
+DOMAIN,wa.gtimg.com,REJECT-NO-DROP
+DOMAIN,ugd.gtimg.com,REJECT-NO-DROP
+DOMAIN,review.gdtimg.com,REJECT-NO-DROP
+DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,tanx.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,miaozhen.com,REJECT-NO-DROP
+
+[Rewrite]
+# 明文 HTTPDNS 直接断开连接；暂停/贴片广告 HTTP 兜底域名本地 0ms 返回空 JSON（严格豁免 fairplay.l.qq.com）
+^http:\/\/119\.29\.29\.98(?::[0-9]+)?\/ reject
+^https?:\/\/(?!fairplay\.)[^\/]+\.l\.qq\.com\/ reject-dict
+^https?:\/\/ossgw\.alicdn\.com\/creatives-assets\/ reject
+^https?:\/\/video-(?:mobile-tech|public)-1258344701\.shiply-cdn\.qq\.com\/reshub\/qqvideo\/(?:app_cold_launch_home_splash_|ams_immediate_wns\/) reject
+
+[Script]
+http-response ^https?:\/\/(?:i\.video\.qq\.com\/|(?:t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)|iacc\.qq\.com\/|bypass\.video\.qq\.com\/[^?]*|config\.ab\.qq\.com\/tab\/(?:GetTabRemoteConfig|GetTabToggle))(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.ipad.v1.25.js, requires-body=true, binary-body-mode=true, timeout=10, argument=[{drop_more}], tag=腾讯视频HD二进制去广告
+
+[Mitm]
+hostname = i.video.qq.com, pbaccess.video.qq.com, tpbaccess.video.qq.com, iacc.qq.com, bypass.video.qq.com, config.ab.qq.com, *.l.qq.com, -fairplay.l.qq.com, ossgw.alicdn.com, video-mobile-tech-1258344701.shiply-cdn.qq.com, video-public-1258344701.shiply-cdn.qq.com

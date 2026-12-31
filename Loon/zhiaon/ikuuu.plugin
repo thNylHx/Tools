@@ -1,0 +1,28 @@
+#!name=iKuuu 每日签到
+#!desc=iKuuu 每日签到：按设定时间签到，另有每 10 分钟本地补签检查；Cookie 失效时等待重新登录，当天成功后不重复提交，可选通知服务器回执与剩余流量。
+#!author=zhiaon
+#!icon=calendar.badge.checkmark
+#!tag=工具
+#!version=v1.3.1
+#!homepage=https://github.com/Yjwj205/loon-modules
+#!date=2026-11-15
+
+[Argument]
+cookie=input,"-",tag=cookie, desc=cookie
+capture=switch,true,false,tag=capture, desc=capture
+notify=switch,true,false,tag=notify, desc=notify
+cron=input,"0 8 * * *",tag=cron, desc=cron
+enabled=switch,true,false,tag=enabled, desc=enabled
+node=input,"-",tag=node, desc=node
+site=input,"auto",tag=site, desc=site
+
+[Script]
+request if ${url} ~= /^https:\/\/(?:[a-z0-9-]+\.)*ikuuu\.(?:org|pw|me)\/user(?:[\/?]|$)/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/ikuuu-cookie.js", "{capture}|{notify}") with tag="iKuuu Cookie 抓取", timeout=10
+
+cron ${cron} then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/ikuuu-checkin.js", "{cookie}|{notify}|{node}|{enabled}|{site}") with tag="iKuuu 定时签到", timeout=60
+
+cron "*/10 * * * *" then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/ikuuu-checkin.js", "{cookie}|{notify}|{node}|{enabled}|{site}|loop|{cron}") with tag="iKuuu 补签检查", timeout=60
+
+[MITM]
+hostname = ikuuu.org, *.ikuuu.org, ikuuu.pw, *.ikuuu.pw, ikuuu.me, *.ikuuu.me
+

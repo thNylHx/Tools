@@ -1,0 +1,19 @@
+#!name=版本更新雷达
+#!desc=版本更新雷达：监测指定 GitHub 仓库的 Release，首次静默建立基线，之后出现新版本才通知并在面板列出。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1027.png
+#!tag=工具
+#!version=v1.0.1
+
+[Argument]
+仓库列表=input,"-",tag=仓库列表, desc=仓库列表
+测试版=switch,false,true,tag=测试版, desc=测试版
+通知=switch,true,false,tag=通知, desc=通知
+请求节点=input,"-",tag=请求节点, desc=请求节点
+GitHub令牌=input,"-",tag=GitHub令牌, desc=GitHub令牌
+
+[Script]
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/release-radar.js", "{仓库列表}|{测试版}|{通知}|{请求节点}|{GitHub令牌}") with tag="release-radar-panel", timeout=80
+
+cron "0 */2 * * *" then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/release-radar.js", "{仓库列表}|{测试版}|{通知}|{请求节点}|{GitHub令牌}") with tag="release-radar-cron", timeout=80
+

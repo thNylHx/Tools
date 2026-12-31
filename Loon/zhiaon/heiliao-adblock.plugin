@@ -1,0 +1,18 @@
+#!name=黑料不打烊净化
+#!desc=拦截黑料网各线路的统计与广告域名请求，并覆盖网页请求的 Accept-Encoding 头，避免响应被压缩后无法处理。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1096.png
+#!tag=去广告
+#!version=v1.0.0
+
+[Rewrite]
+# 广告与统计独立域名
+request if ${url} ~= /^https?:\/\/stats\.kwvprfcr\.xyz/i then reject(200)
+request if ${url} ~= /^https?:\/\/mc\.yandex\.ru/i then reject(200)
+request if ${url} ~= /^https?:\/\/www\.googletagmanager\.com/i then reject(200)
+# 关闭压缩，便于后续处理响应正文
+^https?:\/\/(?:www\.)?(?:35kih\.rawwbrr\.cc|qu4j3\.rbenxbb\.cc|d2pm67mge2h119\.cloudfront\.net|heiliao\.com|519c\.jzrihhq\.cc|a9b\.kareckqx\.com)\/.* header-replace Accept-Encoding identity
+
+[MITM]
+hostname = 35kih.rawwbrr.cc, qu4j3.rbenxbb.cc, d2pm67mge2h119.cloudfront.net, *.heiliao.com, heiliao.com, 519c.jzrihhq.cc, a9b.kareckqx.com, stats.kwvprfcr.xyz, mc.yandex.ru, www.googletagmanager.com
+

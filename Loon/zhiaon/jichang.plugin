@@ -1,0 +1,30 @@
+#!name=机场流量
+#!desc=机场流量面板：填写机场名、订阅链接与每月重置日，显示各机场已用与剩余流量；不用的组留空即可。
+#!author=zhiaon
+#!icon=gauge.with.needle
+#!tag=网络
+#!version=v1.1.1
+
+[Argument]
+机场name1=input,"填写机场名",tag=机场name1, desc=机场name1
+订阅URL1=input,"填写URL",tag=订阅URL1, desc=订阅URL1
+重置日1=input,"填写重置日",tag=重置日1, desc=重置日1
+机场name2=input,"填写机场名",tag=机场name2, desc=机场name2
+订阅URL2=input,"填写URL",tag=订阅URL2, desc=订阅URL2
+重置日2=input,"填写重置日",tag=重置日2, desc=重置日2
+机场name3=input,"填写机场名",tag=机场name3, desc=机场name3
+订阅URL3=input,"填写URL",tag=订阅URL3, desc=订阅URL3
+重置日3=input,"填写重置日",tag=重置日3, desc=重置日3
+机场name4=input,"填写机场名",tag=机场name4, desc=机场name4
+订阅URL4=input,"填写URL",tag=订阅URL4, desc=订阅URL4
+重置日4=input,"填写重置日",tag=重置日4, desc=重置日4
+机场name5=input,"填写机场名",tag=机场name5, desc=机场name5
+订阅URL5=input,"填写URL",tag=订阅URL5, desc=订阅URL5
+重置日5=input,"填写重置日",tag=重置日5, desc=重置日5
+机场name6=input,"填写机场名",tag=机场name6, desc=机场name6
+订阅URL6=input,"填写URL",tag=订阅URL6, desc=订阅URL6
+重置日6=input,"填写重置日",tag=重置日6, desc=重置日6
+
+[Script]
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/airport-panel.js", "{机场name1}|{订阅URL1}|{重置日1}|{机场name2}|{订阅URL2}|{重置日2}|{机场name3}|{订阅URL3}|{重置日3}|{机场name4}|{订阅URL4}|{重置日4}|{机场name5}|{订阅URL5}|{重置日5}|{机场name6}|{订阅URL6}|{重置日6}") with tag="机场流量", timeout=60
+

@@ -1,0 +1,18 @@
+#!name=出门天气卡
+#!desc=出门天气卡：显示当前天气与体感、今日高低温、降水概率与雨量、湿度风力、紫外线、空气质量、日出日落、气压能见度阵风及未来 6 小时逐时预报，并给出雨伞、穿衣、运动、体感四项出门指数；每天 07:30 推送摘要。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1011.png
+#!tag=工具
+#!version=v1.1.1
+
+[Argument]
+城市=input,"-",tag=城市, desc=城市
+通知=switch,true,false,tag=通知, desc=通知
+请求节点=input,"-",tag=请求节点, desc=请求节点
+降雨提醒阈值=input,"50",tag=降雨提醒阈值, desc=降雨提醒阈值
+
+[Script]
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/going-out-weather.js", "{城市}|{通知}|{请求节点}|{降雨提醒阈值}") with tag="going-out-weather-panel", timeout=45
+
+cron "30 7 * * *" then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/going-out-weather.js", "{城市}|{通知}|{请求节点}|{降雨提醒阈值}") with tag="going-out-weather-cron", timeout=45
+

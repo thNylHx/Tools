@@ -1,0 +1,24 @@
+#!name=拼多多打卡积分
+#!desc=百亿补贴会员页每日自动打卡：在拼多多 App 打开一次会员打卡页即可自动抓取并保存本机 AccessToken 与 Cookie 等登录凭证，按设定时间先查状态再提交打卡并复查积分与连续天数；支持修改执行时间、手动填写 Token、关闭自动打卡或失败通知。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1004.png
+#!tag=工具
+#!version=v1.0.1
+#!date=2026-12-19
+#!system=ios
+
+[Argument]
+开启自动打卡=switch,true,false,tag=开启自动打卡, desc=开启自动打卡
+开启Token抓取=switch,true,false,tag=开启Token抓取, desc=开启Token抓取
+打卡执行时间=input,"0 8 * * *",tag=打卡执行时间, desc=打卡执行时间
+开启失败通知=switch,true,false,tag=开启失败通知, desc=开启失败通知
+手动填写Token=input,"填写PDDAccessToken（留空用抓取）",tag=手动填写Token, desc=手动填写Token
+
+[Script]
+cron ${打卡执行时间} then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pdd-checkin-points.js", "cron|{开启自动打卡}|{开启Token抓取}|{打卡执行时间}|{开启失败通知}|{手动填写Token}") with tag="拼多多打卡积分", timeout=60
+
+request if ${url} ~= /^https:\/\/(?:m\.pinduoduo\.net|api\.pinduoduo\.com|mobile\.yangkeduo\.com)\//i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pdd-checkin-points.js", "capture|{开启自动打卡}|{开启Token抓取}|{打卡执行时间}|{开启失败通知}|{手动填写Token}") with tag="拼多多打卡积分Token抓取", timeout=5
+
+[MITM]
+hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
+

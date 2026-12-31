@@ -1,0 +1,15 @@
+#!name=流媒体解锁
+#!desc=流媒体解锁检测：对每个策略组发真实请求，逐平台显示 Netflix、Disney+、YouTube、Prime Video、Spotify、HBO Max、Hulu、Paramount+、Peacock、Viu、Abema、巴哈动画疯、B站港澳台与 ChatGPT、Claude、Gemini 的实际可见地区。
+#!author=zhiaon
+#!icon=lock.open.fill
+#!tag=网络
+#!version=v1.3.1
+#!homepage=https://github.com/zhiaon/Modules
+
+[Argument]
+策略组=input,"填写策略组名",tag=策略组, desc=策略组
+平台=input,"填写要测的平台",tag=平台, desc=平台
+
+[Script]
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/streaming-panel.js", "{策略组}||{平台}") with tag="流媒体解锁", timeout=120
+

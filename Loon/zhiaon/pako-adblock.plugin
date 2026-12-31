@@ -1,0 +1,28 @@
+#!name=PAKO 自用去广告
+#!desc=拦截插件中列出的开屏广告、广告接口及相关广告资源请求。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1028.png
+#!tag=去广告
+#!version=v1.0.0
+#!homepage=未提供（本地原件）
+
+[Rewrite]
+# QQ空间去开屏
+request if ${url} ~= /^https:\/\/pgdt\.gtimg\.cn/i then reject(200)
+# 联通去开屏
+request if ${url} ~= /^https:\/\/m1\.ad\.10010\.com/i then reject(200)
+# 悦通行去开屏
+request if ${url} ~= /^https:\/\/ytx-file\.110route\.cn/i then reject(200)
+# 快手去开屏
+request if ${url} ~= /^https:\/\/open\.e\.kuaishou\.cn\/rest\/e\/v3\/open/i then reject(200)
+# 去除开屏广告（Pornhub）
+request if ${url} ~= /^https:\/\/(cn|www)\.pornhub\.com\/_xa\/ads.*/i then reject(200)
+# 猫眼电影小程序 - 演出页面拦截
+request if ${url} ~= /^https:\/\/p0\.pipi\.cn/i then reject(200)
+request if ${url} ~= /^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/ad\/.*/i then reject(200)
+# 猫眼 - 移除开屏广告、红包悬浮
+request if ${url} ~= /^https:\/\/p0\.pipi\.cn\/adAdmin\/[\w]+\.(jpg|png)\?.*$/i then reject(200)
+
+[MITM]
+hostname = pgdt.gtimg.cn, m1.ad.10010.com, ytx-file.110route.cn, open.e.kuaishou.cn, cn.pornhub.com, www.pornhub.com, p0.pipi.cn, wx.maoyan.com
+

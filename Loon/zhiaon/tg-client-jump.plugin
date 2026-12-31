@@ -1,0 +1,24 @@
+#!name=TG链接跳转客户端
+#!desc=打开 t.me 链接时交给指定的第三方 Telegram 客户端。参数里填客户端名字即可自动识别对应 scheme，支持 Nicegram、Swiftgram、Turrit、iMe、Plus、Telegram X 等；留空则不拦截，原样放行。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1001.png
+#!tag=工具
+#!version=v1.0.0
+#!system=ios
+#!homepage=https://github.com/zhiaon/Modules
+
+[Argument]
+跳转客户端=input,"-",tag=跳转客户端, desc=跳转客户端
+跳转方式=input,"自动",tag=跳转方式, desc=跳转方式
+保留原链接参数=switch,true,false,tag=保留原链接参数, desc=保留原链接参数
+附加参数=input,"-",tag=附加参数, desc=附加参数
+
+[Rewrite]
+#undefined undefined undefined
+
+[Script]
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.me|telegram\.dog)\//i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tg-client-jump.js", "jump={跳转客户端}|{跳转方式}|{保留原链接参数}|{附加参数}") with tag="TG链接跳转客户端", timeout=10
+
+[MITM]
+hostname = t.me, telegram.me, telegram.dog, www.t.me
+

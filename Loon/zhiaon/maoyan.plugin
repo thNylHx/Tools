@@ -1,0 +1,21 @@
+#!name=猫眼票房与影讯
+#!desc=查看实时票房、热映和待映影片；可填写活动名称、开售时间及猫眼购票链接，开启开售前提醒，并从通知直达官方页面。自动下单未接入；auto_ticket仅作默认关闭的状态标记，不会提交订单或支付。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1044.png
+#!version=v1.0.2
+
+[Argument]
+city_id=input,"-",tag=city_id, desc=city_id
+top=input,"5",tag=top, desc=top
+ticket_name=input,"-",tag=ticket_name, desc=ticket_name
+sale_time=input,"-",tag=sale_time, desc=sale_time
+ticket_url=input,"-",tag=ticket_url, desc=ticket_url
+lead_minutes=input,"20",tag=lead_minutes, desc=lead_minutes
+reminder=switch,false,true,tag=reminder, desc=reminder
+auto_ticket=switch,false,true,tag=auto_ticket, desc=auto_ticket
+
+[Script]
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/maoyan.js", "mode=box|city_id={city_id}|top={top}|ticket_name={ticket_name}|sale_time={sale_time}|ticket_url={ticket_url}|lead_minutes={lead_minutes}|reminder={reminder}|auto_ticket={auto_ticket}") with tag="maoyan-panel", timeout=20
+
+cron "*/10 * * * *" then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/maoyan.js", "mode=remind|city_id={city_id}|top={top}|ticket_name={ticket_name}|sale_time={sale_time}|ticket_url={ticket_url}|lead_minutes={lead_minutes}|reminder={reminder}|auto_ticket={auto_ticket}") with tag="maoyan-reminder", timeout=20
+

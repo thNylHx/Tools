@@ -1,0 +1,90 @@
+#!name = Hey京东！
+#!desc = v30：支持京东 16.2.0、京东外卖 16.1.83。优化：「我的」页去掉顶上的空白条和往上滑冒出的搜索框；收藏、关注页去掉悬浮广告和「种草」分栏。自定义：京东「我的 → 设置 → 去广告设置」。
+#!author = Hey-sayiwanna
+#!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
+#!system = iOS,iPadOS
+#!loon_version = 3.2.1(734)
+#!date = 2026-12-31
+#!tag = 去广告
+
+[Rule]
+# v20：拒绝一律用 REJECT-NO-DROP（Loon 官方文档已写明）：普通 REJECT 30 秒内被打 10 次会自动升级成 REJECT-DROP，京东拿不到回应只能干等超时，页面就转圈
+# 仅在已纳入 MitM 的核心 API 网关上阻断 443 私有非 TLS 长连接（不扩大到整个 jd.com，避免误伤 h5.m / item.m 等正常子域）
+AND,((DOMAIN,api.m.jd.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,beta-api.m.jd.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+
+# 阻断 QUIC 与京东全系双栈 / 京东云 HTTPDNS，防止核心网关绕过 MitM
+AND,((DOMAIN-SUFFIX,jd.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jddj.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,360buyimg.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,360buy.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,3.cn),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jdcloud.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+DOMAIN,dns.jd.com,REJECT-NO-DROP
+DOMAIN,httpdns.jdcloud.com,REJECT-NO-DROP
+IP-CIDR,101.124.19.122/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,103.224.222.208/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,106.39.206.21/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,106.39.206.25/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,106.39.206.70/32,REJECT-NO-DROP,no-resolve
+IP-CIDR6,2402:db40:5100:1011::5/128,REJECT-NO-DROP,no-resolve
+URL-REGEX,^https?:\/\/dns\.jd\.com\/,REJECT-NO-DROP
+
+# 纯广告 DSP 投放、商业曝光追踪与诊断域名拦截（保留 kepler / du.jd.com / mapi.m.jd.com 确保外部口令与落地页正常）
+DOMAIN-SUFFIX,jddebug.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,jzt.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,img-x.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,c-nfa.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,cm.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,ad.3.cn,REJECT-NO-DROP
+DOMAIN-SUFFIX,bdsp.x.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,bdsp-x.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,dsp-x.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,jd.c-ptsp.com.cn,REJECT-NO-DROP
+DOMAIN-SUFFIX,janapi.jd.com,REJECT-NO-DROP
+
+# 核心业务、外链跳转与图片 CDN 直连
+DOMAIN-SUFFIX,jd.com,DIRECT
+DOMAIN-SUFFIX,jddj.com,DIRECT
+DOMAIN-SUFFIX,360buyimg.com,DIRECT
+DOMAIN-SUFFIX,360buy.com,DIRECT
+DOMAIN-SUFFIX,3.cn,DIRECT
+DOMAIN-SUFFIX,jdpay.com,DIRECT
+DOMAIN-SUFFIX,300hu.com,DIRECT
+DOMAIN-SUFFIX,healthjd.com,DIRECT
+DOMAIN-SUFFIX,jkcsjd.com,DIRECT
+DOMAIN-SUFFIX,jingxi.com,DIRECT
+
+[Rewrite]
+# 剥离京东 16.2+ 网关响应加密协商头与字典压缩头，确保服务端返回标准明文 JSON
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del j-e-c J-E-C j-e-h J-E-H available-dictionary Available-Dictionary
+
+# 刷视频赚现金活动页、消息页靠左透明占位图、底栏最高减15动效角标与购物车砸金蛋挂件本地秒回
+^https?:\/\/pro\.m\.jd\.com\/mall\/active\/3LdUeBmbQLYm1FK7rnv7E2tLuNLS\/ reject-200
+^https?:\/\/storage\.360buyimg\.com\/jdpure\/blank\.png reject-img
+^https?:\/\/storage\.jd\.com\/appcms\/\d+homeLabel\w*\.json reject-dict
+^https?:\/\/storage\.360buyimg\.com\/appcartsoa\/(?:client\/cart_egg_entry|datataro)\.json reject-dict
+
+# 商品曝光、广告点击计数与高频监控日志上报本地回空 JSON，省电防重试
+^https?:\/\/sh\.jd\.com\/j\/ reject-dict
+^https?:\/\/ccc-x\.jd\.com\/dsp\/ reject-dict
+^https?:\/\/(?:mars\.jd\.com\/log\/|uranus\.jd\.com\/log\/|saturn\.jd\.com\/log\/|perf(?:-lite)?\.m\.jd\.com\/app_monitor\/|ex\.m\.jd\.com\/exception_monitor\/|cactus\.jd\.com\/behavior_report|h5speed\.m\.jd\.com\/(?:v\d+|event)\/|cltm\.jd\.com\/event\/|anti-sdk-report\.m\.jd\.com\/|dsap\.jd\.com\/api\/v\d+\/websdk\/report|mllog\.jd\.com\/|policy\.jd\.com\/m\/log\/|sgm-w\.jd\.com\/h5|talos-transfer\.jd\.com\/upload) reject-dict
+
+[Script]
+# 一、京东「我的 → 设置 → 去广告设置」本地开关页面（保存、恢复默认都走这一条；保存的开关值在网址里，不用读请求体）
+http-request ^https?:\/\/pro\.m\.jd\.com\/jdpure\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js, requires-body=false, timeout=10, tag=京东去广告设置页
+
+# 二、广告弹窗、引导气泡、底栏轮播角标、直播红包雨气泡与搜索框推广词：请求阶段本地 0ms 直接返回（内容与 Surge 版 Map Local 完全一致）
+http-request ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*|cornerCarousel|getBubbleInfo|searchBoxWord|cfc_traces|obtainBffGrowingInfo|personInfoAsync)(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js, requires-body=false, timeout=8, tag=京东弹窗与角标本地秒空
+http-request ^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js, requires-body=false, timeout=8, tag=京东秒送搜索热榜秒空
+
+# 三、京东与京东外卖核心接口及 H5 活动页净化
+http-response ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|focusFieldHome|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js, requires-body=true, timeout=10, tag=京东核心页面净化
+http-response ^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs|3DNQ5L4CdX3wSLa8ZdzjNM11eapj|2WUEUPEgJ6bMgeW6CatRVTViJ9xU)\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js, requires-body=true, timeout=10, tag=京东活动页净化
+http-response ^https?:\/\/storage\.jd\.com\/mpaas2-public\/[^?#]+\.zip\?hey=1$ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js, requires-body=true, binary-body-mode=true, timeout=10, tag=京东资产卡片备用模板
+
+[Host]
+*.jddebug.com = 0.0.0.0
+
+[Mitm]
+hostname = api.m.jd.com, beta-api.m.jd.com, api-ai.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com

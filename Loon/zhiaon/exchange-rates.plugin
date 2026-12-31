@@ -1,0 +1,15 @@
+#!name=汇率显示面板
+#!desc=汇率面板：显示 1 单位外币等于多少基准货币，小面值币种自动按 100 或 1000 单位显示，并标注数据更新时间。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1066.png
+#!tag=工具
+#!version=v1.1.1
+
+[Argument]
+基准货币=input,"CNY",tag=基准货币, desc=基准货币
+目标货币=input,"USD;EUR;GBP;JPY;HKD;TWD;KRW;SGD;THB;AUD;CAD;CHF;TRY;INR;MYR;IDR;PHP;NZD;AED;VND",tag=目标货币, desc=目标货币
+请求节点=input,"-",tag=请求节点, desc=请求节点
+
+[Script]
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/exchange-rates.js", "{基准货币}|{目标货币}|{请求节点}") with tag="exchange-rates-panel", timeout=30
+

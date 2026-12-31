@@ -1,0 +1,101 @@
+#!name = Hey淘宝闪购！
+#!desc = v36：支持淘宝闪购（饿了么）12.12.8。修复：下单后灵动岛和锁屏进度不出来。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。
+#!author = Hey-sayiwanna
+#!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
+#!icon = https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
+#!system = iOS,iPadOS
+#!date = 2026-12-30
+#!tag = 去广告
+
+[Rule]
+# v22：拒绝一律用 REJECT-NO-DROP：普通 REJECT 被频繁命中会被 Loon 自动升级成 REJECT-DROP，App 拿不到回应只能干等超时（amdc.m.ele.me 实测一次卡 5.39 秒）
+# 私有长连接与 QUIC：逼核心网关走 HTTPS
+AND,((DOMAIN-SUFFIX,ele.me),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,elemecdn.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,taobao.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,alicdn.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,aliyuncs.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN,waimai-guide.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,mtop.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,shopping.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,alsc-buy2.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,trade.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,rsc-api.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,alsc-config.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+# v29：我的淘宝、淘宝设置页在 trade-acs 上；这里也逼它走 HTTPS，免得私有协议连接先撞上下面的 taobao.com 直连（Loon 插件顺序不对时我的淘宝去广告、去广告设置入口都不生效）
+AND,((DOMAIN,trade-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,openacs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+# 阿里 HTTPDNS（AMDC）、广告图 CDN、监控埋点
+DOMAIN,o2oad.elemecdn.com,REJECT-NO-DROP
+DOMAIN,amdc.m.ele.me,REJECT-NO-DROP
+DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP
+DOMAIN,amdc.alibabachengdun.com,REJECT-NO-DROP
+# Loon 没有 Surge 的 extended-matching：域名被拦后 App 改用写死的 IP 拿调度表（203.119.x、106.11.x 的 :80/amdc/mobileDispatch，Host 仍是 amdc.m.ele.me），
+# 上面的 DOMAIN 规则对直连 IP 不生效，App 拿到 IP 调度表后首页、我的等接口全部绕开 MITM（直连 IP、走 HTTP/3 或私有协议），脚本一条都碰不到
+URL-REGEX,^http:\/\/\d+\.\d+\.\d+\.\d+(?::\d+)?\/amdc\/mobileDispatch,REJECT-NO-DROP
+# v23：有的 Loon 上 App 直连写死的 IP、日志里地址却显示成 amdc.m.ele.me，DOMAIN 规则按 IP 判断对不上、上面按 IP 写的正则也对不上，落到配置里的 IP-ASN 直连；按地址再补一条
+URL-REGEX,^http:\/\/amdc\.m\.ele\.me(?::\d+)?\/amdc\/mobileDispatch,REJECT-NO-DROP
+DOMAIN,httpdns.alicdn.com,REJECT-NO-DROP
+DOMAIN,ems.youku.com,REJECT-NO-DROP
+DOMAIN,hudong.alicdn.com,REJECT-NO-DROP
+DOMAIN,tunion-api.m.taobao.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,client-api.ele.me,REJECT-NO-DROP
+DOMAIN-SUFFIX,grand.ele.me,REJECT-NO-DROP
+DOMAIN-SUFFIX,mobile-pubt.ele.me,REJECT-NO-DROP
+DOMAIN-SUFFIX,newton-api.ele.me,REJECT-NO-DROP
+DOMAIN-SUFFIX,ut.ele.me,REJECT-NO-DROP
+DOMAIN,wgo.mmstat.com,REJECT-NO-DROP
+DOMAIN,log.mmstat.com,REJECT-NO-DROP
+DOMAIN,loggw-ex.alipay.com,REJECT-NO-DROP
+DOMAIN,adashx.m.taobao.com,REJECT-NO-DROP
+DOMAIN,h-adashx.ut.taobao.com,REJECT-NO-DROP
+DOMAIN,adashbc.ut.taobao.com,REJECT-NO-DROP
+DOMAIN,adashxgc.ut.taobao.com,REJECT-NO-DROP
+DOMAIN,m-adash.m.taobao.com,REJECT-NO-DROP
+# 业务与风控域名直连
+DOMAIN-SUFFIX,ele.me,DIRECT
+DOMAIN-SUFFIX,elemecdn.com,DIRECT
+DOMAIN-SUFFIX,taobao.com,DIRECT
+DOMAIN-SUFFIX,alicdn.com,DIRECT
+DOMAIN-SUFFIX,aliyuncs.com,DIRECT
+DOMAIN-SUFFIX,aliapp.org,DIRECT
+DOMAIN-SUFFIX,alibabachengdun.com,DIRECT
+DOMAIN-SUFFIX,alipay.com,DIRECT
+DOMAIN-SUFFIX,alipayobjects.com,DIRECT
+
+[Rewrite]
+# 配置下发每次拿完整内容（不让服务器回 304），脚本才能净化
+^https?:\/\/alsc-config\.ele\.me\/api\/config\/app\/route header-del if-none-match If-None-Match
+^https?:\/\/ele-jarvis\.oss-cn-shanghai\.aliyuncs\.com\/jarvis-config\/client\/eleme\/expired-exp-config\.json header-del if-none-match If-None-Match if-modified-since If-Modified-Since
+# 开屏图与开屏视频
+^https?:\/\/elemecdn\.com\/.+\/sitemap reject
+^https?:\/\/fuss10\.elemecdn\.com\/.+\/w\/(?:640|750|1080|1125|1170|1179|1206|1290)\/h\/\d{3,4} reject
+^https?:\/\/(?:nr-op|cube)\.elemecdn\.com\/[\w\/-]+\.(?:jpeg|jpg|png)\?x-oss-process=image\/resize,m_fill,w_(?:1\d{3}|6\d{2}|750),h_(?:1[2-9]\d{2}|2\d{3}|8\d{2})(?:\/|\/format,webp\/|$) reject
+^https?:\/\/cube\.elemecdn\.com\/\w\/\w{2}\/\w+mp4\.mp4\? reject
+# 无内容的本地应答（开屏视频回空图、弹窗模板回空 JSON）
+^https?:\/\/fuss10\.elemecdn\.com\/.+?\.mp4(?:\?|$) reject-img
+^https?:\/\/poplayer\.template\.alibaba\.com\/.+\.json(?:\?|$) reject-dict
+^https?:\/\/(?:[\w-]+\.)?app-monitor\.ele\.me\/ reject-dict
+
+[Script]
+# 一、「我的 → 全部功能 → 去广告设置」本地设置页
+http-request ^https?:\/\/shopping\.ele\.me\/tbpure\/(?!island) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js, requires-body=false, timeout=10, tag=淘宝闪购去广告设置
+# 二、开屏、弹窗、二楼、底栏动效、广告上报：请求阶段本地 0ms 秒回（内容与 Surge 版 Map Local 一致）
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bootup\.screen\.data\.get\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回3
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.respond(?:\.v\d+)?\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回4
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.opportunity\.query\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回5
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.card\.carddatarecallfacade\/.+?%22bizSource%22%3A%22app_popup%22 script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回6
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.(?:secondfloor|cart\.feeds)\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回7
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bottomtab\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回8
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:o2o\.ad(?:\.(?:exposure|click)\.get)?|life\.ad\.click\.get|alsc\.kbtcdp\.ele\.(?:feedback|batchfeedback)|alsc\.notify\.marketbanneruserfeedback|alsc\.playgame\.widget\.token\.query|alsc\.eleme\.miniapp\.popup|eleme\.bulletin|taobao\.upp\.service\.gateway)\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回9
+http-request ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.(?:o2o\.ad\.gateway\.get|alibaba\.advertisementservice\.getadv|etao\.noah\.query\/.*tao_splash|fliggy\.crm\.screen\.(?:allresource|predict)|alimama\.etao\.config\.query\/.+?etao_advertise|film\.mtopadvertiseapi\.queryadvertise|taobao\.wireless\.home\.splash) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回10
+# 三、首页、我的、消息、配置等核心接口净化
+http-response ^https?:\/\/(?:alsc-config\.ele\.me\/api\/config\/app\/route|ele-jarvis\.oss-cn-shanghai\.aliyuncs\.com\/jarvis-config\/client\/eleme\/expired-exp-config\.json|(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev\d+(?:\.static|\.meishi)?|eleme\.order\.detail\.(?:build|adjust|secondpage\.adjust|tb\.window)|personal\.(?:queryminecenter(?:feeds)?|collectminecenterfeeds)|homepage\.kingkong\.querykingkongs|waimai\.(?:victoria|jarvis)\.abtest\.app\.query|upp\.tbet\.send|notify\.(?:querymisthomecenterbyuserid|msgcenter(?:first|second)pageinfo))|hasee\.pizzaservice\.getresourcesdata|ele\.rights\.(?:page|component)\.recall|relationrecommend\.elemetinyapprecommend\.recommend|ele\.waimai\.channel\.pagequery))(?:\/|\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js, requires-body=true, timeout=10, tag=淘宝闪购核心净化
+# 四、灵动岛和锁屏进度：官方从 12.10.31 起把 live_activity_entry_UEF_switch 改成 1，App 收到「下单成功」就忽略；这里把官方值为 0 的那份配置给 App
+http-response ^https?:\/\/(?:shopping|waimai-guide)\.ele\.me\/gw\/mtop\.(?:alsc\.user\.(?:session\.ele\.check|detail\.query|tag\.check)|client\.mudp\.ios\.vrmodel|alsc\.miniapp\.dailyreport|ele\.alsc\.growth\.crab\.scene\.restore\.query|alsc\.victoria\.webpage|alsc\.impaas\.queryclientswitchs)\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashIsland.v2.js, requires-body=false, timeout=8, tag=淘宝闪购灵动岛通知
+http-request ^https?:\/\/shopping\.ele\.me\/(?:im0be1f1a5|n[a-z][0-9a-f]+\.json|tbpure\/island) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashIsland.v2.js, requires-body=false, timeout=8, tag=淘宝闪购灵动岛配置
+
+[Mitm]
+hostname = waimai-guide.ele.me, mtop.ele.me, shopping.ele.me, alsc-buy2.ele.me, trade.ele.me, rsc-api.ele.me, alsc-config.ele.me, ele-jarvis.oss-cn-shanghai.aliyuncs.com, cube.elemecdn.com, fuss10.elemecdn.com, nr-op.elemecdn.com, elemecdn.com, acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, app-monitor.ele.me, *.app-monitor.ele.me

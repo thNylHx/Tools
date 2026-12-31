@@ -1,0 +1,20 @@
+#!name=拼多多去广告
+#!desc=拼多多去广告：过滤首页接口中明确标记的推广商品，开屏接口返回已观察到的空结果；未知结构与全广告页原样放行。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1065.png
+#!tag=去广告
+#!version=v1.0.1
+#!tag=去广告
+#!homepage=https://github.com/zhiaon/Modules
+
+[Rewrite]
+# 开屏接口：返回空结果，保持 App 正常逻辑
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/cappuccino\/splash(?:\?|$)/i then response.body.mock("json", "eyJzaXplIjowfQ==", 200, true)
+
+[Script]
+# 只处理首页商品流；不拦图床、搜索、红包、支付和埋点
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/alexa\/cells\/hub\/v3(?:\?|$)/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pinduoduo-clean.js") with tag="PDD首页推广过滤", timeout=10, requires_body=true
+
+[MITM]
+hostname = api.pinduoduo.com
+

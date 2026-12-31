@@ -1,0 +1,19 @@
+#!name=App Store降价提醒
+#!desc=监测指定应用在指定地区的 App Store 本体价格：首次静默建立基线，之后降价才通知，面板显示当前价格与更新时间。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1021.png
+#!tag=工具
+#!version=v1.0.1
+
+[Argument]
+应用列表=input,"-",tag=应用列表, desc=应用列表
+默认地区=input,"CN",tag=默认地区, desc=默认地区
+通知=switch,true,false,tag=通知, desc=通知
+请求节点=input,"-",tag=请求节点, desc=请求节点
+降价阈值=input,"0",tag=降价阈值, desc=降价阈值
+
+[Script]
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/appstore-price-alert.js", "{应用列表}|{默认地区}|{通知}|{请求节点}|{降价阈值}") with tag="appstore-price-panel", timeout=60
+
+cron "0 9 * * *" then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/appstore-price-alert.js", "{应用列表}|{默认地区}|{通知}|{请求节点}|{降价阈值}") with tag="appstore-price-cron", timeout=60
+

@@ -1,0 +1,131 @@
+#!name=番茄小说去广告
+#!desc=番茄小说去广告：拦截广告素材、广告 SDK 与统计回传域名，保留正文、书架与抖音商城等共享电商链路。番茄存在证书固定，模块以域名与规则集为主，不依赖脚本改写接口。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1041.png
+#!tag=去广告
+#!version=v1.27.2
+
+[Rule]
+# 抖音/番茄底部推荐位与埋点
+DOMAIN,frontier-aweme.snssdk.com,REJECT
+DOMAIN,mon.snssdk.com,REJECT
+DOMAIN,toblog.ctobsnssdk.com,REJECT
+DOMAIN,mssdk.zijieapi.com,REJECT
+# 番茄/穿山甲心跳、PCDN 与电商辅助主机不硬拦，避免密集重试刷 Surge
+DOMAIN,aweme.snssdk.com,DIRECT
+DOMAIN,i.snssdk.com,DIRECT
+DOMAIN,is.snssdk.com,DIRECT
+DOMAIN,vas.snssdk.com,DIRECT
+# 共享电商入口交由主配置分流，避免误伤抖音商城（V1.26）
+DOMAIN,effect.snssdk.com,DIRECT
+DOMAIN,gurd.snssdk.com,DIRECT
+# 关键登录/内容接口保留直连，避免误伤正文
+DOMAIN,security.snssdk.com,DIRECT
+DOMAIN,reading.snssdk.com,DIRECT
+DOMAIN,ichannel.snssdk.com,DIRECT
+# 原写法 applog.fqnovel.com 永远匹配不到，改成家族关键词
+DOMAIN-KEYWORD,applog-lf.fqnovel.com,REJECT
+DOMAIN-KEYWORD,applog-hl.fqnovel.com,REJECT
+DOMAIN-KEYWORD,applog-lq.fqnovel.com,REJECT
+DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT
+DOMAIN-KEYWORD,misc-hl.fqnovel.com,REJECT
+DOMAIN-KEYWORD,misc-lq.fqnovel.com,REJECT
+# 实测仍在直连：log0-misc-lf.amemv.com / applog.zijieapi.com
+DOMAIN-KEYWORD,applog.zijieapi.com,REJECT
+DOMAIN-KEYWORD,-misc-lf.amemv.com,REJECT
+DOMAIN-KEYWORD,applog-lf.amemv.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,toutiaocloud.com,REJECT
+DOMAIN-SUFFIX,toutiaocloud.net,REJECT
+# 整族关键词：实测 App 会在 gr/dy/normal、lf/gl2/m-zjg 等变体间轮换，逐主机列举永远漏
+DOMAIN-KEYWORD,webcast-gr-sourcecdn,REJECT
+DOMAIN-KEYWORD,gr-sourcecdn,REJECT
+DOMAIN-KEYWORD,dy-sourcecdn,REJECT
+DOMAIN-KEYWORD,webcastcdn-tos,REJECT
+DOMAIN-KEYWORD,webcast-cdn-tos,REJECT
+# 仅拦实测命中的具体主机，不整族拦 bytegecko，避免正文/封面资源被一起打掉
+DOMAIN,lf26-cdn-tos.bytegecko.com,REJECT
+DOMAIN-SUFFIX,sjxydc.com,REJECT
+# 广告出现时该域单次下载 1.7 MB；正文图片走 fqnovelpic，不依赖此域
+DOMAIN-SUFFIX,fqnovelvod.com,REJECT
+# ByteGecko 是资源/热更新 CDN，硬拦截会触发番茄反复重试，改为直连降噪
+DOMAIN-SUFFIX,bytegecko.com,DIRECT
+DOMAIN,p6-ad-sign.byteimg.com,REJECT-DROP
+DOMAIN,p9-ad-sign.byteimg.com,REJECT-DROP
+DOMAIN,zlink.ugsdk.cn,REJECT-DROP
+DOMAIN,dig.bdurl.net,REJECT-DROP
+DOMAIN,activity-ag.awemeughun.com,REJECT
+# 段评白屏「网络出错」——这是实测踩过的坑，不要改回关键词。
+DOMAIN,frontier-aweme.snssdk.com,REJECT
+# 通用商品图 CDN 交由主配置分流，仅保留明确的广告素材家族。
+DOMAIN-KEYWORD,-ad.ecombdimg.com,REJECT
+DOMAIN,ads5-normal-hl.zijieapi.com,REJECT
+DOMAIN,ads3-normal-hl.zijieapi.com,REJECT
+DOMAIN,ads5-normal.zijieapi.com,REJECT
+DOMAIN,ads3-normal.zijieapi.com,REJECT
+DOMAIN,abtest3-misc.zijieapi.com,REJECT
+DOMAIN,abtest3-misc-hl.zijieapi.com,REJECT
+# -lf 后缀漏了：实测 abtest3-misc-lf.zijieapi.com 仍在直连（AB 实验位下发）
+DOMAIN,abtest3-misc-lf.zijieapi.com,REJECT
+# luckycat 是字节广告素材平台（p3/p6-luckycat.byteimg.com），实测单次拉 3KB+ 素材
+DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT
+# 实测底部推广卡片一次拉 3 张共 327KB，与 ad-sign 同族
+DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT
+DOMAIN,mssdk.zijieapi.com,REJECT
+DOMAIN,mssdk3-normal-lf.zijieapi.com,REJECT-DROP
+DOMAIN,ads5-normal-lf.zijieapi.com,REJECT-DROP
+DOMAIN,ads3-normal-lf.zijieapi.com,REJECT-DROP
+DOMAIN,ma.zijieapi.com,DIRECT
+DOMAIN,imapi5-oth-lf.zijieapi.com,DIRECT
+DOMAIN,gecko5-hj.zijieapi.com,DIRECT
+# 额外广告 SDK / 京东金融创意与落地页
+DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+DOMAIN-SUFFIX,ad.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads.zijieapi.com,REJECT
+DOMAIN-SUFFIX,mon.zijieapi.com,REJECT
+DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,gromore.pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangolin.snssdk.com,REJECT
+# 不再整域拦截京东主站与主站图片，避免误伤商品页；只保留高置信广告 SDK / 广告素材域名
+DOMAIN-SUFFIX,jdjr.jd.com,REJECT
+DOMAIN-SUFFIX,jr.jd.com,REJECT
+DOMAIN-SUFFIX,ccc-x.jd.com,REJECT
+DOMAIN-SUFFIX,knicks.jd.com,REJECT
+DOMAIN-SUFFIX,p3-ad-sign.byteimg.com,REJECT
+# 1) 正文中间的「短剧推荐卡」（播放全集 / 全90集）：广告投放 + 短剧开放平台 + 封面素材
+DOMAIN,frontier100-toutiao-lf.fqnovel.com,REJECT
+# douyin 开放平台整族：webcast-open / webcast3-open-lf / webcast5-open-lf / content-open 全覆盖
+DOMAIN-KEYWORD,-open.douyin.com,REJECT
+DOMAIN-KEYWORD,-open-lf.douyin.com,REJECT
+# V1.26：电商 API / 静态资源与抖音商城共用，不再按整族拦截。
+DOMAIN-SUFFIX,yingt.fun,REJECT
+DOMAIN-SUFFIX,ndcpp.com,REJECT
+# 该域平时几乎不承载正文资源（正文图走 fqnovelpic / byteimg），拦这族风险低。
+DOMAIN-WILDCARD,lf-fe*.fqnovelstatic.com,REJECT
+USER-AGENT,"ttplayer*",REJECT
+
+[Rewrite]
+# 章末广告 / 广告 SDK
+request if ${url} ~= /^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\//i then reject(200)
+request if ${url} ~= /^https?:\/\/api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\//i then reject(200)
+# pglstatp / pstatp 广告素材，限定广告路径，避免宽泛误伤正常图片
+request if ${url} ~= /^https?:\/\/.+\.pglstatp-toutiao\.com\/.+\/toutiao\.mp4/i then reject(200)
+request if ${url} ~= /^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/(ad-app-package|ad)\/.+/i then reject(200)
+request if ${url} ~= /^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/web\.business\.image\/.+/i then reject(200)
+request if ${url} ~= /^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/obj\/ad-pattern\/renderer/i then reject(200)
+request if ${url} ~= /^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(ad-app-package|ad)\/.+/i then reject(200)
+request if ${url} ~= /^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from\=ad/i then reject(200)
+request if ${url} ~= /^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track_log\/src\/.+/i then reject(200)
+# snssdk 广告与热更包
+request if ${url} ~= /^https?:\/\/gurd\.snssdk\.com\/src\/server\/v3\/package/i then reject(200)
+request if ${url} ~= /^https?:\/\/.+\.snssdk\.com\/video\/play\/1\/toutiao\/.+\/mp4/i then reject(200)
+request if ${url} ~= /^https?:\/\/.+\.snssdk\.com\/api\/ad\/.+/i then reject(200)
+request if ${url} ~= /^https?:\/\/.+?\.snssdk\.com\/motor\/operation\/activity\/display\/config\/V2\//i then reject(200)
+
+[MITM]
+hostname = reading.snssdk.com, ichannel.snssdk.com, *.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao.com, *.pglstatp-toutiao.com, *.pstatp.com
+

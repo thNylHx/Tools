@@ -1,0 +1,123 @@
+#!name = Hey拼多多！
+#!desc = v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
+#!author = Hey-sayiwanna
+#!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
+#!system = iOS,iPadOS
+#!loon_version = 3.2.1(734)
+#!date = 2026-12-17
+#!tag = 去广告
+
+[Rule]
+# 阻断核心 API 网关上的非 TLS 私有长连接与全系 QUIC（全部以拼多多域名置顶短路，其他 App 0ms 跳过不触发 DNS）
+AND,((DOMAIN,api.pinduoduo.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,api.yangkeduo.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,pinduoduo.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,yangkeduo.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,pinduoduo.net),(PROTOCOL,QUIC)),REJECT-NO-DROP
+
+# 阻断 Titan 私有长连接 / WebSocket 隧道与 IPv6 旁路域名（一律用 REJECT-NO-DROP 防 Loon 自动降级成静默丢包干等）
+DOMAIN,titan.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,titan-mt.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,titan.yangkeduo.com,REJECT-NO-DROP
+DOMAIN,titan-a.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,titan-b.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,titan-c.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,titan-d.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,titan-im.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,titan-v2.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,titan-ws.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,titan-im.yangkeduo.com,REJECT-NO-DROP
+DOMAIN,titan-mt.yangkeduo.com,REJECT-NO-DROP
+DOMAIN,longlink.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,longlink.yangkeduo.com,REJECT-NO-DROP
+DOMAIN,quic.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,api-ipv6.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,api-ipv6.yangkeduo.com,REJECT-NO-DROP
+DOMAIN,xg.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,xg.yangkeduo.com,REJECT-NO-DROP
+
+# 拼多多私有 HTTPDNS 与裸 IP 加密调度通道（http://IP/d5、/ngrtt/，按 Loon 规范用双引号包裹 URL-REGEX）
+IP-CIDR,114.110.96.0/23,REJECT-NO-DROP,no-resolve
+IP-CIDR,101.35.204.35/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,101.35.212.35/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,81.69.130.131/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,81.69.130.121/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,121.5.84.85/32,REJECT-NO-DROP,no-resolve
+URL-REGEX,"^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/(?:ngrtt\/|(?:v[0-9]+\/)?d[0-9]+(?:\?|$))",REJECT-NO-DROP
+URL-REGEX,"^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/(?:ngrtt\/|(?:v[0-9]+\/)?d[0-9]+(?:\?|$))",REJECT-NO-DROP
+
+# 阻断缓存的裸 IP Titan 私有长连接（Loon 顶层 IP-CIDR + no-resolve 仅匹配目标已是裸 IP 无域名的连接，不查 DNS、不卡其他 App 的 HTTPS/H2）
+IP-CIDR,36.152.46.0/24,REJECT-NO-DROP,no-resolve
+IP-CIDR,117.185.242.0/24,REJECT-NO-DROP,no-resolve
+IP-CIDR,117.185.244.0/24,REJECT-NO-DROP,no-resolve
+IP-CIDR,183.194.214.0/24,REJECT-NO-DROP,no-resolve
+IP-CIDR,114.110.98.0/23,REJECT-NO-DROP,no-resolve
+IP-CIDR,49.235.102.0/24,REJECT-NO-DROP,no-resolve
+# titan.pinduoduo.com 解析出的腾讯云单机长连接服务器（逐个 /32 IP）
+IP-CIDR,81.69.104.17/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,81.69.104.33/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,81.69.105.47/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,81.69.105.56/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,81.69.116.33/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,81.69.204.21/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,111.231.95.17/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,111.231.130.223/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,212.129.232.162/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,81.69.208.23/32,REJECT-NO-DROP,no-resolve
+# 移动宽带（Wi-Fi）长连接单机服务器
+IP-CIDR,49.234.252.81/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,175.24.144.100/32,REJECT-NO-DROP,no-resolve
+# 电信与联通网络下的拼多多裸 IP 长连接网关（带域名的正常 api / meta / m.pinduoduo 在 Loon 第一步即命中下方 DOMAIN-SUFFIX 直连，不受影响）
+IP-CIDR,101.226.73.0/24,REJECT-NO-DROP,no-resolve
+IP-CIDR,101.226.147.0/24,REJECT-NO-DROP,no-resolve
+IP-CIDR,101.226.152.0/24,REJECT-NO-DROP,no-resolve
+IP-CIDR,180.163.214.0/24,REJECT-NO-DROP,no-resolve
+IP-CIDR,58.217.134.0/24,REJECT-NO-DROP,no-resolve
+IP-CIDR,116.128.184.0/24,REJECT-NO-DROP,no-resolve
+IP-CIDR,220.196.137.0/24,REJECT-NO-DROP,no-resolve
+IP-CIDR,223.167.252.0/24,REJECT-NO-DROP,no-resolve
+IP-CIDR,58.240.182.0/24,REJECT-NO-DROP,no-resolve
+
+# 埋点与 APM 性能日志拦截（放行 cdl-1 / cdl-p2 页面组件包 CDN）
+DOMAIN,th.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,th-a.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,th-b.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,th.yangkeduo.com,REJECT-NO-DROP
+DOMAIN,ta.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,ta-a.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,ta.yangkeduo.com,REJECT-NO-DROP
+DOMAIN,abtk.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,apm.pinduoduo.com,REJECT-NO-DROP
+DOMAIN,apm-a.pinduoduo.com,REJECT-NO-DROP
+
+# 核心接口与静态资源直连
+DOMAIN-SUFFIX,pinduoduo.com,DIRECT
+DOMAIN-SUFFIX,pinduoduo.net,DIRECT
+DOMAIN-SUFFIX,yangkeduo.com,DIRECT
+DOMAIN-SUFFIX,pddpic.com,DIRECT
+DOMAIN-SUFFIX,pddugc.com,DIRECT
+
+[Rewrite]
+# 明文 HTTPDNS、/d5 与 /ngrtt/ 在 Rewrite 层直接断开连接（防 404 状态码引发高频重试）
+^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/(?:v[0-9]+\/)?d[0-9]+(?:\?|$) reject
+^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/(?:v[0-9]+\/)?d[0-9]+(?:\?|$) reject
+^http:\/\/(?:114\.110\.9[67]\.[0-9]+|101\.35\.204\.35|101\.35\.212\.35|81\.69\.130\.131|81\.69\.130\.121|121\.5\.84\.85)(?::[0-9]+)?\/ reject
+^http:\/\/(?:(?:[0-9]+\.){3}[0-9]+|\[[0-9a-fA-F:]+\]|xg\.(?:pinduoduo|yangkeduo)\.com)(?::[0-9]+)?\/ngrtt\/ reject
+
+# 开屏广告、网页浮层弹窗、搜索热词推广、聊天页与个人中心/订单/收藏底部推荐瀑布流、商品页弹窗横幅 0ms 本地回空 JSON
+^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/cappuccino\/splash(?:\?|$) reject-dict
+^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) reject-dict
+^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) reject-dict
+
+[Script]
+# 一、全屏弹窗层、首页底部悬浮领券条与多多视频红点轮询：请求阶段本地 0ms 秒回（内容与 Surge 版 Map Local 完全一致）
+http-request ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/(?:growth\/nagato\/app\/index\/gather(?:\?|$)|light\/live_tab\/query\/live_red_dot(?:\?|$)|(?:aquarius|flow)\/hungary\/(?:window\/)?global\/) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js, requires-body=false, timeout=8, tag=拼多多弹窗与红点本地秒空
+
+# App 内「去广告设置」页面（个人中心 → 去广告设置），本地生成，不经过拼多多服务器
+http-request ^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js, requires-body=false, timeout=10, tag=拼多多去广告设置
+
+# 二、接管拼多多标准版与长辈版首页、底栏/顶栏、个人中心、商品详情与订单页净化
+http-response ^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js, requires-body=true, timeout=10, tag=拼多多核心页面净化
+
+[Mitm]
+hostname = api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net

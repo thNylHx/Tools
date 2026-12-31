@@ -1,0 +1,118 @@
+#!name = Hey微博！
+#!desc = v28：支持微博 16.12.0、微博轻享版 7.2.9。主要功能：去除开屏广告及点赞领钱等各类弹窗广告，去信息流、评论区广告，封掉任务中心，精简首页和我的页面。自定义：插件参数（隐藏顶栏推荐、屏蔽投票微博、精简评论区等）；轻享版另在「我 → 设置 → 极简模式」。
+#!author = Hey-sayiwanna
+#!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
+#!system = iOS,iPadOS
+#!loon_version = 3.2.1(734)
+#!date = 2026-12-15
+#!tag = 去广告
+
+[Argument]
+hide_home_hot = switch,false,tag=隐藏顶栏推荐,desc=开启后主版首页顶栏彻底隐藏「推荐」仅留「关注」
+lock_hot_channels = input,"0",tag=锁定推荐频道,desc=填 0 不锁定个人频道（自动推迟刷新60年并剔除微博大赏·精选等官方活动栏）；也可填 热门/实时/同城 强制固定
+block_vote = switch,true,tag=屏蔽投票微博,desc=在双端关注、推荐、探索、搜索、超话与视频流中自动过滤带「微博投票」卡片的水帖
+single_col_hot = switch,false,tag=热搜改单列,desc=开启后将原版双列热搜改为单列显示完整长标题
+clean_comment = switch,true,tag=精简评论区,desc=主版评论区对齐轻享版极简样式，去掉首评角标与全部会员皇冠/等级挂件
+profile_grid = select,"保留两排8个图标","仅留首排4个图标",tag=我的页宫格,desc=控制主版「我」页面常用图标保留完整两排8个还是仅留首排4个（相册·赞收藏·浏览记录·草稿箱）
+clean_profile = switch,true,tag=精简我的页,desc=去除 VIP 横幅与每日签到排等不可关推广，完整保留你在「更多功能」里开启的模块
+clean_message = switch,true,tag=精简消息页,desc=去掉消息页左上角「发现群」并隐藏钱包·活动·微博小秘书等营销通知夹
+clean_ai = switch,true,tag=去除AI智搜,desc=移除帖子详情、视频半屏评论区左下角与搜索里的微博智搜/罗伯特 AI 图标及预载
+intl_msg_trends = switch,true,tag=轻享消息动态,desc=轻享版初始默认开启消息动态模式（后续在轻享版「我 → 设置 → 极简模式」里拨动任意开关均由 Loon 本地持久化接管）
+
+[Rule]
+# v27：点赞 / 评论 / 关注后弹「领钱 / 10积分」奖励弹窗走消息推送网关长连接（gw.im 被拒后 App 继续回退带编号备用网关 gw1.im.weibo.cn:8080，动作后 0.39 秒明文下发 rewardType:1 弹窗），连同 im.weibo.cn 下除私信（api / quicapi）外的全部 8080/8070 推送网关及全国三网推送网关 IP 整条断掉（不用 NO-DROP 防长连接高频重连）；私信走 api.im.weibo.cn / quicapi.im.weibo.cn，不受影响
+DOMAIN,gateway.im.weibo.cn,REJECT
+DOMAIN,gw.im.weibo.cn,REJECT
+DOMAIN,gw1.im.weibo.cn,REJECT
+DOMAIN,gw2.im.weibo.cn,REJECT
+DOMAIN,gw3.im.weibo.cn,REJECT
+DOMAIN,kylin.im.weibo.cn,REJECT
+DOMAIN,quicgateway.im.weibo.cn,REJECT
+DOMAIN,quic.im.weibo.cn,REJECT
+AND,((DOMAIN-SUFFIX,im.weibo.cn),(OR,((DEST-PORT,8080),(DEST-PORT,8070))),(NOT,((DOMAIN,api.im.weibo.cn))),(NOT,((DOMAIN,quicapi.im.weibo.cn)))),REJECT
+AND,((IP-CIDR,116.133.8.132/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+AND,((IP-CIDR,111.13.225.45/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+AND,((IP-CIDR,49.7.37.32/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+AND,((IP-CIDR,125.94.246.102/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+AND,((IP-CIDR,36.51.224.17/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+AND,((IP-CIDR,202.108.0.32/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+AND,((IP-CIDR,36.51.224.90/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+AND,((IP-CIDR,111.13.89.162/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+
+# 阻断微博 API 域名的 QUIC，防止 HTTP/3 绕过 MitM 解密
+AND,((DOMAIN-SUFFIX,weibo.cn),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,weibo.com),(PROTOCOL,QUIC)),REJECT
+
+# 微博私有 HTTPDNS 与 Spotlight 词包拦截（仅按域名与明文 appkey 路径拦截，绝不封禁共用网关 IP 以免误伤 m.weibo.cn / WBox 小程序）
+DOMAIN,dns.weibo.cn,REJECT
+DOMAIN,spotlight.sinaimg.cn,REJECT
+URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?appkey=,REJECT
+
+# 纯广告图片、曝光监播与第三方开屏 SDK 域名拦截
+DOMAIN-SUFFIX,api.touch-moblie.com,REJECT
+DOMAIN,huodong.weibo.cn,REJECT
+DOMAIN,adstrategy.biz.weibo.com,REJECT
+DOMAIN,kadmimage.biz.weibo.com,REJECT
+DOMAIN,brandvideo.biz.weibo.com,REJECT
+DOMAIN,adimg.uve.weibo.com,REJECT
+DOMAIN,adimg.vue.weibo.com,REJECT
+DOMAIN,fastimage.uve.weibo.com,REJECT
+DOMAIN,click.uve.weibo.com,REJECT
+DOMAIN,datacollection.uve.weibo.com,REJECT
+DOMAIN,preload-click.uve.weibo.com,REJECT
+DOMAIN,preload-impression.uve.weibo.com,REJECT
+DOMAIN,zymo.mps.weibo.com,REJECT
+DOMAIN,alitui.weibo.com,REJECT
+DOMAIN,alitui.weibo.com.cn,REJECT
+DOMAIN,wax.weibo.com,REJECT
+DOMAIN,wax.weibo.com.cn,REJECT
+DOMAIN,tui.weibo.com,REJECT
+DOMAIN,adpinpai.video.weibocdn.com,REJECT
+DOMAIN,game.weibo.com,REJECT
+DOMAIN,game.weibo.cn,REJECT
+DOMAIN,sbeacon.sina.com.cn,REJECT
+
+# 双端 API、WBox H5、图片视频 CDN 与互联 SDK 直连快速通道
+DOMAIN-SUFFIX,uve.weibo.com,DIRECT
+DOMAIN-SUFFIX,weibo.com,DIRECT
+DOMAIN-SUFFIX,weibocdn.com,DIRECT
+DOMAIN-SUFFIX,weibo.cn,DIRECT
+DOMAIN-SUFFIX,sinaimg.cn,DIRECT
+DOMAIN-SUFFIX,sina.cn,DIRECT
+DOMAIN-SUFFIX,sinajs.cn,DIRECT
+DOMAIN-SUFFIX,xdrun.com,DIRECT
+DOMAIN-SUFFIX,connect.qq.com,DIRECT
+
+[Rewrite]
+# v25：任务中心整个封掉：网页回空白页，任务 / 签到 / 积分接口回空 JSON
+^https?:\/\/m\.weibo\.cn\/c\/checkin(?:\?|#|$) reject-200
+^https?:\/\/m\.weibo\.cn\/c\/checkin\/ reject-dict
+
+# 明文 HTTPDNS 直接断开连接
+^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?appkey= reject
+
+# SDK 动态资源包、信息流广告拉取、评论弹幕、搜索框滚动热词轮询与轻享版摇一摇广告决策 0ms 本地回空 JSON
+^https?:\/\/sdkmonitor\.biz\.weibo\.com\/common-resource(?:\?|$) reject-dict
+^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:ad\/[\w\/]*|comments\/bullet_screens|statuses\/(?:container_positive|push_info|friends\/bubble)|ug\/(?:checkin\/(?:list|stream)|read\/redpacket\/config)|push\/(?:daily|info)|!\/multimedia\/video\/red_package\/[\w\/]*|video\/(?:redpacket|tiny_video_info_show)|photo\/info|vote\/get_vote_detail|account\/recommend_interesttags|profile\/recommend_popuser)(?:\?|$) reject-dict
+^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:!\/chaohua\/discovery\/home_bottom\/switch|!\/huati\/(?:discovery_home_bottom_getdotinfo|mobile_discovery_searchchange)|!\/wbox\/\w+\/(?:home_bottom_modal|home_bottom_toast|interest_category)|!\/(?:search\/finder_nav_polling|sug\/list\/finderchange|was\/finder\/searchbarchange)|search\/finder_nav_polling|hot\/hours_spotlight|!\/mi\/api\/sap)(?:\?|$) reject-dict
+^https?:\/\/tqt\.weibo\.cn\/(?:api\/fortune\/decisionMaker|data\/collect\.php|sdk\/v\d+\/conf) reject-dict
+^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/(?:get-lbs-cell-info\.php|sdkconfig\.php) reject-dict
+
+[Script]
+# 一、AI 智搜预载、左上角超话抽屉、关注流直播横栏、点赞领金币激励任务、轻享版开屏/搜索推广与实时开屏跳过：请求阶段本地 0ms 秒回（与 Surge 版 Map Local 一致）
+http-request ^https?:\/\/ai\.s\.weibo\.com\/api\/chat\/pm\/preload\.json script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=false, timeout=5, tag=微博智搜预载秒空
+http-request ^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:direct_messages\/ai_may_be_ask_(?:show|generate)(?:\?|$)|statuses\/container_timeline_topic\?(?:.*&)?(?:fid|flowId|fromlog)=232590_-_left_discovery|(?:!\/)?live\/media_homelist(?:\?|$)|(?:!\/(?:task|ug)\/[\w\/]*|checkin\/(?:add|show|list|stream|popup|task|reward|info)|ug\/(?:checkin|task|gold|coin|incentive|welfare)\/[\w\/]*)(?:\?|$)) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=false, timeout=5, tag=微博抽屉直播与任务秒空
+http-request ^https?:\/\/(?:weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=(?:get_coopen_ads|get_searching_info|hot_search_users|treehole)(?:&|$)|bootrealtime\.uve\.weibo\.com\/v\d+\/ad\/realtime) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=false, timeout=5, tag=微博轻享版开屏与推广秒空
+
+# 二、微博主版与双端共用核心流净化（轻享版 c=weicoabroad 自动豁免透传接口）
+http-response ^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:push\/active|account\/login|users\/show|device\/get|remind\/unread_count|client\/(?:publisher_list|abserver_list|get_grayfeature|interrupt|skin)|!\/client\/light_skin|checkin\/[\w\/]*|groups\/(?:allgroups(?:\/v\d+)?|timeline)|cardlist|page|0?flowpage|flowlist|searchall|search\/(?:finder|container_discover|container_timeline)|!\/huati\/discovery_home_bottom_channels|container\/(?:asyn|get_item)|statuses\/(?:(?!.*[?&]c=weicoabroad)(?:container_detail(?=\?|$)|extend|show|longtext_show_batch)|container_detail_(?:comment|mix|forward)|container_timeline(?:_hot|_topic|_topicpage|_unread)?|unread_hot_timeline|unread_friends_timeline|unread_topic_timeline|friends\/timeline|friends_timeline|repost_timeline|video_mixtimeline)|\w{5}\/(?:statuses_unread_hot_timeline|timeline|cardlist)|comments\/(?:build_comments|mix_comments)|(?!.*[?&]c=weicoabroad)profile\/(?:me|userinfo|container_timeline|statuses\/tab|dealatt)|(?!.*[?&]c=weicoabroad)like\/set_like|friendships\/(?:create|destroy)|direct_messages\/user_list|messageflow\/notice|video\/(?:remind_info|home_channels|detail_frame|comment_half_screen|flow_video_list|flow_stream|flow_stream_cache|tiny_stream_video_list|full_screen_stream|tiny_stream_mid_detail|community_tab))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=true, timeout=8, argument=[{hide_home_hot},{lock_hot_channels},{block_vote},{single_col_hot},{clean_comment},{profile_grid},{clean_profile},{clean_message},{clean_ai},{intl_msg_trends}], tag=微博主版与双端核心净化
+
+# 三、微博轻享版 portal.php（含极简模式 15 项本地持久化、个性图标解锁）与主版桌面图标/皮肤解锁
+http-response ^https?:\/\/(?:weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=(?!(?:get_coopen_ads|get_searching_info|hot_search_users|treehole|get_feedback|show|user_footprint_new|forbid_footprint)(?:&|$))\w+|new\.vip\.weibo\.cn\/(?:aj\/(?:appicon|iconstyle)\/\w+|littleskin\/preview)|dp\.im\.weibo\.cn\/entrance(?:\?|$)) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=true, timeout=8, argument=[{hide_home_hot},{lock_hot_channels},{block_vote},{single_col_hot},{clean_comment},{profile_grid},{clean_profile},{clean_message},{clean_ai},{intl_msg_trends}], tag=微博轻享版与个性图标净化
+
+# 四、双端开屏广告预下载清理（清空本地缓存开屏订单）
+http-response ^https?:\/\/(?:bootpreload\.uve\.weibo\.com\/v\d+\/ad\/preload|sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkad\.php|wbapp\.uve\.weibo\.com\/(?:preload\/get_ad|wbapplua\/wbpullad\.lua))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=true, timeout=8, tag=微博开屏预下载清理
+http-response ^https?:\/\/m\.weibo\.cn\/c\/(?:checkin\/ug\/v2\/signin\/signin|mecard\/cardv3) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=true, timeout=8, tag=微博任务中心去弹窗
+
+[Mitm]
+hostname = api.weibo.cn, mapi.weibo.com, weibointl.api.weibo.cn, dp.im.weibo.cn, m.weibo.cn, *.uve.weibo.com, tqt.weibo.cn, new.vip.weibo.cn, ai.s.weibo.com, sdkmonitor.biz.weibo.com

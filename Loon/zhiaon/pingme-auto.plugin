@@ -1,0 +1,27 @@
+#!name=PingMe 自动助手
+#!desc=自动抓取多个账号凭据并按定时执行签到与视频奖励；运行后输出每个账号的余额、签到与视频结果，到结算时间推送当日汇总。
+#!author=zhiaon
+#!icon=https://upicon.iknn.eu.org/admin/pingme1_1779180397938.jpeg
+#!tag=工具
+#!version=v1.0.2
+
+[Argument]
+cron_time=input,"50 */2 * * *",tag=cron_time, desc=cron_time
+task_arg=input,"23:50",tag=task_arg, desc=task_arg
+capture=switch,true,false,tag=capture, desc=capture
+
+[Rule]
+DOMAIN-SUFFIX,api.pingmeapp.net,{policy}
+
+[Script]
+request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/(?:queryBalanceAndBonus|checkIn)/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-getcookie.js", {${capture}}) with tag="PingMe获取Cookie", timeout=15, requires_body=true
+
+request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/(?:log(?:in)?Out|sign[oO]ut|disconnect|exit|log?in|sign[iI]n|send(?:Code|_code|Sms)|register|signUp)/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-unlock.js") with tag="PingMe解锁登录", timeout=20, requires_body=true
+
+cron ${cron_time} then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-task.js", {${task_arg}}) with tag="PingMe签到", timeout=1000
+
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/pingme-clean.js") with tag="PingMe清空账号", timeout=10
+
+[MITM]
+hostname = api.pingmeapp.net
+

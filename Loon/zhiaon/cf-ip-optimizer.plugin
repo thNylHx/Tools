@@ -1,0 +1,22 @@
+#!name=CF IP 优选工具
+#!desc=Cloudflare 官方 IP 段优选：以 DIRECT 直连测速，扫描期间仅 speed.cloudflare.com 走固定地址并直连，结束后恢复；结果在网页工作台查看与调整。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1061.png
+#!version=v3.7.3
+
+[Argument]
+数量=input,"100",tag=数量, desc=数量
+
+[Rule]
+DOMAIN,speed.cloudflare.com,DIRECT
+
+[Script]
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/CFOptimizer.js", "{数量}") with tag="cfopt-panel", timeout=10
+
+request if ${url} ~= /^https?:\/\/cfoptimizer\.invalid\/(?:\?.*)?$/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/cfopt-page.js", "{数量}") with tag="cfopt-page", timeout=10
+
+request if ${url} ~= /^https?:\/\/cfoptimizer\.invalid\/api\//i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/CFOptimizer.js", "{数量}") with tag="cfopt-local", timeout=90, requires_body=true
+
+[MITM]
+hostname = cfoptimizer.invalid
+

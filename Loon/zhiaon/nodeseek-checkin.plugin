@@ -1,0 +1,25 @@
+#!name=NodeSeek签到
+#!desc=自动抓取或手动填写 Cookie，支持多账号、固定/随机签到、每日一至两次定时与补签、Cookie 到期提醒及 Telegram Bot 详细推送。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1069.png
+#!version=v2.0.3
+#!system=ios
+
+[Argument]
+开启自动签到=switch,true,false,tag=开启自动签到, desc=开启自动签到
+开启Cookie抓取=switch,true,false,tag=开启Cookie抓取, desc=开启Cookie抓取
+签到执行时间=input,"0 8 * * *",tag=签到执行时间, desc=签到执行时间
+开启失败通知=switch,true,false,tag=开启失败通知, desc=开启失败通知
+随机签到=switch,true,false,tag=随机签到, desc=随机签到
+手动填写Cookie=input,"填写完整Cookie（留空则用抓取）",tag=手动填写Cookie, desc=手动填写Cookie
+TG_Bot_Token=input,"填写BotToken（留空则不发）",tag=TG_Bot_Token, desc=TG_Bot_Token
+TG_Chat_ID=input,"填写ChatID（留空则不发）",tag=TG_Chat_ID, desc=TG_Chat_ID
+
+[Script]
+cron ${签到执行时间} then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/nodeseek-checkin.js", "auto|{开启自动签到}|{开启Cookie抓取}|{签到执行时间}|{开启失败通知}|{随机签到}|{手动填写Cookie}|{TG_Bot_Token}|{TG_Chat_ID}") with tag="NS鸡腿自动签到", timeout=120
+
+response if ${url} ~= /^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/\d+\?readme=1&signature=1&phone=1$/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/nodeseek-checkin.js", "capture|{开启自动签到}|{开启Cookie抓取}|{签到执行时间}|{开启失败通知}|{随机签到}|{手动填写Cookie}|{TG_Bot_Token}|{TG_Chat_ID}") with tag="NS鸡腿抓取Cookie", timeout=5, requires_body=true
+
+[MITM]
+hostname = www.nodeseek.com
+

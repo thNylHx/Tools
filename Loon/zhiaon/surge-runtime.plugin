@@ -1,0 +1,12 @@
+#!name=Surge 运行监控
+#!desc=Surge 运行监控卡片：显示运行时长、启动时间、配置重载、物理内存、采样峰值与活动连接；20 秒内连点两次刷新才会重启引擎。需 Surge iOS 6 以上并开启 http-api-mcp。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1100.png
+#!tag=网络
+#!version=v1.2.1
+
+[Script]
+network-changed then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/surge-runtime-panel.js", "record") with tag="Surge 运行时长-记录启动", timeout=10
+
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/surge-runtime-panel.js") with tag="Surge 运行监控", timeout=15
+

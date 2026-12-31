@@ -1,0 +1,19 @@
+#!name=地震速报（中国地震台网）
+#!desc=中国地震台网速报提醒：按手动填写的位置与半径筛选地震事件，为新事件发送带系统声音的通知。这是震后速报，不是震前预警；脚本不能读取手机 GPS。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1087.png
+#!tag=工具
+#!version=v1.2.2
+
+[Argument]
+最低震级=input,"4",tag=最低震级, desc=最低震级
+通知=switch,true,false,tag=通知, desc=通知
+位置=input,"-",tag=位置, desc=位置
+半径=input,"300",tag=半径, desc=半径
+播报=switch,true,false,tag=播报, desc=播报
+
+[Script]
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/earthquake-alert.js", "{最低震级}|{通知}|{位置}|{半径}|{播报}|panel") with tag="地震速报(面板)", timeout=45
+
+cron "*/10 * * * *" then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/earthquake-alert.js", "{最低震级}|{通知}|{位置}|{半径}|{播报}|cron") with tag="地震速报(定时)", timeout=45
+

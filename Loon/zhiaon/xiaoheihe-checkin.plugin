@@ -1,0 +1,22 @@
+#!name=小黑盒签到
+#!desc=打开小黑盒App自动获取Cookie与签名参数，按设定时间每日定时发起签到；凭据仅保存在本机，通知内容脱敏。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1018.png
+#!tag=签到
+#!version=v1.0.0
+#!homepage=https://raw.githubusercontent.com/6otho/Loon_tool/refs/heads/main/Js/heybox.js
+
+[Argument]
+cron_time=input,"30 8 * * *",tag=cron_time, desc=cron_time
+
+[Rule]
+DOMAIN-SUFFIX,api.xiaoheihe.cn,{policy}
+
+[Script]
+request if ${url} ~= /^https:\/\/api\.xiaoheihe\.cn\/(account\/home_v2|task\/sign)/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/heybox.js") with tag="小黑盒获取Cookie", timeout=10
+
+cron ${cron_time} then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/heybox.js") with tag="小黑盒每日签到", timeout=120
+
+[MITM]
+hostname = api.xiaoheihe.cn
+

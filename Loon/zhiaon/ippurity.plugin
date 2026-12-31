@@ -1,0 +1,13 @@
+#!name=IP纯净度
+#!desc=出口风险面板：显示 IP、位置、ASN、风险分与 VPN/代理/Tor/机房标签，可点击刷新，每 30 分钟自动刷新。风险分不是纯净度百分比，未匹配不代表安全。
+#!author=zhiaon
+#!icon=checkmark.shield
+#!tag=网络
+#!version=v1.1.1
+
+[Argument]
+目标=input,"AUTO",tag=目标, desc=目标
+
+[Script]
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/ippurity-panel.js", "{目标}") with tag="IP纯净度", timeout=22
+

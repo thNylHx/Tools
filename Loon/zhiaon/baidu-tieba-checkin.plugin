@@ -1,0 +1,30 @@
+#!name=百度贴吧签到
+#!desc=百度贴吧每日签到：自动捕获登录 Cookie，按设定时间调度签到，关闭自动签到后仍可手动运行；账号信息仅保存在本机。
+#!author=zhiaon
+#!icon=https://tieba.baidu.com/favicon.ico
+#!tag=工具
+#!version=v1.0.5
+#!openUrl=https://tieba.baidu.com
+#!homepage=https://manual.nssurge.com/scripting/overview.html
+
+[Argument]
+auto_sign=switch,true,false,tag=auto_sign, desc=auto_sign
+auto_capture=switch,true,false,tag=auto_capture, desc=auto_capture
+sign_time=input,"0 8 * * *",tag=sign_time, desc=sign_time
+
+[Script]
+cron ${sign_time} then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tieba-daily.js", "auto|{auto_sign}|{auto_capture}|{sign_time}") with tag="TB自动签到", timeout=120
+
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tieba-daily.js", "manual|{auto_sign}|{auto_capture}|{sign_time}") with tag="TB立即签到", timeout=120
+
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tieba-daily.js", "bind|{auto_sign}|{auto_capture}|{sign_time}") with tag="TB绑定贴吧会话", timeout=10
+
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tieba-daily.js", "forget|{auto_sign}|{auto_capture}|{sign_time}") with tag="TB清除贴吧会话", timeout=10
+
+request if ${url} ~= /^https:\/\/(?:tieba|passport)\.baidu\.com(?:\/|\?|$)/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tieba-daily.js", "capture|{auto_sign}|{auto_capture}|{sign_time}") with tag="TB捕获贴吧Cookie", timeout=5
+
+response if ${url} ~= /^https:\/\/(?:tieba|passport)\.baidu\.com(?:\/|\?|$)/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/tieba-daily.js", "capture|{auto_sign}|{auto_capture}|{sign_time}") with tag="TB响应抓取贴吧Cookie", timeout=5
+
+[MITM]
+hostname = tieba.baidu.com, passport.baidu.com
+

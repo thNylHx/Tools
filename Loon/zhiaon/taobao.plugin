@@ -1,0 +1,13 @@
+#!name=淘宝去广告
+#!desc=淘宝开屏净化：仅处理开屏接口中明确标记的广告容器，关闭开屏控制字段并清空广告素材地址；商品、搜索、购物车、订单与支付数据原样保留。需开启脚本与 MITM 并信任 Surge CA。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1071.png
+#!tag=去广告
+#!version=v1.0.1
+
+[Script]
+response if ${url} ~= /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get(?:\/|\?|$)/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/taobao-clean.js") with tag="TB开屏净化", timeout=10, requires_body=true
+
+[MITM]
+hostname = guide-acs.m.taobao.com
+

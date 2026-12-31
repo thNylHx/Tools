@@ -1,0 +1,29 @@
+#!name = Hey高德地图！
+#!desc = v7：支持高德地图 17.06.0。新增：去掉「我的」页水豚噜噜这类活动横幅。
+#!author = Hey-sayiwanna
+#!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
+#!system = iOS,iPadOS
+#!date = 2026-12-26
+#!tag = 去广告
+
+[Rule]
+# 启动提速：阿里内网地址（3D 小模型），外网永远连不上，每次启动挂两次、每次干等 10 秒 → 立刻拒绝
+DOMAIN,lnds.ossproxy.alibaba-inc.com,REJECT-NO-DROP
+# 阿里 HTTPDNS 调度（启动 12 秒内请求 20 多次）：Hey淘宝闪购！里也有同一条，这里再写一遍，不装淘宝闪购模块时高德也一样立刻拒绝（拒绝后 App 用系统 DNS，正常）
+DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP
+
+[Rewrite]
+# v4：订单详情 / 搜索 / 导航路线页的纯推广接口，本地回空（接口名参考树先生 ishowshu/qx 的高德重写）
+^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt reject-dict
+^https?:\/\/m5\.amap\.com\/ws\/(?:info_bff\/rankingCard|shield\/search_business\/process\/marketingOperationStructured|shield\/search_poi\/tips_adv|aos\/activity\/bus\/sign\/task) reject-dict
+^https?:\/\/m5-zb\.amap\.com\/ws\/boss\/transportation\/diversion\/resource\/(?:driving|bus_only_refresh) reject-dict
+^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/nav_start reject-dict
+
+[Script]
+# 开屏广告：固定回「没有开屏」（脚本在请求阶段直接回应，不经过高德服务器）
+http-request ^https?:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v8.js, requires-body=false, timeout=5, tag=高德开屏秒空
+http-response ^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v8.js, requires-body=true, timeout=10, tag=高德首页卡片净化
+http-response ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/(?:promotion-web\/resource(?:\/home)?|boss\/car\/order\/content_info|shield\/dsp\/profile\/index\/nodefaasv3|faas\/amap-navigation\/main-page-(?:aiqs|assets))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v8.js, requires-body=true, timeout=10, tag=高德打车页我的页首页图层净化
+
+[Mitm]
+hostname = ai.amap.com, m5.amap.com, m5-zb.amap.com, amap-aos-info-nogw.amap.com

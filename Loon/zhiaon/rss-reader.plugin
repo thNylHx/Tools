@@ -1,0 +1,18 @@
+#!name=RSS订阅
+#!desc=RSS 订阅面板：订阅 RSS 与 Atom 源并列出最新条目，首次只建立基线，之后出现新内容才通知。
+#!author=zhiaon
+#!icon=https://github.com/Toperlock/Quantumult/raw/main/icon/Doraemon/Doraemon-1014.png
+#!tag=工具
+#!version=v1.0.1
+
+[Argument]
+订阅列表=input,"-",tag=订阅列表, desc=订阅列表
+通知=switch,true,false,tag=通知, desc=通知
+每个源条数=input,"5",tag=每个源条数, desc=每个源条数
+请求节点=input,"-",tag=请求节点, desc=请求节点
+
+[Script]
+generic then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/rss-reader.js", "{订阅列表}|{通知}|{每个源条数}|{请求节点}") with tag="rss-reader-panel", timeout=55
+
+cron "0 */2 * * *" then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/rss-reader.js", "{订阅列表}|{通知}|{每个源条数}|{请求节点}") with tag="rss-reader-cron", timeout=55
+
