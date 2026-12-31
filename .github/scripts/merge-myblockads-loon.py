@@ -291,7 +291,7 @@ def normalize_github_raw_urls(text):
 def build(apps, parsed):
     header = [
         "#!name = Block Ads | 自用去广告插件",
-        "#!desc = 自用去广告规则合集（Loon 版，与 Surge 版 MyBlockads 同一份来源清单）",
+        "#!desc = 自用去广告规则合集",
         "#!author = thNylHx RuCu6 Keywos fmz200 可莉🅥 QingRex Hey-sayiwanna 杏九",
         "#!tag = 广告拦截插件",
         DATE_PLACEHOLDER,
