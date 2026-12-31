@@ -13,4 +13,4 @@ Loon 配置和插件。配置是 `loon.conf`，插件按来源分成四个目录
 | [Hey-sayiwanna/](Hey-sayiwanna/README.md) | [Hey-sayiwanna/Surge-Modules](https://github.com/Hey-sayiwanna/Surge-Modules) | 原生 Loon 插件直拉，新增、更新、删除自动同步 |
 | [zhiaon/](zhiaon/README.md) | [zhiaon/Modules](https://github.com/zhiaon/Modules) | 上游只有 Surge 模块，经 Script-Hub beta 转成 Loon 插件，面板类功能会缺失 |
 
-Surge 的成品合集模块（`Surge/Module/` 下的 Blockads、MyBlockads 等）没有对应的 Loon 版，这边只有四个来源的单个插件。
+成品合集在 `Plugin/` 下：[MyBlockads.plugin](Plugin/MyBlockads.plugin) 是自用去广告合集，与 Surge 版 MyBlockads 同一份来源清单、同样的软件，由 Actions 在同一轮合并里一起生成（每天香港时间 02:37）。Surge 的 Blockads、Ads_Block 等其他成品没有对应的 Loon 版。

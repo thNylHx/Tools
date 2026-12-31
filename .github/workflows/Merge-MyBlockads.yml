@@ -1,12 +1,12 @@
 # ----------------------------------------
 # name   : Merge-MyBlockads.yml
-# desc   : 按 myblockads-sources.conf 拉取各软件模块，自动合并成 MyBlockads
-# date   : 2026-12-27 11:10:58
+# desc   : 按 myblockads-sources.conf 合并 MyBlockads：Surge 模块与 Loon 插件同清单同软件，外链模块经 Script-Hub beta 转 Loon
+# date   : 2026-12-31 11:50:00
 # author : Muse
-# ver    : 0.1.11
+# ver    : 0.2.0
 # ----------------------------------------
 
-name: 合并 MyBlockads 模块
+name: 合并 MyBlockads（Surge 模块 + Loon 插件）
 
 on:
   workflow_dispatch:
@@ -16,11 +16,18 @@ on:
   push:
     paths:
       - '.github/myblockads-sources.conf'
+      - '.github/ikelee-sources.conf'
+      - '.github/xingjiu29-sources.conf'
       - '.github/scripts/merge-myblockads.py'
+      - '.github/scripts/merge-myblockads-loon.py'
       - 'Surge/ikelee/**'
       - 'Surge/xingjiu29/**'
       - 'Surge/Hey-sayiwanna/**'
       - 'Surge/zhiaon/**'
+      - 'Loon/ikelee/**'
+      - 'Loon/xingjiu29/**'
+      - 'Loon/Hey-sayiwanna/**'
+      - 'Loon/zhiaon/**'
       - '.github/workflows/Merge-MyBlockads.yml'
 
 permissions: {}
@@ -49,6 +56,10 @@ jobs:
       app_count: ${{ steps.collect.outputs.app_count }}
       mitm_count: ${{ steps.collect.outputs.mitm_count }}
       app_changes: ${{ steps.merge.outputs.app_changes }}
+      loon_changed: ${{ steps.merge-loon.outputs.changed }}
+      loon_app_count: ${{ steps.merge-loon.outputs.app_count }}
+      loon_mitm_count: ${{ steps.merge-loon.outputs.mitm_count }}
+      loon_app_changes: ${{ steps.merge-loon.outputs.app_changes }}
       pushed: ${{ steps.collect.outputs.pushed }}
       failure_reason: ${{ steps.collect.outputs.failure_reason }}
       elapsed: ${{ steps.collect.outputs.elapsed }}
@@ -63,14 +74,46 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: 合并 MyBlockads
+      - name: 拉取 Script-Hub 最新 main 并启动 beta 服务
+        run: |
+          set -Eeuo pipefail
+          node -v
+          git clone --depth 1 https://github.com/Script-Hub-Org/Script-Hub.git "${RUNNER_TEMP}/script-hub"
+          cd "${RUNNER_TEMP}/script-hub"
+          git log -1 --format='Script-Hub %h %ad %s' --date=short
+          npm install --no-audit --no-fund
+          HOST=127.0.0.1 nohup node service.js > "${RUNNER_TEMP}/script-hub.log" 2>&1 &
+          for _ in $(seq 1 30); do
+              if curl -fsS -o /dev/null http://127.0.0.1:9101/; then
+                  echo "Script-Hub beta 已启动"
+                  exit 0
+              fi
+              sleep 1
+          done
+          echo "::error::Script-Hub beta 启动超时"
+          tail -50 "${RUNNER_TEMP}/script-hub.log"
+          exit 1
+
+      - name: 合并 MyBlockads（Surge 模块）
         id: merge
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           python3 .github/scripts/merge-myblockads.py
           rc=$?
           if [[ "$rc" -ne 0 ]]; then
               echo "failure_reason=合并脚本校验失败，详见 Actions 日志" >> "$GITHUB_ENV"
+              exit "$rc"
+          fi
+
+      - name: 合并 MyBlockads（Loon 插件）
+        id: merge-loon
+        run: |
+          set +e -uo pipefail
+          python3 .github/scripts/merge-myblockads-loon.py
+          rc=$?
+          if [[ "$rc" -ne 0 ]]; then
+              echo "failure_reason=Loon 合并脚本校验失败，详见 Actions 日志" >> "$GITHUB_ENV"
+              tail -50 "${RUNNER_TEMP}/script-hub.log" || true
               exit "$rc"
           fi
 
@@ -79,7 +122,7 @@ jobs:
           set -Eeuo pipefail
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- Surge/Module/MyBlockads.sgmodule
+          git add -A -- Surge/Module/MyBlockads.sgmodule Loon/Plugin/MyBlockads.plugin
           if git diff --cached --quiet; then
               echo "MyBlockads 无变更，跳过提交"
               {
@@ -90,7 +133,7 @@ jobs:
           fi
           echo "changed=true" >> "$GITHUB_ENV"
           git diff --cached --stat
-          git commit -m "Auto Merge MyBlockads $(date +'%Y-%m-%d %H:%M:%S')"
+          git commit -m "Auto Merge MyBlockads Surge + Loon $(date +'%Y-%m-%d %H:%M:%S')"
           pushed=0
           for attempt in 1 2 3; do
               git rebase --abort >/dev/null 2>&1 || true
@@ -154,13 +197,24 @@ jobs:
           APP_COUNT: ${{ needs.merge.outputs.app_count }}
           MITM_COUNT: ${{ needs.merge.outputs.mitm_count }}
           APP_CHANGES: ${{ needs.merge.outputs.app_changes }}
+          LOON_CHANGED: ${{ needs.merge.outputs.loon_changed }}
+          LOON_APP_COUNT: ${{ needs.merge.outputs.loon_app_count }}
+          LOON_MITM_COUNT: ${{ needs.merge.outputs.loon_mitm_count }}
+          LOON_APP_CHANGES: ${{ needs.merge.outputs.loon_app_changes }}
           FAILURE_REASON: ${{ needs.merge.outputs.failure_reason }}
         run: |
           set -Eeuo pipefail
           echo "time=$(date +'%Y-%m-%d %H:%M:%S')" >> "$GITHUB_OUTPUT"
           echo "elapsed=${ELAPSED:-0}" >> "$GITHUB_OUTPUT"
           # 总计单独一行放推送下面，不进变更详细
-          if [[ "${APP_COUNT:-}" =~ ^[0-9]+$ && "${MITM_COUNT:-}" =~ ^[0-9]+$ ]]; then
+          if [[ "${APP_COUNT:-}" =~ ^[0-9]+$ && "${MITM_COUNT:-}" =~ ^[0-9]+$ && "${LOON_APP_COUNT:-}" =~ ^[0-9]+$ && "${LOON_MITM_COUNT:-}" =~ ^[0-9]+$ ]]; then
+              {
+                  echo 'current_text<<__CURRENT_EOF__'
+                  echo ''
+                  echo "📌 总计：Surge 应用 ${APP_COUNT} / MITM ${MITM_COUNT}；Loon 应用 ${LOON_APP_COUNT} / MITM ${LOON_MITM_COUNT}"
+                  echo '__CURRENT_EOF__'
+              } >> "$GITHUB_OUTPUT"
+          elif [[ "${APP_COUNT:-}" =~ ^[0-9]+$ && "${MITM_COUNT:-}" =~ ^[0-9]+$ ]]; then
               {
                   echo 'current_text<<__CURRENT_EOF__'
                   echo ''
@@ -171,19 +225,32 @@ jobs:
               echo "current_text=" >> "$GITHUB_OUTPUT"
           fi
           # 变更详细只报增删改的是哪个软件，不报应用/MITM 总数；无更新不显示整段
+          # Surge 与 Loon 分开报，哪边有变更显示哪边
+          detail_lines=()
           if [[ "$CHANGED" == "true" && -n "${APP_CHANGES:-}" ]]; then
+              detail_lines+=("- Surge：")
+              while IFS= read -r line; do
+                  [[ -n "$line" ]] && detail_lines+=("  ${line}")
+              done <<< "$APP_CHANGES"
+          fi
+          if [[ "${LOON_CHANGED:-}" == "true" && -n "${LOON_APP_CHANGES:-}" ]]; then
+              detail_lines+=("- Loon：")
+              while IFS= read -r line; do
+                  [[ -n "$line" ]] && detail_lines+=("  ${line}")
+              done <<< "$LOON_APP_CHANGES"
+          fi
+          if (( ${#detail_lines[@]} > 0 )); then
               {
                   echo 'detail_text<<__DETAIL_EOF__'
                   echo ''
                   echo ''
                   echo '📈 <b>变更详细</b>'
-                  while IFS= read -r line; do
-                      [[ -n "$line" ]] || continue
+                  for line in "${detail_lines[@]}"; do
                       line="${line//&/&amp;}"
                       line="${line//</&lt;}"
                       line="${line//>/&gt;}"
                       echo "${line}"
-                  done <<< "$APP_CHANGES"
+                  done
                   echo '__DETAIL_EOF__'
               } >> "$GITHUB_OUTPUT"
           else
@@ -213,7 +280,7 @@ jobs:
           message: |
             📢 <b>GitHub Actions 自动化任务通知</b>
 
-            ✉️ 标题：MyBlockads 广告模块自动合并
+            ✉️ 标题：MyBlockads 自动合并（Surge + Loon）
             📦 仓库：${{ github.repository }}
             ⏰ 时间：${{ steps.notice.outputs.time || 'N/A' }}
             ⏱️ 耗时：${{ steps.notice.outputs.elapsed || '0' }}秒
