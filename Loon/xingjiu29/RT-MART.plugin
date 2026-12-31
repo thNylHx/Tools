@@ -1,0 +1,46 @@
+#!name = 大润发优鲜去广告
+#!desc = 移除弹窗广告 移除首页悬浮球/底部横条/低价风暴/爆款限时抢/发哥厨房等营销楼层、首页瀑布流广告插卡、全部搜索框轮播词/搜索发现/榜单/大家都在搜/结果页广告与热卖榜插卡、全部分类页顶部推广横幅、会员中心横幅与固定广告位、我的页营销图标/气泡/底部推荐瀑布流；支持自定义首页新人专享、我的页顶部省钱卡与大润发电子购物卡
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c4/fc/0c/c4fc0c20-0be3-fd55-7d8f-e1945db1b7c8/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg
+#!tag = 去广告
+#!loon_version = 3.5.3(1014)
+
+
+[Argument]
+homeNewUser = switch, true, tag = 首页-新人专享, desc = 隐藏首页顶部「福利1 新人N选一 / 新人专享价 / 新人大礼包」区域
+mineSavingCard = switch, true, tag = 我的-省钱卡, desc = 隐藏我的页顶部「省钱卡 / 超值优惠券包 / 天天0元领」卡片
+mineGiftCard = switch, true, tag = 我的-大润发电子购物卡, desc = 隐藏我的页「大润发电子购物卡」购卡推荐卡片
+
+[Rule]
+DOMAIN, flume.feiniu.com, REJECT-NO-DROP
+DOMAIN, rec.sili.tencent.com, REJECT-NO-DROP
+DOMAIN, wkdcm2.tingyun.com, REJECT-NO-DROP
+DOMAIN, wkrd.tingyun.com, REJECT-NO-DROP
+DOMAIN, aisearch.cn-beijing.volces.com, REJECT-NO-DROP
+DOMAIN-SUFFIX, feiniu.com, DIRECT
+DOMAIN-SUFFIX, fn-mart.com, DIRECT
+
+[Rewrite]
+^https?:\/\/www-yxapp\.feiniu\.com\/home\/popupWindow\/ mock-response-body data-type=text data={"body":{"type":0,"status":0},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/www-yxapp\.feiniu\.com\/home\/floatAdvert\/ mock-response-body data-type=text data={"body":{"showHangAd":0},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/www-yxapp\.feiniu\.com\/home\/shopCartNewPopu\/ mock-response-body data-type=text data={"body":{},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/www-yxapp\.feiniu\.com\/home\/sendGiftOnLoad\/ mock-response-body data-type=text data={"body":{"status":0},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/capital-yxapp\.feiniu\.com\/voucher\/douyin\/popup\/ mock-response-body data-type=text data={"body":{"status":0},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/capital-yxapp\.feiniu\.com\/voucher\/searchVoucherPop\/ mock-response-body data-type=text data={"body":{},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/search-yxapp\.feiniu\.com\/keySearch\/popVoucherByKeyword\/ mock-response-body data-type=text data={"body":{"status":0},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/membase-yxapp\.feiniu\.com\/misc\/(?:queryAppComment|smallSurveyQuestion)\/ mock-response-body data-type=text data={"body":{},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/aiguide-yxapp\.feiniu\.com\/aiGuide\/showAiGuide\/ mock-response-body data-type=text data={"body":{"showTabFlag":false,"showIconFlag":false},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/www-yxapp\.feiniu\.com\/home\/keywords\/ mock-response-body data-type=text data={"body":{},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/search-yxapp\.feiniu\.com\/rankList\/listAll\/ mock-response-body data-type=text data={"body":{"hotList":[],"surgeList":[]},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/search-yxapp\.feiniu\.com\/hotSelling\/secondLeveList\/ mock-response-body data-type=text data={"body":{"goodsList":[]},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/search-yxapp\.feiniu\.com\/recommend\/memberIndexGoodsList\/ mock-response-body data-type=text data={"body":{"pages":0,"size":0,"hasNextPage":false,"count":0,"goodsList":[],"index":0},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/search-yxapp\.feiniu\.com\/recommend\/cartPageRecommend\/ mock-response-body data-type=text data={"body":{"recommendList":[],"abtest":"","pages":0,"size":0,"hasNextPage":false,"count":0,"index":0,"recomdSource":2,"common_outer_service":[]},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/www-yxapp\.feiniu\.com\/goods\/freshMoneyVoucher\/ mock-response-body data-type=text data={"body":{},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/(?:search|member)-yxapp\.feiniu\.com\/(?:onoff\/tencentRecommend\/trackingReport|report\/ad\/activation)\/ mock-response-body data-type=text data={"body":{},"debug":[],"elapsedTime":0,"errorCode":0,"errorDesc":"","success":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+
+[Script]
+http-response ^https?:\/\/(?:www|search|membase|cart)-yxapp\.feiniu\.com\/(?:home\/(?:homePage|memCardBindTip|newComeSelected)|category\/(?:childCategory|firstCategory|aggregateFirstCategory)|storehome\/new\/storeHomeIndex|feedsMouduleSearch\/feedsGoods|keySearch\/searchByKey|misc\/(?:memberIndex|asset|freshMoneyVoucher)|fresh\/monthlyPassCoupon|shopcart\/adminshopcart\/cartget)\/ script-path=https://raw.githubusercontent.com/xingjiu29/RT-MART/refs/heads/main/RT-MART.js, requires-body=true, timeout=10, tag=大润发优鲜-去广告与界面净化, argument={homeNewUser,mineSavingCard,mineGiftCard}
+
+[MitM]
+hostname = www-yxapp.feiniu.com, search-yxapp.feiniu.com, membase-yxapp.feiniu.com, member-yxapp.feiniu.com, capital-yxapp.feiniu.com, aiguide-yxapp.feiniu.com, cart-yxapp.feiniu.com

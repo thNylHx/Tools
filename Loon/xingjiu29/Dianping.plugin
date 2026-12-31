@@ -1,0 +1,98 @@
+#!name = 大众点评去广告
+#!desc = 移除开屏广告、精简首页、支持自定义首页、精简我的页、支持自定义我的页、精简搜索页、移除搜索框填充词
+#!author = SummerSun
+#!tag = 去广告
+#!icon = https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.png
+#!loon_version = 3.5.3(1014)
+
+[Argument]
+home_hide_feed = switch, false, tag = 首页-隐藏信息流瀑布, desc = 默认保留首页瀑布流（自动过滤广告卡）；开启后彻底隐藏整个首页瀑布流
+hide_tab_city = switch, false, tag = 首页-顶栏-城市频道, desc = 默认保留当前城市频道（全部隐藏时自动兜底保留城市频道）
+hide_tab_hottopic = switch, true, tag = 首页-顶栏-热点, desc = 隐藏首页顶部「热点」频道
+hide_tab_nearby = switch, true, tag = 首页-顶栏-附近, desc = 隐藏首页顶部「附近」频道
+hide_tab_follow = switch, true, tag = 首页-顶栏-关注, desc = 隐藏首页顶部「关注」频道
+hide_tab_pocket = switch, true, tag = 首页-顶栏-口袋专辑, desc = 隐藏首页顶部「口袋专辑」频道
+hide_tab_waimai = switch, true, tag = 首页-顶栏-品质外卖, desc = 隐藏首页顶部「品质外卖」频道
+hide_tab_weekend = switch, true, tag = 首页-顶栏-周末去哪, desc = 隐藏首页顶部「周末去哪」频道
+hide_tab_travel = switch, true, tag = 首页-顶栏-旅行, desc = 隐藏首页顶部「旅行」频道
+hide_sidebar_float = switch, true, tag = 首页-侧边栏小浮窗, desc = 隐藏首页/详情页右下角小熊猫「免费领」与发布气泡浮窗
+my_hide_wallet_row = switch, true, tag = 我的-卡券与钱包行, desc = 隐藏我的页「卡券 / 钱包 / 免费试 / 大众评审」行
+hide_note_center = switch, true, tag = 我的-笔记达人中心, desc = 隐藏我的页「笔记达人中心」及发布第一篇笔记引导
+hide_checkin_review_cards = switch, true, tag = 我的-打卡足迹与评友中心, desc = 隐藏我的页「打卡足迹 / 评友中心」双卡
+hide_king_meishi = switch, false, tag = 首页-金刚区-隐藏美食, desc = 开启后隐藏首页金刚区「美食」入口（默认保留）
+hide_king_xiuxian = switch, false, tag = 首页-金刚区-隐藏休闲玩乐, desc = 开启后隐藏首页金刚区「休闲玩乐」入口（默认保留）
+hide_king_jiudian = switch, true, tag = 首页-金刚区-隐藏酒店民宿, desc = 开启后隐藏首页金刚区「酒店民宿」入口（默认隐藏，关闭恢复）
+hide_king_jingdian = switch, true, tag = 首页-金刚区-隐藏景点游玩, desc = 开启后隐藏首页金刚区「景点游玩」入口（默认隐藏，关闭恢复）
+hide_king_waimai = switch, true, tag = 首页-金刚区-隐藏美团外卖, desc = 开启后隐藏首页金刚区「外卖 / 美团外卖」入口（默认隐藏，关闭恢复）
+hide_king_yiliao = switch, true, tag = 首页-金刚区-隐藏医疗口腔, desc = 开启后隐藏首页金刚区「医疗口腔」入口（默认隐藏，关闭恢复）
+hide_king_tejia = switch, true, tag = 首页-金刚区-隐藏特价团, desc = 开启后隐藏首页金刚区「特价团」入口（默认隐藏，关闭恢复）
+hide_king_shangchang = switch, true, tag = 首页-金刚区-隐藏商场购物, desc = 开启后隐藏首页金刚区「商场购物」入口（默认隐藏，关闭恢复）
+hide_king_yangche = switch, true, tag = 首页-金刚区-隐藏养车用车, desc = 开启后隐藏首页金刚区「养车用车」入口（默认隐藏，关闭恢复）
+hide_king_dianying = switch, false, tag = 首页-金刚区-隐藏电影演出, desc = 开启后隐藏首页金刚区「电影演出」入口（默认保留）
+hide_king_shenghuo = switch, true, tag = 首页-金刚区-隐藏生活服务, desc = 开启后隐藏首页金刚区「生活服务」入口（默认隐藏，关闭恢复）
+hide_king_shangou = switch, true, tag = 首页-金刚区-隐藏闪购, desc = 开启后隐藏首页金刚区「闪购」入口（默认隐藏，关闭恢复）
+hide_king_xiaoxiang = switch, true, tag = 首页-金刚区-隐藏小象超市, desc = 开启后隐藏首页金刚区「小象超市」入口（默认隐藏，关闭恢复）
+hide_king_kanbing = switch, true, tag = 首页-金刚区-隐藏看病买药, desc = 开启后隐藏首页金刚区「看病买药」入口（默认隐藏，关闭恢复）
+hide_king_lifa = switch, true, tag = 首页-金刚区-隐藏男士理发, desc = 开启后隐藏首页金刚区「男士理发」入口（默认隐藏，关闭恢复）
+hide_king_anmo = switch, true, tag = 首页-金刚区-隐藏按摩足疗, desc = 开启后隐藏首页金刚区「按摩足疗」入口（默认隐藏，关闭恢复）
+hide_king_xiyu = switch, true, tag = 首页-金刚区-隐藏洗浴汗蒸, desc = 开启后隐藏首页金刚区「洗浴汗蒸」入口（默认隐藏，关闭恢复）
+hide_king_ktv = switch, true, tag = 首页-金刚区-隐藏KTV, desc = 开启后隐藏首页金刚区「KTV」入口（默认隐藏，关闭恢复）
+hide_king_yimei = switch, true, tag = 首页-金刚区-隐藏医学美容, desc = 开启后隐藏首页金刚区「医学美容」入口（默认隐藏，关闭恢复）
+hide_king_jiuba = switch, true, tag = 首页-金刚区-隐藏酒吧, desc = 开启后隐藏首页金刚区「酒吧」入口（默认隐藏，关闭恢复）
+hide_king_jianshen = switch, true, tag = 首页-金刚区-隐藏游泳健身, desc = 开启后隐藏首页金刚区「游泳健身」入口（默认隐藏，关闭恢复）
+hide_king_qinzi = switch, true, tag = 首页-金刚区-隐藏亲子乐园, desc = 开启后隐藏首页金刚区「亲子乐园」入口（默认隐藏，关闭恢复）
+hide_king_spa = switch, true, tag = 首页-金刚区-隐藏美容SPA, desc = 开启后隐藏首页金刚区「美容SPA」入口（默认隐藏，关闭恢复）
+hide_king_zizhi = switch, true, tag = 首页-金刚区-隐藏资质规则, desc = 开启后隐藏首页金刚区「资质规则」入口（默认隐藏，关闭恢复）
+hide_king_all = switch, false, tag = 首页-金刚区-隐藏全部服务, desc = 开启后隐藏首页金刚区「全部服务」入口（默认保留；全部隐藏时自动兜底保留）
+hide_king_yuangongcan = switch, true, tag = 首页-金刚区-隐藏员工餐, desc = 开启后隐藏首页金刚区「员工餐」入口（默认隐藏，关闭恢复）
+hide_king_yuangongchalv = switch, true, tag = 首页-金刚区-隐藏员工差旅, desc = 开启后隐藏首页金刚区「员工差旅」入口（默认隐藏，关闭恢复）
+hide_king_chongwu = switch, true, tag = 首页-金刚区-隐藏宠物, desc = 开启后隐藏首页金刚区「宠物」入口（默认隐藏，关闭恢复）
+hide_king_liren = switch, true, tag = 首页-金刚区-隐藏丽人美发, desc = 开启后隐藏首页金刚区「丽人美发」入口（默认隐藏，关闭恢复）
+
+[Rule]
+DOMAIN, shark-dp.meituan.com, REJECT
+DOMAIN, shark.dianping.com, REJECT
+DOMAIN, shark-default.meituan.com, REJECT
+AND,((DOMAIN-SUFFIX,dianping.com),(DOMAIN-KEYWORD,mquic-)),REJECT
+AND,((DOMAIN-SUFFIX,dianping.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,mapi.dianping.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+DOMAIN, httpdns.meituan.com, REJECT
+DOMAIN, httpdnsvip.meituan.com, REJECT
+DOMAIN, httpdnsmultiapi.meituan.com, REJECT
+DOMAIN, httpdnsmultiapivip.meituan.com, REJECT
+DOMAIN, dnspod.meituan.httpdns.qcloud.com, REJECT
+DOMAIN, dnspod.meituan.httpdns.start.qcloud.com, REJECT
+IP-CIDR, 202.90.108.68/32, REJECT, no-resolve
+IP-CIDR, 202.90.110.48/32, REJECT, no-resolve
+IP-CIDR, 103.63.160.63/32, REJECT, no-resolve
+IP-CIDR, 101.50.8.36/32, REJECT, no-resolve
+IP-CIDR, 103.63.160.27/32, REJECT, no-resolve
+IP-CIDR, 101.50.8.64/32, REJECT, no-resolve
+IP-CIDR, 103.63.160.64/32, REJECT, no-resolve
+IP-CIDR, 103.37.152.92/32, REJECT, no-resolve
+IP-CIDR, 103.37.152.97/32, REJECT, no-resolve
+IP-CIDR, 103.37.152.224/32, REJECT, no-resolve
+IP-CIDR, 103.37.155.60/32, REJECT, no-resolve
+IP-CIDR, 101.236.69.43/32, REJECT, no-resolve
+IP-CIDR6, 2405:1480:3000:303d::303d/128, REJECT, no-resolve
+IP-CIDR6, 2405:1480:3000:3044::3044/128, REJECT, no-resolve
+IP-CIDR6, 2405:1480:3000:300f::300f/128, REJECT, no-resolve
+IP-CIDR6, 2405:1480:3000:400c::400c/128, REJECT, no-resolve
+IP-CIDR6, 2405:1480:3000:303f::303f/128, REJECT, no-resolve
+IP-CIDR6, 2405:1480:2000:3::5/128, REJECT, no-resolve
+
+[Rewrite]
+^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\/ reject
+^http:\/\/103\.37\.155\.60\/fetch reject
+^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin reject
+^https?:\/\/mapi\.dianping\.com\/mapi\/useroperation\/activity\/visualpage\/ reject
+^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/(?:index|oversea)feeds\.bin header-replace pragma-compress gzip
+^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/(?:index|oversea)feeds\.bin header-del zstd-v
+
+[Script]
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/(?:dphomepage\/(?:homeframe|operationcomponents)|mytabfeedpromote(?:v2)?|getmytabelements(?:v2|v3)?|noble\/mytablifeartistcard|friendship\/mynobleuser|user|searchindexprompt|hotsuggest|searchdirectsuggest|guesslike\/(?:index|oversea)feeds)\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.js, requires-body=true, binary-body-mode=true, timeout=15, argument={home_hide_feed,hide_tab_city,hide_tab_hottopic,hide_tab_nearby,hide_tab_follow,hide_tab_pocket,hide_tab_waimai,hide_tab_weekend,hide_tab_travel,hide_sidebar_float,my_hide_wallet_row,hide_note_center,hide_checkin_review_cards}, tag=点评-去广告与界面净化
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.js, requires-body=true, binary-body-mode=true, timeout=15, argument={hide_king_meishi,hide_king_xiuxian,hide_king_jiudian,hide_king_jingdian,hide_king_waimai,hide_king_yiliao,hide_king_tejia,hide_king_shangchang,hide_king_yangche,hide_king_dianying,hide_king_shenghuo,hide_king_shangou,hide_king_xiaoxiang,hide_king_kanbing,hide_king_lifa,hide_king_anmo,hide_king_xiyu,hide_king_ktv,hide_king_yimei,hide_king_jiuba,hide_king_jianshen,hide_king_qinzi,hide_king_spa,hide_king_zizhi,hide_king_all,hide_king_yuangongcan,hide_king_yuangongchalv,hide_king_chongwu,hide_king_liren}, tag=点评-首页金刚区与运营位净化
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/halo\/halo\.newparam script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.js, requires-body=true, binary-body-mode=false, timeout=10, tag=点评-去收藏浏览区
+
+[MitM]
+hostname = mapi.dianping.com, httpdns.meituan.com, httpdnsvip.meituan.com, httpdnsmultiapi.meituan.com, httpdnsmultiapivip.meituan.com

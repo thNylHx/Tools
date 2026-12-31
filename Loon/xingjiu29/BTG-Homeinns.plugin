@@ -1,0 +1,49 @@
+#!name = 首旅如家去广告
+#!desc = 移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!icon = https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG%20Homeinns.jpg
+#!tag = 去广告
+#!loon_version = 3.5.3(1014)
+
+[Argument]
+homeServices = switch, true, tag = 首页-金刚位, desc = 隐藏首页「任务中心 / 会员商城 / 电竞酒店 / 商旅客户 / 高星酒店 / 更多」金刚位
+homeMemberRights = switch, true, tag = 首页-如会员权益, desc = 隐藏首页「如LIFE俱乐部·如会员（会员月月领 / 商城兑好礼 / 邀请特权）」板块
+homeNewUserGift = switch, true, tag = 首页-新人礼包, desc = 隐藏首页腰部「新人礼包」横幅（同接口其他跨界推广始终拦截）
+homeSaleRecommend = switch, true, tag = 首页-优惠推荐, desc = 隐藏首页「优惠推荐 / 团购套餐」板块
+homeCommunity = switch, true, tag = 首页-旅行研究所, desc = 隐藏首页「旅行研究所（出行攻略/焕新好店/会员体验）」瀑布流
+homeFranchise = switch, true, tag = 首页-加盟合作, desc = 隐藏首页「加盟合作（投资测算/我要加盟/预约参观）」板块
+homeBrandHall = switch, true, tag = 首页-品牌馆, desc = 隐藏首页「品牌馆（璞隐/如家精选/和颐至尚）」板块
+homeBrandEndorsement = switch, true, tag = 首页-低价保证与反馈, desc = 隐藏首页底部「低价保证 / 意见反馈」卡片
+minePrivilege = switch, true, tag = 我的-专属特权, desc = 隐藏我的页「专属特权（每日签到/月月领券/邀请特权等）」卡片
+mineRainbowBean = switch, true, tag = 我的-彩虹如愿豆, desc = 隐藏我的页「我的彩虹如愿豆（去花豆/去赚豆/会员商城兑好物）」板块
+mineRuheShop = switch, true, tag = 我的-如盒商城, desc = 隐藏我的页「如盒商城」换购推荐板块
+mineMemberActivity = switch, true, tag = 我的-会员活动, desc = 隐藏我的页及酒店详情页「免费会员活动」板块
+detailMoreHotels = switch, true, tag = 酒店详情-更多酒店, desc = 隐藏酒店详情页底部「更多酒店」周边推荐列表
+
+[Rule]
+DOMAIN, gator.volces.com, REJECT-NO-DROP
+DOMAIN, lf3-data.volccdn.com, REJECT-NO-DROP
+DOMAIN, wkdcm1v6.tingyun.com, REJECT-NO-DROP
+DOMAIN, wkrt.tingyun.com, REJECT-NO-DROP
+DOMAIN-SUFFIX, homeinns.com, DIRECT
+DOMAIN-SUFFIX, bthhotels.com, DIRECT
+
+[Rewrite]
+^https?:\/\/app\.homeinns\.com\/api\/landing(?:\?|$) mock-response-body data-type=text data={"result_code":0,"result":"启动图信息获取成功","landing":{}} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/app\.homeinns\.com\/api\/v7\/index_popups(?:\?|$) mock-response-body data-type=text data={"result_code":0,"result":"查询成功","data":{"popups":[]}} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/app\.homeinns\.com\/api\/v7\/index_popups\/display_callback(?:\?|$) mock-response-body data-type=text data={"result_code":0,"result":"ok"} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/app\.homeinns\.com\/api\/v5\/splashes\/top_brand(?:\?|$) mock-response-body data-type=text data={"result":"查询成功","result_code":0,"data":[]} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/app\.homeinns\.com\/api\/v6\/index_service_badges(?:\?|$) mock-response-body data-type=text data={"result":"获取首页金刚位角标成功","result_code":0,"data":{"badges":{},"require_fresh_codes":[]}} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/shop\.bthhotels\.com\/apiapplets\/marketing\/getPopUpSettingH5(?:\?|$) mock-response-body data-type=text data={"code":0,"msg":"success","data":[]} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/shop\.bthhotels\.com\/apiapplets\/customer\/coupon\/queryFreshCustomerCouponInfo(?:\?|$) mock-response-body data-type=text data={"code":0,"msg":"success","data":{"hasRemind":1,"couponCodes":[]}} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/shop\.bthhotels\.com\/apiapplets\/customer\/coupon\/remindCouponMessage(?:\?|$) mock-response-body data-type=text data={"code":0,"msg":"success","data":true} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/shop\.bthhotels\.com\/apiapplets\/marketing\/couponActivity\/skuPage\/available(?:\?|$) mock-response-body data-type=text data={"code":0,"msg":"success","data":null} status-code=200 header="Content-Type: application/json; charset=utf-8"
+^https?:\/\/shop\.bthhotels\.com\/apiapplets\/customer\/customer\/behavior\/addCustomerBehaviorByType(?:\?|$) mock-response-body data-type=text data={"code":0,"msg":"success","data":null} status-code=200 header="Content-Type: application/json; charset=utf-8"
+
+[Script]
+http-request ^https?:\/\/app\.homeinns\.com\/api\/v5\/index_configs\?.*version= script-path=https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.js, timeout=10, tag=首旅如家-清除配置304缓存
+http-response ^https?:\/\/app(?:-core)?\.homeinns\.com\/api\/(?:v5\/(?:index_configs|splashes)|v6\/indexs\/(?:new_index_v\d+|community)|v7\/club\/combine_tab(?:_v\d+)?|v8\/(?:recommend_hotels\/nearest|schedules)|v3\/(?:hotels|rooms)|v2\/hotels\/[^/?]+)(?:\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/refs/heads/main/BTG-Homeinns.js, requires-body=true, timeout=10, tag=首旅如家-去广告与界面净化, argument={homeServices,homeMemberRights,homeNewUserGift,homeSaleRecommend,homeCommunity,homeFranchise,homeBrandHall,homeBrandEndorsement,minePrivilege,mineRainbowBean,mineRuheShop,mineMemberActivity,detailMoreHotels}
+
+[MitM]
+hostname = app.homeinns.com, app-core.homeinns.com, shop.bthhotels.com

@@ -41,7 +41,8 @@ https://raw.githubusercontent.com/thNylHx/Tools/main/<路径>
 ## 仓库里有什么
 
 - `Ruleset/`：分流规则。Surge 格式一份，mihomo 格式一份（`.mrs` 加 classical 文本），内容同源。
-- `Surge/Module/`：去广告模块，`Ads_Block`、`Blockads`、`youjia` 三个。
+- `Surge/Module/`：去广告模块，`Ads_Block`、`Blockads`、`youjia` 三个。`Surge/` 下另有 ikelee、xingjiu29、Hey-sayiwanna、zhiaon 四个上游来源目录，Actions 每天自动同步。
+- `Loon/`：除 `loon.conf` 外，同样有 ikelee、xingjiu29、Hey-sayiwanna、zhiaon 四个来源的 Loon 插件目录，与 Surge 四个来源一一对应、同一轮自动同步，见 `Loon/README.md`。
 - 四份客户端配置：`Surge/surge.conf`、`Loon/loon.conf`、`Shadowrocket/Shadowrocket.conf`、`QuantumultX/QuantumultX.conf`。四份的策略组和规则顺序对齐，换客户端不用重新学。
 - `icon/`：策略组图标，第三方资源。
 
@@ -129,7 +130,8 @@ rules:
 | [`Ruleset/mihomo/geoip`](https://github.com/thNylHx/Tools/tree/main/Ruleset/mihomo/geoip) | geoip IP 规则（`.mrs`） |
 | [`Ruleset/mihomo/Block`](https://github.com/thNylHx/Tools/tree/main/Ruleset/mihomo/Block) | mihomo 版广告拦截（classical 文本） |
 | [`Surge`](https://github.com/thNylHx/Tools/tree/main/Surge) | Surge 配置和去广告模块 |
-| [`Loon`](https://github.com/thNylHx/Tools/tree/main/Loon)、[`Shadowrocket`](https://github.com/thNylHx/Tools/tree/main/Shadowrocket)、[`QuantumultX`](https://github.com/thNylHx/Tools/tree/main/QuantumultX) | 各客户端的完整配置 |
+| [`Loon`](https://github.com/thNylHx/Tools/tree/main/Loon) | Loon 配置和四个来源的插件 |
+| [`Shadowrocket`](https://github.com/thNylHx/Tools/tree/main/Shadowrocket)、[`QuantumultX`](https://github.com/thNylHx/Tools/tree/main/QuantumultX) | 各客户端的完整配置 |
 | [`icon`](https://github.com/thNylHx/Tools/tree/main/icon) | 图标，Alpha、Color、Dark、mini 几种配色 |
 | [`.github/workflows`](https://github.com/thNylHx/Tools/tree/main/.github/workflows) | 定时同步的工作流 |
 

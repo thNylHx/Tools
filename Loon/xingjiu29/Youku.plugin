@@ -1,0 +1,139 @@
+#!name = 优酷去广告
+#!desc = 移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区广告） 内置 67 项精细独立开关 并在 App「我的 → 资产 · 服务 → Youku」内置开关面板 卸载重装后冷启动至少2次后生效
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!tag = 去广告
+#!icon = https://raw.githubusercontent.com/xingjiu29/Youku/main/Youku.png
+#!loon_version = 3.5.3(1014)
+
+
+[Argument]
+tabShortDrama = switch, true, tag = 底栏-短剧Tab, desc = 隐藏底部导航栏中的短剧标签
+tabVip = switch, true, tag = 底栏-会员Tab, desc = 隐藏底部导航栏中的会员标签
+tabFindMovie = switch, true, tag = 底栏-淘好片Tab, desc = 隐藏底部导航栏中的淘好片标签
+homeDramaPromo = switch, true, tag = 首页-新剧开播推荐卡, desc = 隐藏轮播下方新剧开播推广模块
+homeStudyIcon = switch, true, tag = 首页-学习时刻图标, desc = 隐藏首页搜索栏右侧学习时刻运营图标
+homeFloatBall = switch, true, tag = 首页-活动悬浮球, desc = 隐藏首页边缘浮动活动入口球
+homePromo = switch, true, tag = 首页-老朋友限时特惠横幅, desc = 隐藏首页顶部会员特惠横幅卡片
+chTv = switch, true, tag = 顶栏频道-剧集, desc = 隐藏首页顶栏剧集频道
+chMovie = switch, true, tag = 顶栏频道-电影, desc = 隐藏首页顶栏电影频道
+chComic = switch, true, tag = 顶栏频道-动漫, desc = 隐藏首页顶栏动漫频道
+chVariety = switch, true, tag = 顶栏频道-综艺, desc = 隐藏首页顶栏综艺频道
+chChild = switch, true, tag = 顶栏频道-少儿, desc = 隐藏首页顶栏少儿频道
+chDoc = switch, true, tag = 顶栏频道-纪录片, desc = 隐藏首页顶栏纪录片频道
+chJuhaokan = switch, true, tag = 顶栏频道-剧好看, desc = 隐藏首页顶栏剧好看频道
+chSports = switch, true, tag = 顶栏频道-体育, desc = 隐藏首页顶栏体育频道
+chCulture = switch, true, tag = 顶栏频道-人文, desc = 隐藏首页顶栏人文频道
+chAi = switch, true, tag = 顶栏频道-AI专区, desc = 隐藏首页顶栏AI专区频道
+chLive = switch, true, tag = 顶栏频道-直播, desc = 隐藏首页顶栏直播频道
+chEnt = switch, true, tag = 顶栏频道-娱乐, desc = 隐藏首页顶栏娱乐频道
+chGame = switch, true, tag = 顶栏频道-游戏, desc = 隐藏首页顶栏游戏频道
+chNews = switch, true, tag = 顶栏频道-资讯, desc = 隐藏首页顶栏资讯频道
+chZhenxiang = switch, true, tag = 顶栏频道-帧享, desc = 隐藏首页顶栏帧享频道
+chKnowledge = switch, true, tag = 顶栏频道-新知, desc = 隐藏首页顶栏新知频道
+chLexue = switch, true, tag = 顶栏频道-乐学, desc = 隐藏首页顶栏乐学频道
+chHealth = switch, true, tag = 顶栏频道-健康, desc = 隐藏首页顶栏健康频道
+chAuto = switch, true, tag = 顶栏频道-汽车, desc = 隐藏首页顶栏汽车频道
+chOther = switch, true, tag = 顶栏频道-其他与新增频道, desc = 拦截未来新增的未知频道
+sbCoin = switch, true, tag = 侧边栏-酷金币兑好礼, desc = 隐藏首页左侧边栏酷金币签到与任务模块
+sbBuy = switch, true, tag = 侧边栏-周边好物, desc = 隐藏首页左侧边栏优酷购/小卡/周边模块
+sbGame = switch, true, tag = 侧边栏-即点即玩, desc = 隐藏首页左侧边栏小游戏与抽奖模块
+sPreset = switch, true, tag = 搜索-搜索框预设热词, desc = 隐藏首页与搜索框默认填充推荐词
+sHomeAIIcon = switch, true, tag = 搜索-主页左上角AI图标, desc = 隐藏搜索主页顶部左侧AI入口图标
+sHomeAIBubble = switch, true, tag = 搜索-欢迎使用AI搜索气泡, desc = 隐藏搜索主页AI提示气泡与提问推荐词
+sResultAI = switch, true, tag = 搜索-结果页问AI入口, desc = 隐藏搜索结果页右上角问AI按钮
+sDiscover = switch, true, tag = 搜索-搜索发现, desc = 隐藏搜索主页搜索发现热词区
+sRankList = switch, true, tag = 搜索-榜单, desc = 隐藏搜索主页热搜/电视剧/动漫等榜单区
+sFilterMovie = switch, true, tag = 搜索-筛选找片, desc = 隐藏搜索主页筛选找片入口块
+sShortVideoTab = switch, true, tag = 搜索-短视频Tab, desc = 隐藏搜索结果顶部短视频分类标签
+sRelSearch = switch, true, tag = 搜索-相关搜索, desc = 隐藏搜索结果信息流中的相关搜索词卡
+sRelWorks = switch, false, tag = 搜索-相关作品, desc = 隐藏搜索结果中的相关作品推荐块（默认保留）
+sRelShortVideo = switch, true, tag = 搜索-短视频, desc = 隐藏搜索结果中的相关短视频与底部短视频块
+sMoreWorks = switch, true, tag = 搜索-更多影视作品, desc = 隐藏搜索结果底部更多影视作品推荐流
+mineHot = switch, true, tag = 我的-畅享热播好内容, desc = 隐藏我的页热播剧集横滑卡片
+minePromo = switch, true, tag = 我的-会员特惠横条, desc = 隐藏我的页会员特惠与现金红包引导条
+mineVipBenefit = switch, true, tag = 我的-会员权益, desc = 隐藏我的页九宫格中的会员权益列
+mineActivity = switch, true, tag = 我的-兴趣活动, desc = 隐藏我的页九宫格中的兴趣活动列
+mineWelfare = switch, true, tag = 我的-福利中心, desc = 隐藏我的页九宫格中的福利中心列
+mineExclusiveRec = switch, true, tag = 我的-今日给您的专属推荐, desc = 隐藏我的页今日专属推荐剧集区
+mineGuessLike = switch, true, tag = 我的-猜你喜欢, desc = 隐藏我的页底部猜你喜欢分页信息流
+vipCoin = switch, true, tag = 会员-酷金币兑好物, desc = 隐藏会员页中的酷金币兑好物与任务模块
+playFreeFlow = switch, true, tag = 播放页-我要免流量提示, desc = 隐藏移动网络播放时的免流量推广条
+playVipBanner = switch, true, tag = 播放页-88VIP开通横幅与按钮, desc = 隐藏播放器下方88VIP大黑卡及折叠开通按钮
+playHighlightsTab = switch, true, tag = 播放页-看点Tab, desc = 隐藏播放页顶部看点标签
+playDirectCard = switch, true, tag = 播放页-直通卡Tab, desc = 隐藏播放页顶部直通卡标签
+playBookmark = switch, true, tag = 播放页-抽书签Tab, desc = 隐藏播放页顶部抽书签标签
+playRoleWall = switch, true, tag = 播放页-角色墙Tab, desc = 隐藏播放页顶部角色墙标签
+playCloudMerch = switch, true, tag = 播放页-云周边Tab, desc = 隐藏播放页顶部云周边标签
+playMatchGame = switch, true, tag = 播放页-对对碰Tab, desc = 隐藏播放页顶部对对碰标签
+playClub = switch, true, tag = 播放页-剧乐部Tab, desc = 隐藏播放页顶部剧乐部标签
+playStarCard = switch, true, tag = 播放页-星星卡Tab, desc = 隐藏播放页顶部星星卡标签
+playOtherTabs = switch, true, tag = 播放页-其他运营活动Tab, desc = 隐藏其余非核心跳转类运营活动标签
+playBehindScenes = switch, true, tag = 播放页-花絮与精彩片段, desc = 隐藏选集下方花絮、专访与精彩片段卡
+playExtraClips = switch, true, tag = 播放页-周边与专题视频, desc = 隐藏选集下方衍生周边与专题视频卡
+playRank = switch, true, tag = 播放页-播放页榜单, desc = 隐藏播放页下方热度与分类排行榜单
+playRec = switch, true, tag = 播放页-为你推荐, desc = 隐藏播放页底部为你推荐剧集流
+cmtNotice = switch, true, tag = 讨论区-顶部滚动公告, desc = 隐藏讨论区顶部新剧与活动横幅公告
+cmtTopic = switch, true, tag = 讨论区-主创团建与热聊, desc = 隐藏讨论区主创团建及话题互动横卡
+
+[Rule]
+DOMAIN, amdc.m.youku.com, REJECT
+DOMAIN, msgacs.youku.com, REJECT
+IP-CIDR, 203.119.169.134/32, REJECT, no-resolve
+IP-CIDR, 203.119.169.225/32, REJECT, no-resolve
+IP-CIDR, 39.98.22.144/32, REJECT, no-resolve
+IP-CIDR, 203.119.191.219/32, REJECT, no-resolve
+IP-CIDR, 203.119.169.70/32, REJECT, no-resolve
+IP-CIDR, 11.165.222.230/32, REJECT, no-resolve
+IP-CIDR6, 2408:4001:f00::19e/128, REJECT, no-resolve
+IP-CIDR6, 2408:4001:f10::1f2/128, REJECT, no-resolve
+IP-CIDR6, 2408:4001:f10::c6/128, REJECT, no-resolve
+IP-CIDR6, 2408:4001:f00::bc/128, REJECT, no-resolve
+IP-CIDR6, 2408:4001:f10::fe/128, REJECT, no-resolve
+IP-CIDR, 59.82.113.219/32, REJECT, no-resolve
+IP-CIDR, 59.82.113.10/32, REJECT, no-resolve
+AND, ((DOMAIN, youku-acs.m.taobao.com), (PROTOCOL, UDP)), REJECT
+AND, ((DOMAIN, acs.youku.com), (PROTOCOL, UDP)), REJECT
+AND, ((DOMAIN, acs.youkuplay.com), (PROTOCOL, UDP)), REJECT
+AND, ((DOMAIN, un-acs.youku.com), (PROTOCOL, UDP)), REJECT
+AND, ((DOMAIN, youku-acs.m.taobao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
+AND, ((DOMAIN, acs.youku.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
+AND, ((DOMAIN, acs.youkuplay.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
+AND, ((DOMAIN, un-acs.youku.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
+AND, ((DOMAIN, youku-acs.m.taobao.com), (DEST-PORT, 80)), REJECT
+AND, ((DOMAIN, acs.youku.com), (DEST-PORT, 80)), REJECT
+AND, ((DOMAIN, acs.youkuplay.com), (DEST-PORT, 80)), REJECT
+DOMAIN, adx-core.youku.com, REJECT
+DOMAIN, adx-open-service.youku.com, REJECT
+DOMAIN, cad.youku.com, REJECT
+DOMAIN, ykad-data.youku.com, REJECT
+DOMAIN, youku-dsp-cdn.youku.com, REJECT
+DOMAIN, youku-crm-product.youku.com, REJECT
+DOMAIN-SUFFIX, atm.youku.com, REJECT
+DOMAIN-SUFFIX, innoads.cn, REJECT
+DOMAIN-SUFFIX, yunxish.com, REJECT
+DOMAIN, cpc-service-square.iggrowth.cn, REJECT
+DOMAIN, cap-rta-toc.wldmarket.com, REJECT
+DOMAIN, v2.reachmax.cn, REJECT
+DOMAIN, tk2.vlion.cn, REJECT
+DOMAIN, sdk.1rtb.net, REJECT
+DOMAIN, sdk-log.partner.sm.cn, REJECT
+DOMAIN, impdsp.meituan.com, REJECT
+DOMAIN, clickdsp.meituan.com, REJECT
+DOMAIN, t-dsp.pinduoduo.com, REJECT
+DOMAIN, origin-api.vryfh.top, REJECT
+DOMAIN, rcv.aiclk.com, REJECT
+DOMAIN, yktd.m.cn.miaozhen.com, REJECT
+DOMAIN, pyk.in-neo.cn, REJECT
+
+[Script]
+http-request ^https:\/\/activity\.youku\.com\/youku-clean-settings script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, timeout=10, tag=优酷-开关面板, argument={tabShortDrama,tabVip,tabFindMovie,homeDramaPromo,homeStudyIcon,homeFloatBall,homePromo,chTv,chMovie,chComic,chVariety,chChild,chDoc,chJuhaokan,chSports,chCulture,chAi,chLive,chEnt,chGame,chNews,chZhenxiang,chKnowledge,chLexue,chHealth,chAuto,chOther,sbCoin,sbBuy,sbGame,sPreset,sHomeAIIcon,sHomeAIBubble,sResultAI,sDiscover,sRankList,sFilterMovie,sShortVideoTab,sRelSearch,sRelWorks,sRelShortVideo,sMoreWorks,mineHot,minePromo,mineVipBenefit,mineActivity,mineWelfare,mineExclusiveRec,mineGuessLike,vipCoin,playFreeFlow,playVipBanner,playHighlightsTab,playDirectCard,playBookmark,playRoleWall,playCloudMerch,playMatchGame,playClub,playStarCard,playOtherTabs,playBehindScenes,playExtraClips,playRank,playRec,cmtNotice,cmtTopic}
+http-request ^https?:\/\/dorangesource\.alicdn\.com\/nsyk[a-z]+\.json(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, timeout=10, tag=优酷-云控本地下发
+http-request ^https?:\/\/yk-ssp\.ad\.youku\.com\/(uts\/v1\/.+|unite|ui|rule|adcache|mhtmlv2|dot\/video|yk\/exp\.json)(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, timeout=10, tag=优酷-去广告
+http-request ^https?:\/\/(un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/mtop\.youku\.(xspace\.poplayer\.position\.query|xspace\.system\.layer\.query|xspace\.intelligence\.gettotalconfig\.withdebug|vip\.vserve\.dialog\.query|xmop\.strategyfacadeservice\.getcontent|vip\.onepay\.smart\.(event\.get|rule\.check))\/ script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, timeout=10, tag=优酷-弹窗拦截
+http-response ^https?:\/\/dorangesource\.alicdn\.com\/im[a-z0-9]+\.json(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, requires-body=true, timeout=10, tag=优酷-云控索引接管
+http-response ^https?:\/\/ups\.youku\.com\/ups\/qget\.json(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, requires-body=true, timeout=10, tag=优酷-预览流去广告
+http-response ^https?:\/\/(un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/(mtop\.youku\.play\.ups\.appinfo\.get|mtop\.youku\.pisp\.scripts\.get|mtop\.youku\.haidai\.lantern\.appconfig\.get|mtop\.youku\.columbus\.home\.(query|feed|module)|mtop\.youku\.columbus\.uc\.query|mtop\.youku\.soku\.yksearch|mtop\.youku\.soku\.common\.homeaientrance\.gethit|mtop\.youku\.xspace\.play\.position\.preload\.query|mtop\.youku\.columbus\.gateway\.new\.execute|mtop\.youku\.columbus\.ycp\.query|mtop\.relationrecommend\.wirelessrecommend\.recommend)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, requires-body=true, timeout=10, tag=优酷-去广告与内容净化, argument={tabShortDrama,tabVip,tabFindMovie,homeDramaPromo,homeStudyIcon,homeFloatBall,homePromo,chTv,chMovie,chComic,chVariety,chChild,chDoc,chJuhaokan,chSports,chCulture,chAi,chLive,chEnt,chGame,chNews,chZhenxiang,chKnowledge,chLexue,chHealth,chAuto,chOther,sbCoin,sbBuy,sbGame,sPreset,sHomeAIIcon,sHomeAIBubble,sResultAI,sDiscover,sRankList,sFilterMovie,sShortVideoTab,sRelSearch,sRelWorks,sRelShortVideo,sMoreWorks,mineHot,minePromo,mineVipBenefit,mineActivity,mineWelfare,mineExclusiveRec,mineGuessLike,vipCoin,playFreeFlow,playVipBanner,playHighlightsTab,playDirectCard,playBookmark,playRoleWall,playCloudMerch,playMatchGame,playClub,playStarCard,playOtherTabs,playBehindScenes,playExtraClips,playRank,playRec,cmtNotice,cmtTopic}
+
+[MitM]
+hostname = yk-ssp.ad.youku.com, ups.youku.com, un-acs.youku.com, youku-acs.m.taobao.com, acs.youkuplay.com, acs.youku.com, acs.m.taobao.com, dorangesource.alicdn.com, activity.youku.com

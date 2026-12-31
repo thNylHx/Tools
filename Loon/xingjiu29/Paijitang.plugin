@@ -1,0 +1,21 @@
+#!name = 拍机堂去广告
+#!desc = 移除开屏/弹窗/浮窗/横幅广告
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!tag = 去广告
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/72/39/3d/72393d27-57da-5f9e-81c3-a52b48348502/OPTAppStore-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg
+#!loon_version = 3.5.3(1014)
+
+[Rule]
+DOMAIN-SUFFIX,bi-log.aihuishou.com,REJECT
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/(?:sjapi-app|sjapi-h5)\.aihuishou\.com\/opt-content\/ad-content\/new/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/(?:sjapi-app|sjapi-h5)\.aihuishou\.com\/opt-content\/notice\/content/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/detail/i then reject_dict(200)
+response if ${url} ~= /^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/home/i then response.json.delete(["data.seller", "data.buyer"])
+request if ${url} ~= /^https:\/\/sjapi-app\.aihuishou\.com\/sj-api\/task-activity\/reward-show-detail/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/sjapi-app\.aihuishou\.com\/opt-content\/case\/by-appid/i then reject_dict(200)
+
+[MitM]
+hostname = sjapi-app.aihuishou.com, sjapi-h5.aihuishou.com

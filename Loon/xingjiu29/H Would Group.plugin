@@ -1,0 +1,33 @@
+#!name = 华住会去广告
+#!desc = 移除华住会弹窗广告、搜索推荐词、酒店详情页附近推荐 精简首页/我的页/会员页 支持自定义部分底栏 支持自定义首页/我的页
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!tag = 去广告
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f9/29/b7/f929b755-1557-1574-6109-6cc4b48e8b3e/AppIcon-0-1x_U007ephone-0-11-0-85-220-0.png/512x512bb.jpg
+#!loon_version = 3.5.3(1014)
+
+[Argument]
+removeTabMall = switch, true, tag = 去除底栏商城, desc = 隐藏底部导航栏「商城」标签
+removeTabService = switch, true, tag = 去除底栏服务, desc = 隐藏底部导航栏「服务」标签
+removeTabMember = switch, true, tag = 去除底栏会员, desc = 隐藏底部导航栏「会员」标签
+removeSearchWord = switch, true, tag = 去除搜索框推荐词, desc = 去除首页搜索框默认推荐词
+removeHomeNewGuest = switch, true, tag = 去除首页新客专享, desc = 去除首页「新客专享 超值惊喜好礼」卡片
+removeHomeQuickEntry = switch, true, tag = 去除首页快捷入口, desc = 去除首页「礼遇卡/企业预订/华住商城/逛逛」入口行
+removeHomeMember = switch, true, tag = 去除首页星会员特权, desc = 去除首页「星会员」月月领券/积分乐园/新年卡模块
+removeHomeActivity = switch, true, tag = 去除首页活动优惠, desc = 去除首页「活动优惠」模块
+removeHomeBrand = switch, true, tag = 去除首页华住品牌, desc = 去除首页「华住品牌」模块
+removeHomeAbout = switch, true, tag = 去除首页了解华住会, desc = 去除首页底部「了解华住会」模块
+removeMeTools = switch, true, tag = 去除我的常用工具, desc = 去除「我的」页面「常用工具」模块
+removeDetailRecommend = switch, true, tag = 去除附近推荐酒店, desc = 去除酒店详情页底部「附近推荐酒店」
+
+[Script]
+http-request ^https:\/\/hweb-manager\.huazhu\.com\/config\/getStaticConfig(\?|$) script-path = https://raw.githubusercontent.com/xingjiu29/H-Would-Group/refs/heads/main/H%20Would%20Group.js, requires-body = true, timeout = 15, tag = 华住会-静态配置急速同步, argument={removeTabMall,removeTabService,removeTabMember,removeHomeNewGuest,removeHomeQuickEntry,removeHomeMember,removeHomeActivity,removeHomeBrand,removeHomeAbout,removeMeTools}
+http-request ^https:\/\/res-pub\.huazhu\.com\/frontconf\/(tabbarconfig_45|homeconfig_45|personalconfig|membercentermarketingconfig)\/ script-path = https://raw.githubusercontent.com/xingjiu29/H-Would-Group/refs/heads/main/H%20Would%20Group.js, requires-body = false, timeout = 10, tag = 华住会-静态配置急速下发
+http-response ^https:\/\/(hweb-manager\.huazhu\.com\/(start\/getAppStartPage|notice\/getAppPopupNotifyAlert|hotels\/ad\/getHotelListNotice(Merge)?)|hweb-personalcenter\.huazhu\.com\/(notice\/getMemberCenterAlert|v2\/personalCenter\/rightAndInterest\/(getTabbarPop|getLoinBanner)|login\/secNumVerify\/guidePopup)|hweb-hotel\.huazhu\.com\/home\/getHomeLoinBanner|callback\.huazhu\.com\/api\/ma\/v1\/callback\/client\/popUp\/list|res-pub\.huazhu\.com\/frontconf\/membercentermarketingconfig\/) script-path = https://raw.githubusercontent.com/xingjiu29/H-Would-Group/refs/heads/main/H%20Would%20Group.js, requires-body = true, timeout = 10, tag = 华住会-去除开屏弹窗与广告横幅
+http-response ^https:\/\/res-pub\.huazhu\.com\/frontconf\/tabbarconfig_45\/ script-path = https://raw.githubusercontent.com/xingjiu29/H-Would-Group/refs/heads/main/H%20Would%20Group.js, requires-body = true, timeout = 10, tag = 华住会-底栏净化, argument={removeTabMall,removeTabService,removeTabMember}
+http-response ^https:\/\/(res-pub\.huazhu\.com\/frontconf\/homeconfig_45\/|hweb-hotel\.huazhu\.com\/+(hotels\/hotel\/search\/defaultword|home\/(queryNewNotice|v2\/queryMemberRight|querySelectHotel|queryHotelBrand))) script-path = https://raw.githubusercontent.com/xingjiu29/H-Would-Group/refs/heads/main/H%20Would%20Group.js, requires-body = true, timeout = 10, tag = 华住会-首页净化, argument={removeSearchWord,removeHomeNewGuest,removeHomeQuickEntry,removeHomeMember,removeHomeActivity,removeHomeBrand,removeHomeAbout}
+http-response ^https:\/\/res-pub\.huazhu\.com\/frontconf\/personalconfig\/ script-path = https://raw.githubusercontent.com/xingjiu29/H-Would-Group/refs/heads/main/H%20Would%20Group.js, requires-body = true, timeout = 10, tag = 华住会-我的页面净化, argument={removeMeTools}
+http-response ^https:\/\/hweb-hotel\.huazhu\.com\/v2\/hotels\/hotelDetail\/getMergeDetail(\?|$) script-path = https://raw.githubusercontent.com/xingjiu29/H-Would-Group/refs/heads/main/H%20Would%20Group.js, requires-body = true, timeout = 10, tag = 华住会-酒店详情页净化, argument={removeDetailRecommend}
+
+[MITM]
+hostname = hweb-manager.huazhu.com, hweb-hotel.huazhu.com, hweb-personalcenter.huazhu.com, res-pub.huazhu.com, callback.huazhu.com

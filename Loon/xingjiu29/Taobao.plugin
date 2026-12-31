@@ -1,0 +1,93 @@
+#!name = 淘宝去广告
+#!desc = 移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息页」AI购物助手、移除购物车底部瀑布流 精简「我的」页面 移除「搜索页」搜索发现、热搜榜与搜索框滚动热词 移除商详页底部促销词条、SKU顶部保障等浮条、顶部搜索框滚动词及底部看了又看瀑布流 移除下单确认页顶部轮播与顺手买 精简闪购页 移除菜鸟驿站底部瀑布流、服务调研悬浮球与身份码页面横幅广告及底部引流条 移除订单列表(全部/待付款/待发货/待收货)、待付款详情页、支付成功页、收藏底部你可能还喜欢商品瀑布流；已兼容淘宝全球版
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!tag = 去广告
+#!icon = https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.png
+#!loon_version = 3.5.4(1028)
+
+[Argument]
+hide_home_icon_bar = switch, true, tag = 首页-金刚区图标栏, desc = 隐藏首页「新人特惠 / 淘宝秒杀 / 领淘金币 / 阿里拍卖」图标栏
+tab_hide_shangou = switch, false, tag = 首页-顶栏-闪购, desc = 默认保留「闪购」频道 开启后隐藏
+tab_hide_guobu = switch, true, tag = 首页-顶栏-国补, desc = 隐藏顶栏「国补」频道
+tab_hide_double12 = switch, true, tag = 首页-顶栏-双12与大促, desc = 隐藏顶栏「双12 / 双11 / 大促」频道
+tab_hide_fliggy = switch, true, tag = 首页-顶栏-飞猪, desc = 隐藏顶栏「飞猪」频道
+tab_hide_chuanda = switch, true, tag = 首页-顶栏-穿搭, desc = 隐藏顶栏「穿搭」频道
+tab_hide_jujia = switch, true, tag = 首页-顶栏-居家, desc = 隐藏顶栏「居家」频道
+tab_hide_meishi = switch, true, tag = 首页-顶栏-美食, desc = 隐藏顶栏「美食」频道
+tab_hide_shuma = switch, true, tag = 首页-顶栏-数码, desc = 隐藏顶栏「数码」频道
+tab_hide_xinpin = switch, true, tag = 首页-顶栏-新品, desc = 隐藏顶栏「新品」频道
+tab_hide_yundong = switch, true, tag = 首页-顶栏-运动, desc = 隐藏顶栏「运动」频道
+tab_hide_meizhuang = switch, true, tag = 首页-顶栏-美妆, desc = 隐藏顶栏「美妆」频道
+tab_hide_huwai = switch, true, tag = 首页-顶栏-户外, desc = 隐藏顶栏「户外」频道
+tab_hide_muying = switch, true, tag = 首页-顶栏-母婴, desc = 隐藏顶栏「母婴」频道
+tab_hide_qiche = switch, true, tag = 首页-顶栏-汽车, desc = 隐藏顶栏「汽车」频道
+tab_hide_yuanchandi = switch, true, tag = 首页-顶栏-原产地, desc = 隐藏顶栏「原产地」频道
+tab_hide_shepin = switch, true, tag = 首页-顶栏-奢品, desc = 隐藏顶栏「奢品」频道
+tab_hide_chaowan = switch, true, tag = 首页-顶栏-潮玩, desc = 隐藏顶栏「潮玩」频道
+tab_hide_shuangdan = switch, true, tag = 首页-顶栏-双旦礼遇, desc = 隐藏顶栏「双旦礼遇」频道
+tab_hide_chongwu = switch, true, tag = 首页-顶栏-宠物, desc = 隐藏顶栏「宠物」频道
+tab_hide_chaojilijian = switch, true, tag = 首页-顶栏-超级立减, desc = 隐藏顶栏「超级立减」频道
+tab_hide_shengqianzhou = switch, true, tag = 首页-顶栏-省钱周, desc = 隐藏顶栏「省钱周」频道
+tab_hide_unknown = switch, true, tag = 首页-顶栏-未知新频道, desc = 白名单兜底：永久自动屏蔽未来新增的任意未知/大促频道
+mine_hide_coupon_card = switch, true, tag = 我的-领券中心, desc = 隐藏我的淘宝「领券中心」卡片
+
+[Rule]
+AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,poplayer.template.alibaba.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,trade-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,trade-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,waimai-guide.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,waimai-guide.ele.me),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com.gds.alibabadns.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com.gds.alibabadns.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,trade-acs.m.taobao.com.gds.alibabadns.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,trade-acs.m.taobao.com.gds.alibabadns.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,acs.m.taobao.com.gds.alibabadns.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,acs.m.taobao.com.gds.alibabadns.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((PROTOCOL,QUIC),(OR,((IP-CIDR,59.82.0.0/16,no-resolve),(IP-CIDR,203.119.0.0/16,no-resolve),(IP-CIDR,106.11.0.0/16,no-resolve),(IP-CIDR,140.205.0.0/16,no-resolve)))),REJECT
+AND,((DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(OR,((IP-CIDR,59.82.0.0/16,no-resolve),(IP-CIDR,203.119.0.0/16,no-resolve),(IP-CIDR,106.11.0.0/16,no-resolve),(IP-CIDR,140.205.0.0/16,no-resolve)))),REJECT
+DOMAIN,atoken.m.taobao.com,DIRECT
+DOMAIN,ossgw.alicdn.com,DIRECT
+DOMAIN,hudong.alicdn.com,DIRECT
+DOMAIN-SUFFIX,tanx.com,REJECT
+DOMAIN,adashx.m.taobao.com,REJECT
+DOMAIN,h-adashx.ut.taobao.com,REJECT
+DOMAIN,adashbc.ut.taobao.com,REJECT
+DOMAIN,adashxgc.ut.taobao.com,REJECT
+DOMAIN,mtl.alibaba-inc.com,REJECT
+
+[Rewrite]
+^https?:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=21380790 reject
+^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?|waimai-guide\.ele\.me)\/gw\/ header-replace Accept-Encoding gzip
+^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?|waimai-guide\.ele\.me)\/gw\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.) header-replace Accept-Encoding gzip
+^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.) header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+^https?:\/\/poplayer\.template\.alibaba\.com\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.homepage\.miniapp\.secondfloor\.getconfig\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.auge\.delivery\.private\.popup\.control\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.social\.pop\.get\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.detail\.assistant\.float\.get\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.wireless\.home\.pop\.fatigue\.record\/ reject-dict
+^https?:\/\/waimai-guide\.ele\.me\/gw\/mtop\.alsc\.upp\.tbet\.(?:send|floatrodassetquery)\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cainiao\.pickup\.xy\.query\.user\.growth\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cnmd\.pickup\.ads\.show\.queryadvertisement\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cnmd\.cnt\.netflow\.ads\.show\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cnmd\.pickup\.ads\.reply\.replyexpose\.batch\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:cnt|cainiao\.nbnetflow)\.reply\.taouser\.expose\.mreply\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cainiao\.pickup\.(?:identity\.popup\.getnextpopupforidentitycode|popup\.getnextpickuppopup|xiaoyuan\.queryorderawardpopup|xy\.resource\.home\.footer)\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.com\.cainiao\.pickup\.user\.queryusergrowthadvertise\/ reject-dict
+
+[Script]
+http-request ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.relationrecommend\.newfacerecommend\.recommend\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js, requires-body=true, timeout=5, tag=淘宝非首页推荐流0ms拦截
+http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.wireless\.home\.(?:newface\.(?:awesome|stream)\.(?:get|newget)|awesome\.(?:get|recommend|homepage\.recommend|update)|refresh)|relationrecommend\.newfacerecommend\.recommend)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js, requires-body=true, timeout=30, argument={hide_home_icon_bar,tab_hide_shangou,tab_hide_chaojilijian,tab_hide_shengqianzhou,tab_hide_unknown,tab_hide_guobu,tab_hide_double12,tab_hide_fliggy,tab_hide_chuanda,tab_hide_jujia,tab_hide_meishi,tab_hide_shuma,tab_hide_xinpin,tab_hide_yundong,tab_hide_meizhuang,tab_hide_huwai,tab_hide_muying,tab_hide_qiche,tab_hide_yuanchandi,tab_hide_shepin,tab_hide_chaowan,tab_hide_shuangdan,tab_hide_chongwu,mine_hide_coupon_card}, tag=淘宝首页精简
+http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.(?:reborn\.mclaren(?:\.(?:async|stream|pageback\.stream))?|mclaren\.menue\.(?:get|general\.view)|volvo\.mytaobao)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js, requires-body=true, timeout=15, argument={hide_home_icon_bar,tab_hide_shangou,tab_hide_chaojilijian,tab_hide_shengqianzhou,tab_hide_unknown,tab_hide_guobu,tab_hide_double12,tab_hide_fliggy,tab_hide_chuanda,tab_hide_jujia,tab_hide_meishi,tab_hide_shuma,tab_hide_xinpin,tab_hide_yundong,tab_hide_meizhuang,tab_hide_huwai,tab_hide_muying,tab_hide_qiche,tab_hide_yuanchandi,tab_hide_shepin,tab_hide_chaowan,tab_hide_shuangdan,tab_hide_chongwu,mine_hide_coupon_card}, tag=我的淘宝精简
+http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:trade\.(?:(?:query|update)\.bag|receipt\.rendersimplepaysuccess)|relationrecommend\.wirelessrecommend\.recommend\/(?:1|2)\.0|taobao\.(?:detail\.data\.get|newbuy\.data\.(?:adjust|build)|bentley\.plugin\.account\.batch|wireless\.amp\.imba\.sync\.rebase|alimp\.bentley\.msg\.deliver|shot\.resources\.load|upp\.service\.gateway|mp\.ucp\.forward\.gateway|regera\.searchbar\.get)|trade\.order\.build|guge\.guangguang\.redpoint)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js, requires-body=true, timeout=15, tag=淘宝全站去广告与净化
+http-response ^https?:\/\/waimai-guide\.ele\.me\/gw\/mtop\.alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev1(?:\.meishi)?|channel\.eat\.homepagev1|card\.carddatarecallfacade|newretail\.drug\.channelv1(?:\.collection)?)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js, requires-body=true, timeout=15, tag=淘宝闪购精简
+
+[MitM]
+hostname = *.gds.alibabadns.com, acs.m.taobao.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com, waimai-guide.ele.me, poplayer.template.alibaba.com

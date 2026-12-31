@@ -1,0 +1,17 @@
+#!name = 星巴克中国去广告
+#!desc = 移除开屏广告、弹窗广告 精简首页 精简我的页 移除咖快/专星送顶部横幅
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!tag = 去广告
+#!icon= https://raw.githubusercontent.com/xingjiu29/Starbucks/main/Starbucks.png
+#!loon_version = 3.5.3(1014)
+
+[Script]
+http-response ^https:\/\/bff\.starbucks\.com\.cn\/app-bff-api\/(auth|default)\/app-config\/full(\?|$) script-path = https://raw.githubusercontent.com/xingjiu29/Starbucks/refs/heads/main/Starbucks.js, requires-body = true, timeout = 10, tag = 星巴克-去除开屏广告
+http-response ^https:\/\/bff\.starbucks\.com\.cn\/app-bff-api\/(auth|default)\/event\/promotion\/distribution(\/refresh)?(\?|$) script-path = https://raw.githubusercontent.com/xingjiu29/Starbucks/refs/heads/main/Starbucks.js, requires-body = true, timeout = 10, tag = 星巴克-去除弹窗与推广
+http-response ^https:\/\/bff\.starbucks\.com\.cn\/(bff2\/(api\/)?home\/v2|app-bff-api\/(auth|default)\/getRecommendStarNews|bff2\/marketing\/banners)(\?|$) script-path = https://raw.githubusercontent.com/xingjiu29/Starbucks/refs/heads/main/Starbucks.js, requires-body = true, timeout = 10, tag = 星巴克-首页净化
+http-response ^https:\/\/bff\.starbucks\.com\.cn\/(bff2\/user\/account\/profile|app-bff-api\/(auth|default)\/mine\/info)(\?|$) script-path = https://raw.githubusercontent.com/xingjiu29/Starbucks/refs/heads/main/Starbucks.js, requires-body = true, timeout = 10, tag = 星巴克-我的页面净化
+http-response ^https:\/\/bff\.starbucks\.com\.cn\/bff2\/merge\/(mop|mod)\/store-menu(\?|$) script-path = https://raw.githubusercontent.com/xingjiu29/Starbucks/refs/heads/main/Starbucks.js, requires-body = true, timeout = 10, tag = 星巴克-点单页横幅净化
+
+[MITM]
+hostname = bff.starbucks.com.cn

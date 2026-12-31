@@ -1,0 +1,45 @@
+#!name=飞猪去广告
+#!desc=移除开屏广告、「首页」猜你喜欢、推广位、「我的」页营销位、底部瀑布流、「搜索」页搜索发现与榜单、商品详情页底部为你推荐、精简酒店/机票/火车票/租车/汽车票页
+#!author=杏九
+#!homepage = https://t.me/XinG9102
+#!tag=去广告
+#!icon=https://raw.githubusercontent.com/xingjiu29/Fliggy/main/Fliggy.png
+#!loon_version=3.5.3(1014)
+
+[Rule]
+DOMAIN-SUFFIX,h-adashx.ut.fliggy.com,REJECT
+DOMAIN-SUFFIX,wgo.mmstat.com,REJECT
+DOMAIN-SUFFIX,log.mmstat.com,REJECT
+DOMAIN-SUFFIX,s-gm.mmstat.com,REJECT
+
+[Rewrite]
+request if ${url} ~= /mtop\.fliggy\.crm\.pageresources/ then reject_dict(200)
+request if ${url} ~= /mtop\.fliggy\.crm\.popresource/ then reject_dict(200)
+request if ${url} ~= /mtop\.fliggy\.crm\.screen\.predict/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.my\.recommendcard/ then reject_dict(200)
+request if ${url} ~= /mtop\.fliggy\.tripzoo\.newcrowd\.couponlist/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.marketing\.section/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.hotel\.bnbguessyoulikev2/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.hotel\.guess\.recommend/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.hotel\.homerecommend/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.hotel\.hotelhome/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.train\.coupon/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.train\.queryrecommendroute/ then reject_dict(200)
+request if ${url} ~= /mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.tfsug\.home\.topbanner/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.traffic\.prefetchresource/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.train\.homepage/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.tfsug\.sug\.list/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.cheap\.flight\.suggest/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.train\.searchranklist/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.bus\.bushomepage/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.tfsug\.home/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.traffic\.homepage\.gateway/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.ftaxi\.promotion\.cards\.suggest/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.hotel\.recommend/ then reject_dict(200)
+
+[Script]
+http-response ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:fliggy\.crm\.screen\.availablesplashstrategies|trip\.badge\.query|trip\.search\.hotword\.rax|fliggy\.traveldetail\.ultron\.detail\.thirdscreen\.get|fliggy\.ssif\.pattern\.home|fliggy\.guide\.pattern\.route)/[0-9.]+ script-path=https://raw.githubusercontent.com/xingjiu29/Fliggy/refs/heads/main/Fliggy.js, requires-body=true, binary-body-mode=false, timeout=30, tag=飞猪去广告
+
+[MitM]
+hostname = acs.m.taobao.com

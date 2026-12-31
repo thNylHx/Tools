@@ -1,0 +1,16 @@
+# Loon
+
+Loon 配置和插件。配置是 `loon.conf`，插件按来源分成四个目录，与 `Surge/` 下四个来源目录一一对应。
+
+## 上游同步
+
+四个来源目录，由 Actions 每天香港时间 02:07 起自动同步（与 Surge 模块同一轮），单个来源失败保留旧版。不要手动改这四个目录里的文件，改了会被下次同步覆盖或删除；插件数量和清单看各目录自己的 README，自动维护。
+
+| 目录 | 来源 | 同步方式 |
+|---|---|---|
+| [ikelee/](ikelee/README.md) | [iKeLee](https://hub.kelee.one/) 的 Loon 插件 | 原插件（`.lpx`）直拉，来源清单在 `.github/ikelee-sources.conf`，与 Surge 版共用 |
+| [xingjiu29/](xingjiu29/README.md) | 杏九的 GitHub 仓库 | 原生 Loon 插件（`.plugin`）直拉，新仓库自动发现，清单与 Surge 版共用 |
+| [Hey-sayiwanna/](Hey-sayiwanna/README.md) | [Hey-sayiwanna/Surge-Modules](https://github.com/Hey-sayiwanna/Surge-Modules) | 原生 Loon 插件直拉，新增、更新、删除自动同步 |
+| [zhiaon/](zhiaon/README.md) | [zhiaon/Modules](https://github.com/zhiaon/Modules) | 上游只有 Surge 模块，经 Script-Hub beta 转成 Loon 插件，面板类功能会缺失 |
+
+Surge 的成品合集模块（`Surge/Module/` 下的 Blockads、MyBlockads 等）没有对应的 Loon 版，这边只有四个来源的单个插件。

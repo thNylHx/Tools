@@ -1,0 +1,21 @@
+#!name=挖煤姬去广告
+#!desc=移除广告 支持自定义界面
+#!author=杏九
+#!homepage = https://t.me/XinG9102
+#!tag=去广告
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/00/d2/a500d2d7-8be6-c418-e1ed-cba7a66de0ac/AppIcon-0-0-1x_U007epad-0-9-0-85-220.png/512x512bb.jpg
+#!loon_version=3.5.3(1014)
+
+[Argument]
+guides = switch,true,type=boolean,tag=隐藏首页「日淘攻略」
+experiences = switch,true,type=boolean,tag=隐藏首页「购物体验」
+zones = switch,true,type=boolean,tag=隐藏相机专区 / 明星专区 / 分类专区
+goods = switch,true,type=boolean,tag=隐藏首页商品瀑布流
+coupon = switch,true,type=boolean,tag=隐藏卡券中心与购物车优惠券
+hotsearch = switch,true,type=boolean,tag=隐藏搜索页热搜词
+
+[Script]
+response if ${url} ~= /^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\./ then script("https://raw.githubusercontent.com/xingjiu29/Meruki/refs/heads/main/Meruki.js", {${guides}, ${experiences}, ${zones}, ${goods}, ${coupon}, ${hotsearch}}) with requires_body=true, tag="挖煤姬去广告"
+
+[MitM]
+hostname = app.meruki.cn, h5.meruki.cn, web.doorzo.cn

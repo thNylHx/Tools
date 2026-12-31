@@ -1,0 +1,27 @@
+#!name = 锦江荟去广告
+#!desc = 移除锦江荟开屏广告、弹窗广告、精简首页 精简我的页 支持自定义隐藏底部「问AI或按住说话」、首页活动模块、我的页Plus卡与详情页附近酒店
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!tag = 去广告
+#!icon = https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/main/Jin%20Jiang%20Hotels.png
+#!loon_version = 3.5.3(1014)
+
+[Argument]
+homeTopBanner = switch, true, tag = 首页-顶部轮播图, desc = 隐藏首页顶部轮播焦点图
+aiAssistant = switch, true, tag = 问AI或按住说话, desc = 隐藏底部悬浮的「问AI或按住说话」按钮
+homeMemberDay = switch, true, tag = 首页-疯狂星期五, desc = 隐藏首页「会员权益 / 疯狂星期五」倒计时模块
+homeMemberCards = switch, true, tag = 首页-会员四格卡片, desc = 隐藏首页「会员权益/积分攻略/疯狂星期五/积分商城」四格卡片
+homeHighlights = switch, true, tag = 首页-精彩活动, desc = 隐藏首页「精彩活动」模块
+listBanner = switch, true, tag = 列表页-活动横幅, desc = 隐藏酒店列表页顶部/腰部活动横幅
+minePlusCard = switch, true, tag = 我的-Plus卡横幅, desc = 隐藏我的页面「Plus卡」推广横幅
+detailNearby = switch, true, tag = 详情页-附近酒店, desc = 隐藏酒店详情页底部「附近酒店」推荐
+
+[Script]
+http-response ^https:\/\/hwy-gapi\.bestwehotel\.com\/(message\/adLabel\/v2\/getAdList|message\/alert|cli\/app\/frame\/v1\/(flist|fdetail))(\?.*)?$ script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, requires-body=true, timeout=10, tag=锦江荟净化-主接口, argument={homeTopBanner,aiAssistant,homeMemberDay,homeMemberCards,homeHighlights,minePlusCard}
+http-response ^https:\/\/booking\.bestwehotel\.com\/proxy\/trip-hotel-banner\/activity\/getActivityInfo(\?.*)?$ script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, requires-body=true, timeout=10, tag=锦江荟净化-列表横幅, argument={listBanner}
+http-response ^https:\/\/sensors-ma\.bestwehotel\.com\/api\/v2\/sfo\/user_popup_configs(\?.*)?$ script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, requires-body=true, timeout=10, tag=锦江荟净化-营销弹窗
+http-response ^https:\/\/agents\.bestwehotel\.com\/booking-agent\/booking\/question\/list(\?.*)?$ script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, requires-body=true, timeout=10, tag=锦江荟净化-AI推荐问题, argument={aiAssistant}
+http-request ^https:\/\/booking\.bestwehotel\.com\/proxy\/trip-search\/search\/findHotel(\?.*)?$ script-path=https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/refs/heads/main/Jin%20Jiang%20Hotels.js, requires-body=true, timeout=10, tag=锦江荟净化-附近酒店, argument={detailNearby}
+
+[MitM]
+hostname = hwy-gapi.bestwehotel.com, booking.bestwehotel.com, sensors-ma.bestwehotel.com, agents.bestwehotel.com
