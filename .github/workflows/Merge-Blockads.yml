@@ -62,7 +62,7 @@ jobs:
       - name: 安装拼音库并合并 Blockads
         id: merge
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           pip install --quiet pypinyin==0.55.0
           pip_rc=$?
           if [[ "$pip_rc" -ne 0 ]]; then

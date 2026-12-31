@@ -32,6 +32,11 @@ SECTION_RE = re.compile(
     re.MULTILINE | re.IGNORECASE,
 )
 NAME_RE = re.compile(r"^#!name[^\S\n]*=[^\S\n]*(.+)$", re.MULTILINE)
+# Loon 插件能承载的 Surge 段；只有 [Host]/[Panel]/[General] 的模块（如纯 DNS 分流）
+# 转过去没有对应功能，明确跳过不算失败
+CONVERTIBLE_SECTIONS = {"Rule", "URL Rewrite", "Header Rewrite",
+                        "Body Rewrite", "Map Local", "Script", "MITM"}
+MODULE_SECTION_RE = re.compile(r"^\[(.+)\]\s*$", re.MULTILINE)
 
 
 class SyncError(Exception):
@@ -122,6 +127,19 @@ def convert_one(path):
     name = plugin_name(path)
     dest = OUTPUT_DIR / name
     raw_url = f"{RAW_URL}/{UPSTREAM}/{BRANCH}/{quote(path)}"
+    try:
+        module = request(raw_url, "text/plain")
+    except SyncError:
+        return name, "fail"
+    sections = {
+        section.strip()
+        for section in MODULE_SECTION_RE.findall(
+            module.decode("utf-8-sig", errors="replace")
+        )
+    }
+    if not sections & CONVERTIBLE_SECTIONS:
+        dest.unlink(missing_ok=True)
+        return name, "skipped"
     hub_url = (
         f"{SCRIPT_HUB_URL}/file/_start_/{raw_url}/_end_/{quote(name)}"
         "?type=surge-module&target=loon-plugin"
@@ -148,7 +166,7 @@ def display_name(path):
     return match.group(1).strip().replace("|", "\\|") or path.name
 
 
-def write_readme(paths):
+def write_readme(paths, skipped):
     # 只列本地实际有的插件，转换失败的新插件等下轮转好再进表
     rows = []
     for path in paths:
@@ -185,6 +203,14 @@ def write_readme(paths):
             "- Surge 面板（Panel）类功能 Loon 没有对应，转换后这部分会缺失，"
             "这类插件在 Loon 上可能只有规则、脚本部分生效。"
         ),
+    ]
+    if skipped:
+        lines.append(
+            "- 只有 [Host]/[Panel]/[General] 的模块 Loon 没有对应功能，不转换："
+            + "、".join(sorted(skipped))
+            + "。"
+        )
+    lines += [
         (
             "- 更新由 Actions 每日自动同步（`.github/workflows/Convert-Loon.yml`，"
             "每天香港时间 02:07，也可手动触发），单个转换失败保留旧版，"
@@ -216,7 +242,7 @@ def main():
         )
         return 1
 
-    added, updated, deleted, failed = [], [], [], []
+    added, updated, deleted, failed, skipped = [], [], [], [], []
     with ThreadPoolExecutor(max_workers=8) as pool:
         for name, status in pool.map(convert_one, paths):
             if status == "added":
@@ -225,21 +251,24 @@ def main():
                 updated.append(name)
             elif status == "fail":
                 failed.append(name)
+            elif status == "skipped":
+                skipped.append(name)
 
-    ok = len(paths) - len(failed)
+    ok = len(paths) - len(failed) - len(skipped)
     # 全部转换失败说明 Script-Hub 或上游整体不可用，这时不删本地、
     # README 也不重生成，整目录保持旧版，等下轮恢复再同步删除
-    if ok == 0:
+    if ok == 0 and failed:
         print("::error::全部转换失败，本地插件和 README 保持旧版，不执行删除")
     else:
         upstream_names = {plugin_name(p) for p in paths}
         for name in sorted(local_names - upstream_names):
             (OUTPUT_DIR / name).unlink()
             deleted.append(name)
-        write_readme(paths)
+        write_readme(paths, skipped)
     print(
-        f"同步完成：成功 {ok}/{len(paths)}，新增 {len(added)}，"
-        f"更新 {len(updated)}，删除 {len(deleted)}，失败 {len(failed)}"
+        f"同步完成：成功 {ok}/{len(paths) - len(skipped)}，新增 {len(added)}，"
+        f"更新 {len(updated)}，删除 {len(deleted)}，失败 {len(failed)}，"
+        f"跳过 {len(skipped)}（Loon 无对应功能）"
     )
     for label, names in (("新增", added), ("更新", updated), ("删除", deleted)):
         for name in sorted(names):
@@ -270,7 +299,7 @@ def main():
             f.write("".join(f"{n}\n" for n in sorted(failed)))
             f.write("__FAILED_EOF__\n")
 
-    if ok == 0:
+    if ok == 0 and failed:
         return 1
     if failed:
         return 2

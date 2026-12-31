@@ -92,7 +92,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           python3 .github/scripts/discover-xingjiu29.py
           rc=$?
           echo "discover_rc=${rc}" >> "$GITHUB_ENV"
@@ -104,7 +104,7 @@ jobs:
       - name: 检查 ikelee 新增插件
         id: discover-ikelee
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           python3 .github/scripts/discover-ikelee.py
           rc=$?
           echo "discover_ikelee_rc=${rc}" >> "$GITHUB_ENV"
@@ -116,7 +116,7 @@ jobs:
       - name: 转换 ikelee 插件
         id: ikelee
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           python3 .github/scripts/convert-loon.py .github/ikelee-sources.conf Surge/ikelee
           rc=$?
           echo "ikelee_rc=${rc}" >> "$GITHUB_ENV"
@@ -129,7 +129,7 @@ jobs:
       - name: 生成 ikelee README
         id: ikelee-readme
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           python3 .github/scripts/update-ikelee-readme.py
           rc=$?
           echo "ikelee_readme_rc=${rc}" >> "$GITHUB_ENV"
@@ -141,7 +141,7 @@ jobs:
       - name: 同步 xingjiu29 模块（原生优先）
         id: convert
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           python3 .github/scripts/convert-loon.py .github/xingjiu29-sources.conf Surge/xingjiu29
           rc=$?
           echo "convert_rc=${rc}" >> "$GITHUB_ENV"
@@ -156,7 +156,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           python3 .github/scripts/sync-upstream-modules.py Hey-sayiwanna/Surge-Modules Surge/Hey-sayiwanna Hey-sayiwanna
           rc=$?
           echo "hey_rc=${rc}" >> "$GITHUB_ENV"
@@ -170,7 +170,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           python3 .github/scripts/sync-upstream-modules.py zhiaon/Modules Surge/zhiaon zhiaon
           rc=$?
           echo "zhiaon_rc=${rc}" >> "$GITHUB_ENV"
@@ -182,7 +182,7 @@ jobs:
       - name: 拉取 ikelee Loon 插件
         id: loon-ikelee
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           python3 .github/scripts/pull-loon-plugins.py .github/ikelee-sources.conf Loon/ikelee 'ikelee（iKeLee）' '由 Actions 每天从 [kelee.one](https://kelee.one/) 拉取。'
           rc=$?
           echo "loon_ikelee_rc=${rc}" >> "$GITHUB_ENV"
@@ -194,7 +194,7 @@ jobs:
       - name: 拉取 xingjiu29 Loon 插件
         id: loon-xj
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           python3 .github/scripts/pull-loon-plugins.py .github/xingjiu29-sources.conf Loon/xingjiu29 'xingjiu29（杏九）' '由 Actions 每天从 xingjiu29 的 GitHub 仓库拉取。'
           rc=$?
           echo "loon_xj_rc=${rc}" >> "$GITHUB_ENV"
@@ -208,7 +208,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           python3 .github/scripts/sync-upstream-modules.py Hey-sayiwanna/Surge-Modules Loon/Hey-sayiwanna Hey-sayiwanna .plugin
           rc=$?
           echo "loon_hey_rc=${rc}" >> "$GITHUB_ENV"
@@ -222,7 +222,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           python3 .github/scripts/convert-surge-loon.py zhiaon/Modules Loon/zhiaon zhiaon
           rc=$?
           echo "loon_zhiaon_rc=${rc}" >> "$GITHUB_ENV"
