@@ -2,8 +2,8 @@
 ! 规则说明: 小米电视、智能家居及 MIUI 广告/统计域名，AdGuard Home 格式
 ! 仓库作者: thNylHx
 ! 仓库地址: https://github.com/thNylHx/Tools
-! 规则数量: 141
-! 更新时间: 2027-01-01 19:41:30
+! 规则数量: 198
+! 更新时间: 2027-01-01 22:06:57
 ! 来源: Ads_Block.list 小米相关规则提取，另补电视统计、父域名、应用商店 CDN 段（可整段删）与外部清单对账条目；对账时已失效的未收录
 
 ! ===== Ads_Block 提取 =====
@@ -121,29 +121,86 @@
 ||userapi.hpplay.com.cn^
 
 ! ===== 外部清单补充 =====
+||a.union.xiaomi.com^
 ||activity.hybrid.xiaomi.com^
+||ad.quickapp.hybrid.xiaomi.com^
 ||ads.mi.com^
+||adx.tv.mi.com^
 ||analytics.ff.avast.sec.miui.com^
+||api-analytics-cn.huami.com^
+||api-analytics-de.huami.com^
+||api-analytics-us.huami.com^
+||api-analytics.huami.com^
+||api-rec.stellar.intl.miui.com^
+||api.ads.xiaomi.com^
+||api.aurogon.intl.miui.com^
+||api.comm.miui.com^
+||api.hybrid.xiaomi.com^
+||api.launcher.intl.miui.com^
 ||api.sec.miui.com^
 ||api.vip.miui.com^
+||app-analytics-de.huami.com^
+||app-analytics-us.huami.com^
+||app-analytics.huami.com^
 ||app.znds.com^
 ||appstore.pandora.xiaomi.com^
+||bugreport.xiaomi.net^
+||cc2.sys.miui.com^
+||cdn-exp-sg-recommend.pt.xiaomi.com^
+||cupid.ptqy.gitv.tv^
+||data.game.xiaomi.com^
 ||event.mi.com^
 ||events.miui.com^
+||feed.browser.intl.miui.com^
+||feedback.miui.com^
+||gstat.pandora.xiaomi.com^
+||hd.browser.miui.com^
+||hot.browser.intl.miui.com^
 ||httpdns.browser.miui.com^
 ||info.analysis.kp.sec.miui.com^
+||jupiter.intl.sys.miui.com^
+||jupiter.rus.sys.miui.com^
 ||jupiter.sys.miui.com^
+||kan.znds.com^
+||log-abroad.avlyun.sec.miui.com^
 ||log.youpin.mi.com^
+||miaozhen.com^
 ||milink.pandora.xiaomi.com^
 ||misc.in.duokanbox.com^
+||misc.pandora.xiaomi.com^
+||mon.be.xiaomi.com^
+||mqs-log.miui.com^
+||msg.ptqy.gitv.tv^
+||msg.video.ptqy.gitv.tv^
+||msg2.video.ptqy.gitv.tv^
+||msga.ptqy.gitv.tv^
+||nav.browser.miui.com^
 ||openapi.shafa.com^
 ||pandora.mi.com^
+||pb.bi.gitv.tv^
+||pi.ias.xiaomi.com^
+||preload.xiaomi.com^
 ||ptmi.gitv.pandora.xiaomi.com^
+||r.browser.intl.miui.com^
 ||r.sg.sec.miui.com^
+||sdk.ptqy.gitv.tv^
+||sdkconfig.eu.xiaomi.com^
+||sdkconfig.india.xiaomi.com^
+||sdkconfig.intl.xiaomi.com^
+||sdkconfig.rus.xiaomi.com^
+||sdkconfig.xiaomi.com^
+||secure.report.iss.xiaomi.com^
+||sentry.pay.xiaomi.com^
 ||sentry.sec.miui.com^
+||ssp.xiaomi.com^
 ||stat.duokanbox.com^
+||stats-fm.music.xiaomi.com^
+||t.app.xiaomi.com^
 ||tjqonline.cn^
+||tracker-preview.ai.xiaomi.com^
+||web-analytics.huami.com^
 ||wtradv.market.xiaomi.com^
+||zndsssp.dangbei.net^
 
 ! ===== 应用商店 CDN（旧清单条目，拦截可能影响应用下载，不需要可删本段） =====
 ||f1.market.mi-img.com^
