@@ -1,8 +1,8 @@
 # 规则名称: Ads_Block
 # 仓库作者: thNylHx
 # 仓库地址: https://github.com/thNylHx/Tools
-# 规则数量: 21596
-# 更新时间: 2027-01-01 17:06:06
+# 规则数量: 21581
+# 更新时间: 2027-01-01 17:12:17
 
 DOMAIN,118.89.204.198
 DOMAIN,1500020991.vodplayer.wxamedia.com
@@ -4948,7 +4948,6 @@ DOMAIN-SUFFIX,ajvznxaox.com
 DOMAIN-SUFFIX,ak.dxsvr.com
 DOMAIN-SUFFIX,ak.sascdn.com
 DOMAIN-SUFFIX,ak7ko01zs.com
-DOMAIN-SUFFIX,akadns.net,Proxy
 DOMAIN-SUFFIX,akamai-apigateway-gio-analytics.tesla.cn
 DOMAIN-SUFFIX,akamai-apigateway-gio-analytics.tesla.cn.eo.dnse4.com
 DOMAIN-SUFFIX,akamai-apigateway-sentry.tesla.cn
@@ -15370,7 +15369,6 @@ DOMAIN-SUFFIX,push.126.net
 DOMAIN-SUFFIX,push.5z5zw.com
 DOMAIN-SUFFIX,push.air-matters.com
 DOMAIN-SUFFIX,push.app.autohome.com.cn
-DOMAIN-SUFFIX,push.apple.com,Proxy
 DOMAIN-SUFFIX,push.com2us.net
 DOMAIN-SUFFIX,push.douban.com
 DOMAIN-SUFFIX,push.feng.com
@@ -21046,7 +21044,6 @@ DOMAIN-KEYWORD,adsrvmedia
 DOMAIN-KEYWORD,adsserving
 DOMAIN-KEYWORD,adsystem
 DOMAIN-KEYWORD,adwords
-DOMAIN-KEYWORD,apple.com.edgekey.net,Proxy
 DOMAIN-KEYWORD,applog-hl.fqnovel.com
 DOMAIN-KEYWORD,applog-lf.amemv.com
 DOMAIN-KEYWORD,applog-lf.fqnovel.com
@@ -21227,11 +21224,6 @@ IP-CIDR,124.232.160.178/32,no-resolve
 IP-CIDR,14.29.101.160/32,no-resolve
 IP-CIDR,14.29.101.168/32,no-resolve
 IP-CIDR,14.29.101.169/32,no-resolve
-IP-CIDR,17.188.128.0/18,no-resolve,Proxy
-IP-CIDR,17.188.20.0/23,no-resolve,Proxy
-IP-CIDR,17.249.0.0/16,no-resolve,Proxy
-IP-CIDR,17.252.0.0/16,no-resolve,Proxy
-IP-CIDR,17.57.144.0/22,no-resolve,Proxy
 IP-CIDR,175.6.223.15/32,no-resolve
 IP-CIDR,180.166.52.24/32,no-resolve
 IP-CIDR,180.76.76.200/32,no-resolve
@@ -21307,8 +21299,6 @@ IP-CIDR,81.69.130.121/32,no-resolve
 IP-CIDR,81.69.130.131/32,no-resolve
 IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,no-resolve
 IP-CIDR6,2402:db40:5100:1011::5/128,no-resolve
-IP-CIDR6,2403:300:a42::/48,no-resolve,Proxy
-IP-CIDR6,2403:300:a51::/48,no-resolve,Proxy
 IP-CIDR6,2405:1480:1000:3::1e/128,no-resolve
 IP-CIDR6,2405:1480:2000:3::5/128,no-resolve
 IP-CIDR6,2405:1480:3000:300f::300f/128,no-resolve
@@ -21324,8 +21314,6 @@ IP-CIDR6,2408:4001:f00::bc/128,no-resolve
 IP-CIDR6,2408:4001:f10::1f2/128,no-resolve
 IP-CIDR6,2408:4001:f10::c6/128,no-resolve
 IP-CIDR6,2408:4001:f10::fe/128,no-resolve
-IP-CIDR6,2620:149:a44::/48,no-resolve,Proxy
-IP-CIDR6,2a01:b740:a42::/48,no-resolve,Proxy
 URL-REGEX,"^http:\/\/[\d\.:]*\/?(defaultts\.tc|vmind\.qqvideo\.tc|finderpdd\.video)\.qq\.com\/\w+"
 URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com\/diagnose\?"
 URL-REGEX,"^http:\/\/apd-\w+\.v\.smtcdns\.com\/(defaultts|omts|vmind\.qqvideo)\.tc\.qq\.com\/\w+"
@@ -21452,8 +21440,6 @@ AND,((DOMAIN,bypass.video.qq.com,extended-matching),(PROTOCOL,QUIC))
 AND,((DOMAIN,c.apple.news),(PROTOCOL,QUIC))
 AND,((DOMAIN,config.ab.qq.com,extended-matching),(PROTOCOL,QUIC))
 AND,((DOMAIN,g-acs.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((DOMAIN,gae2-spclient.spotify.com),(PROTOCOL,QUIC))
-AND,((DOMAIN,guc3-spclient.spotify.com),(PROTOCOL,QUIC))
 AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
 AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC))
 AND,((DOMAIN,guide-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
@@ -21473,7 +21459,6 @@ AND,((DOMAIN,poplayer.template.alibaba.com),(PROTOCOL,QUIC))
 AND,((DOMAIN,rdelivery.qq.com,extended-matching),(PROTOCOL,QUIC))
 AND,((DOMAIN,rsc-api.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
 AND,((DOMAIN,shopping.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((DOMAIN,spclient.wg.spotify.com),(PROTOCOL,QUIC))
 AND,((DOMAIN,tpbaccess.video.qq.com,extended-matching),(PROTOCOL,QUIC))
 AND,((DOMAIN,trade-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
 AND,((DOMAIN,trade-acs.m.taobao.com),(PROTOCOL,QUIC))
