@@ -50,7 +50,11 @@ SECTION_ALIASES = {"mitm": "MitM", "argument": "Argument", "rule": "Rule",
                    "rewrite": "Rewrite", "script": "Script", "host": "Host"}
 ARG_DEF_RE = re.compile(r"^(\w+)\s*=\s*(?:switch|input|select)\b")
 
-
+# 参数名不能加软件名前缀的软件：脚本按原名读 $argument.<参数名>，
+# 改名后读不到、只能用脚本默认值。YouTube 的 Maasea 脚本读
+# $argument.blockShorts 等原名，合并加前缀后隐藏 Shorts 开关失效
+# （屏蔽上传/选段靠默认值 true 没暴露）。显示名 tag 仍加前缀区分
+ARG_KEEP_ORIGINAL_NAME = {"YouTube"}
 
 def atomic_write_bytes(dest, data):
     # 临时文件 + os.replace 原子落盘，写一半崩了也不毁旧文件
@@ -208,7 +212,7 @@ def argument_names(app, sections):
 
 def rename_references(line, app, names):
     # 参数引用三种写法：argument={a,b}、argument=[{a},{b}]、${a}、{{{a}}}
-    if not names:
+    if not names or app in ARG_KEEP_ORIGINAL_NAME:
         return line
     prefix = app + "_"
     name_set = set(names)
@@ -268,12 +272,13 @@ def transform(app, section, lines, names):
         if section == "Argument":
             match = ARG_DEF_RE.match(line.strip())
             if match:
-                line = re.sub(
-                    r"^(\s*)" + re.escape(match.group(1)) + r"\b",
-                    r"\g<1>" + app + "_" + match.group(1),
-                    line,
-                    count=1,
-                )
+                if app not in ARG_KEEP_ORIGINAL_NAME:
+                    line = re.sub(
+                        r"^(\s*)" + re.escape(match.group(1)) + r"\b",
+                        r"\g<1>" + app + "_" + match.group(1),
+                        line,
+                        count=1,
+                    )
                 # 显示名加软件名前缀，各软件的参数混在一个列表里能分清是谁的
                 line = re.sub(
                     r"(tag\s*=\s*)(?!" + re.escape(app) + r")",
@@ -397,8 +402,10 @@ def build(apps, parsed):
 
     # 成品核对：参数不重名（去重会吞掉重复定义行，按来源名单先查），
     # 定义与引用一一对应（url 是内置变量）
-    defined_list = [f"{app}_{name}" for app, _k, _s in apps
-                    for name in parsed[app][1]]
+    defined_list = [
+        name if app in ARG_KEEP_ORIGINAL_NAME else f"{app}_{name}"
+        for app, _k, _s in apps for name in parsed[app][1]
+    ]
     dup = sorted({n for n in defined_list if defined_list.count(n) > 1})
     if dup:
         raise MergeError(f"参数重名 {dup}，中止")
