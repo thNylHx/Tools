@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Pull-Surge-Rules.yml
-# desc   : 定时拉取上游 mihomo / Surge 规则，清洗后提交并推送
-# date   : 2027-01-01 21:51:40
+# desc   : 拉取上游规则并生成 BlockAds、XiaoMi-AdGuardHome，清洗后提交并推送
+# date   : 2027-01-01 21:55:39
 # author : ChatGPT JK789
-# ver    : 0.1.49
+# ver    : 0.1.50
 # ----------------------------------------
 
 name: 拉取 Surge 上游规则
@@ -18,7 +18,11 @@ on:
     paths:
       - '.github/ruleset-sources.conf'
       - '.github/workflows/Pull-Surge-Rules.yml'
-      - 'Ruleset/Surge/Block/BlockAds.list'
+      - 'Surge/ikelee/**'
+      - 'Surge/xingjiu29/**'
+      - 'Surge/Hey-sayiwanna/**'
+      - 'Surge/zhiaon/**'
+      - '.github/scripts/build-blockads-ruleset.py'
       - 'Ruleset/Surge/Other/Fakeip.list'
       - 'Ruleset/Surge/Other/Fakeip@cn.list'
       - '.github/scripts/ruleset-fuse.py'
@@ -100,6 +104,22 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
 
+      # BlockAds 在本轮内生成并直接当本地分片并入 Ads_Block，不再单独 workflow；
+      # 生成失败保留旧 BlockAds 继续拉取，失败在推送后统一标红（见部分失败判定步）
+      - name: 生成 BlockAds 规则集
+        working-directory: ${{ github.workspace }}/Tools-repo
+        run: |
+          set -uo pipefail
+          echo "blockads_gen_failed=0" >> "$GITHUB_ENV"
+          # pypinyin 精确版本 pin，与 Merge-Blockads 一致
+          if pip install --quiet --only-binary=:all: pypinyin==0.55.0 \
+              && python3 .github/scripts/build-blockads-ruleset.py; then
+              echo "BlockAds 生成完成"
+          else
+              echo "::warning::BlockAds 生成失败，保留旧版继续拉取规则"
+              echo "blockads_gen_failed=1" >> "$GITHUB_ENV"
+          fi
+
       - name: 读取规则来源
         working-directory: ${{ github.workspace }}/Tools-repo
         run: |
@@ -110,7 +130,9 @@ jobs:
           critical="${RUNNER_TEMP}/ruleset-critical.txt"
           copy_map="${RUNNER_TEMP}/surge-copy-targets.txt"
           merges="${RUNNER_TEMP}/ruleset-merges.tsv"
+          local_map="${RUNNER_TEMP}/ruleset-local.tsv"
           : > "$manifest"
+          : > "$local_map"
           : > "$critical"
           : > "$copy_map"
           : > "$merges"
@@ -129,6 +151,7 @@ jobs:
 
           declare -A seen=() copy_seen=() merge_seen=()
           downloads=0
+          locals=0
           criticals=0
           copies=0
           merge_groups=0
@@ -162,8 +185,8 @@ jobs:
               [[ "$dest" == Ruleset/* && "$dest" != *".."* && "$dest" != *[[:space:]]* \
                   && ( "$dest" == *.list || "$dest" == *.mrs ) ]] \
                   || fail "$line_no" "目标路径必须是 Ruleset/ 下的 .list 或 .mrs：${dest}"
-              [[ "$url" == https://* && "$url" != *[[:space:]]* ]] \
-                  || fail "$line_no" "URL 必须是 https 地址：${url}"
+              [[ ( "$url" == https://* || ( "$url" == local:Ruleset/*.list && "$url" != *".."* ) ) && "$url" != *[[:space:]]* ]] \
+                  || fail "$line_no" "URL 必须是 https 地址或 local:Ruleset/ 下的 .list：${url}"
               [[ -z "${seen[$dest]:-}" ]] || fail "$line_no" "目标路径重复：${dest}"
               seen["$dest"]=1
 
@@ -193,8 +216,14 @@ jobs:
                   done
               fi
 
-              printf '%s\t%s\n' "$dest" "$url" >> "$manifest"
-              downloads=$((downloads + 1))
+              if [[ "$url" == local:* ]]; then
+                  # 本地生成分片：不下载，下载步把本地文件复制到分片暂存处
+                  printf '%s\t%s\n' "$dest" "${url#local:}" >> "$local_map"
+                  locals=$((locals + 1))
+              else
+                  printf '%s\t%s\n' "$dest" "$url" >> "$manifest"
+                  downloads=$((downloads + 1))
+              fi
           done < "$conf"
 
           (( downloads > 0 )) || fail 0 "没有任何下载来源"
@@ -212,7 +241,7 @@ jobs:
               done
           done < "$merges"
 
-          echo "规则来源：下载 ${downloads} 条，关键源 ${criticals} 个，复制 ${copies} 个，合并 ${merge_groups} 组"
+          echo "规则来源：下载 ${downloads} 条，本地生成 ${locals} 条，关键源 ${criticals} 个，复制 ${copies} 个，合并 ${merge_groups} 组"
 
       # 下载前快照旧头部
       - name: 快照既有规则的时间戳与内容指纹
@@ -343,6 +372,21 @@ jobs:
           while IFS= read -r -d '' f; do
               cat "$f" >> "$fail_log"
           done < <(find "$fail_dir" -type f -name '*.log' -print0 | sort -z)
+
+          # 本地生成分片（如 BlockAds）复制到暂存处，缺失按下载失败记，critical 照常中止
+          while IFS=$'\t' read -r dest src; do
+              [[ -n "$dest" ]] || continue
+              actual="$dest"
+              if [[ "$dest" == Ruleset/Surge/Temporary/* ]]; then
+                  actual="${RUNNER_TEMP}/ruleset-shards/$(basename "$dest")"
+              fi
+              mkdir -p "$(dirname "$actual")"
+              if [[ -s "$src" ]] && cp -f "$src" "$actual"; then
+                  echo "本地分片：${src} -> ${dest}"
+              else
+                  printf '%s\t%s\t%s\n' "$dest" "local:${src}" "本地分片缺失" >> "$fail_log"
+              fi
+          done < "${RUNNER_TEMP}/ruleset-local.tsv"
 
           failures=$(wc -l < "$fail_log" | tr -d ' ')
           total=$(wc -l < "$manifest" | tr -d ' ')
@@ -489,7 +533,7 @@ jobs:
           for file in Ruleset/Surge/**/*.list "${RUNNER_TEMP}/ruleset-shards"/*.list Ruleset/mihomo/Block/*.list; do
               [[ -f "$file" ]] || continue
 
-              # BlockAds 由 Build-BlockAds-Ruleset 生成（按应用分组），本 workflow 不清洗不改头部
+              # BlockAds 由本 workflow 生成步生成（按应用分组），规范化不清洗不改头部
               if [[ "$file" == "Ruleset/Surge/Block/BlockAds.list" ]]; then
                   continue
               fi
@@ -879,9 +923,9 @@ jobs:
 
           echo "已生成 $out（${rule_count} 条规则）"
 
-      # 从清洗后的 Ads_Block 提取小米相关域名，生成 AdGuard Home 格式规则；
-      # 内容无变化时脚本不改文件，主体骤降时中止整轮保留旧文件
-      - name: 生成小米 AdGuard Home 规则
+      # 从本轮清洗后的 Ads_Block（含刚生成的 BlockAds）提取小米相关域名，
+      # 生成 XiaoMi-AdGuardHome；内容无变化时脚本不改文件，主体骤降时中止整轮保留旧文件
+      - name: 生成 XiaoMi-AdGuardHome 规则
         working-directory: ${{ github.workspace }}/Tools-repo
         run: |
           set -Eeuo pipefail
@@ -988,6 +1032,9 @@ jobs:
           failures_count="${failures:-0}"
           skipped_total_count="${skipped_count:-0}"
           [[ "$failures_count" =~ ^[0-9]+$ ]] || failures_count=0
+          gen_failed="${blockads_gen_failed:-0}"
+          [[ "$gen_failed" =~ ^[0-9]+$ ]] || gen_failed=0
+          failures_count=$((failures_count + gen_failed))
           [[ "$skipped_total_count" =~ ^[0-9]+$ ]] || skipped_total_count=0
           if (( failures_count > PARTIAL_FAILURE_LIMIT || skipped_total_count > SKIPPED_LIMIT )); then
               msg="部分成功但有失败/跳过（成功部分已推送）：下载失败 ${failures_count} 个（阈值 ${PARTIAL_FAILURE_LIMIT}），跳过 ${skipped_total_count} 个（阈值 ${SKIPPED_LIMIT}，含熔断保留旧版/分片缺失），详见步骤日志与通知明细"
