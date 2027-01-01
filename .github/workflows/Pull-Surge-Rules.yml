@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Pull-Surge-Rules.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则，清洗后提交并推送
-# date   : 2027-01-01 16:28:24
+# date   : 2027-01-01 16:36:36
 # author : ChatGPT JK789
-# ver    : 0.1.37
+# ver    : 0.1.38
 # ----------------------------------------
 
 name: 拉取 Surge 上游规则
@@ -18,6 +18,8 @@ on:
     paths:
       - '.github/ruleset-sources.conf'
       - '.github/workflows/Pull-Surge-Rules.yml'
+      - 'Ruleset/Surge/Other/Fakeip.list'
+      - 'Ruleset/Surge/Other/Fakeip@cn.list'
       - '.github/scripts/ruleset-fuse.py'
 
 permissions: {}
@@ -485,9 +487,58 @@ jobs:
           for file in Ruleset/Surge/**/*.list "${RUNNER_TEMP}/ruleset-shards"/*.list Ruleset/mihomo/Block/*.list; do
               [[ -f "$file" ]] || continue
 
-              # Fakeip 手工维护，跳过清洗
+              # Fakeip 手工维护：正文逐字保留（*.lan、PDC._msDCS.*.* 等模式不能清洗），只维护头部
               case "$file" in
                   Ruleset/Surge/Other/Fakeip.list|Ruleset/Surge/Other/Fakeip@cn.list)
+                      # 剥旧头部（字段行 + 空行），正文用 tail 原样取，不重排不改格式
+                      start=1
+                      old_count=""
+                      old_ts=""
+                      while IFS= read -r line; do
+                          case "$line" in
+                              '# 规则数量: '*)
+                                  old_count="${line#'# 规则数量: '}"
+                                  start=$((start + 1))
+                                  ;;
+                              '# 更新时间: '*)
+                                  old_ts="${line#'# 更新时间: '}"
+                                  start=$((start + 1))
+                                  ;;
+                              '# 规则名称: '*|'# 仓库作者: '*|'# 仓库地址: '*)
+                                  start=$((start + 1))
+                                  ;;
+                              '')
+                                  if (( start > 1 )); then
+                                      start=$((start + 1))
+                                  fi
+                                  break
+                                  ;;
+                              *)
+                                  break
+                                  ;;
+                          esac
+                      done < "$file"
+                      tail -n +"$start" "$file" > "$file.body"
+                      # 数量只数条目，不含注释和空行
+                      line_count="$(awk '!/^[[:space:]]*#/ && !/^[[:space:]]*$/' "$file.body" | wc -l | tr -d ' ')"
+                      # 条数没变沿用旧时间，避免每日空提交；增删条目后刷新时间
+                      if [[ -n "$old_ts" && "$old_count" == "$line_count" ]]; then
+                          updated="$old_ts"
+                      else
+                          updated="$run_ts"
+                      fi
+                      {
+                          echo "# 规则名称: $(basename "$file" .list)"
+                          echo "# 仓库作者: ${REPO_OWNER}"
+                          echo "# 仓库地址: https://github.com/${REPO_FULL}"
+                          echo "# 规则数量: ${line_count}"
+                          echo "# 更新时间: ${updated}"
+                          echo ""
+                          cat "$file.body"
+                      } > "$file.tmp"
+                      mv -f "$file.tmp" "$file"
+                      rm -f "$file.body"
+                      echo "完成（只维护头部，正文未动）：$file（${line_count} 条，更新于 ${updated}）"
                       continue
                       ;;
               esac
