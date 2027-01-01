@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # 按 .github/myblockads-sources.conf 合并 Loon 版 My 合集，写 Loon/Plugin/MyBlockads.plugin
-# 与 Surge 版 MyBlockads 同一份来源清单、同样的软件和排序；每个软件取它对应的 Loon 插件：
+# 与 Surge 版 MyBlockads 同一份来源清单，清单第四栏区分代理软件，只合并标了 loon 的软件；
+# 每个软件取它对应的 Loon 插件：
 # ikelee/xingjiu29/Hey-sayiwanna 用原生插件，zhiaon 用转换好的插件，
 # 清单里的外链 Surge 模块经 Script-Hub beta 转成 Loon 插件再合并。
 # 参数统一加软件名前缀防重名，引用处（argument={}、${}、{{{}}}）同步改名；
@@ -19,7 +20,9 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 REPO = Path(__file__).resolve().parents[2]
-CONF = REPO / ".github/myblockads-sources.conf"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from myblockads_sources import MergeError  # noqa: E402
+from myblockads_sources import load_sources as _load_platform_sources  # noqa: E402
 TARGET = REPO / "Loon/Plugin/MyBlockads.plugin"
 SCRIPT_HUB_URL = os.environ.get("SCRIPT_HUB_URL", "http://127.0.0.1:9101")
 DATE_PLACEHOLDER = "#!date = __DATE__"
@@ -46,11 +49,6 @@ SECTION_ORDER = ["Argument", "Rule", "Rewrite", "Script", "Host", "MitM"]
 SECTION_ALIASES = {"mitm": "MitM", "argument": "Argument", "rule": "Rule",
                    "rewrite": "Rewrite", "script": "Script", "host": "Host"}
 ARG_DEF_RE = re.compile(r"^(\w+)\s*=\s*(?:switch|input|select)\b")
-
-
-class MergeError(Exception):
-    pass
-
 
 def atomic_write_bytes(dest, data):
     # 临时文件 + os.replace 原子落盘，写一半崩了也不毁旧文件
@@ -86,37 +84,8 @@ def parse_mitm_hosts(line):
 
 
 def load_sources():
-    apps = []
-    seen_apps = set()
-    seen_keys = set()
-    keys = []
-    for lineno, raw in enumerate(
-        CONF.read_text(encoding="utf-8-sig").splitlines(), start=1
-    ):
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
-        fields = [f.strip() for f in line.split("|")]
-        if len(fields) not in (3, 4) or not all(fields[:3]):
-            raise MergeError(f"{CONF.name} 第 {lineno} 行格式不对：{raw}")
-        app, key, source = fields[:3]
-        mark = fields[3] if len(fields) == 4 else ""
-        if mark not in ("", "skip"):
-            raise MergeError(f"{CONF.name} 第 {lineno} 行未知标记：{mark}")
-        if not re.fullmatch(r"[A-Za-z0-9]+", key):
-            raise MergeError(f"{CONF.name} 第 {lineno} 行排序键不对：{key}")
-        if app in seen_apps or key.lower() in seen_keys:
-            raise MergeError(f"{CONF.name} 第 {lineno} 行软件名或排序键重复：{app}")
-        seen_apps.add(app)
-        seen_keys.add(key.lower())
-        keys.append(key.lower())
-        if mark != "skip":
-            apps.append((app, key, source))
-    if keys != sorted(keys):
-        raise MergeError(f"{CONF.name} 没按拼音排序键排好，中止")
-    if not apps:
-        raise MergeError(f"{CONF.name} 没有要合并的来源，中止")
-    return apps
+    # 清单第四栏区分代理软件，只取标了 loon（或 all / 空白 / -其他平台）的软件
+    return _load_platform_sources(REPO, "loon")
 
 
 def conf_plugin_map(conf_name):

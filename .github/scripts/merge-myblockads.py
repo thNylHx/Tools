@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # 按 .github/myblockads-sources.conf 拉取各软件模块，合并成 Surge/Module/MyBlockads.sgmodule
+# 清单第四栏区分代理软件，只合并标了 surge 的软件（解析见 myblockads_sources.py）。
 # 排序只认软件名拼音；脚本名统一为软件名，参数加软件名前缀，MITM 域名合并去重排序。
 # 任一来源取不到或结构变了就中止、保留旧模块；内容无变化时不改文件（含 #!date）。
 
@@ -15,7 +16,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-CONF = REPO / ".github/myblockads-sources.conf"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from myblockads_sources import MergeError  # noqa: E402
+from myblockads_sources import load_sources as _load_platform_sources  # noqa: E402
 TARGET = REPO / "Surge/Module/MyBlockads.sgmodule"
 DATE_PLACEHOLDER = "#!date = __DATE__"
 
@@ -70,11 +73,6 @@ ARG_PREFIX = {
 }
 
 
-
-class MergeError(Exception):
-    pass
-
-
 def atomic_write_bytes(dest, data):
     # 临时文件 + os.replace 原子落盘，写一半崩了也不毁旧文件
     dest = Path(dest)
@@ -109,43 +107,8 @@ def parse_mitm_hosts(line):
 
 
 def load_sources():
-    apps = []
-    seen_apps = set()
-    seen_keys = set()
-    keys = []
-    for lineno, raw in enumerate(
-        CONF.read_text(encoding="utf-8-sig").splitlines(), start=1
-    ):
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
-        fields = [f.strip() for f in line.split("|")]
-        if len(fields) not in (3, 4) or not all(fields[:3]):
-            raise MergeError(f"{CONF.name} 第 {lineno} 行格式不对：{raw}")
-        app, key, source = fields[:3]
-        mark = fields[3] if len(fields) == 4 else ""
-        if mark not in ("", "skip"):
-            raise MergeError(f"{CONF.name} 第 {lineno} 行未知标记：{mark}")
-        if not re.fullmatch(r"[A-Za-z0-9]+", key):
-            raise MergeError(f"{CONF.name} 第 {lineno} 行排序键不对：{key}")
-        if app in seen_apps or key.lower() in seen_keys:
-            raise MergeError(f"{CONF.name} 第 {lineno} 行软件名或排序键重复：{app}")
-        if not source.startswith("https://"):
-            path = Path(source)
-            if path.is_absolute() or ".." in path.parts:
-                raise MergeError(f"{CONF.name} 第 {lineno} 行来源路径不对：{source}")
-            if mark != "skip" and not (REPO / path).is_file():
-                raise MergeError(f"{app} 的来源文件不存在：{source}")
-        seen_apps.add(app)
-        seen_keys.add(key.lower())
-        keys.append(key.lower())
-        if mark != "skip":
-            apps.append((app, key, source))
-    if keys != sorted(keys):
-        raise MergeError(f"{CONF.name} 没按拼音排序键排好，中止")
-    if not apps:
-        raise MergeError(f"{CONF.name} 没有要合并的来源，中止")
-    return apps
+    # 清单第四栏区分代理软件，只取标了 surge（或 all / 空白 / -其他平台）的软件
+    return _load_platform_sources(REPO, "surge")
 
 
 def fetch(app, source):

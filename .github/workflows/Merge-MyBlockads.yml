@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Merge-MyBlockads.yml
-# desc   : 按 myblockads-sources.conf 合并 MyBlockads：Surge 模块与 Loon 插件同清单同软件，外链模块经 Script-Hub beta 转 Loon
-# date   : 2027-01-01 19:49:56
+# desc   : 按 myblockads-sources.conf 合并 MyBlockads：清单第四栏区分代理软件，Surge 模块与 Loon 插件各取标了本平台的软件，外链模块经 Script-Hub beta 转 Loon
+# date   : 2027-01-01 20:11:42
 # author : Muse
-# ver    : 0.2.1
+# ver    : 0.2.2
 # ----------------------------------------
 
 name: 合并 MyBlockads 模块 & 插件
@@ -21,6 +21,7 @@ on:
       - '.github/xingjiu29-sources.conf'
       - '.github/scripts/merge-myblockads.py'
       - '.github/scripts/merge-myblockads-loon.py'
+      - '.github/scripts/myblockads_sources.py'
       - 'Surge/ikelee/**'
       - 'Surge/xingjiu29/**'
       - 'Surge/Hey-sayiwanna/**'

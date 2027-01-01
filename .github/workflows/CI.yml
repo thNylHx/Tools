@@ -3,7 +3,7 @@
 # desc   : 轻量只读检查：actionlint、YAML 解析、脚本 py_compile、离线测试
 # date   : 2027-01-01
 # author : Muse
-# ver    : 0.1.1
+# ver    : 0.1.2
 # ----------------------------------------
 
 name: CI（只读检查）
@@ -86,3 +86,4 @@ jobs:
           python3 .github/scripts/test-discover-xingjiu29.py
           python3 .github/scripts/test-convert-surge-loon.py
           python3 .github/scripts/test-build-xiaomi-adguardhome.py
+          python3 .github/scripts/test-myblockads-sources.py
