@@ -1,8 +1,8 @@
 # 规则名称: Apple
 # 仓库作者: thNylHx
 # 仓库地址: https://github.com/thNylHx/Tools
-# 规则数量: 1669
-# 更新时间: 2027-01-01 17:32:57
+# 规则数量: 1709
+# 更新时间: 2027-01-01 18:58:54
 
 DOMAIN,a1.mzstatic.com
 DOMAIN,a2.mzstatic.com
@@ -28,6 +28,7 @@ DOMAIN,api-edge.apps.apple.com
 DOMAIN,app-site-association.cdn-apple.com
 DOMAIN,appldnld.apple.com
 DOMAIN,appldnld.g.aaplimg.com
+DOMAIN,apple-tv-plus-press.apple.com
 DOMAIN,appleid.cdn-apple.com
 DOMAIN,appleworldwidedeveloper.hb-api.omtrdc.net
 DOMAIN,appleworldwidedeveloper.sc.omtrdc.net
@@ -115,6 +116,8 @@ DOMAIN,gspe85-cn-ssl.ls.apple.com
 DOMAIN,guzzoni-apple-com.v.aaplimg.com
 DOMAIN,guzzoni.apple.com
 DOMAIN,guzzoni.smoot.apple.com
+DOMAIN,hls-amt.itunes.apple.com
+DOMAIN,hls.itunes.apple.com
 DOMAIN,images.apple.com.edgekey.net.globalredir.akadns.net
 DOMAIN,inappcheck-cn.itunes-apple.com.akadns.net
 DOMAIN,inappcheck-lb.itunes-apple.com.akadns.net
@@ -237,11 +240,13 @@ DOMAIN,tf-feedback.itunes.apple.com
 DOMAIN,tj-pod1-smp-device.apple.com
 DOMAIN,tj-pod2-smp-device.apple.com
 DOMAIN,tj-pod3-smp-device.apple.com
+DOMAIN,tv.applemusic.com
 DOMAIN,universal-activity-service.itunes.apple.com
 DOMAIN,updates-http.cdn-apple.com
 DOMAIN,updates-http.cdn-apple.com.akadns.net
 DOMAIN,updates.cdn-apple.com
 DOMAIN,upp.itunes.apple.com
+DOMAIN,uts-api.itunes.apple.com
 DOMAIN,valid.apple.com
 DOMAIN,valid.origin-apple.com.akadns.net
 DOMAIN,weather-data.apple.com
@@ -316,6 +321,7 @@ DOMAIN-SUFFIX,appl-e.com
 DOMAIN-SUFFIX,appl.com
 DOMAIN-SUFFIX,appl4e.com
 DOMAIN-SUFFIX,appla.com
+DOMAIN-SUFFIX,appldnld.apple.com
 DOMAIN-SUFFIX,apple
 DOMAIN-SUFFIX,apple-appstore.cn
 DOMAIN-SUFFIX,apple-cloudkit.com
@@ -632,6 +638,7 @@ DOMAIN-SUFFIX,appletv.fr
 DOMAIN-SUFFIX,appletv.wang
 DOMAIN-SUFFIX,appletv4.cn
 DOMAIN-SUFFIX,appletv4.com.cn
+DOMAIN-SUFFIX,appletvapp.apple
 DOMAIN-SUFFIX,applewallet.com
 DOMAIN-SUFFIX,applewallet.tv
 DOMAIN-SUFFIX,applewatch.hk
@@ -1030,6 +1037,7 @@ DOMAIN-SUFFIX,cheapnewbeatsbydre.com
 DOMAIN-SUFFIX,cheapsalemonster.com
 DOMAIN-SUFFIX,cheapwirelessbeats.com
 DOMAIN-SUFFIX,chomp.com
+DOMAIN-SUFFIX,configuration.apple.com
 DOMAIN-SUFFIX,cooliphonecasesstore.com
 DOMAIN-SUFFIX,coolmonster.net
 DOMAIN-SUFFIX,coreml.net
@@ -1061,7 +1069,11 @@ DOMAIN-SUFFIX,desktopmovie.org
 DOMAIN-SUFFIX,desktopmovies.net
 DOMAIN-SUFFIX,desktopmovies.org
 DOMAIN-SUFFIX,developer-advisor.com
+DOMAIN-SUFFIX,developer.apple.com
+DOMAIN-SUFFIX,developerservices2.apple.com
 DOMAIN-SUFFIX,device-manager.us
+DOMAIN-SUFFIX,devimages-cdn.apple.com
+DOMAIN-SUFFIX,devstreaming-cdn.apple.com
 DOMAIN-SUFFIX,digitalhub.com
 DOMAIN-SUFFIX,discountbeatsbydre-us.com
 DOMAIN-SUFFIX,discountbeatsstore.com
@@ -1144,6 +1156,7 @@ DOMAIN-SUFFIX,faceid99.net
 DOMAIN-SUFFIX,faceidglobal.com
 DOMAIN-SUFFIX,faceshift.cn
 DOMAIN-SUFFIX,facetime.net
+DOMAIN-SUFFIX,fcs-keys-pub-prod.cdn-apple.com
 DOMAIN-SUFFIX,finalcutpro.com
 DOMAIN-SUFFIX,find-apple.com
 DOMAIN-SUFFIX,findmybeats.com
@@ -1156,10 +1169,15 @@ DOMAIN-SUFFIX,francecasquebeatssolde.com
 DOMAIN-SUFFIX,frcasquesbeats.com
 DOMAIN-SUFFIX,fundaiphone5s.com
 DOMAIN-SUFFIX,gamebeforethegame.com
+DOMAIN-SUFFIX,gdmf-ados.apple.com
+DOMAIN-SUFFIX,gdmf.apple.com
 DOMAIN-SUFFIX,geoport.com
 DOMAIN-SUFFIX,getdrebeatssale.com
+DOMAIN-SUFFIX,gg.apple.com
 DOMAIN-SUFFIX,gobeatsye.com
 DOMAIN-SUFFIX,gobuyonlinestore.net
+DOMAIN-SUFFIX,gs.apple.com
+DOMAIN-SUFFIX,gsra.apple.com
 DOMAIN-SUFFIX,headphones-dre.com
 DOMAIN-SUFFIX,headphones-outlet-online.com
 DOMAIN-SUFFIX,headphonesbeatsaudio.com
@@ -1236,6 +1254,7 @@ DOMAIN-SUFFIX,icloudsecure.net
 DOMAIN-SUFFIX,icloudsetup.com
 DOMAIN-SUFFIX,ids-apple.com
 DOMAIN-SUFFIX,idvd.eu
+DOMAIN-SUFFIX,ig.apple.com
 DOMAIN-SUFFIX,ikids.com
 DOMAIN-SUFFIX,ilecture.co.nz
 DOMAIN-SUFFIX,ilife.eu
@@ -1382,6 +1401,7 @@ DOMAIN-SUFFIX,ituneas.com
 DOMAIN-SUFFIX,itunes-apple.cn
 DOMAIN-SUFFIX,itunes-apple.com.akadns.net
 DOMAIN-SUFFIX,itunes-radio.net
+DOMAIN-SUFFIX,itunes.apple.com
 DOMAIN-SUFFIX,itunes.ca
 DOMAIN-SUFFIX,itunes.co
 DOMAIN-SUFFIX,itunes.co.th
@@ -1475,8 +1495,12 @@ DOMAIN-SUFFIX,macruby.com
 DOMAIN-SUFFIX,macruby.net
 DOMAIN-SUFFIX,macruby.org
 DOMAIN-SUFFIX,mairbeats.com
+DOMAIN-SUFFIX,mask-api.icloud.com
+DOMAIN-SUFFIX,mask-h2.icloud.com
+DOMAIN-SUFFIX,mask.icloud.com
 DOMAIN-SUFFIX,mbeats-tech.com
 DOMAIN-SUFFIX,me.com
+DOMAIN-SUFFIX,mesu.apple.com
 DOMAIN-SUFFIX,mmonsterheadphones.net
 DOMAIN-SUFFIX,mobileme.dk
 DOMAIN-SUFFIX,monbeats2013.com
@@ -1542,6 +1566,7 @@ DOMAIN-SUFFIX,monstersdebea.com
 DOMAIN-SUFFIX,monstershopcheapbeats.net
 DOMAIN-SUFFIX,mr-apple.com.tw
 DOMAIN-SUFFIX,ms4dre.com
+DOMAIN-SUFFIX,music.apple.com
 DOMAIN-SUFFIX,musickit.net
 DOMAIN-SUFFIX,myappleid.com
 DOMAIN-SUFFIX,mybeatsbydrestudio.com
@@ -1573,10 +1598,14 @@ DOMAIN-SUFFIX,onlinemonsterbeatsonsale.com
 DOMAIN-SUFFIX,onlyiphone5case.com
 DOMAIN-SUFFIX,onsalekey.com
 DOMAIN-SUFFIX,origin-apple.com.akadns.net
+DOMAIN-SUFFIX,oscdn.apple.com
+DOMAIN-SUFFIX,osrecovery.apple.com
 DOMAIN-SUFFIX,outletbeatsshop.com
 DOMAIN-SUFFIX,overapple.com
 DOMAIN-SUFFIX,pascherbeatsmonster.com
 DOMAIN-SUFFIX,pillbeatsblackfridaysale.com
+DOMAIN-SUFFIX,playgrounds-cdn.apple.com
+DOMAIN-SUFFIX,podcasts.apple.com
 DOMAIN-SUFFIX,powerbeats2wireless.com
 DOMAIN-SUFFIX,powerbeatsbydrdre.com
 DOMAIN-SUFFIX,powerbeatsbydre.com
@@ -1613,15 +1642,20 @@ DOMAIN-SUFFIX,shopdrebeats.com
 DOMAIN-SUFFIX,shopmonsterbeats.com
 DOMAIN-SUFFIX,simplyipod.com
 DOMAIN-SUFFIX,siri.com
+DOMAIN-SUFFIX,skl.apple.com
 DOMAIN-SUFFIX,solostudioksale.com
 DOMAIN-SUFFIX,spektral.cc
 DOMAIN-SUFFIX,straightouttasomewhere.com
 DOMAIN-SUFFIX,studiobeatsbydrdre.com
 DOMAIN-SUFFIX,sustainthesound.com
 DOMAIN-SUFFIX,sverigebeatsbydrdre.com
+DOMAIN-SUFFIX,swcdn.apple.com
+DOMAIN-SUFFIX,swdist.apple.com
+DOMAIN-SUFFIX,swdownload.apple.com
 DOMAIN-SUFFIX,swift.org
 DOMAIN-SUFFIX,swiftui.cn
 DOMAIN-SUFFIX,swiftui.com.cn
+DOMAIN-SUFFIX,swscan.apple.com
 DOMAIN-SUFFIX,szcheapmonsterheadphones.com
 DOMAIN-SUFFIX,texture.com
 DOMAIN-SUFFIX,the-monster-beats.com
@@ -1629,6 +1663,7 @@ DOMAIN-SUFFIX,thebeatsbydre.com
 DOMAIN-SUFFIX,thebeatsbydre.net
 DOMAIN-SUFFIX,thebeatsheadphonesale.com
 DOMAIN-SUFFIX,thinkdifferent.us
+DOMAIN-SUFFIX,timestamp.apple.com
 DOMAIN-SUFFIX,topbeatsbydrdreoutlet.com
 DOMAIN-SUFFIX,topbeatsdealer.com
 DOMAIN-SUFFIX,topbeatsforsale.com
@@ -1637,9 +1672,12 @@ DOMAIN-SUFFIX,touchid.wang
 DOMAIN-SUFFIX,tracking-location.com
 DOMAIN-SUFFIX,truedepth3d.com
 DOMAIN-SUFFIX,tryrating.com
+DOMAIN-SUFFIX,tv.apple.com
 DOMAIN-SUFFIX,tvappstore.net
 DOMAIN-SUFFIX,ubnw.net
 DOMAIN-SUFFIX,ukipad.com
+DOMAIN-SUFFIX,updates-http.cdn-apple.com
+DOMAIN-SUFFIX,updates.cdn-apple.com
 DOMAIN-SUFFIX,usa-beatsbydreheadphonesonsale.net
 DOMAIN-SUFFIX,vip-beats.com
 DOMAIN-SUFFIX,vipbeatsbydre.com
@@ -1650,6 +1688,7 @@ DOMAIN-SUFFIX,webobjects.com
 DOMAIN-SUFFIX,webobjects.de
 DOMAIN-SUFFIX,webobjects.eu
 DOMAIN-SUFFIX,webobjects.net
+DOMAIN-SUFFIX,wkms-public.apple.com
 DOMAIN-SUFFIX,wpewebkit.org
 DOMAIN-SUFFIX,wuxiapple.com
 DOMAIN-SUFFIX,wwapple.net
@@ -1672,4 +1711,5 @@ DOMAIN-SUFFIX,xn--hxtr4rozx.xn--czr694b
 DOMAIN-SUFFIX,xn--kput3imi374g.xn--hxt814e
 DOMAIN-SUFFIX,xn--ohq11k7pl25iyo8a.cn
 DOMAIN-SUFFIX,xn--ruq8a011kt6y.xn--hxt814e
+DOMAIN-SUFFIX,xp.apple.com
 DOMAIN-SUFFIX,yourmonsterbeats.com
