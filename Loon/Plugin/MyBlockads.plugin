@@ -2,7 +2,7 @@
 #!desc = 自用去广告规则合集
 #!author = thNylHx 可莉🅥 杏九 Hey-sayiwanna zhiaon RuCu6 Sliverkiss SummerSun
 #!tag = 广告拦截插件
-#!date = 2027-01-01 21:12:16
+#!date = 2027-01-01 21:19:22
 
 [Argument]
 # ======= D ======= #
@@ -220,7 +220,7 @@ cmtTopic = switch, true, tag = 优酷视频-讨论区-主创团建与热聊, des
 # YouTube
 blockUpload=switch,true,false,tag=YouTube-屏蔽上传按钮, desc=屏蔽上传按钮
 blockImmersive=switch,true,false,tag=YouTube-屏蔽选段按钮, desc=屏蔽选段按钮
-blockShorts=switch,false,true,tag=YouTube-屏蔽Shorts按钮, desc=屏蔽Shorts按钮
+blockShorts=switch,true,false,tag=YouTube-屏蔽Shorts按钮, desc=屏蔽Shorts按钮
 blockSubscriptions=switch,true,false,tag=YouTube-屏蔽订阅按钮, desc=屏蔽订阅按钮
 captionLang=input,"off",tag=YouTube-字幕翻译语言, desc=字幕翻译语言
 debug=switch,false,true,tag=YouTube-启用调试模式, desc=启用调试模式
