@@ -1,8 +1,8 @@
 # 规则名称: BlockAds
 # 仓库作者: thNylHx
 # 仓库地址: https://github.com/thNylHx/Tools
-# 规则数量: 978
-# 更新时间: 2027-01-01 17:14:51
+# 规则数量: 965
+# 更新时间: 2027-01-01 17:15:56
 
 # ======= 0 ======= #
 # 360摄像机
@@ -137,8 +137,6 @@ AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,mobilegw.alipay.com))
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,mobilegw-sibling.alipay.com))
 DOMAIN,adtrack.qianwen.com
 DOMAIN,unet.ucweb.com
-DOMAIN,tnc3-alisc1.zijieapi.com
-DOMAIN,mssdk.volces.com
 DOMAIN,adgw.alipay.com
 DOMAIN,ef-dongfeng.tanx.com
 
@@ -240,12 +238,7 @@ DOMAIN,mon11-misc.fqnovel.com
 DOMAIN,mon3-misc.fqnovel.com
 DOMAIN,rtlog3-applog.fqnovel.com
 DOMAIN,rtlog5-applog.fqnovel.com
-DOMAIN,effect.snssdk.com
-DOMAIN,i.snssdk.com
 DOMAIN,is-lq.snssdk.com
-DOMAIN,is.snssdk.com
-DOMAIN,security.snssdk.com
-DOMAIN,vas.snssdk.com
 DOMAIN,mon.toutiaocloud.com
 DOMAIN,abtest3-misc.zijieapi.com
 DOMAIN,ads3-normal.zijieapi.com
@@ -253,7 +246,6 @@ DOMAIN,ads5-normal.zijieapi.com
 DOMAIN,feedback-c.zijieapi.com
 DOMAIN,gecko3.zijieapi.com
 DOMAIN,gecko5.zijieapi.com
-DOMAIN,ma.zijieapi.com
 DOMAIN,minigame3-normal.zijieapi.com
 DOMAIN,minigame5-normal.zijieapi.com
 DOMAIN,mssdk.zijieapi.com
@@ -762,7 +754,6 @@ DOMAIN,info4.video.qq.com
 DOMAIN,info6.video.qq.com
 DOMAIN,ios.bugly.qq.com
 DOMAIN,ios.video.mpush.qq.com
-DOMAIN,mi.gdt.qq.com
 DOMAIN,otheve.beacon.qq.com
 DOMAIN,pgdt.gtimg.cn
 DOMAIN,qzs.qq.com
@@ -773,7 +764,6 @@ DOMAIN,t.gdt.qq.com
 DOMAIN,tmeadcomm.y.qq.com
 DOMAIN,tpns.qq.com
 DOMAIN,v.gdt.qq.com
-DOMAIN,v2.gdt.qq.com
 DOMAIN,win.gdt.qq.com
 DOMAIN,wup.imtt.qq.com
 DOMAIN,tpstelemetry.tencent.com
@@ -841,9 +831,7 @@ AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC))
 
 # ======= T ======= #
 # 淘宝
-DOMAIN,ossgw.alicdn.com
 DOMAIN,ems.youku.com
-DOMAIN,hudong.alicdn.com
 DOMAIN,ut.taobao.com
 AND,((DOMAIN,poplayer.template.alibaba.com),(PROTOCOL,QUIC))
 AND,((DOMAIN,trade-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
@@ -910,7 +898,6 @@ DOMAIN,loggw-ex.alipay.com
 DOMAIN,m-adash.m.taobao.com
 
 # 腾讯视频
-DOMAIN,vv6.video.qq.com
 URL-REGEX,"^http:\/\/[\d\.:]*\/?(defaultts\.tc|vmind\.qqvideo\.tc|finderpdd\.video)\.qq\.com\/\w+"
 URL-REGEX,"^http:\/\/apd-vlive\.apdcdn\.tc\.qq\.com\/vmind\.qqvideo\.tc\.qq\.com\/\w+"
 URL-REGEX,"^http:\/\/apd-\w+\.v\.smtcdns\.com\/(defaultts|omts|vmind\.qqvideo)\.tc\.qq\.com\/\w+"

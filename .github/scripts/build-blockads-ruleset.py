@@ -85,7 +85,7 @@ def parse_module(path):
     return mod_name, rules
 
 
-def clean_rule(raw, stats):
+def clean_rule(raw, stats, direct_set):
     if not raw.startswith(("URL-REGEX,", "USER-AGENT,")):
         raw = re.sub(r",\s+", ",", raw)
     if "{{{" in raw:
@@ -94,7 +94,9 @@ def clean_rule(raw, stats):
     m = POLICY_RE.search(raw)
     if m:
         if m.group(1).upper() in ("DIRECT", "PROXY"):
+            # 直连/代理放行规则不添加，并登记：其他模块同规则 REJECT 也不添加
             stats["direct"] += 1
+            direct_set.add(raw[: m.start()].lower())
             return None
         raw = raw[: m.start()]
     if raw.lower() in {r.lower() for r in EXCLUDED_RULES}:
@@ -111,6 +113,7 @@ def clean_rule(raw, stats):
 
 def main():
     stats = {"direct": 0, "placeholder": 0, "unknown_type": 0, "dup": 0, "excluded": 0}
+    direct_set = set()
     apps = {}  # 应用名 -> [规则]
     used = []
     for src_dir, name_filter in SOURCES:
@@ -127,7 +130,7 @@ def main():
             app = app_name(mod_name, path.name)
             bucket = apps.setdefault(app, [])
             for raw in rules:
-                cleaned = clean_rule(raw, stats)
+                cleaned = clean_rule(raw, stats, direct_set)
                 if cleaned:
                     bucket.append(cleaned)
         used.append(f"{src_dir} {count} 个模块")
@@ -140,6 +143,9 @@ def main():
         kept = []
         for rule in apps[app]:
             key = rule.lower()
+            if key in direct_set:
+                stats["direct"] += 1
+                continue
             if key in seen:
                 stats["dup"] += 1
                 continue
