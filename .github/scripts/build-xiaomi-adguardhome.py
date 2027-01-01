@@ -60,7 +60,6 @@ OLD_SUPPLEMENT = [
 # 经 DNS 存活核对的广告/统计域名（电视 pandora/gitv 推广与统计为主）；
 # 账号、云服务、推送、聊天、应用下载等功能域名不收
 EXTERNAL_SUPPLEMENT = [
-    "3rdupgrade.pandora.xiaomi.com",
     "a.union.xiaomi.com",
     "activity.hybrid.xiaomi.com",
     "ad.quickapp.hybrid.xiaomi.com",
@@ -89,13 +88,9 @@ EXTERNAL_SUPPLEMENT = [
     "appstore.pandora.xiaomi.com",
     "appstore.ptmi.gitv.tv",
     "bossadmin.pandora.xiaomi.com",
-    "box.pandora.xiaomi.com",
-    "bsp.sasdc.pandora.xiaomi.com",
     "bugreport.xiaomi.net",
-    "c3mini.pandora.xiaomi.com",
     "cc2.sys.miui.com",
     "cdn-exp-sg-recommend.pt.xiaomi.com",
-    "comc4l7.pandora.xiaomi.com",
     "cupid.ptqy.gitv.tv",
     "data.game.xiaomi.com",
     "event.mi.com",
@@ -105,58 +100,34 @@ EXTERNAL_SUPPLEMENT = [
     "gallery.cdn.pandora.xiaomi.com",
     "gallery.pandora.xiaomi.com",
     "gstat.pandora.xiaomi.com",
-    "h5.tv.mi.com",
     "hd.browser.miui.com",
-    "hook.gitv.pandora.xiaomi.com",
     "hot.browser.intl.miui.com",
     "httpdns.browser.miui.com",
-    "image.cdn.pandora.xiaomi.com",
     "info.analysis.kp.sec.miui.com",
-    "ip.ptqy.gitv.tv",
     "jupiter.intl.sys.miui.com",
     "jupiter.rus.sys.miui.com",
     "jupiter.sys.miui.com",
     "kan.znds.com",
-    "lebo.cn",
-    "live.miphone.pandora.xiaomi.com",
     "log-abroad.avlyun.sec.miui.com",
     "log.youpin.mi.com",
-    "mantual.pandora.xiaomi.com",
-    "media.pre.pandora.xiaomi.com",
     "mi4crawler.pandora.xiaomi.com",
     "miaozhen.com",
-    "milink.pandora.xiaomi.com",
     "misc.in.duokanbox.com",
     "misc.pandora.xiaomi.com",
     "mishop.cdn.pandora.xiaomi.com",
     "mistat.india.xiaomi.com",
     "mistat.intl.xiaomi.com",
     "mistat.rus.xiaomi.com",
-    "mob.pandora.xiaomi.com",
     "mon.be.xiaomi.com",
     "mqs-log.miui.com",
-    "msg.ptqy.gitv.tv",
-    "msg.video.ptqy.gitv.tv",
-    "msg2.video.ptqy.gitv.tv",
-    "msga.ptqy.gitv.tv",
     "nav.browser.miui.com",
-    "netcheck.pandora.xiaomi.com",
     "nl.rcd.ptqy.gitv.tv",
     "openapi.shafa.com",
-    "ottl7-l2.pandora.xiaomi.com",
-    "pandora.mi.com",
     "pb.bi.gitv.tv",
     "pi.ias.xiaomi.com",
     "preload.xiaomi.com",
-    "prism.pandora.tv",
-    "ptmi.gitv.pandora.xiaomi.com",
-    "pull.mitv.pandora.xiaomi.com",
-    "puma-api.ptqy.gitv.tv",
     "r.browser.intl.miui.com",
     "r.sg.sec.miui.com",
-    "redirect.pandora.xiaomi.com",
-    "sdk-cache.video.ptqy.gitv.tv",
-    "sdk.ptqy.gitv.tv",
     "sdkconfig.eu.xiaomi.com",
     "sdkconfig.india.xiaomi.com",
     "sdkconfig.intl.xiaomi.com",
@@ -166,23 +137,16 @@ EXTERNAL_SUPPLEMENT = [
     "sentry.pay.xiaomi.com",
     "sentry.sec.miui.com",
     "shop.pandora.xiaomi.com",
-    "si.ptqy.gitv.tv",
     "ssp.xiaomi.com",
     "stat.duokanbox.com",
     "stat.miui.com",
     "stat.www.xiaomi.com",
-    "static.ptqy.gitv.tv",
     "stats-fm.music.xiaomi.com",
-    "sys.tv.india.xiaomi.com",
     "t.app.xiaomi.com",
-    "time.video.ptqy.gitv.tv",
     "tjqonline.cn",
     "tracker-preview.ai.xiaomi.com",
-    "tv.global.mi.com",
     "tv.weixin.pandora.xiaomi.com",
     "tvboss.pandora.xiaomi.com",
-    "upgrade.pandora.xiaomi.com",
-    "w.pandora.xiaomi.com",
     "wd.znds.com",
     "web-analytics.huami.com",
     "wtradv.market.xiaomi.com",
@@ -192,6 +156,27 @@ EXTERNAL_SUPPLEMENT = [
 MARKET_CDN = [f"f{i}.market.mi-img.com" for i in range(1, 6)] + [
     f"f{i}.market.xiaomi.com" for i in range(1, 6)
 ]
+
+# 不影响正常观看电视：播放、投屏、内容与未知电视基础设施一律排除，
+# 即使 Ads_Block 提取或补充清单里出现也不生成规则
+EXCLUDE_DOMAINS = {
+    "bss.pandora.xiaomi.com",
+    "de.pandora.xiaomi.com",
+    "dvb.pandora.xiaomi.com",
+    "jellyfish.pandora.xiaomi.com",
+    "hpplay.cn",
+    "hpplay.com.cn",
+    "cdn.hpplay.com.cn",
+    "h5.hpplay.com.cn",
+    "api.hpplay.com.cn",
+    "ftp.hpplay.com.cn",
+    "leboapi.hpplay.com.cn",
+    "rp.hpplay.com.cn",
+    "userapi.hpplay.com.cn",
+    "hpplay.cdn.cibn.cc",
+    "tc.vpubmi.com",
+    "xiaomiir.yaokantv.com",
+}
 
 RULE_RE = re.compile(r"^DOMAIN(?:-SUFFIX)?,([^,\s]+)")
 
@@ -211,7 +196,8 @@ def extract_main(text):
         if domain in EXTRA_DOMAINS or any(
             domain == s or domain.endswith("." + s) for s in ECOSYSTEM_SUFFIXES
         ):
-            domains.add(domain)
+            if not any(domain == e or domain.endswith("." + e) for e in EXCLUDE_DOMAINS):
+                domains.add(domain)
     return sorted(d for d in domains if not subsumed(d, domains))
 
 
@@ -224,7 +210,11 @@ def build_sections(main):
         ("外部清单补充", EXTERNAL_SUPPLEMENT),
         ("应用商店 CDN（旧清单条目，拦截可能影响应用下载，不需要可删本段）", MARKET_CDN),
     ):
-        kept = [d for d in supplement if d not in covered and not subsumed(d, covered)]
+        kept = [
+            d for d in supplement
+            if not any(d == e or d.endswith("." + e) for e in EXCLUDE_DOMAINS)
+            and d not in covered and not subsumed(d, covered)
+        ]
         covered.update(kept)
         if kept:
             sections.append((title, kept))

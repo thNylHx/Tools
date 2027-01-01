@@ -28,7 +28,6 @@ main = mod.extract_main(SAMPLE)
 assert main == [
     "ad.mi.com",
     "ad.xiaomi.com",
-    "hpplay.cn",
     "tracking.miui.com",
     "xiaomi-dtv.m.cn.miaozhen.com",
 ], main
@@ -36,7 +35,7 @@ assert main == [
 sections = mod.build_sections(main + ["hpplay.com.cn", "kuyun.com"])
 titles = [t for t, _ in sections]
 assert titles[0] == "Ads_Block 提取"
-# kuyun.com 已在主体，电视补充里不再重复；hpplay.com.cn 父域覆盖旧补充的 hpplay 子域
+# kuyun.com 已在主体，电视补充里不再重复；hpplay 投屏域名全部排除不影响正常观看
 tv = dict(sections)["电视统计补充"]
 assert "kuyun.com" not in tv and "t7z.cupid.ptqy.gitv.tv" in tv, tv
 old = dict(sections)["旧清单存活补充"]
