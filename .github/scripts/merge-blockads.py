@@ -21,8 +21,8 @@ TARGET = "Surge/Module/Blockads.sgmodule"
 
 HEADER = [
     "#!name = Block Ads | 软件去广告合集模块",
-    "#!desc = 常用软件去广告合集",
-    "#!author = RuCu6 Keywos fmz200 可莉🅥 QingRex Hey-sayiwanna 杏九",
+    "#!desc = ikelee 去广告模块合并，完整作者见各源模块",
+    "#!author = thNylHx 可莉🅥 RuCu6 Keywos Sliverkiss ZenmoFeiShi xream 等",
     "#!category = Block Ads",
     "#!tag = 广告拦截模块",
 ]

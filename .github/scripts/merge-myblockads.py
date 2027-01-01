@@ -285,7 +285,7 @@ def build(apps, parsed):
     header = [
         "#!name = Block Ads | 自用去广告模块",
         "#!desc = 自用去广告规则合集",
-        "#!author = thNylHx RuCu6 Keywos fmz200 可莉🅥 QingRex Hey-sayiwanna 杏九",
+        "#!author = thNylHx 可莉🅥 杏九 Hey-sayiwanna zhiaon RuCu6 Sliverkiss SummerSun Tag36",
         "#!category = Block Ads",
         "#!tag = 广告拦截模块",
         DATE_PLACEHOLDER,

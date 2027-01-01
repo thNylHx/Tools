@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Pull-Surge-Rules.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则，清洗后提交并推送
-# date   : 2027-01-01 20:20:09
+# date   : 2027-01-01 20:26:11
 # author : ChatGPT JK789
-# ver    : 0.1.44
+# ver    : 0.1.45
 # ----------------------------------------
 
 name: 拉取 Surge 上游规则
@@ -866,7 +866,7 @@ jobs:
           {
               echo "#!name = Block Ads | 广告拦截规则合集模块"
               echo "#!desc = Ads_Block.list 的 Surge 模块版，规则全部 REJECT"
-              echo "#!author = RuCu6 Keywos fmz200 可莉🅥 QingRex"
+              echo "#!author = thNylHx ACL4SSR ConnersHua 217heidai limbopro TG-Twilight dler-io geekdada"
               echo "#!category = Block Ads"
               echo "#!tag = 广告拦截"
               echo "#!Rule = ${rule_count}"
