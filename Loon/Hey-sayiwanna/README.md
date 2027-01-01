@@ -20,5 +20,5 @@ Hey-sayiwanna 的 12 个 Loon 插件，由 Actions 自动同步上游 [Hey-sayiw
 说明：
 
 - 只同步 Loon 插件（.plugin），上游的 Surge 模块、Quantumult X 配置和脚本文件不拉；插件里引用的脚本仍走上游地址。
-- 更新由 Actions 每日自动同步（`.github/workflows/Convert-Loon.yml`，每天香港时间 01:53，也可手动触发），单个下载失败保留旧版，上游确认删除才删本地。
+- 更新由 Actions 每日自动同步（`.github/workflows/Convert-Loon.yml`，每天香港时间 01:47，也可手动触发），单个下载失败保留旧版，上游确认删除才删本地。
 - 未真机测试。

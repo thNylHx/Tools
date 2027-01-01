@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Convert-Loon.yml
 # desc   : 四个来源同步 Surge 模块与 Loon 插件，ikelee/xingjiu29 新来源自动发现
-# date   : 2027-01-01 21:45:44
+# date   : 2027-01-01 21:47:08
 # author : Muse
-# ver    : 0.2.2
+# ver    : 0.2.3
 # ----------------------------------------
 
 name: 同步 Surge 模块与 Loon 插件
@@ -11,8 +11,8 @@ name: 同步 Surge 模块与 Loon 插件
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 01:53，排在拉取规则之后、合并 Blockads/MyBlockads 之前；分钟避开 :59-:13 高峰段
-    - cron: '53 17 * * *'
+    # cron 是 UTC，对应香港 01:47，夜间链第一轮拉取上游模块与插件，合并排最后；分钟避开 :59-:13 高峰段
+    - cron: '47 17 * * *'
   push:
     branches: [main]
     paths:
