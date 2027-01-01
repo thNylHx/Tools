@@ -149,11 +149,31 @@ def normalize_github_raw_urls(data):
     return GITHUB_RAW_RE.sub(rb"https://raw.githubusercontent.com/\1/\2/", data)
 
 
+# 上游模块没写 #!icon 时，Script-Hub 转换会随机塞一张哆啦A梦图标，
+# 每轮编号都不同，不处理的话每轮全量误报更新。落盘前换回本地旧图标
+# （本地没有图标就去掉这行），上游真写了图标时转换产物不是这个地址，不受影响
+ICON_LINE_RE = re.compile(rb"^#!icon=[^\n]*\n?", re.MULTILINE)
+RANDOM_ICON_RE = re.compile(
+    rb"^#!icon=https://raw\.githubusercontent\.com/Toperlock/Quantumult/"
+    rb"main/icon/Doraemon/Doraemon-\d+\.png[^\S\n]*\n?",
+    re.MULTILINE,
+)
+
+
+def stabilize_random_icon(data, old_data):
+    if old_data is None or not RANDOM_ICON_RE.search(data):
+        return data
+    old_icon = ICON_LINE_RE.search(old_data)
+    return RANDOM_ICON_RE.sub(
+        old_icon.group(0) if old_icon else b"", data, count=1)
+
+
 def save_plugin(name, dest, data):
     # 转换产物带 BOM 就剥掉再落盘，免得 #!name 认不出来
     data = data.removeprefix(b"\xef\xbb\xbf")
     data = normalize_github_raw_urls(data)
     old_data = dest.read_bytes() if dest.exists() else None
+    data = stabilize_random_icon(data, old_data)
     # 与现有文件逐字一致就不用再校验（个别模块转换后只有头部）
     if old_data == data:
         return "same"

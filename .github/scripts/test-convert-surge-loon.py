@@ -16,11 +16,17 @@ SCRIPT = Path(__file__).with_name("convert-surge-loon.py")
 NAMES = ["A", "B", "C", "D"]
 
 
-def plugin_text(name):
-    return f"#!name={name}\n\n[Rule]\nDOMAIN,{name.lower()}.example,DIRECT\n"
+def plugin_text(name, icon=None):
+    icon_line = f"#!icon={icon}\n" if icon else ""
+    return (f"#!name={name}\n{icon_line}\n[Rule]\n"
+            f"DOMAIN,{name.lower()}.example,DIRECT\n")
 
 
-def make_handler(skipped):
+DORAEMON = ("https://raw.githubusercontent.com/Toperlock/Quantumult/main/"
+            "icon/Doraemon/Doraemon-{}.png")
+
+
+def make_handler(skipped, hub_icon=None):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
             pass
@@ -52,7 +58,7 @@ def make_handler(skipped):
             # Script-Hub: /file/_start_/<raw url>/_end_/<name>.plugin
             if "/_end_/" in path:
                 name = Path(path.rsplit("/_end_/", 1)[1]).stem
-                self.send_body(plugin_text(name))
+                self.send_body(plugin_text(name, hub_icon))
                 return
             self.send_response(404)
             self.end_headers()
@@ -60,8 +66,9 @@ def make_handler(skipped):
     return Handler
 
 
-def run(skipped):
-    server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(set(skipped)))
+def run(skipped, hub_icon=None, local_icon=None):
+    server = ThreadingHTTPServer(
+        ("127.0.0.1", 0), make_handler(set(skipped), hub_icon))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
@@ -70,7 +77,7 @@ def run(skipped):
             out.mkdir()
             for name in NAMES:
                 (out / f"{name}.plugin").write_text(
-                    plugin_text(name), encoding="utf-8")
+                    plugin_text(name, local_icon), encoding="utf-8")
             (out / "README.md").write_text("旧 README\n", encoding="utf-8")
             base = f"http://127.0.0.1:{server.server_address[1]}"
             env = {
@@ -87,7 +94,9 @@ def run(skipped):
             )
             remaining = sorted(p.name for p in out.glob("*.plugin"))
             readme = (out / "README.md").read_text(encoding="utf-8")
-            return result, remaining, readme
+            contents = {p.name: p.read_text(encoding="utf-8")
+                        for p in out.glob("*.plugin")}
+            return result, remaining, readme, contents
     finally:
         server.shutdown()
         server.server_close()
@@ -102,24 +111,34 @@ def main():
     ok = True
     all_plugins = [f"{name}.plugin" for name in NAMES]
     # 4 个全 skipped：标红保留全部本地，退出 1，README 不重生成
-    result, remaining, readme = run(NAMES)
+    result, remaining, readme, _ = run(NAMES)
     ok &= check("全skipped保留退出1", result.returncode == 1
                 and remaining == all_plugins
                 and readme == "旧 README\n"
                 and "::error::" in result.stdout,
                 result.stdout + result.stderr)
     # 3 skipped + 1 ok（>半）：标红保留 skipped，退出 1
-    result, remaining, readme = run(["A", "B", "C"])
+    result, remaining, readme, _ = run(["A", "B", "C"])
     ok &= check("过半skipped保留退出1", result.returncode == 1
                 and remaining == all_plugins
                 and readme == "旧 README\n"
                 and "::error::" in result.stdout,
                 result.stdout + result.stderr)
     # 1 skipped + 3 ok（未过半）：照常删 skipped，退出 0
-    result, remaining, readme = run(["A"])
+    result, remaining, readme, _ = run(["A"])
     ok &= check("少数skipped照常删", result.returncode == 0
                 and remaining == ["B.plugin", "C.plugin", "D.plugin"]
                 and readme != "旧 README\n",
+                result.stdout + result.stderr)
+    # Script-Hub 给无图标模块随机塞哆啦A梦图标：每轮编号不同不算更新，
+    # 保留本地旧图标，更新数为 0
+    result, remaining, readme, contents = run(
+        [], hub_icon=DORAEMON.format(9999), local_icon=DORAEMON.format(1001))
+    ok &= check("随机图标不算更新", result.returncode == 0
+                and remaining == all_plugins
+                and "更新 0" in result.stdout
+                and all(DORAEMON.format(1001) in text
+                        for text in contents.values()),
                 result.stdout + result.stderr)
     print("全部通过" if ok else "有失败")
     return 0 if ok else 1
