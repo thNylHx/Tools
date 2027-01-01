@@ -1,14 +1,14 @@
 #!name=B站签到
 #!desc=打开哔哩哔哩时自动弹出带二维码的通知，扫码即可保存登录态（仅存本机）；支持直播每日签到、每日任务状态，可选分享与投币，按设定时间自动执行并通知。
 #!author=zhiaon
-#!icon=https://raw.githubusercontent.com/Toperlock/Quantumult/main/icon/Doraemon/Doraemon-1033.png
-#!version=v1.2.2
+#!icon=https://raw.githubusercontent.com/Toperlock/Quantumult/main/icon/Doraemon/Doraemon-1094.png
+#!version=v1.2.5
 #!system=ios
 
 [Argument]
 开启自动签到=switch,true,false,tag=开启自动签到, desc=开启自动签到
 自动分享视频=switch,true,false,tag=自动分享视频, desc=自动分享视频
-自动投币数量=input,"0",tag=自动投币数量, desc=自动投币数量
+自动投币数量=input,"-",tag=自动投币数量, desc=自动投币数量
 签到执行时间=input,"0 8 * * *",tag=签到执行时间, desc=签到执行时间
 开启失败通知=switch,true,false,tag=开启失败通知, desc=开启失败通知
 自动弹出二维码=switch,true,false,tag=自动弹出二维码, desc=自动弹出二维码
