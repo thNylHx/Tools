@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Pull-Surge-Rules.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则，清洗后提交并推送
-# date   : 2027-01-01 16:36:36
+# date   : 2027-01-01 17:02:00
 # author : ChatGPT JK789
-# ver    : 0.1.38
+# ver    : 0.1.39
 # ----------------------------------------
 
 name: 拉取 Surge 上游规则
@@ -486,6 +486,11 @@ jobs:
 
           for file in Ruleset/Surge/**/*.list "${RUNNER_TEMP}/ruleset-shards"/*.list Ruleset/mihomo/Block/*.list; do
               [[ -f "$file" ]] || continue
+
+              # BlockAds 由 Build-BlockAds-Ruleset 生成（按应用分组），本 workflow 不清洗不改头部
+              if [[ "$file" == "Ruleset/Surge/Block/BlockAds.list" ]]; then
+                  continue
+              fi
 
               # Fakeip 手工维护：正文逐字保留（*.lan、PDC._msDCS.*.* 等模式不能清洗），只维护头部
               case "$file" in
