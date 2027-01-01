@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+# 从 Ads_Block.list 提取小米相关域名，生成 AdGuard Home 格式规则
+# Ruleset/Surge/Block/XiaoMi-AdGuardHome.txt（||域名^，含子域名）。
+# 主体取小米生态后缀（xiaomi.com/.net、mi.com、hpplay 等），父子域名去重；
+# 电视统计与旧 XiaoMi.list 存活条目不在 Ads_Block 里，静态补充在下方常量，
+# 已被主体父域名覆盖的补充条目自动跳过。通用统计（bugly/umeng 等）不收。
+# 内容无变化时不改文件（含更新时间），避免无意义提交。
+
+import os
+import re
+import sys
+import tempfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+SOURCE = Path("Ruleset/Surge/Block/Ads_Block.list")
+TARGET = Path("Ruleset/Surge/Block/XiaoMi-AdGuardHome.txt")
+
+# 主体数量熔断：低于此数视为 Ads_Block 异常，中止并保留旧文件
+MIN_MAIN = 30
+
+ECOSYSTEM_SUFFIXES = (
+    "xiaomi.com", "xiaomi.net", "mi.com", "mi-img.com",
+    "hpplay.cn", "hpplay.com.cn", "xiaomixiaoai.com", "huami.com",
+)
+# 不在生态后缀内、但确属小米电视/投屏的域名
+EXTRA_DOMAINS = {
+    "ad.pandora.tv",
+    "hpplay.cdn.cibn.cc",
+    "tc.vpubmi.com",
+    "xiaomi-dtv.m.cn.miaozhen.com",
+    "xiaomiir.yaokantv.com",
+}
+# 电视统计补充：Ads_Block 里有整域规则，这里只取小米电视相关子域
+TV_SUPPLEMENT = [
+    "g.dtv.cn.miaozhen.com",
+    "kuyun.com",
+    "t7z.cupid.ptqy.gitv.tv",
+]
+# 旧 XiaoMi.list 存活补充：不在 Ads_Block 中，失效域名已剔除
+OLD_SUPPLEMENT = [
+    "api.hpplay.com.cn",
+    "ftp.hpplay.com.cn",
+    "leboapi.hpplay.com.cn",
+    "mishop.pandora.xiaomi.com",
+    "rp.hpplay.com.cn",
+    "userapi.hpplay.com.cn",
+]
+# 应用商店 CDN：旧清单条目，拦截可能影响应用下载，单独成段方便整段删除
+MARKET_CDN = [f"f{i}.market.mi-img.com" for i in range(1, 6)] + [
+    f"f{i}.market.xiaomi.com" for i in range(1, 6)
+]
+
+RULE_RE = re.compile(r"^DOMAIN(?:-SUFFIX)?,([^,\s]+)")
+
+
+def subsumed(domain, pool):
+    parts = domain.split(".")
+    return any(".".join(parts[i:]) in pool for i in range(1, len(parts) - 1))
+
+
+def extract_main(text):
+    domains = set()
+    for line in text.splitlines():
+        m = RULE_RE.match(line.strip())
+        if not m:
+            continue
+        domain = m.group(1).lower()
+        if domain in EXTRA_DOMAINS or any(
+            domain == s or domain.endswith("." + s) for s in ECOSYSTEM_SUFFIXES
+        ):
+            domains.add(domain)
+    return sorted(d for d in domains if not subsumed(d, domains))
+
+
+def build_sections(main):
+    sections = [("Ads_Block 提取", main)]
+    covered = set(main)
+    for title, supplement in (
+        ("电视统计补充", TV_SUPPLEMENT),
+        ("旧清单存活补充", OLD_SUPPLEMENT),
+        ("应用商店 CDN（旧清单条目，拦截可能影响应用下载，不需要可删本段）", MARKET_CDN),
+    ):
+        kept = [d for d in supplement if d not in covered and not subsumed(d, covered)]
+        covered.update(kept)
+        if kept:
+            sections.append((title, kept))
+    return sections
+
+
+def render(sections, ts):
+    total = sum(len(domains) for _, domains in sections)
+    lines = [
+        "! 规则名称: XiaoMi-AdGuardHome",
+        "! 规则说明: 小米电视、智能家居及 MIUI 广告/统计域名，AdGuard Home 格式",
+        "! 仓库作者: thNylHx",
+        "! 仓库地址: https://github.com/thNylHx/Tools",
+        f"! 规则数量: {total}",
+        f"! 更新时间: {ts}",
+        "! 来源: Ads_Block.list 小米相关规则提取，另补旧 XiaoMi.list 中仍存活的电视相关条目；已失效域名未收录",
+    ]
+    for title, domains in sections:
+        lines += ["", f"! ===== {title} ====="]
+        lines += [f"||{d}^" for d in domains]
+    return "\n".join(lines) + "\n", total
+
+
+def body_of(text):
+    # 去掉头部字段行，只比正文，更新时间变化不算内容变化
+    return [l for l in text.splitlines() if not l.startswith("! 规则") and
+            not l.startswith("! 仓库") and not l.startswith("! 更新时间") and
+            not l.startswith("! 来源")]
+
+
+def main(source=SOURCE, target=TARGET):
+    if not source.is_file() or source.stat().st_size == 0:
+        print(f"::error::缺少已清洗的 {source}", file=sys.stderr)
+        return 1
+    main_domains = extract_main(source.read_text(encoding="utf-8"))
+    if len(main_domains) < MIN_MAIN:
+        print(
+            f"::error::小米相关域名只提取到 {len(main_domains)} 条"
+            f"（低于熔断值 {MIN_MAIN}），疑似 Ads_Block 异常，中止以保留旧文件",
+            file=sys.stderr,
+        )
+        return 1
+    sections = build_sections(main_domains)
+    ts = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S")
+    content, total = render(sections, ts)
+    if target.is_file() and body_of(target.read_text(encoding="utf-8")) == body_of(content):
+        print(f"{target} 内容无变化，保留原文件（{total} 条规则）")
+        return 0
+    fd, tmp = tempfile.mkstemp(dir=target.parent, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(content)
+        os.replace(tmp, target)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+    print(f"已生成 {target}（{total} 条规则）")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

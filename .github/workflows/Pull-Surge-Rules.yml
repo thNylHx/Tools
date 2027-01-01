@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Pull-Surge-Rules.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则，清洗后提交并推送
-# date   : 2027-01-01 17:02:00
+# date   : 2027-01-01 19:37:57
 # author : ChatGPT JK789
-# ver    : 0.1.41
+# ver    : 0.1.42
 # ----------------------------------------
 
 name: 拉取 Surge 上游规则
@@ -22,6 +22,7 @@ on:
       - 'Ruleset/Surge/Other/Fakeip.list'
       - 'Ruleset/Surge/Other/Fakeip@cn.list'
       - '.github/scripts/ruleset-fuse.py'
+      - '.github/scripts/build-xiaomi-adguardhome.py'
 
 permissions: {}
 
@@ -877,6 +878,14 @@ jobs:
           mv -f "$out.tmp" "$out"
 
           echo "已生成 $out（${rule_count} 条规则）"
+
+      # 从清洗后的 Ads_Block 提取小米相关域名，生成 AdGuard Home 格式规则；
+      # 内容无变化时脚本不改文件，主体骤降时中止整轮保留旧文件
+      - name: 生成小米 AdGuard Home 规则
+        working-directory: ${{ github.workspace }}/Tools-repo
+        run: |
+          set -Eeuo pipefail
+          python3 .github/scripts/build-xiaomi-adguardhome.py
 
       - name: 提交并推送更新
         working-directory: ${{ github.workspace }}/Tools-repo
