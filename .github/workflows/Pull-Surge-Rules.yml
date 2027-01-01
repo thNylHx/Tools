@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Pull-Surge-Rules.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则，清洗后提交并推送
-# date   : 2026-12-27 11:32:44
+# date   : 2027-01-01 16:28:24
 # author : ChatGPT JK789
-# ver    : 0.1.36
+# ver    : 0.1.37
 # ----------------------------------------
 
 name: 拉取 Surge 上游规则
@@ -246,7 +246,7 @@ jobs:
               Ruleset/Surge/Block \
               Ruleset/Surge/Media \
               Ruleset/Surge/Other \
-              Ruleset/Surge/Temporary \
+              "${RUNNER_TEMP}/ruleset-shards" \
               Surge/Module
 
           manifest="${RUNNER_TEMP}/ruleset-manifest.tsv"
@@ -264,11 +264,16 @@ jobs:
               local entry="$1"
               local dest="${entry%%$'\t'*}"
               local url="${entry#*$'\t'}"
-              local part="${dest}.part"
+              # conf 里的 Temporary/ 只是逻辑前缀，分片实际暂存到 RUNNER_TEMP，不进仓库
+              local actual="$dest"
+              if [[ "$dest" == Ruleset/Surge/Temporary/* ]]; then
+                  actual="${RUNNER_TEMP}/ruleset-shards/$(basename "$dest")"
+              fi
+              local part="${actual}.part"
               local fail_file
 
               fail_file="$fail_dir/$(printf '%s' "$dest" | sha256sum | cut -d' ' -f1).log"
-              mkdir -p "$(dirname "$dest")"
+              mkdir -p "$(dirname "$actual")"
               if curl -fsSL --compressed \
                         --connect-timeout 15 --max-time 90 \
                         --retry 3 --retry-delay 3 --retry-all-errors \
@@ -284,8 +289,8 @@ jobs:
                           return 1
                       fi
                       # 大小骤降保留旧版
-                      if [[ -f "$dest" && "${MIN_KEEP_RATIO:-0}" -gt 0 ]]; then
-                          old_size="$(stat -c %s "$dest")"
+                      if [[ -f "$actual" && "${MIN_KEEP_RATIO:-0}" -gt 0 ]]; then
+                          old_size="$(stat -c %s "$actual")"
                           if (( old_size > 0 && size * 100 < old_size * MIN_KEEP_RATIO )); then
                               rm -f "$part"
                               printf '%s\t%s\t%s\n' "$dest" "$url" "内容校验失败（.mrs 大小从 ${old_size} 骤降至 ${size} 字节，低于 ${MIN_KEEP_RATIO}%，已保留旧版）" > "$fail_file"
@@ -311,7 +316,7 @@ jobs:
                       printf '%s\t%s\t%s\n' "$dest" "$url" "内容为错误页" > "$fail_file"
                       return 1
                   fi
-                  mv -f "$part" "$dest"
+                  mv -f "$part" "$actual"
               else
                   rm -f "$part"
                   printf '%s\t%s\t%s\n' "$dest" "$url" "下载或空文件" > "$fail_file"
@@ -395,9 +400,13 @@ jobs:
               shift
               # 输入缺失保留旧成品，不合并
               local missing_inputs=()
-              local file
+              local file actual
               for file in "$@"; do
-                  [[ -s "$file" ]] || missing_inputs+=("$file")
+                  actual="$file"
+                  if [[ "$file" == Ruleset/Surge/Temporary/* ]]; then
+                      actual="${RUNNER_TEMP}/ruleset-shards/$(basename "$file")"
+                  fi
+                  [[ -s "$actual" ]] || missing_inputs+=("$file")
               done
               if (( ${#missing_inputs[@]} > 0 )); then
                   if [[ -s "$output" ]]; then
@@ -420,9 +429,13 @@ jobs:
               mkdir -p "$(dirname "$output")"
               : > "$output"
               for file in "$@"; do
-                  if [[ -s "$file" ]]; then
+                  actual="$file"
+                  if [[ "$file" == Ruleset/Surge/Temporary/* ]]; then
+                      actual="${RUNNER_TEMP}/ruleset-shards/$(basename "$file")"
+                  fi
+                  if [[ -s "$actual" ]]; then
                       echo "  合并：$file"
-                      cat "$file" >> "$output"
+                      cat "$actual" >> "$output"
                       echo "" >> "$output"
                   else
                       echo "  缺失：$file"
@@ -469,7 +482,7 @@ jobs:
           snapshot="${SNAPSHOT:?未找到快照文件，请检查上一步是否执行}"
           echo "本次运行时间戳：${run_ts}"
 
-          for file in Ruleset/Surge/**/*.list Ruleset/mihomo/Block/*.list; do
+          for file in Ruleset/Surge/**/*.list "${RUNNER_TEMP}/ruleset-shards"/*.list Ruleset/mihomo/Block/*.list; do
               [[ -f "$file" ]] || continue
 
               # Fakeip 手工维护，跳过清洗
@@ -605,7 +618,7 @@ jobs:
               echo "完成：$file（${line_count} 条，更新于 ${updated}）"
           done
 
-      - name: 把 Temporary 分片复制到目标目录
+      - name: 把暂存分片复制到目标目录
         working-directory: ${{ github.workspace }}/Tools-repo
         run: |
           set -Eeuo pipefail
@@ -632,7 +645,7 @@ jobs:
           : > "$auto_log"
           while IFS= read -r dest; do
               [[ -n "$dest" ]] || continue
-              src="Ruleset/Surge/Temporary/$(basename "$dest")"
+              src="${RUNNER_TEMP}/ruleset-shards/$(basename "$dest")"
               if [[ ! -s "$src" ]]; then
                   # 分片缺失保留旧版
                   echo "::warning::分片缺失，保留旧版：${dest}"
@@ -694,7 +707,7 @@ jobs:
                   sed -i -E "s|^# 更新时间:.*|# 更新时间: ${old_ts}|" "$dest"
                   kept_ts=$((kept_ts + 1))
               fi
-              echo "复制：${src} -> ${dest}"
+              echo "复制：$(basename "$src") -> ${dest}"
               copied=$((copied + 1))
           done < "$copy_map"
           skipped_total="$(wc -l < "$skipped_log" | tr -d ' ')"
