@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # 从四个模块目录的 [Rule] 段提取去广告规则，生成 Ruleset/Surge/Block/BlockAds.list
 # 来源：Surge/ikelee（只要 *_ads.sgmodule）、Surge/xingjiu29、Surge/Hey-sayiwanna、
-# Surge/zhiaon（后三者按 #!name 含去广告/净化/Pure/AdBlock 过滤）。
+# Surge/zhiaon（后三者全部模块）。除指定排除域名外不排除其他规则。
 # 只收 REJECT 规则：剥策略后缀，DIRECT 放行规则不进规则集，SCRIPT/参数占位符跳过。
 # 按应用名拼音分组，全局去重（同一规则只留首个应用下）。
 # 内容无变化时不改文件（含更新时间），避免无意义提交。
@@ -23,7 +23,7 @@ TARGET = Path("Ruleset/Surge/Block/BlockAds.list")
 SOURCES = [
     ("Surge/ikelee", lambda name, mod_name: name.endswith("_ads.sgmodule")),
     ("Surge/xingjiu29", None),
-    ("Surge/Hey-sayiwanna", lambda name, mod_name: "Pure" in name or "AdBlock" in name),
+    ("Surge/Hey-sayiwanna", None),
     ("Surge/zhiaon", None),
 ]
 
@@ -33,7 +33,6 @@ EXCLUDED_RULES = {
     "DOMAIN-SUFFIX,jr.jd.com",    # 京东金融
 }
 
-AD_NAME_RE = re.compile(r"去广告|净化|广告拦截|pure|adblock", re.I)
 ALLOWED_TYPES = {
     "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD",
     "IP-CIDR", "IP-CIDR6", "IP-ASN", "URL-REGEX", "USER-AGENT",
@@ -119,8 +118,7 @@ def main():
             if name_filter is not None:
                 if not name_filter(path.name, mod_name):
                     continue
-            elif not AD_NAME_RE.search(mod_name):
-                continue
+            # name_filter 为 None 的目录全部模块都取
             if not rules:
                 continue
             count += 1
