@@ -8,7 +8,7 @@ updates:
     schedule:
       interval: "daily"
       timezone: "Asia/Hong_Kong"
-      # 避开 02:07-02:45 四个同步 workflow 的窗口，挪到 04:30
-      time: "04:30"
+      # 香港下午 17:56，避开夜间同步链与高峰分钟
+      time: "17:56"
     pull-request-branch-name:
       separator: "-"

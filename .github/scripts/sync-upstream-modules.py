@@ -266,7 +266,7 @@ def write_readme(paths):
         only,
         (
             "- 更新由 Actions 每日自动同步（`.github/workflows/Convert-Loon.yml`，"
-            "每天香港时间 02:07，也可手动触发），单个下载失败保留旧版，"
+            "每天香港时间 01:47，也可手动触发），单个下载失败保留旧版，"
             "上游确认删除才删本地。"
         ),
         "- 未真机测试。",

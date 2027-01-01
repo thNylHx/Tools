@@ -3,7 +3,7 @@
 # desc   : 清理 Actions 旧运行记录：保留 7 天、每 workflow 至少 10 条
 # date   : 2027-01-01
 # author : Muse
-# ver    : 0.1.0
+# ver    : 0.1.1
 # ----------------------------------------
 
 name: 清理 Actions 旧记录
@@ -11,8 +11,8 @@ name: 清理 Actions 旧记录
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 03:17
-    - cron: '17 19 * * *'
+    # cron 是 UTC，对应香港 18:50，避开 UTC 00/06/12 高峰小时与整点分钟
+    - cron: '50 10 * * *'
   push:
     branches: [main]
     paths:

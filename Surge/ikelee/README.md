@@ -282,5 +282,5 @@ ikelee 的 275 个 Surge 模块，由 Actions 把 [kelee.one](https://kelee.one/
 
 说明：
 
-- 更新由 Actions 每日自动同步（`.github/workflows/Convert-Loon.yml`，每天香港时间 02:07，也可手动触发），单个转换失败保留旧版，上游插件删除会自动删本地模块；从清单删来源时，手动删本目录里对应的旧文件。
+- 更新由 Actions 每日自动同步（`.github/workflows/Convert-Loon.yml`，每天香港时间 01:47，也可手动触发），单个转换失败保留旧版，上游插件删除会自动删本地模块；从清单删来源时，手动删本目录里对应的旧文件。
 - 未逐个真机测试。
