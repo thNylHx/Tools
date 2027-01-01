@@ -106,8 +106,8 @@ def clean_rule(raw, stats, direct_set):
     if rtype not in ALLOWED_TYPES:
         stats["unknown_type"] += 1
         return None
-    # 剥掉残留选项后缀（no-resolve/extended-matching/pre-matching），规则集只留规则本身
-    raw = re.sub(r",(no-resolve|extended-matching|pre-matching)$", "", raw, flags=re.I)
+    # 剥掉残留选项后缀（no-resolve/extended-matching/pre-matching），含 AND/OR/NOT 括号内
+    raw = re.sub(r",(no-resolve|extended-matching|pre-matching)(?=[),]|$)", "", raw, flags=re.I)
     return raw
 
 

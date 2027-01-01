@@ -1,8 +1,8 @@
 # 规则名称: BlockAds
 # 仓库作者: thNylHx
 # 仓库地址: https://github.com/thNylHx/Tools
-# 规则数量: 965
-# 更新时间: 2027-01-01 17:15:56
+# 规则数量: 961
+# 更新时间: 2027-01-01 17:17:02
 
 # ======= 0 ======= #
 # 360摄像机
@@ -396,14 +396,14 @@ DOMAIN,api-ad-product.huxiu.com
 # ======= J ======= #
 # 京东
 URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com\/diagnose\?"
-AND,((DOMAIN,api.m.jd.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((DOMAIN,beta-api.m.jd.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((DOMAIN-SUFFIX,jd.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN-SUFFIX,jddj.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN-SUFFIX,360buyimg.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN-SUFFIX,360buy.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN-SUFFIX,3.cn,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN-SUFFIX,jdcloud.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN,api.m.jd.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,beta-api.m.jd.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN-SUFFIX,jd.com),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,jddj.com),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,360buyimg.com),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,360buy.com),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,3.cn),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,jdcloud.com),(PROTOCOL,QUIC))
 DOMAIN,dns.jd.com
 DOMAIN,httpdns.jdcloud.com
 IP-CIDR,101.124.19.122/32
@@ -599,9 +599,9 @@ DOMAIN,th-a.pinduoduo.com
 DOMAIN,ta-a.pinduoduo.com
 DOMAIN,meta.pinduoduo.com
 DOMAIN,apm-a.pinduoduo.com
-AND,((DOMAIN-SUFFIX,pinduoduo.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN-SUFFIX,yangkeduo.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN-SUFFIX,pinduoduo.net,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,pinduoduo.com),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,yangkeduo.com),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,pinduoduo.net),(PROTOCOL,QUIC))
 DOMAIN,titan-mt.pinduoduo.com
 DOMAIN,titan.yangkeduo.com
 DOMAIN,titan-a.pinduoduo.com
@@ -627,37 +627,37 @@ IP-CIDR,101.35.212.35/32
 IP-CIDR,81.69.130.131/32
 IP-CIDR,81.69.130.121/32
 IP-CIDR,121.5.84.85/32
-AND,((URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/d\d?\?,extended-matching),(USER-AGENT,*pinduoduo*))
-AND,((URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?:\/v?\d+)?\/d\d?\?,extended-matching),(USER-AGENT,*pinduoduo*))
+AND,((URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/d\d?\?),(USER-AGENT,*pinduoduo*))
+AND,((URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?:\/v?\d+)?\/d\d?\?),(USER-AGENT,*pinduoduo*))
 URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/d[0-9]+(?:\?|$)
 URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/d[0-9]+(?:\?|$)
-AND,((IP-CIDR,36.152.46.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,117.185.242.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,117.185.244.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,183.194.214.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,114.110.98.0/23,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,49.235.102.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,81.69.104.17/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,81.69.104.33/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,81.69.105.47/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,81.69.105.56/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,81.69.116.33/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,81.69.204.21/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,111.231.95.17/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,111.231.130.223/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,212.129.232.162/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,81.69.208.23/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,49.234.252.81/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,175.24.144.100/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,101.226.73.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,101.226.147.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,101.226.152.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,180.163.214.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,58.217.134.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,116.128.184.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,220.196.137.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,223.167.252.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
-AND,((IP-CIDR,58.240.182.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,36.152.46.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,117.185.242.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,117.185.244.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,183.194.214.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,114.110.98.0/23),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,49.235.102.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,81.69.104.17/32),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,81.69.104.33/32),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,81.69.105.47/32),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,81.69.105.56/32),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,81.69.116.33/32),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,81.69.204.21/32),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,111.231.95.17/32),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,111.231.130.223/32),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,212.129.232.162/32),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,81.69.208.23/32),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,49.234.252.81/32),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,175.24.144.100/32),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,101.226.73.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,101.226.147.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,101.226.152.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,180.163.214.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,58.217.134.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,116.128.184.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,220.196.137.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,223.167.252.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
+AND,((IP-CIDR,58.240.182.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))))
 DOMAIN,th.yangkeduo.com
 DOMAIN,ta.yangkeduo.com
 DOMAIN,abtk.pinduoduo.com
@@ -838,29 +838,26 @@ AND,((DOMAIN,trade-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
 AND,((DOMAIN,trade-acs.m.taobao.com),(PROTOCOL,QUIC))
 AND,((DOMAIN,waimai-guide.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
 AND,((DOMAIN,waimai-guide.ele.me),(PROTOCOL,QUIC))
-AND,((PROTOCOL,QUIC),(OR,((IP-CIDR,59.82.0.0/16,no-resolve),(IP-CIDR,203.119.0.0/16,no-resolve),(IP-CIDR,106.11.0.0/16,no-resolve),(IP-CIDR,140.205.0.0/16,no-resolve))))
-AND,((DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(OR,((IP-CIDR,59.82.0.0/16,no-resolve),(IP-CIDR,203.119.0.0/16,no-resolve),(IP-CIDR,106.11.0.0/16,no-resolve),(IP-CIDR,140.205.0.0/16,no-resolve))))
+AND,((PROTOCOL,QUIC),(OR,((IP-CIDR,59.82.0.0/16),(IP-CIDR,203.119.0.0/16),(IP-CIDR,106.11.0.0/16),(IP-CIDR,140.205.0.0/16))))
+AND,((DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(OR,((IP-CIDR,59.82.0.0/16),(IP-CIDR,203.119.0.0/16),(IP-CIDR,106.11.0.0/16),(IP-CIDR,140.205.0.0/16))))
 DOMAIN,mtl.alibaba-inc.com
 
 # 淘宝Global
-AND,((DOMAIN-SUFFIX,taobao.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN,guide-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((DOMAIN,acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((DOMAIN,trade-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((IP-CIDR,106.11.232.233/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
-AND,((IP-CIDR,59.82.9.210/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
-AND,((IP-CIDR,203.119.204.182/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
-AND,((IP-CIDR,59.82.121.181/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
-AND,((IP-CIDR,203.119.204.182/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443))
-AND,((IP-CIDR,59.82.121.181/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443))
-AND,((IP-CIDR,223.242.32.2/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
-AND,((IP-CIDR,223.242.32.3/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
-AND,((IP-CIDR,223.242.32.2/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443))
-AND,((IP-CIDR,223.242.32.3/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443))
-AND,((IP-CIDR,47.246.0.0/16,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))),(NOT,((DOMAIN-SUFFIX,co,extended-matching))))
-AND,((IP-CIDR,47.251.0.0/16,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))),(NOT,((DOMAIN-SUFFIX,co,extended-matching))))
-AND,((IP-CIDR,47.246.0.0/16,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443))
-AND,((IP-CIDR,47.251.0.0/16,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443))
+AND,((DOMAIN-SUFFIX,taobao.com),(PROTOCOL,QUIC))
+AND,((IP-CIDR,106.11.232.233/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,59.82.9.210/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,203.119.204.182/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,59.82.121.181/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,203.119.204.182/32),(PROTOCOL,UDP),(DEST-PORT,443))
+AND,((IP-CIDR,59.82.121.181/32),(PROTOCOL,UDP),(DEST-PORT,443))
+AND,((IP-CIDR,223.242.32.2/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,223.242.32.3/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,223.242.32.2/32),(PROTOCOL,UDP),(DEST-PORT,443))
+AND,((IP-CIDR,223.242.32.3/32),(PROTOCOL,UDP),(DEST-PORT,443))
+AND,((IP-CIDR,47.246.0.0/16),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))),(NOT,((DOMAIN-SUFFIX,co))))
+AND,((IP-CIDR,47.251.0.0/16),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn))),(NOT,((DOMAIN-SUFFIX,co))))
+AND,((IP-CIDR,47.246.0.0/16),(PROTOCOL,UDP),(DEST-PORT,443))
+AND,((IP-CIDR,47.251.0.0/16),(PROTOCOL,UDP),(DEST-PORT,443))
 DOMAIN,amdc.alibabachengdun.com
 DOMAIN,httpdns.alicdn.com
 DOMAIN,ifs.tanx.com
@@ -873,18 +870,17 @@ IP-CIDR,59.82.34.147/32
 URL-REGEX,^https?:\/\/(?:\d+\.\d+\.\d+\.\d+|\[[0-9a-fA-F:]+\])(?::\d+)?\/amdc\/mobileDispatch
 
 # 淘宝闪购
-AND,((DOMAIN-SUFFIX,ele.me,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN-SUFFIX,elemecdn.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN-SUFFIX,alicdn.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN-SUFFIX,aliyuncs.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN,waimai-guide.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((DOMAIN,mtop.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((DOMAIN,shopping.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((DOMAIN,alsc-buy2.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((DOMAIN,trade.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((DOMAIN,rsc-api.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((DOMAIN,alsc-config.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((DOMAIN,openacs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN-SUFFIX,ele.me),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,elemecdn.com),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,alicdn.com),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,aliyuncs.com),(PROTOCOL,QUIC))
+AND,((DOMAIN,mtop.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,shopping.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,alsc-buy2.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,trade.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,rsc-api.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,alsc-config.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,openacs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
 DOMAIN,o2oad.elemecdn.com
 DOMAIN,amdc.m.ele.me
 DOMAIN,tunion-api.m.taobao.com
@@ -901,15 +897,15 @@ DOMAIN,m-adash.m.taobao.com
 URL-REGEX,"^http:\/\/[\d\.:]*\/?(defaultts\.tc|vmind\.qqvideo\.tc|finderpdd\.video)\.qq\.com\/\w+"
 URL-REGEX,"^http:\/\/apd-vlive\.apdcdn\.tc\.qq\.com\/vmind\.qqvideo\.tc\.qq\.com\/\w+"
 URL-REGEX,"^http:\/\/apd-\w+\.v\.smtcdns\.com\/(defaultts|omts|vmind\.qqvideo)\.tc\.qq\.com\/\w+"
-AND,((IP-CIDR,61.181.203.226/32,no-resolve),(PROTOCOL,QUIC))
-AND,((IP-CIDR,113.108.28.233/32,no-resolve),(PROTOCOL,QUIC))
-AND,((DOMAIN,i.video.qq.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN,iacc.qq.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN,pbaccess.video.qq.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN,tpbaccess.video.qq.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN,config.ab.qq.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN,rdelivery.qq.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN-SUFFIX,l.qq.com,extended-matching),(NOT,((DOMAIN,fairplay.l.qq.com,extended-matching))),(PROTOCOL,QUIC))
+AND,((IP-CIDR,61.181.203.226/32),(PROTOCOL,QUIC))
+AND,((IP-CIDR,113.108.28.233/32),(PROTOCOL,QUIC))
+AND,((DOMAIN,i.video.qq.com),(PROTOCOL,QUIC))
+AND,((DOMAIN,iacc.qq.com),(PROTOCOL,QUIC))
+AND,((DOMAIN,pbaccess.video.qq.com),(PROTOCOL,QUIC))
+AND,((DOMAIN,tpbaccess.video.qq.com),(PROTOCOL,QUIC))
+AND,((DOMAIN,config.ab.qq.com),(PROTOCOL,QUIC))
+AND,((DOMAIN,rdelivery.qq.com),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,l.qq.com),(NOT,((DOMAIN,fairplay.l.qq.com))),(PROTOCOL,QUIC))
 DOMAIN,iacc.stgw.qq.com
 DOMAIN,tacc.video.qq.com
 DOMAIN,v6-accvideo.wns.qq.com
@@ -924,7 +920,7 @@ DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com
 DOMAIN-SUFFIX,miaozhen.com
 
 # 腾讯视频HD
-AND,((DOMAIN,bypass.video.qq.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN,bypass.video.qq.com),(PROTOCOL,QUIC))
 DOMAIN,omgid.qq.com
 DOMAIN,apd-pcdnvodstat.teg.tencent-cloud.net
 DOMAIN,trace.inlong.qq.com
@@ -969,14 +965,14 @@ DOMAIN,kylin.im.weibo.cn
 DOMAIN,quicgateway.im.weibo.cn
 DOMAIN,quic.im.weibo.cn
 AND,((DOMAIN-SUFFIX,im.weibo.cn),(OR,((DEST-PORT,8080),(DEST-PORT,8070))),(NOT,((DOMAIN,api.im.weibo.cn))),(NOT,((DOMAIN,quicapi.im.weibo.cn))))
-AND,((IP-CIDR,116.133.8.132/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
-AND,((IP-CIDR,111.13.225.45/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
-AND,((IP-CIDR,49.7.37.32/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
-AND,((IP-CIDR,125.94.246.102/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
-AND,((IP-CIDR,36.51.224.17/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
-AND,((IP-CIDR,202.108.0.32/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
-AND,((IP-CIDR,36.51.224.90/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
-AND,((IP-CIDR,111.13.89.162/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+AND,((IP-CIDR,116.133.8.132/32),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+AND,((IP-CIDR,111.13.225.45/32),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+AND,((IP-CIDR,49.7.37.32/32),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+AND,((IP-CIDR,125.94.246.102/32),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+AND,((IP-CIDR,36.51.224.17/32),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+AND,((IP-CIDR,202.108.0.32/32),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+AND,((IP-CIDR,36.51.224.90/32),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+AND,((IP-CIDR,111.13.89.162/32),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
 DOMAIN,dns.weibo.cn
 DOMAIN,spotlight.sinaimg.cn
 URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?appkey=
@@ -1021,25 +1017,25 @@ DOMAIN,ad.snailsleep.net
 
 # ======= X ======= #
 # 香港抖音
-AND,((IP-CIDR,101.126.58.201/32,no-resolve),(DEST-PORT,6443))
-AND,((IP-CIDR,110.249.199.75/32,no-resolve),(DEST-PORT,6443))
-AND,((IP-CIDR,111.225.147.191/32,no-resolve),(DEST-PORT,6443))
-AND,((IP-CIDR,111.63.61.101/32,no-resolve),(DEST-PORT,6443))
-AND,((IP-CIDR,220.243.141.0/32,no-resolve),(DEST-PORT,6443))
+AND,((IP-CIDR,101.126.58.201/32),(DEST-PORT,6443))
+AND,((IP-CIDR,110.249.199.75/32),(DEST-PORT,6443))
+AND,((IP-CIDR,111.225.147.191/32),(DEST-PORT,6443))
+AND,((IP-CIDR,111.63.61.101/32),(DEST-PORT,6443))
+AND,((IP-CIDR,220.243.141.0/32),(DEST-PORT,6443))
 AND,((OR,((DOMAIN-SUFFIX,bytegecko.com),(DOMAIN-SUFFIX,byteeffecttos.com))),(DOMAIN-KEYWORD,ncdn))
 
 # 闲鱼
-AND,((DOMAIN-SUFFIX,goofish.com,extended-matching),(PROTOCOL,QUIC))
-AND,((DOMAIN,acs.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((DOMAIN,g-acs.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((DOMAIN,h5.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-AND,((IP-CIDR,59.82.113.36/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
-AND,((IP-CIDR,59.82.9.241/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
-AND,((IP-CIDR,59.82.121.221/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
-AND,((IP-CIDR,59.82.9.241/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443))
-AND,((IP-CIDR,59.82.121.221/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443))
-AND,((IP-CIDR,221.231.83.17/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
-AND,((IP-CIDR,221.231.83.18/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((DOMAIN-SUFFIX,goofish.com),(PROTOCOL,QUIC))
+AND,((DOMAIN,acs.m.goofish.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,g-acs.m.goofish.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,h5.m.goofish.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((IP-CIDR,59.82.113.36/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,59.82.9.241/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,59.82.121.221/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,59.82.9.241/32),(PROTOCOL,UDP),(DEST-PORT,443))
+AND,((IP-CIDR,59.82.121.221/32),(PROTOCOL,UDP),(DEST-PORT,443))
+AND,((IP-CIDR,221.231.83.17/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,221.231.83.18/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
 DOMAIN,amdc.m.goofish.com
 DOMAIN,fourier.taobao.com
 
@@ -1048,7 +1044,7 @@ DOMAIN,ad.lovefree.cc
 DOMAIN-SUFFIX,adwanji.com
 
 # 小蚕霸王餐
-AND,((DOMAIN,gw.xiaocantech.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN,gw.xiaocantech.com),(PROTOCOL,QUIC))
 DOMAIN-SUFFIX,baihemob.com
 DOMAIN-SUFFIX,shunchangzhixing.com
 DOMAIN,adimage.bwton.com
