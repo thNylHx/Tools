@@ -3,8 +3,8 @@
 #!author = RuCu6 Keywos fmz200 可莉🅥 QingRex
 #!category = Block Ads
 #!tag = 广告拦截规则合集模块
-#!Rule = 21560
-#!updated = 2027-01-01 17:00:35
+#!Rule = 21596
+#!updated = 2027-01-01 17:06:16
 
 
 [Rule]
@@ -421,6 +421,7 @@ DOMAIN,android.bugly.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,andrqd.play.aiseet.atianqi.com,REJECT,extended-matching,pre-matching
 DOMAIN,ap.dongdianqiu.com,REJECT,extended-matching,pre-matching
 DOMAIN,ap.dongqiudi.com,REJECT,extended-matching,pre-matching
+DOMAIN,apd-pcdnvodstat.teg.tencent-cloud.net,REJECT,extended-matching,pre-matching
 DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net,REJECT,extended-matching,pre-matching
 DOMAIN,apd-pcdnwxnat.teg.tencent-cloud.net,REJECT,extended-matching,pre-matching
 DOMAIN,apd-pcdnwxstat.teg.tencent-cloud.net,REJECT,extended-matching,pre-matching
@@ -518,6 +519,7 @@ DOMAIN,b2.mail.ru,REJECT,extended-matching,pre-matching
 DOMAIN,badjs.weixinbridge.com,REJECT,extended-matching,pre-matching
 DOMAIN,baichuan-sdk.alicdn.com,REJECT,extended-matching,pre-matching
 DOMAIN,baichuan-sdk.taobao.com,REJECT,extended-matching,pre-matching
+DOMAIN,banners.itunes.apple.com,REJECT,extended-matching,pre-matching
 DOMAIN,bdad.123pan.cn,REJECT,extended-matching,pre-matching
 DOMAIN,bdapi-ads.realmemobile.com,REJECT,extended-matching,pre-matching
 DOMAIN,bdapi-in-ads.realmemobile.com,REJECT,extended-matching,pre-matching
@@ -730,6 +732,7 @@ DOMAIN,fclog.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN,feed-image.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN,feedback-c.zijieapi.com,REJECT,extended-matching,pre-matching
 DOMAIN,fg.knlk2md.cn,REJECT,extended-matching,pre-matching
+DOMAIN,fides-pol.apple.com,REJECT,extended-matching,pre-matching
 DOMAIN,file.daihuo.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,firebaselogging-pa.googleapis.com,REJECT,extended-matching,pre-matching
 DOMAIN,flash.sec.miui.com,REJECT,extended-matching,pre-matching
@@ -858,6 +861,7 @@ DOMAIN,iadmoo.apple.com,REJECT,extended-matching,pre-matching
 DOMAIN,iadmusicmat.music.126.net,REJECT,extended-matching,pre-matching
 DOMAIN,iadmusicmatvideo.music.126.net,REJECT,extended-matching,pre-matching
 DOMAIN,iadsdk.apple.com,REJECT,extended-matching,pre-matching
+DOMAIN,iadworkbench.apple.com,REJECT,extended-matching,pre-matching
 DOMAIN,ifacelog.iqiyi.com,REJECT,extended-matching,pre-matching
 DOMAIN,ifengad.3g.ifeng.com,REJECT,extended-matching,pre-matching
 DOMAIN,iflow.uczzd.cn,REJECT,extended-matching,pre-matching
@@ -1152,6 +1156,7 @@ DOMAIN,o4504926511693824.ingest.sentry.io,REJECT,extended-matching,pre-matching
 DOMAIN,offerwall.yandex.net,REJECT,extended-matching,pre-matching
 DOMAIN,offnavi.map.baidu.com,REJECT,extended-matching,pre-matching
 DOMAIN,ogads-pa.clients6.google.com,REJECT,extended-matching,pre-matching
+DOMAIN,omgid.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,omgmta.play.aiseet.atianqi.com,REJECT,extended-matching,pre-matching
 DOMAIN,open-set-api.shenshiads.com,REJECT,extended-matching,pre-matching
 DOMAIN,open.e.kuaishou.cn,REJECT,extended-matching,pre-matching
@@ -1246,6 +1251,7 @@ DOMAIN,questions-adv.ozon.ru,REJECT,extended-matching,pre-matching
 DOMAIN,quic.im.weibo.cn,REJECT,extended-matching,pre-matching
 DOMAIN,quic.pinduoduo.com,REJECT,extended-matching,pre-matching
 DOMAIN,quicgateway.im.weibo.cn,REJECT,extended-matching,pre-matching
+DOMAIN,qwapi.apple.com,REJECT,extended-matching,pre-matching
 DOMAIN,qzs.gdtimg.com,REJECT,extended-matching,pre-matching
 DOMAIN,qzs.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,r.51wnl-cq.com,REJECT,extended-matching,pre-matching
@@ -1561,6 +1567,7 @@ DOMAIN,tpns.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,tpstelemetry.tencent.com,REJECT,extended-matching,pre-matching
 DOMAIN,tr-asia.adsmoloco.com,REJECT,extended-matching,pre-matching
 DOMAIN,trace.aqyad.com,REJECT,extended-matching,pre-matching
+DOMAIN,trace.inlong.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,trace.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,tracelog-debug.aiclk.com,REJECT,extended-matching,pre-matching
 DOMAIN,tracelog-debug.qquanquan.com,REJECT,extended-matching,pre-matching
@@ -4727,6 +4734,7 @@ DOMAIN-SUFFIX,adview.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,advlion.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,advmob.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,advombat.ru,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,advp.apple.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adwanji.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adwasu.wasu.tv,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adwbs.ximalaya.com,REJECT,extended-matching,pre-matching
@@ -4944,6 +4952,7 @@ DOMAIN-SUFFIX,ajvznxaox.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ak.dxsvr.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ak.sascdn.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ak7ko01zs.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,akadns.net,Proxy,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,akamai-apigateway-gio-analytics.tesla.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,akamai-apigateway-gio-analytics.tesla.cn.eo.dnse4.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,akamai-apigateway-sentry.tesla.cn,REJECT,extended-matching,pre-matching
@@ -10726,6 +10735,7 @@ DOMAIN-SUFFIX,iad-04.braze.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,iad-05.braze.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,iad-06.braze.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,iad-08.braze.com,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,iad-apple.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,iad.appboy.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,iad.apple.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,iadc.qwapi.com,REJECT,extended-matching,pre-matching
@@ -15364,6 +15374,7 @@ DOMAIN-SUFFIX,push.126.net,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,push.5z5zw.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,push.air-matters.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,push.app.autohome.com.cn,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,push.apple.com,Proxy,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,push.com2us.net,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,push.douban.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,push.feng.com,REJECT,extended-matching,pre-matching
@@ -21039,6 +21050,7 @@ DOMAIN-KEYWORD,adsrvmedia,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,adsserving,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,adsystem,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,adwords,REJECT,extended-matching,pre-matching
+DOMAIN-KEYWORD,apple.com.edgekey.net,Proxy,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,applog-hl.fqnovel.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,applog-lf.amemv.com,REJECT,extended-matching,pre-matching
 DOMAIN-KEYWORD,applog-lf.fqnovel.com,REJECT,extended-matching,pre-matching
@@ -21219,6 +21231,11 @@ IP-CIDR,124.232.160.178/32,REJECT,no-resolve,pre-matching
 IP-CIDR,14.29.101.160/32,REJECT,no-resolve,pre-matching
 IP-CIDR,14.29.101.168/32,REJECT,no-resolve,pre-matching
 IP-CIDR,14.29.101.169/32,REJECT,no-resolve,pre-matching
+IP-CIDR,17.188.128.0/18,Proxy,REJECT,no-resolve,pre-matching
+IP-CIDR,17.188.20.0/23,Proxy,REJECT,no-resolve,pre-matching
+IP-CIDR,17.249.0.0/16,Proxy,REJECT,no-resolve,pre-matching
+IP-CIDR,17.252.0.0/16,Proxy,REJECT,no-resolve,pre-matching
+IP-CIDR,17.57.144.0/22,Proxy,REJECT,no-resolve,pre-matching
 IP-CIDR,175.6.223.15/32,REJECT,no-resolve,pre-matching
 IP-CIDR,180.166.52.24/32,REJECT,no-resolve,pre-matching
 IP-CIDR,180.76.76.200/32,REJECT,no-resolve,pre-matching
@@ -21294,6 +21311,8 @@ IP-CIDR,81.69.130.121/32,REJECT,no-resolve,pre-matching
 IP-CIDR,81.69.130.131/32,REJECT,no-resolve,pre-matching
 IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT,no-resolve,pre-matching
 IP-CIDR6,2402:db40:5100:1011::5/128,REJECT,no-resolve,pre-matching
+IP-CIDR6,2403:300:a42::/48,Proxy,REJECT,no-resolve,pre-matching
+IP-CIDR6,2403:300:a51::/48,Proxy,REJECT,no-resolve,pre-matching
 IP-CIDR6,2405:1480:1000:3::1e/128,REJECT,no-resolve,pre-matching
 IP-CIDR6,2405:1480:2000:3::5/128,REJECT,no-resolve,pre-matching
 IP-CIDR6,2405:1480:3000:300f::300f/128,REJECT,no-resolve,pre-matching
@@ -21309,6 +21328,8 @@ IP-CIDR6,2408:4001:f00::bc/128,REJECT,no-resolve,pre-matching
 IP-CIDR6,2408:4001:f10::1f2/128,REJECT,no-resolve,pre-matching
 IP-CIDR6,2408:4001:f10::c6/128,REJECT,no-resolve,pre-matching
 IP-CIDR6,2408:4001:f10::fe/128,REJECT,no-resolve,pre-matching
+IP-CIDR6,2620:149:a44::/48,Proxy,REJECT,no-resolve,pre-matching
+IP-CIDR6,2a01:b740:a42::/48,Proxy,REJECT,no-resolve,pre-matching
 URL-REGEX,"^http:\/\/[\d\.:]*\/?(defaultts\.tc|vmind\.qqvideo\.tc|finderpdd\.video)\.qq\.com\/\w+",REJECT,extended-matching
 URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com\/diagnose\?",REJECT,extended-matching
 URL-REGEX,"^http:\/\/apd-\w+\.v\.smtcdns\.com\/(defaultts|omts|vmind\.qqvideo)\.tc\.qq\.com\/\w+",REJECT,extended-matching
@@ -21431,8 +21452,12 @@ AND,((DOMAIN,api-sea.chagee.com),(PROTOCOL,QUIC)),REJECT,pre-matching
 AND,((DOMAIN,api.m.jd.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT,pre-matching
 AND,((DOMAIN,api.pinduoduo.com),(PROTOCOL,QUIC)),REJECT,pre-matching
 AND,((DOMAIN,beta-api.m.jd.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT,pre-matching
+AND,((DOMAIN,bypass.video.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT,pre-matching
+AND,((DOMAIN,c.apple.news),(PROTOCOL,QUIC)),REJECT,pre-matching
 AND,((DOMAIN,config.ab.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT,pre-matching
 AND,((DOMAIN,g-acs.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT,pre-matching
+AND,((DOMAIN,gae2-spclient.spotify.com),(PROTOCOL,QUIC)),REJECT,pre-matching
+AND,((DOMAIN,guc3-spclient.spotify.com),(PROTOCOL,QUIC)),REJECT,pre-matching
 AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT,pre-matching
 AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT,pre-matching
 AND,((DOMAIN,guide-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT,pre-matching
@@ -21452,6 +21477,7 @@ AND,((DOMAIN,poplayer.template.alibaba.com),(PROTOCOL,QUIC)),REJECT,pre-matching
 AND,((DOMAIN,rdelivery.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT,pre-matching
 AND,((DOMAIN,rsc-api.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT,pre-matching
 AND,((DOMAIN,shopping.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT,pre-matching
+AND,((DOMAIN,spclient.wg.spotify.com),(PROTOCOL,QUIC)),REJECT,pre-matching
 AND,((DOMAIN,tpbaccess.video.qq.com,extended-matching),(PROTOCOL,QUIC)),REJECT,pre-matching
 AND,((DOMAIN,trade-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT,pre-matching
 AND,((DOMAIN,trade-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT,pre-matching
@@ -21497,6 +21523,7 @@ AND,((IP-CIDR,101.126.58.201/32),(DEST-PORT,6443)),REJECT,pre-matching
 AND,((IP-CIDR,101.226.147.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT,pre-matching
 AND,((IP-CIDR,101.226.152.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT,pre-matching
 AND,((IP-CIDR,101.226.73.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT,pre-matching
+AND,((IP-CIDR,106.11.232.233/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT,pre-matching
 AND,((IP-CIDR,110.249.199.75/32),(DEST-PORT,6443)),REJECT,pre-matching
 AND,((IP-CIDR,111.13.225.45/32),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT,pre-matching
 AND,((IP-CIDR,111.13.89.162/32),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT,pre-matching
@@ -21515,6 +21542,8 @@ AND,((IP-CIDR,175.24.144.100/32),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PR
 AND,((IP-CIDR,180.163.214.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT,pre-matching
 AND,((IP-CIDR,183.194.214.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT,pre-matching
 AND,((IP-CIDR,202.108.0.32/32),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT,pre-matching
+AND,((IP-CIDR,203.119.204.182/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT,pre-matching
+AND,((IP-CIDR,203.119.204.182/32),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT,pre-matching
 AND,((IP-CIDR,212.129.232.162/32),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT,pre-matching
 AND,((IP-CIDR,220.196.137.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT,pre-matching
 AND,((IP-CIDR,220.243.141.0/32),(DEST-PORT,6443)),REJECT,pre-matching
@@ -21528,14 +21557,21 @@ AND,((IP-CIDR,223.242.32.3/32),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT,pre-matchi
 AND,((IP-CIDR,36.152.46.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT,pre-matching
 AND,((IP-CIDR,36.51.224.17/32),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT,pre-matching
 AND,((IP-CIDR,36.51.224.90/32),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT,pre-matching
+AND,((IP-CIDR,47.246.0.0/16),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))),(NOT,((DOMAIN-SUFFIX,co,extended-matching)))),REJECT,pre-matching
+AND,((IP-CIDR,47.246.0.0/16),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT,pre-matching
+AND,((IP-CIDR,47.251.0.0/16),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))),(NOT,((DOMAIN-SUFFIX,co,extended-matching)))),REJECT,pre-matching
+AND,((IP-CIDR,47.251.0.0/16),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT,pre-matching
 AND,((IP-CIDR,49.234.252.81/32),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT,pre-matching
 AND,((IP-CIDR,49.235.102.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT,pre-matching
 AND,((IP-CIDR,49.7.37.32/32),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT,pre-matching
 AND,((IP-CIDR,58.217.134.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT,pre-matching
 AND,((IP-CIDR,58.240.182.0/24),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching)))),REJECT,pre-matching
 AND,((IP-CIDR,59.82.113.36/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT,pre-matching
+AND,((IP-CIDR,59.82.121.181/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT,pre-matching
+AND,((IP-CIDR,59.82.121.181/32),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT,pre-matching
 AND,((IP-CIDR,59.82.121.221/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT,pre-matching
 AND,((IP-CIDR,59.82.121.221/32),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT,pre-matching
+AND,((IP-CIDR,59.82.9.210/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT,pre-matching
 AND,((IP-CIDR,59.82.9.241/32),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP)))),REJECT,pre-matching
 AND,((IP-CIDR,59.82.9.241/32),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT,pre-matching
 AND,((IP-CIDR,61.181.203.226/32),(PROTOCOL,QUIC)),REJECT,pre-matching
