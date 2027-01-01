@@ -3,7 +3,7 @@
 # desc   : 定时拉取上游 mihomo / Surge 规则，清洗后提交并推送
 # date   : 2027-01-01 17:02:00
 # author : ChatGPT JK789
-# ver    : 0.1.39
+# ver    : 0.1.40
 # ----------------------------------------
 
 name: 拉取 Surge 上游规则
@@ -567,8 +567,8 @@ jobs:
               # 丢段头行
               sed -i -E '/^[[:space:]]*\[/d' "$file"
 
-              # 3. 删除 ad.12306.cn 域名
-              sed -i -e '/DOMAIN,ad\.12306\.cn/d' "$file"
+              # 3. 删除放行域名：ad.12306.cn、京东金融 jdjr/jr.jd.com
+              sed -i -e '/DOMAIN,ad\.12306\.cn/d' -e '/^DOMAIN-SUFFIX,jdjr\.jd\.com$/d' -e '/^DOMAIN-SUFFIX,jr\.jd\.com$/d' "$file"
 
               # 去 ,no-resolve（后面统一补）
               sed -i -E '/^[[:space:]]*(IP-CIDR6?|IP-ASN),/s/,no-resolve//g' "$file"
