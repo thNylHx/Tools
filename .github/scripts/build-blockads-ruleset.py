@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # 从四个模块目录的 [Rule] 段提取去广告规则，生成 Ruleset/Surge/Block/BlockAds.list
 # 来源：Surge/ikelee（只要 *_ads.sgmodule）、Surge/xingjiu29、Surge/Hey-sayiwanna、
-# Surge/zhiaon（后三者全部模块）。除指定排除域名外不排除其他规则。
+# Surge/zhiaon（只取 #!name 含去广告/净化的模块）。除指定排除域名外不排除其他规则。
 # 只收 REJECT 规则：剥策略后缀，DIRECT 放行规则不进规则集，SCRIPT/参数占位符跳过。
 # 按应用名拼音分组，全局去重（同一规则只留首个应用下）。
 # 内容无变化时不改文件（含更新时间），避免无意义提交。
@@ -24,7 +24,7 @@ SOURCES = [
     ("Surge/ikelee", lambda name, mod_name: name.endswith("_ads.sgmodule")),
     ("Surge/xingjiu29", None),
     ("Surge/Hey-sayiwanna", None),
-    ("Surge/zhiaon", None),
+    ("Surge/zhiaon", lambda name, mod_name: bool(re.search(r"去广告|净化|adblock", mod_name, re.I))),
 ]
 
 # 规则排除名单：误杀/自用要放行的域名，删过的不要加回来
@@ -40,8 +40,8 @@ ALLOWED_TYPES = {
 }
 # 策略后缀：,REJECT / ,DIRECT 及后续选项（extended-matching 等）
 POLICY_RE = re.compile(
-    r",(REJECT|DIRECT|REJECT-DROP|REJECT-NO-DROP|REJECT-TINYGIF)"
-    r"(,(extended-matching|pre-matching|no-resolve))*$",
+    r",\s*(REJECT|DIRECT|PROXY|REJECT-DROP|REJECT-NO-DROP|REJECT-TINYGIF)"
+    r"(,\s*(extended-matching|pre-matching|no-resolve))*$",
     re.I,
 )
 
@@ -86,12 +86,14 @@ def parse_module(path):
 
 
 def clean_rule(raw, stats):
+    if not raw.startswith(("URL-REGEX,", "USER-AGENT,")):
+        raw = re.sub(r",\s+", ",", raw)
     if "{{{" in raw:
         stats["placeholder"] += 1
         return None
     m = POLICY_RE.search(raw)
     if m:
-        if m.group(1).upper() == "DIRECT":
+        if m.group(1).upper() in ("DIRECT", "PROXY"):
             stats["direct"] += 1
             return None
         raw = raw[: m.start()]

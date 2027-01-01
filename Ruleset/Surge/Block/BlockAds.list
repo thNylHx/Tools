@@ -1,8 +1,8 @@
 # 规则名称: BlockAds
 # 仓库作者: thNylHx
 # 仓库地址: https://github.com/thNylHx/Tools
-# 规则数量: 1027
-# 更新时间: 2027-01-01 17:01:59
+# 规则数量: 978
+# 更新时间: 2027-01-01 17:11:58
 
 # ======= 0 ======= #
 # 360摄像机
@@ -43,20 +43,6 @@ DOMAIN,adashxgc.ut.taobao.com
 
 # 阿里云盘
 IP-CIDR,203.107.1.1/24,no-resolve
-
-# Apple 推送代理
-DOMAIN-SUFFIX,push.apple.com,Proxy
-DOMAIN-SUFFIX,akadns.net,Proxy
-DOMAIN-KEYWORD,apple.com.edgekey.net,Proxy
-IP-CIDR,17.249.0.0/16,Proxy,no-resolve
-IP-CIDR,17.252.0.0/16,Proxy,no-resolve
-IP-CIDR,17.57.144.0/22,Proxy,no-resolve
-IP-CIDR,17.188.128.0/18,Proxy,no-resolve
-IP-CIDR,17.188.20.0/23,Proxy,no-resolve
-IP-CIDR6,2620:149:a44::/48,Proxy,no-resolve
-IP-CIDR6,2403:300:a42::/48,Proxy,no-resolve
-IP-CIDR6,2403:300:a51::/48,Proxy,no-resolve
-IP-CIDR6,2a01:b740:a42::/48,Proxy,no-resolve
 
 # ======= B ======= #
 # B612咔叽
@@ -555,56 +541,29 @@ IP-CIDR6,2405:1480:1000:3::1e/128,no-resolve
 URL-REGEX,^https?:\/\/[^/]+\/api\/multi\/loadbalance
 
 # 美团外卖
-DOMAIN, mads.meituan.com, REJECT
-DOMAIN, shark.dianping.com, REJECT
-DOMAIN, shark-wm.meituan.com, REJECT
-DOMAIN, shark-wm.sankuai.com, REJECT
-DOMAIN, shark-mt.meituan.com, REJECT
-DOMAIN, shark-default.meituan.com, REJECT
-DOMAIN, mquic-mt.meituan.com, REJECT
-DOMAIN, mquic-default.meituan.com, REJECT
+DOMAIN,mads.meituan.com
+DOMAIN,shark-wm.meituan.com
+DOMAIN,mquic-mt.meituan.com
+DOMAIN,mquic-default.meituan.com
 AND,((DOMAIN-SUFFIX,meituan.com),(DOMAIN-KEYWORD,mquic-))
 AND,((DOMAIN-SUFFIX,meituan.com),(PROTOCOL,QUIC))
 AND,((DOMAIN-SUFFIX,waimai.meituan.com),(PROTOCOL,QUIC))
 AND,((DOMAIN,wmapi.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
 AND,((DOMAIN-SUFFIX,waimai.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-DOMAIN, httpdns.meituan.com, REJECT
-DOMAIN, httpdnsvip.meituan.com, REJECT
-DOMAIN, httpdnsmultiapi.meituan.com, REJECT
-DOMAIN, httpdnsmultiapivip.meituan.com, REJECT
-DOMAIN, dnspod.meituan.httpdns.qcloud.com, REJECT
-DOMAIN, dnspod.meituan.httpdns.start.qcloud.com, REJECT
-IP-CIDR, 103.63.160.60/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 103.63.160.61/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 103.63.160.64/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 103.63.160.65/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 103.63.160.69/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 101.50.8.60/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 101.50.8.62/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 101.50.8.64/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 101.50.8.65/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 103.37.152.97/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 103.37.152.224/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 103.37.155.60/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 103.37.155.77/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 103.202.146.30/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 203.76.217.49/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 203.76.217.51/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 203.76.217.241/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 203.76.217.243/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 119.29.48.215/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 42.193.128.160/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 203.76.217.163/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 113.45.175.45/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 202.90.108.60/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 202.90.110.47/32, REJECT, no-resolve,no-resolve
-IP-CIDR, 119.29.126.181/32, REJECT, no-resolve,no-resolve
-IP-CIDR6, 2405:1480:3000:303b::303b/128, REJECT, no-resolve,no-resolve
-IP-CIDR6, 2405:1480:3000:303c::303c/128, REJECT, no-resolve,no-resolve
-IP-CIDR6, 2405:1480:3000:303f::303f/128, REJECT, no-resolve,no-resolve
-IP-CIDR6, 2405:1480:3000:400b::400b/128, REJECT, no-resolve,no-resolve
-IP-CIDR6, 2405:1480:1000:3::1e/128, REJECT, no-resolve,no-resolve
-IP-CIDR6, 2405:1480:2000:3::5/128, REJECT, no-resolve,no-resolve
+IP-CIDR,103.63.160.60/32,no-resolve
+IP-CIDR,103.63.160.61/32,no-resolve
+IP-CIDR,103.63.160.65/32,no-resolve
+IP-CIDR,101.50.8.60/32,no-resolve
+IP-CIDR,101.50.8.62/32,no-resolve
+IP-CIDR,101.50.8.65/32,no-resolve
+IP-CIDR,203.76.217.49/32,no-resolve
+IP-CIDR,203.76.217.163/32,no-resolve
+IP-CIDR,113.45.175.45/32,no-resolve
+IP-CIDR,202.90.108.60/32,no-resolve
+IP-CIDR,202.90.110.47/32,no-resolve
+IP-CIDR,119.29.126.181/32,no-resolve
+IP-CIDR6,2405:1480:3000:303c::303c/128,no-resolve
+IP-CIDR6,2405:1480:3000:400b::400b/128,no-resolve
 
 # 美图秀秀
 DOMAIN,adui.tg.meitu.com
@@ -880,11 +839,6 @@ IP-CIDR,121.196.197.147/32,no-resolve
 # Spotify
 AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC))
 
-# Spotify 增强
-AND,((DOMAIN,spclient.wg.spotify.com),(PROTOCOL,QUIC))
-AND,((DOMAIN,gae2-spclient.spotify.com),(PROTOCOL,QUIC))
-AND,((DOMAIN,guc3-spclient.spotify.com),(PROTOCOL,QUIC))
-
 # ======= T ======= #
 # 淘宝
 DOMAIN,ossgw.alicdn.com
@@ -1149,15 +1103,8 @@ DOMAIN,analytics.oceanengine.com
 AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,xiaohongshu.com))
 
 # 小象超市
-DOMAIN,mquic-mt.meituan.com
-DOMAIN,mquic-default.meituan.com
 AND,((DOMAIN,mall.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
 AND,((DOMAIN,maicai.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
-IP-CIDR,101.50.8.60/32,no-resolve
-IP-CIDR,101.50.8.65/32,no-resolve
-IP-CIDR,103.63.160.60/32,no-resolve
-IP-CIDR,103.63.160.65/32,no-resolve
-IP-CIDR6,2405:1480:3000:400b::400b/128,no-resolve
 
 # 喜马拉雅
 DOMAIN,adse.ximalaya.com
