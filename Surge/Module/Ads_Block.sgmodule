@@ -3,8 +3,8 @@
 #!author = RuCu6 Keywos fmz200 可莉🅥 QingRex
 #!category = Block Ads
 #!tag = 广告拦截规则合集模块
-#!Rule = 21550
-#!updated = 2027-01-01 16:57:10
+#!Rule = 21560
+#!updated = 2027-01-01 17:00:35
 
 
 [Rule]
@@ -455,6 +455,8 @@ DOMAIN,api.ad.xiaomi.com,REJECT,extended-matching,pre-matching
 DOMAIN,api.adnet.mob.com,REJECT,extended-matching,pre-matching
 DOMAIN,api.anythinktech.com,REJECT,extended-matching,pre-matching
 DOMAIN,api.aqyad.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.biliapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,api.biliapi.net,REJECT,extended-matching,pre-matching
 DOMAIN,api.carrotquest.app,REJECT,extended-matching,pre-matching
 DOMAIN,api.carrotquest.io,REJECT,extended-matching,pre-matching
 DOMAIN,api.carrottrack.app,REJECT,extended-matching,pre-matching
@@ -486,6 +488,8 @@ DOMAIN,apm.pinduoduo.com,REJECT,extended-matching,pre-matching
 DOMAIN,apmplus.volces.com,REJECT,extended-matching,pre-matching
 DOMAIN,app-ad.variflight.com,REJECT,extended-matching,pre-matching
 DOMAIN,app-measurement.com,REJECT,extended-matching,pre-matching
+DOMAIN,app.biliapi.com,REJECT,extended-matching,pre-matching
+DOMAIN,app.biliapi.net,REJECT,extended-matching,pre-matching
 DOMAIN,appcfg.v.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,appcloud2.in.zhihu.com,REJECT,extended-matching,pre-matching
 DOMAIN,applog-perf.uc.cn,REJECT,extended-matching,pre-matching
@@ -1666,6 +1670,7 @@ DOMAIN,vlive.qqvideo.tc.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,volc.bj.ad.track.66mobi.com,REJECT,extended-matching,pre-matching
 DOMAIN,vs.biz.weibo.com,REJECT,extended-matching,pre-matching
 DOMAIN,vungle.com,REJECT,extended-matching,pre-matching
+DOMAIN,vv6.video.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,w.l.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,w1.askwai.com,REJECT,extended-matching,pre-matching
 DOMAIN,w1.gskwai.com,REJECT,extended-matching,pre-matching
@@ -4124,6 +4129,7 @@ DOMAIN-SUFFIX,adbuyer3.lycos.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adbxb.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adc.hpplay.cn,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adcamp.ru,REJECT,extended-matching,pre-matching
+DOMAIN-SUFFIX,adcanvas.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adcast.deviantart.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adcast.fblife.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,adccoo.cn,REJECT,extended-matching,pre-matching
@@ -21303,7 +21309,10 @@ IP-CIDR6,2408:4001:f00::bc/128,REJECT,no-resolve,pre-matching
 IP-CIDR6,2408:4001:f10::1f2/128,REJECT,no-resolve,pre-matching
 IP-CIDR6,2408:4001:f10::c6/128,REJECT,no-resolve,pre-matching
 IP-CIDR6,2408:4001:f10::fe/128,REJECT,no-resolve,pre-matching
+URL-REGEX,"^http:\/\/[\d\.:]*\/?(defaultts\.tc|vmind\.qqvideo\.tc|finderpdd\.video)\.qq\.com\/\w+",REJECT,extended-matching
 URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com\/diagnose\?",REJECT,extended-matching
+URL-REGEX,"^http:\/\/apd-\w+\.v\.smtcdns\.com\/(defaultts|omts|vmind\.qqvideo)\.tc\.qq\.com\/\w+",REJECT,extended-matching
+URL-REGEX,"^http:\/\/apd-vlive\.apdcdn\.tc\.qq\.com\/vmind\.qqvideo\.tc\.qq\.com\/\w+",REJECT,extended-matching
 URL-REGEX,"^http:\/\/file-share\.izuiyou\.com\/octopus\/media\/templates\/search_home_page_(nv|nv_v2)\/search_home_page_nv",REJECT,extended-matching
 URL-REGEX,"^http:\/\/go\.babytree\.com\/go_pregnancy\/api\/(index_activity\/get_app_index_activity|sign\/sign_h_5)\?",REJECT,extended-matching
 URL-REGEX,"^http:\/\/go\.babytree\.com\/go_search\/api\/mobile_search_new\/get_multi_search_default_keywords\?",REJECT,extended-matching
@@ -21461,6 +21470,7 @@ AND,((DOMAIN-SUFFIX,360buy.com,extended-matching),(PROTOCOL,QUIC)),REJECT,pre-ma
 AND,((DOMAIN-SUFFIX,360buyimg.com,extended-matching),(PROTOCOL,QUIC)),REJECT,pre-matching
 AND,((DOMAIN-SUFFIX,alicdn.com,extended-matching),(PROTOCOL,QUIC)),REJECT,pre-matching
 AND,((DOMAIN-SUFFIX,aliyuncs.com,extended-matching),(PROTOCOL,QUIC)),REJECT,pre-matching
+AND,((DOMAIN-SUFFIX,chat.bilibili.com),(OR,((DOMAIN-KEYWORD,stun),(DOMAIN-KEYWORD,tracker),(DOMAIN-KEYWORD,p2p)))),REJECT,pre-matching
 AND,((DOMAIN-SUFFIX,dianping.com),(DOMAIN-KEYWORD,mquic-)),REJECT,pre-matching
 AND,((DOMAIN-SUFFIX,dianping.com),(PROTOCOL,QUIC)),REJECT,pre-matching
 AND,((DOMAIN-SUFFIX,ele.me,extended-matching),(PROTOCOL,QUIC)),REJECT,pre-matching

@@ -1,8 +1,8 @@
 # 规则名称: Ads_Block
 # 仓库作者: thNylHx
 # 仓库地址: https://github.com/thNylHx/Tools
-# 规则数量: 21550
-# 更新时间: 2027-01-01 16:57:10
+# 规则数量: 21560
+# 更新时间: 2027-01-01 17:00:28
 
 DOMAIN,118.89.204.198
 DOMAIN,1500020991.vodplayer.wxamedia.com
@@ -451,6 +451,8 @@ DOMAIN,api.ad.xiaomi.com
 DOMAIN,api.adnet.mob.com
 DOMAIN,api.anythinktech.com
 DOMAIN,api.aqyad.com
+DOMAIN,api.biliapi.com
+DOMAIN,api.biliapi.net
 DOMAIN,api.carrotquest.app
 DOMAIN,api.carrotquest.io
 DOMAIN,api.carrottrack.app
@@ -482,6 +484,8 @@ DOMAIN,apm.pinduoduo.com
 DOMAIN,apmplus.volces.com
 DOMAIN,app-ad.variflight.com
 DOMAIN,app-measurement.com
+DOMAIN,app.biliapi.com
+DOMAIN,app.biliapi.net
 DOMAIN,appcfg.v.qq.com
 DOMAIN,appcloud2.in.zhihu.com
 DOMAIN,applog-perf.uc.cn
@@ -1662,6 +1666,7 @@ DOMAIN,vlive.qqvideo.tc.qq.com
 DOMAIN,volc.bj.ad.track.66mobi.com
 DOMAIN,vs.biz.weibo.com
 DOMAIN,vungle.com
+DOMAIN,vv6.video.qq.com
 DOMAIN,w.l.qq.com
 DOMAIN,w1.askwai.com
 DOMAIN,w1.gskwai.com
@@ -4120,6 +4125,7 @@ DOMAIN-SUFFIX,adbuyer3.lycos.com
 DOMAIN-SUFFIX,adbxb.com
 DOMAIN-SUFFIX,adc.hpplay.cn
 DOMAIN-SUFFIX,adcamp.ru
+DOMAIN-SUFFIX,adcanvas.com
 DOMAIN-SUFFIX,adcast.deviantart.com
 DOMAIN-SUFFIX,adcast.fblife.com
 DOMAIN-SUFFIX,adccoo.cn
@@ -21299,7 +21305,10 @@ IP-CIDR6,2408:4001:f00::bc/128,no-resolve
 IP-CIDR6,2408:4001:f10::1f2/128,no-resolve
 IP-CIDR6,2408:4001:f10::c6/128,no-resolve
 IP-CIDR6,2408:4001:f10::fe/128,no-resolve
+URL-REGEX,"^http:\/\/[\d\.:]*\/?(defaultts\.tc|vmind\.qqvideo\.tc|finderpdd\.video)\.qq\.com\/\w+"
 URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com\/diagnose\?"
+URL-REGEX,"^http:\/\/apd-\w+\.v\.smtcdns\.com\/(defaultts|omts|vmind\.qqvideo)\.tc\.qq\.com\/\w+"
+URL-REGEX,"^http:\/\/apd-vlive\.apdcdn\.tc\.qq\.com\/vmind\.qqvideo\.tc\.qq\.com\/\w+"
 URL-REGEX,"^http:\/\/file-share\.izuiyou\.com\/octopus\/media\/templates\/search_home_page_(nv|nv_v2)\/search_home_page_nv"
 URL-REGEX,"^http:\/\/go\.babytree\.com\/go_pregnancy\/api\/(index_activity\/get_app_index_activity|sign\/sign_h_5)\?"
 URL-REGEX,"^http:\/\/go\.babytree\.com\/go_search\/api\/mobile_search_new\/get_multi_search_default_keywords\?"
@@ -21457,6 +21466,7 @@ AND,((DOMAIN-SUFFIX,360buy.com,extended-matching),(PROTOCOL,QUIC))
 AND,((DOMAIN-SUFFIX,360buyimg.com,extended-matching),(PROTOCOL,QUIC))
 AND,((DOMAIN-SUFFIX,alicdn.com,extended-matching),(PROTOCOL,QUIC))
 AND,((DOMAIN-SUFFIX,aliyuncs.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,chat.bilibili.com),(OR,((DOMAIN-KEYWORD,stun),(DOMAIN-KEYWORD,tracker),(DOMAIN-KEYWORD,p2p))))
 AND,((DOMAIN-SUFFIX,dianping.com),(DOMAIN-KEYWORD,mquic-))
 AND,((DOMAIN-SUFFIX,dianping.com),(PROTOCOL,QUIC))
 AND,((DOMAIN-SUFFIX,ele.me,extended-matching),(PROTOCOL,QUIC))
