@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Pull-Surge-Rules.yml
 # desc   : 拉取上游规则并生成 BlockAds、XiaoMi-AdGuardHome，清洗后提交并推送
-# date   : 2027-01-01 21:55:39
+# date   : 2027-01-01 21:57:45
 # author : ChatGPT JK789
-# ver    : 0.1.50
+# ver    : 0.1.51
 # ----------------------------------------
 
 name: 拉取 Surge 上游规则
@@ -11,8 +11,8 @@ name: 拉取 Surge 上游规则
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 01:47，夜间链第一轮拉取规则，合并排最后
-    - cron: '47 17 * * *'
+    # cron 是 UTC，对应香港 01:53，先拉模块插件再拉规则，生成 BlockAds/XiaoMi 用当晚最新模块，合并排最后
+    - cron: '53 17 * * *'
   push:
     branches: [main]
     paths:
