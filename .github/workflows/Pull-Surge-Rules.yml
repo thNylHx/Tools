@@ -3,7 +3,7 @@
 # desc   : 定时拉取上游 mihomo / Surge 规则，清洗后提交并推送
 # date   : 2027-01-01 17:02:00
 # author : ChatGPT JK789
-# ver    : 0.1.40
+# ver    : 0.1.41
 # ----------------------------------------
 
 name: 拉取 Surge 上游规则
@@ -18,6 +18,7 @@ on:
     paths:
       - '.github/ruleset-sources.conf'
       - '.github/workflows/Pull-Surge-Rules.yml'
+      - 'Ruleset/Surge/Block/BlockAds.list'
       - 'Ruleset/Surge/Other/Fakeip.list'
       - 'Ruleset/Surge/Other/Fakeip@cn.list'
       - '.github/scripts/ruleset-fuse.py'
