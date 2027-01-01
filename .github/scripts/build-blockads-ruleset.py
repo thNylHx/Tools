@@ -19,16 +19,6 @@ from pypinyin import lazy_pinyin
 
 TARGET = Path("Ruleset/Surge/Block/BlockAds.list")
 
-# ikelee 排除名单与 merge-blockads.py 一致：删过的不要加回来
-IKELEE_EXCLUDED = {
-    "Bilibili_ads.sgmodule",       # 哔哩哔哩
-    "BiliComic_ads.sgmodule",      # 哔哩哔哩漫画
-    "YouTube_ads.sgmodule",        # YouTube
-    "EasyBike_ads.sgmodule",       # 哈罗
-    "Tencent_Video_ads.sgmodule",  # 腾讯视频
-    "TubeMax_ads.sgmodule",        # TubeMax
-}
-
 # (目录, 文件名过滤)；ikelee 只取 *_ads，其余按模块名过滤
 SOURCES = [
     ("Surge/ikelee", lambda name, mod_name: name.endswith("_ads.sgmodule")),
@@ -125,8 +115,6 @@ def main():
     for src_dir, name_filter in SOURCES:
         count = 0
         for path in sorted(Path(src_dir).glob("*.sgmodule")):
-            if src_dir == "Surge/ikelee" and path.name in IKELEE_EXCLUDED:
-                continue
             mod_name, rules = parse_module(path)
             if name_filter is not None:
                 if not name_filter(path.name, mod_name):

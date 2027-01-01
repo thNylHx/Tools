@@ -1,8 +1,8 @@
 # 规则名称: BlockAds
 # 仓库作者: thNylHx
 # 仓库地址: https://github.com/thNylHx/Tools
-# 规则数量: 969
-# 更新时间: 2027-01-01 16:59:13
+# 规则数量: 985
+# 更新时间: 2027-01-01 17:00:20
 
 # ======= 0 ======= #
 # 360摄像机
@@ -97,6 +97,13 @@ AND,((DOMAIN,gw.chagee.com),(PROTOCOL,QUIC))
 AND,((DOMAIN,api-sea.chagee.com),(PROTOCOL,QUIC))
 AND,((DOMAIN,miniapp.qmai.cn),(PROTOCOL,QUIC))
 AND,((DOMAIN,webapiga.qmai.cn),(PROTOCOL,QUIC))
+
+# 哔哩哔哩
+DOMAIN,api.biliapi.com
+DOMAIN,app.biliapi.com
+DOMAIN,api.biliapi.net
+DOMAIN,app.biliapi.net
+AND,((DOMAIN-SUFFIX,chat.bilibili.com),(OR,((DOMAIN-KEYWORD,stun),(DOMAIN-KEYWORD,tracker),(DOMAIN-KEYWORD,p2p))))
 
 # 必胜客
 DOMAIN,adttrackingprd.hwwt8.com
@@ -889,6 +896,10 @@ DOMAIN,loggw-ex.alipay.com
 DOMAIN,m-adash.m.taobao.com
 
 # 腾讯视频
+DOMAIN,vv6.video.qq.com
+URL-REGEX,"^http:\/\/[\d\.:]*\/?(defaultts\.tc|vmind\.qqvideo\.tc|finderpdd\.video)\.qq\.com\/\w+"
+URL-REGEX,"^http:\/\/apd-vlive\.apdcdn\.tc\.qq\.com\/vmind\.qqvideo\.tc\.qq\.com\/\w+"
+URL-REGEX,"^http:\/\/apd-\w+\.v\.smtcdns\.com\/(defaultts|omts|vmind\.qqvideo)\.tc\.qq\.com\/\w+"
 AND,((IP-CIDR,61.181.203.226/32,no-resolve),(PROTOCOL,QUIC))
 AND,((IP-CIDR,113.108.28.233/32,no-resolve),(PROTOCOL,QUIC))
 AND,((DOMAIN,i.video.qq.com,extended-matching),(PROTOCOL,QUIC))
@@ -917,6 +928,15 @@ DOMAIN,ymg-api.terabox.com
 # 天气预报
 DOMAIN,adsys.nineton.cn
 DOMAIN,adcdn.ccqyj.com
+
+# TubeMax
+DOMAIN-SUFFIX,adjust.com
+DOMAIN-SUFFIX,applvn.com
+DOMAIN-SUFFIX,app-measurement.com
+DOMAIN-SUFFIX,applovin.com
+DOMAIN-SUFFIX,appier.net
+DOMAIN-SUFFIX,adsmoloco.com
+DOMAIN-SUFFIX,adcanvas.com
 
 # ======= W ======= #
 # 网易有道词典
