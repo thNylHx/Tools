@@ -1,0 +1,41 @@
+# ----------------------------------------
+# name   : cleanup.yml
+# desc   : 清理 Actions 旧运行记录：保留 7 天、每 workflow 至少 10 条
+# date   : 2027-01-01
+# author : Muse
+# ver    : 0.1.0
+# ----------------------------------------
+
+name: 清理 Actions 旧记录
+
+on:
+  workflow_dispatch:
+  schedule:
+    # cron 是 UTC，对应香港 03:17
+    - cron: '17 19 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cleanup.yml'
+
+permissions:
+  actions: write
+
+concurrency:
+  group: cleanup-actions-runs
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - name: 清理旧运行记录（保留 7 天、至少 10 条）
+        # 固定 SHA；行尾版本注释勿删，Dependabot 靠它识别
+        uses: Mattraks/delete-workflow-runs@93cc6b310f2e1f16ade2cf51be59f08a95475721 # v2.1.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          # 不写 delete_workflow_pattern = 清全部 workflow
+          retain_days: 7
+          keep_minimum_runs: 10
