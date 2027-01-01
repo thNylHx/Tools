@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Merge-MyBlockads.yml
 # desc   : 按 myblockads-sources.conf 合并 MyBlockads：清单第四栏区分代理软件，Surge 模块与 Loon 插件各取标了本平台的软件，外链模块经 Script-Hub beta 转 Loon
-# date   : 2027-01-01 21:36:37
+# date   : 2027-01-01 21:45:44
 # author : Muse
-# ver    : 0.2.3
+# ver    : 0.2.4
 # ----------------------------------------
 
 name: 合并 MyBlockads 模块 & 插件
@@ -11,8 +11,8 @@ name: 合并 MyBlockads 模块 & 插件
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 02:47，排在 Build-BlockAds-Ruleset 之后，靠并发组排队
-    - cron: '47 18 * * *'
+    # cron 是 UTC，对应香港 02:55，夜间链最后一轮，靠并发组排队
+    - cron: '55 18 * * *'
   push:
     branches: [main]
     paths:

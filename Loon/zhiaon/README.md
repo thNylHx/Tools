@@ -57,5 +57,5 @@ zhiaon 的 48 个 Loon 插件。上游 [zhiaon/Modules](https://github.com/zhiao
 
 - Surge 面板（Panel）类功能 Loon 没有对应，转换后这部分会缺失，这类插件在 Loon 上可能只有规则、脚本部分生效。
 - 只有 [Host]/[Panel]/[General] 的模块 Loon 没有对应功能，不转换：dns-split-cn.plugin。
-- 更新由 Actions 每日自动同步（`.github/workflows/Convert-Loon.yml`，每天香港时间 01:47，也可手动触发），单个转换失败保留旧版，上游确认删除才删本地。
+- 更新由 Actions 每日自动同步（`.github/workflows/Convert-Loon.yml`，每天香港时间 01:53，也可手动触发），单个转换失败保留旧版，上游确认删除才删本地。
 - 未真机测试。

@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Build-BlockAds-Ruleset.yml
 # desc   : 从四个模块目录的 [Rule] 段提取去广告规则生成 BlockAds 规则集
-# date   : 2027-01-01 21:36:37
+# date   : 2027-01-01 21:45:44
 # author : Muse
-# ver    : 0.1.1
+# ver    : 0.1.2
 # ----------------------------------------
 
 name: 生成 BlockAds 规则集
@@ -11,7 +11,7 @@ name: 生成 BlockAds 规则集
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 01:56，排在 Merge-MyBlockads 之前，靠并发组排队
+    # cron 是 UTC，对应香港 01:56，排在同步转换之后、合并之前，靠并发组排队
     - cron: '56 17 * * *'
   push:
     branches: [main]
