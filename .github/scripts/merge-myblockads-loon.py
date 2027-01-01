@@ -50,26 +50,6 @@ SECTION_ALIASES = {"mitm": "MitM", "argument": "Argument", "rule": "Rule",
                    "rewrite": "Rewrite", "script": "Script", "host": "Host"}
 ARG_DEF_RE = re.compile(r"^(\w+)\s*=\s*(?:switch|input|select)\b")
 
-# 上游转换后参数 tag/desc 只剩英文参数名（zhiaon YouTube），合并时换成中文说明；
-# 参数名本身不改，脚本引用不受影响。desc 里不能有英文逗号，会被当字段分隔
-ARG_LABELS = {
-    ("YouTube", "background_playback"): (
-        "后台播放", "尝试保留后台播放，切换 App 或锁屏后继续播放音频"),
-    ("YouTube", "playback_region"): (
-        "播放地区", "调整播放请求中的客户端地区字段，original 保持当前地区"),
-    ("YouTube", "translation_enabled"): (
-        "字幕翻译", "改写已有字幕轨道的目标语言，视频没有字幕时不生成"),
-    ("YouTube", "translation_target"): (
-        "字幕目标语言", "字幕翻译的目标语言，如 zh-CN、en-US"),
-    ("YouTube", "hide_home_shorts"): (
-        "隐藏首页 Shorts", "尝试移除首页的 Shorts 栏"),
-    ("YouTube", "log_enabled"): (
-        "记录日志", "记录请求日志用于排查问题，日常建议关闭"),
-    ("YouTube", "log_level"): (
-        "日志级别", "日志详细程度：info / debug / warn / error"),
-    ("YouTube", "capture_budget"): (
-        "日志容量上限", "日志记录的容量上限，单位 MB"),
-}
 
 
 def atomic_write_bytes(dest, data):
@@ -294,11 +274,6 @@ def transform(app, section, lines, names):
                     line,
                     count=1,
                 )
-                label = ARG_LABELS.get((app, match.group(1)))
-                if label:
-                    tag, desc = label
-                    line = re.sub(r"tag\s*=\s*[^,]*", f"tag={tag}", line, count=1)
-                    line = re.sub(r"desc\s*=.*$", f"desc={desc}", line, count=1)
                 # 显示名加软件名前缀，各软件的参数混在一个列表里能分清是谁的
                 line = re.sub(
                     r"(tag\s*=\s*)(?!" + re.escape(app) + r")",
