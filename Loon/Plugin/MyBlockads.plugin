@@ -2,7 +2,7 @@
 #!desc = 自用去广告规则合集
 #!author = thNylHx 可莉🅥 杏九 Hey-sayiwanna zhiaon RuCu6 Sliverkiss SummerSun
 #!tag = 广告拦截插件
-#!date = 2027-01-01 20:35:50
+#!date = 2027-01-01 20:52:31
 
 [Argument]
 # ======= D ======= #
@@ -220,11 +220,11 @@ IT之家_removeAllBanners = switch, false, true, tag=IT之家-移除全部横幅
 优酷视频_cmtNotice = switch, true, tag = 优酷视频-讨论区-顶部滚动公告, desc = 隐藏讨论区顶部新剧与活动横幅公告
 优酷视频_cmtTopic = switch, true, tag = 优酷视频-讨论区-主创团建与热聊, desc = 隐藏讨论区主创团建及话题互动横卡
 # YouTube
-YouTube_blockUpload=switch,true,false,tag=YouTube-屏蔽上传按钮, desc=屏蔽上传按钮
-YouTube_blockImmersive=switch,true,false,tag=YouTube-屏蔽选段按钮, desc=屏蔽选段按钮
-YouTube_blockShorts=switch,false,true,tag=YouTube-屏蔽Shorts按钮, desc=屏蔽Shorts按钮
-YouTube_captionLang=input,"off",tag=YouTube-字幕翻译语言, desc=字幕翻译语言
-YouTube_debug=switch,false,true,tag=YouTube-启用调试模式, desc=启用调试模式
+blockUpload=switch,true,false,tag=YouTube-屏蔽上传按钮, desc=屏蔽上传按钮
+blockImmersive=switch,true,false,tag=YouTube-屏蔽选段按钮, desc=屏蔽选段按钮
+blockShorts=switch,false,true,tag=YouTube-屏蔽Shorts按钮, desc=屏蔽Shorts按钮
+captionLang=input,"off",tag=YouTube-字幕翻译语言, desc=字幕翻译语言
+debug=switch,false,true,tag=YouTube-启用调试模式, desc=启用调试模式
 
 # ======= Z ======= #
 # 知乎
@@ -1477,8 +1477,8 @@ http-response ^https?:\/\/dorangesource\.alicdn\.com\/im[a-z0-9]+\.json(\?|$) sc
 http-response ^https?:\/\/ups\.youku\.com\/ups\/qget\.json(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, requires-body=true, timeout=10, tag=优酷-预览流去广告
 http-response ^https?:\/\/(un-acs\.youku\.com|youku-acs\.m\.taobao\.com|acs\.youkuplay\.com|acs\.youku\.com|acs\.m\.taobao\.com)\/gw\/(mtop\.youku\.play\.ups\.appinfo\.get|mtop\.youku\.pisp\.scripts\.get|mtop\.youku\.haidai\.lantern\.appconfig\.get|mtop\.youku\.columbus\.home\.(query|feed|module)|mtop\.youku\.columbus\.uc\.query|mtop\.youku\.soku\.yksearch|mtop\.youku\.soku\.common\.homeaientrance\.gethit|mtop\.youku\.xspace\.play\.position\.preload\.query|mtop\.youku\.columbus\.gateway\.new\.execute|mtop\.youku\.columbus\.ycp\.query|mtop\.relationrecommend\.wirelessrecommend\.recommend)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.js, requires-body=true, timeout=10, tag=优酷-去广告与内容净化, argument={优酷视频_tabShortDrama,优酷视频_tabVip,优酷视频_tabFindMovie,优酷视频_homeDramaPromo,优酷视频_homeStudyIcon,优酷视频_homeFloatBall,优酷视频_homePromo,优酷视频_chTv,优酷视频_chMovie,优酷视频_chComic,优酷视频_chVariety,优酷视频_chChild,优酷视频_chDoc,优酷视频_chJuhaokan,优酷视频_chSports,优酷视频_chCulture,优酷视频_chAi,优酷视频_chLive,优酷视频_chEnt,优酷视频_chGame,优酷视频_chNews,优酷视频_chZhenxiang,优酷视频_chKnowledge,优酷视频_chLexue,优酷视频_chHealth,优酷视频_chAuto,优酷视频_chOther,优酷视频_sbCoin,优酷视频_sbBuy,优酷视频_sbGame,优酷视频_sPreset,优酷视频_sHomeAIIcon,优酷视频_sHomeAIBubble,优酷视频_sResultAI,优酷视频_sDiscover,优酷视频_sRankList,优酷视频_sFilterMovie,优酷视频_sShortVideoTab,优酷视频_sRelSearch,优酷视频_sRelWorks,优酷视频_sRelShortVideo,优酷视频_sMoreWorks,优酷视频_mineHot,优酷视频_minePromo,优酷视频_mineVipBenefit,优酷视频_mineActivity,优酷视频_mineWelfare,优酷视频_mineExclusiveRec,优酷视频_mineGuessLike,优酷视频_vipCoin,优酷视频_playFreeFlow,优酷视频_playVipBanner,优酷视频_playHighlightsTab,优酷视频_playDirectCard,优酷视频_playBookmark,优酷视频_playRoleWall,优酷视频_playCloudMerch,优酷视频_playMatchGame,优酷视频_playClub,优酷视频_playStarCard,优酷视频_playOtherTabs,优酷视频_playBehindScenes,优酷视频_playExtraClips,优酷视频_playRank,优酷视频_playRec,优酷视频_cmtNotice,优酷视频_cmtTopic}
 # YouTube
-response if ${url} ~= /^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$/i then script("https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js", {${YouTube_captionLang}, ${YouTube_blockUpload}, ${YouTube_blockImmersive}, ${YouTube_blockShorts}, ${YouTube_debug}}) with tag="youtube.response", requires_body=true, binary_body_mode=true
-request if ${url} ~= /^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*/i then script("https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js", {${YouTube_captionLang}}) with tag="youtube.request.init", requires_body=true, binary_body_mode=true
+response if ${url} ~= /^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$/i then script("https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js", {${captionLang}, ${blockUpload}, ${blockImmersive}, ${blockShorts}, ${debug}}) with tag="youtube.response", requires_body=true, binary_body_mode=true
+request if ${url} ~= /^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*/i then script("https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js", {${captionLang}}) with tag="youtube.request.init", requires_body=true, binary_body_mode=true
 request if ${url} ~= /^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event/i then script("https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js") with tag="youtube.request.log_event", requires_body=true, binary_body_mode=true
 
 # ======= Z ======= #
