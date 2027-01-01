@@ -2,8 +2,8 @@
 ! 规则说明: 小米电视、智能家居及 MIUI 广告/统计域名，AdGuard Home 格式
 ! 仓库作者: thNylHx
 ! 仓库地址: https://github.com/thNylHx/Tools
-! 规则数量: 198
-! 更新时间: 2027-01-01 22:06:57
+! 规则数量: 244
+! 更新时间: 2027-01-01 22:12:53
 ! 来源: Ads_Block.list 小米相关规则提取，另补电视统计、父域名、应用商店 CDN 段（可整段删）与外部清单对账条目；对账时已失效的未收录
 
 ! ===== Ads_Block 提取 =====
@@ -121,9 +121,11 @@
 ||userapi.hpplay.com.cn^
 
 ! ===== 外部清单补充 =====
+||3rdupgrade.pandora.xiaomi.com^
 ||a.union.xiaomi.com^
 ||activity.hybrid.xiaomi.com^
 ||ad.quickapp.hybrid.xiaomi.com^
+||admaster.com.cn^
 ||ads.mi.com^
 ||adx.tv.mi.com^
 ||analytics.ff.avast.sec.miui.com^
@@ -143,31 +145,54 @@
 ||app-analytics-us.huami.com^
 ||app-analytics.huami.com^
 ||app.znds.com^
+||appstore.cdn.pandora.xiaomi.com^
 ||appstore.pandora.xiaomi.com^
+||appstore.ptmi.gitv.tv^
+||bossadmin.pandora.xiaomi.com^
+||box.pandora.xiaomi.com^
+||bsp.sasdc.pandora.xiaomi.com^
 ||bugreport.xiaomi.net^
+||c3mini.pandora.xiaomi.com^
 ||cc2.sys.miui.com^
 ||cdn-exp-sg-recommend.pt.xiaomi.com^
+||comc4l7.pandora.xiaomi.com^
 ||cupid.ptqy.gitv.tv^
 ||data.game.xiaomi.com^
 ||event.mi.com^
 ||events.miui.com^
 ||feed.browser.intl.miui.com^
 ||feedback.miui.com^
+||gallery.cdn.pandora.xiaomi.com^
+||gallery.pandora.xiaomi.com^
 ||gstat.pandora.xiaomi.com^
+||h5.tv.mi.com^
 ||hd.browser.miui.com^
+||hook.gitv.pandora.xiaomi.com^
 ||hot.browser.intl.miui.com^
 ||httpdns.browser.miui.com^
+||image.cdn.pandora.xiaomi.com^
 ||info.analysis.kp.sec.miui.com^
+||ip.ptqy.gitv.tv^
 ||jupiter.intl.sys.miui.com^
 ||jupiter.rus.sys.miui.com^
 ||jupiter.sys.miui.com^
 ||kan.znds.com^
+||lebo.cn^
+||live.miphone.pandora.xiaomi.com^
 ||log-abroad.avlyun.sec.miui.com^
 ||log.youpin.mi.com^
+||mantual.pandora.xiaomi.com^
+||media.pre.pandora.xiaomi.com^
+||mi4crawler.pandora.xiaomi.com^
 ||miaozhen.com^
 ||milink.pandora.xiaomi.com^
 ||misc.in.duokanbox.com^
 ||misc.pandora.xiaomi.com^
+||mishop.cdn.pandora.xiaomi.com^
+||mistat.india.xiaomi.com^
+||mistat.intl.xiaomi.com^
+||mistat.rus.xiaomi.com^
+||mob.pandora.xiaomi.com^
 ||mon.be.xiaomi.com^
 ||mqs-log.miui.com^
 ||msg.ptqy.gitv.tv^
@@ -175,14 +200,22 @@
 ||msg2.video.ptqy.gitv.tv^
 ||msga.ptqy.gitv.tv^
 ||nav.browser.miui.com^
+||netcheck.pandora.xiaomi.com^
+||nl.rcd.ptqy.gitv.tv^
 ||openapi.shafa.com^
+||ottl7-l2.pandora.xiaomi.com^
 ||pandora.mi.com^
 ||pb.bi.gitv.tv^
 ||pi.ias.xiaomi.com^
 ||preload.xiaomi.com^
+||prism.pandora.tv^
 ||ptmi.gitv.pandora.xiaomi.com^
+||pull.mitv.pandora.xiaomi.com^
+||puma-api.ptqy.gitv.tv^
 ||r.browser.intl.miui.com^
 ||r.sg.sec.miui.com^
+||redirect.pandora.xiaomi.com^
+||sdk-cache.video.ptqy.gitv.tv^
 ||sdk.ptqy.gitv.tv^
 ||sdkconfig.eu.xiaomi.com^
 ||sdkconfig.india.xiaomi.com^
@@ -192,12 +225,25 @@
 ||secure.report.iss.xiaomi.com^
 ||sentry.pay.xiaomi.com^
 ||sentry.sec.miui.com^
+||shop.pandora.xiaomi.com^
+||si.ptqy.gitv.tv^
 ||ssp.xiaomi.com^
 ||stat.duokanbox.com^
+||stat.miui.com^
+||stat.www.xiaomi.com^
+||static.ptqy.gitv.tv^
 ||stats-fm.music.xiaomi.com^
+||sys.tv.india.xiaomi.com^
 ||t.app.xiaomi.com^
+||time.video.ptqy.gitv.tv^
 ||tjqonline.cn^
 ||tracker-preview.ai.xiaomi.com^
+||tv.global.mi.com^
+||tv.weixin.pandora.xiaomi.com^
+||tvboss.pandora.xiaomi.com^
+||upgrade.pandora.xiaomi.com^
+||w.pandora.xiaomi.com^
+||wd.znds.com^
 ||web-analytics.huami.com^
 ||wtradv.market.xiaomi.com^
 ||zndsssp.dangbei.net^
