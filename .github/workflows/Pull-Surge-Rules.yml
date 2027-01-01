@@ -11,8 +11,9 @@ name: 拉取 Surge 上游规则
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 01:53，先拉模块插件再拉规则，生成 BlockAds/XiaoMi 用当晚最新模块，合并排最后
-    - cron: '53 17 * * *'
+    # 香港时间 01:53，先拉模块插件再拉规则，生成 BlockAds/XiaoMi 用当晚最新模块，合并排最后
+    - cron: '53 1 * * *'
+      timezone: "Asia/Hong_Kong"
   push:
     branches: [main]
     paths:

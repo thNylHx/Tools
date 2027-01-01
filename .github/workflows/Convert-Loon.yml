@@ -11,8 +11,9 @@ name: 同步 Surge 模块与 Loon 插件
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 01:47，夜间链第一轮先拉模块插件，合并排最后；分钟避开 :59-:13 高峰段
-    - cron: '47 17 * * *'
+    # 香港时间 01:47，夜间链第一轮先拉模块插件，合并排最后；分钟避开 :59-:13 高峰段
+    - cron: '47 1 * * *'
+      timezone: "Asia/Hong_Kong"
   push:
     branches: [main]
     paths:

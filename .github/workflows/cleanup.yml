@@ -11,8 +11,9 @@ name: 清理 Actions 旧记录
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 18:50，避开 UTC 00/06/12 高峰小时与整点分钟
-    - cron: '50 10 * * *'
+    # 香港时间 18:50，避开高峰小时与整点分钟
+    - cron: '50 18 * * *'
+      timezone: "Asia/Hong_Kong"
   push:
     branches: [main]
     paths:

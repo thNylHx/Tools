@@ -11,8 +11,9 @@ name: 合并 Blockads 模块
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 02:47，合并排夜间链最后两轮
-    - cron: '47 18 * * *'
+    # 香港时间 02:47，合并排夜间链最后两轮
+    - cron: '47 2 * * *'
+      timezone: "Asia/Hong_Kong"
   push:
     branches: [main]
     paths:

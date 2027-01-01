@@ -11,8 +11,9 @@ name: 合并 MyBlockads 模块 & 插件
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 02:55，夜间链最后一轮，靠并发组排队
-    - cron: '55 18 * * *'
+    # 香港时间 02:55，夜间链最后一轮，靠并发组排队
+    - cron: '55 2 * * *'
+      timezone: "Asia/Hong_Kong"
   push:
     branches: [main]
     paths:
