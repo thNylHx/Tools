@@ -1,0 +1,1178 @@
+# 规则名称: BlockAds
+# 仓库作者: thNylHx
+# 仓库地址: https://github.com/thNylHx/Tools
+# 规则数量: 971
+# 更新时间: 2027-01-01 16:55:24
+
+# ======= 0 ======= #
+# 360摄像机
+DOMAIN,ad.jia.360.cn
+DOMAIN,ad.iot.360.cn
+
+# 36氪
+DOMAIN,adx.36kr.com
+DOMAIN,ad.jiemian.com
+
+# ======= A ======= #
+# 爱奇艺
+IP-CIDR,103.44.59.54/32,no-resolve
+IP-CIDR,111.63.147.158/32,no-resolve
+IP-CIDR,116.211.198.237/32,no-resolve
+DOMAIN,api.iqiyi.com
+DOMAIN,access.if.iqiyi.com
+
+# 阿里巴巴
+AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC))
+AND,((DOMAIN,acs.m.taobao.com.gds.alibabadns.com),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,acs.m.taobao.com.gds.alibabadns.com),(PROTOCOL,QUIC))
+DOMAIN,dj.1688.com
+DOMAIN,gm.mmstat.com
+DOMAIN,s-gm.mmstat.com
+DOMAIN,log.mmstat.com
+DOMAIN,ali-ctf-req.cn-hangzhou.log.aliyuncs.com
+DOMAIN,wireless-app-log.cn-hangzhou.log.aliyuncs.com
+DOMAIN,cbu-search-app.cn-shanghai.log.aliyuncs.com
+DOMAIN,cbu-offer.cn-shanghai.log.aliyuncs.com
+DOMAIN,1688-onerror.cn-shanghai.log.aliyuncs.com
+DOMAIN-SUFFIX,tanx.com
+DOMAIN,adashx.m.taobao.com
+DOMAIN,h-adashx.ut.taobao.com
+DOMAIN,adashbc.ut.taobao.com
+DOMAIN,adashxgc.ut.taobao.com
+
+# 阿里云盘
+IP-CIDR,203.107.1.1/24,no-resolve
+
+# ======= B ======= #
+# B612咔叽
+DOMAIN,api-ad.kajicam.com
+DOMAIN,zjres-ad.kajicam.com
+DOMAIN,popup-api.b612kaji.com
+
+# 百度地图
+DOMAIN,httpdns.baidubce.com
+DOMAIN,httpsdns.baidu.com
+AND,((DOMAIN-SUFFIX,map.baidu.com),(PROTOCOL,QUIC))
+AND,((DOMAIN,yongche.baidu.com),(PROTOCOL,QUIC))
+DOMAIN,ecom.map.baidu.com
+DOMAIN,afdconf.baidu.com
+DOMAIN,bz-ipdx.baidu.com
+DOMAIN,integralwall.baidu.com
+DOMAIN,mobads.baidu.com
+DOMAIN,mobads-logs.baidu.com
+DOMAIN,mobads-pre-config.cdn.bcebos.com
+DOMAIN,cpro.baidustatic.com
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com
+DOMAIN-SUFFIX,ad.zijieapi.com
+DOMAIN-SUFFIX,open.e.kuaishou.com
+DOMAIN-SUFFIX,adapi.izuiyou.com
+DOMAIN-SUFFIX,api.htp.hubcloud.com.cn
+DOMAIN-SUFFIX,sdk.beizi.biz
+DOMAIN-SUFFIX,api-htp.beizi.biz
+DOMAIN-SUFFIX,adx-os.anythinktech.com
+DOMAIN-SUFFIX,api.ad.xiaomi.com
+DOMAIN-SUFFIX,sdk.meishu.cn
+DOMAIN-SUFFIX,ad.qumeng.com
+DOMAIN,cpc-service-square.58iclick.com
+DOMAIN-SUFFIX,zhangyuyidong.cn
+DOMAIN-SUFFIX,api.wangmai.cn
+
+# 百度贴吧
+DOMAIN,180.76.76.200
+IP-CIDR,180.76.76.200/32,no-resolve
+
+# 宝宝树孕育
+URL-REGEX,"^http:\/\/go\.babytree\.com\/go_pregnancy\/api\/(index_activity\/get_app_index_activity|sign\/sign_h_5)\?"
+URL-REGEX,"^http:\/\/go\.babytree\.com\/go_search\/api\/mobile_search_new\/get_multi_search_default_keywords\?"
+URL-REGEX,"^http:\/\/m\.meitun\.com\/newapi\/router\/topic\/hometptf\/feedRecommend"
+URL-REGEX,"^http:\/\/pic08\.babytreeimg\.com\/knowledge\/2022\/0923\/\w+"
+URL-REGEX,"^http:\/\/plough\.babytree\.com\/plough\.do"
+
+# 霸王茶姬
+DOMAIN,upload-tracking-cn.chagee.com
+DOMAIN,logger.qmai.cn
+AND,((DOMAIN,gw.chagee.com),(PROTOCOL,QUIC))
+AND,((DOMAIN,api-sea.chagee.com),(PROTOCOL,QUIC))
+AND,((DOMAIN,miniapp.qmai.cn),(PROTOCOL,QUIC))
+AND,((DOMAIN,webapiga.qmai.cn),(PROTOCOL,QUIC))
+
+# 必胜客
+DOMAIN,adttrackingprd.hwwt8.com
+DOMAIN,trackingprd.hwwt8.com
+IP-CIDR,203.107.1.1/32,no-resolve
+IP-CIDR,203.107.1.33/32,no-resolve
+IP-CIDR,203.107.1.34/32,no-resolve
+IP-CIDR,203.107.1.35/32,no-resolve
+
+# ======= C ======= #
+# 菜鸟
+DOMAIN,amdc.m.taobao.com
+DOMAIN,amdc.alipay.com.cn
+DOMAIN,amdc.alipay.com
+DOMAIN,mdgw.alipay.com
+DOMAIN,mcgw.alipay.com
+DOMAIN,mugw.alipay.com
+DOMAIN,aquic.alipay.com
+DOMAIN,streamgw-quic.alipay.com
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,cn-acs.m.cainiao.com))
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,e2e-mtop.cainiao.com))
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,netflow-mtop.cainiao.com))
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,netflow-reply-mtop.cainiao.com))
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,home-bff-mtop.cainiao.com))
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,nbpushcenter-mtop.cainiao.com))
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,cnactivitycenter-mtop.cainiao.com))
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,cn-lde-mtop.cainiao.com))
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,acs-m.conso.cainiao.com))
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,guide-acs.m.taobao.com))
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,mobilegw.alipay.com))
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,mobilegw-sibling.alipay.com))
+DOMAIN,adtrack.qianwen.com
+DOMAIN,unet.ucweb.com
+DOMAIN,tnc3-alisc1.zijieapi.com
+DOMAIN,mssdk.volces.com
+DOMAIN,adgw.alipay.com
+DOMAIN,ef-dongfeng.tanx.com
+
+# 彩云天气
+DOMAIN,abyss.cyapi.cn
+DOMAIN,ad.cyapi.cn
+DOMAIN,gather.colorfulclouds.net
+
+# 超级课程表
+DOMAIN,ad.myfriday.cn
+IP-CIDR,182.92.244.70/32,no-resolve
+
+# 车来了
+DOMAIN,ad.chelaile.net.cn
+
+# ======= D ======= #
+# 大麦
+AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC))
+
+# 大润发优鲜
+DOMAIN,flume.feiniu.com
+DOMAIN,rec.sili.tencent.com
+DOMAIN,wkdcm2.tingyun.com
+DOMAIN,wkrd.tingyun.com
+DOMAIN,aisearch.cn-beijing.volces.com
+
+# 大众点评
+DOMAIN,shark-dp.meituan.com
+DOMAIN,shark.dianping.com
+DOMAIN,shark-default.meituan.com
+AND,((DOMAIN-SUFFIX,dianping.com),(DOMAIN-KEYWORD,mquic-))
+AND,((DOMAIN-SUFFIX,dianping.com),(PROTOCOL,QUIC))
+AND,((DOMAIN,mapi.dianping.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+DOMAIN,httpdns.meituan.com
+DOMAIN,httpdnsvip.meituan.com
+DOMAIN,httpdnsmultiapi.meituan.com
+DOMAIN,httpdnsmultiapivip.meituan.com
+DOMAIN,dnspod.meituan.httpdns.qcloud.com
+DOMAIN,dnspod.meituan.httpdns.start.qcloud.com
+IP-CIDR,202.90.108.68/32,no-resolve
+IP-CIDR,202.90.110.48/32,no-resolve
+IP-CIDR,103.63.160.63/32,no-resolve
+IP-CIDR,101.50.8.36/32,no-resolve
+IP-CIDR,103.63.160.27/32,no-resolve
+IP-CIDR,101.50.8.64/32,no-resolve
+IP-CIDR,103.63.160.64/32,no-resolve
+IP-CIDR,103.37.152.92/32,no-resolve
+IP-CIDR,103.37.152.97/32,no-resolve
+IP-CIDR,103.37.152.224/32,no-resolve
+IP-CIDR,103.37.155.60/32,no-resolve
+IP-CIDR,101.236.69.43/32,no-resolve
+IP-CIDR6,2405:1480:3000:303d::303d/128,no-resolve
+IP-CIDR6,2405:1480:3000:3044::3044/128,no-resolve
+IP-CIDR6,2405:1480:3000:300f::300f/128,no-resolve
+IP-CIDR6,2405:1480:3000:400c::400c/128,no-resolve
+IP-CIDR6,2405:1480:3000:303f::303f/128,no-resolve
+IP-CIDR6,2405:1480:2000:3::5/128,no-resolve
+
+# 得间小说
+DOMAIN,smad.ms.zhangyue.net
+DOMAIN,saad.ms.zhangyue.net
+
+# 滴滴
+DOMAIN,gwp.xiaojukeji.com
+DOMAIN,gwpgz.diditaxi.com.cn
+DOMAIN,adtrack.xiaojukeji.com
+
+# 叮咚买菜
+DOMAIN,trackercollect.ddxq.mobi
+DOMAIN,ddfs-public.ddimg.mobi
+DOMAIN,rttrack.ddxq.mobi
+
+# 斗鱼
+URL-REGEX,"^http:\/\/linkmicschedule\.douyucdn\.cn\/im_schedule\/im_gate_list"
+AND,((DEST-PORT,18000),(PROTOCOL,STUN))
+DOMAIN,stun1.douyucdn.cn
+DOMAIN,stun1.qvb.qcloud.com
+
+# ======= E ======= #
+# e充电
+DOMAIN,adash-evone.echargenet.com
+
+# ======= F ======= #
+# 番茄小说
+DOMAIN,zlink.ugsdk.cn
+DOMAIN,mon.toutiaocloud.net
+DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com
+DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com
+DOMAIN,p3-developer.bytemaimg.com
+DOMAIN,webcast-open.douyin.com
+DOMAIN,p11-webcast-sign.douyinpic.com
+DOMAIN,p3-webcast-sign.douyinpic.com
+DOMAIN,log3-applog.fqnovel.com
+DOMAIN,log5-applog.fqnovel.com
+DOMAIN,mon11-misc-lq.fqnovel.com
+DOMAIN,mon11-misc.fqnovel.com
+DOMAIN,mon3-misc.fqnovel.com
+DOMAIN,rtlog3-applog.fqnovel.com
+DOMAIN,rtlog5-applog.fqnovel.com
+DOMAIN,effect.snssdk.com
+DOMAIN,i.snssdk.com
+DOMAIN,is-lq.snssdk.com
+DOMAIN,is.snssdk.com
+DOMAIN,security.snssdk.com
+DOMAIN,vas.snssdk.com
+DOMAIN,mon.toutiaocloud.com
+DOMAIN,abtest3-misc.zijieapi.com
+DOMAIN,ads3-normal.zijieapi.com
+DOMAIN,ads5-normal.zijieapi.com
+DOMAIN,feedback-c.zijieapi.com
+DOMAIN,gecko3.zijieapi.com
+DOMAIN,gecko5.zijieapi.com
+DOMAIN,ma.zijieapi.com
+DOMAIN,minigame3-normal.zijieapi.com
+DOMAIN,minigame5-normal.zijieapi.com
+DOMAIN,mssdk.zijieapi.com
+DOMAIN,timon.zijieapi.com
+DOMAIN,vcs.zijieapi.com
+DOMAIN,frontier-aweme.snssdk.com
+DOMAIN,mon.snssdk.com
+DOMAIN,toblog.ctobsnssdk.com
+DOMAIN-KEYWORD,applog-lf.fqnovel.com
+DOMAIN-KEYWORD,applog-hl.fqnovel.com
+DOMAIN-KEYWORD,applog-lq.fqnovel.com
+DOMAIN-KEYWORD,misc-lf.fqnovel.com
+DOMAIN-KEYWORD,misc-hl.fqnovel.com
+DOMAIN-KEYWORD,misc-lq.fqnovel.com
+DOMAIN-KEYWORD,applog.zijieapi.com
+DOMAIN-KEYWORD,-misc-lf.amemv.com
+DOMAIN-KEYWORD,applog-lf.amemv.com
+DOMAIN-SUFFIX,pglstatp-toutiao.com
+DOMAIN-SUFFIX,toutiaocloud.com
+DOMAIN-SUFFIX,toutiaocloud.net
+DOMAIN-KEYWORD,webcast-gr-sourcecdn
+DOMAIN-KEYWORD,gr-sourcecdn
+DOMAIN-KEYWORD,dy-sourcecdn
+DOMAIN-KEYWORD,webcastcdn-tos
+DOMAIN-KEYWORD,webcast-cdn-tos
+DOMAIN,lf26-cdn-tos.bytegecko.com
+DOMAIN-SUFFIX,sjxydc.com
+DOMAIN-SUFFIX,fqnovelvod.com
+DOMAIN,p6-ad-sign.byteimg.com
+DOMAIN,p9-ad-sign.byteimg.com
+DOMAIN,dig.bdurl.net
+DOMAIN,activity-ag.awemeughun.com
+DOMAIN-KEYWORD,-ad.ecombdimg.com
+DOMAIN,ads5-normal-hl.zijieapi.com
+DOMAIN,ads3-normal-hl.zijieapi.com
+DOMAIN,abtest3-misc-hl.zijieapi.com
+DOMAIN,abtest3-misc-lf.zijieapi.com
+DOMAIN-KEYWORD,luckycat.byteimg.com
+DOMAIN-KEYWORD,mgsdk-sign.byteimg.com
+DOMAIN,mssdk3-normal-lf.zijieapi.com
+DOMAIN,ads5-normal-lf.zijieapi.com
+DOMAIN,ads3-normal-lf.zijieapi.com
+DOMAIN-SUFFIX,ad.toutiao.com
+DOMAIN-SUFFIX,ads.zijieapi.com
+DOMAIN-SUFFIX,mon.zijieapi.com
+DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao.com
+DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao-b.com
+DOMAIN-SUFFIX,gromore.pangolin-sdk-toutiao.com
+DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao1.com
+DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao-b.com
+DOMAIN-SUFFIX,pangolin.snssdk.com
+DOMAIN-SUFFIX,jdjr.jd.com
+DOMAIN-SUFFIX,jr.jd.com
+DOMAIN-SUFFIX,ccc-x.jd.com
+DOMAIN-SUFFIX,knicks.jd.com
+DOMAIN-SUFFIX,p3-ad-sign.byteimg.com
+DOMAIN,frontier100-toutiao-lf.fqnovel.com
+DOMAIN-KEYWORD,-open.douyin.com
+DOMAIN-KEYWORD,-open-lf.douyin.com
+DOMAIN-SUFFIX,yingt.fun
+DOMAIN-SUFFIX,ndcpp.com
+DOMAIN-WILDCARD,lf-fe*.fqnovelstatic.com
+USER-AGENT,ttplayer*
+
+# 飞猪
+DOMAIN-SUFFIX,h-adashx.ut.fliggy.com
+DOMAIN-SUFFIX,wgo.mmstat.com
+DOMAIN-SUFFIX,log.mmstat.com
+DOMAIN-SUFFIX,s-gm.mmstat.com
+
+# foodpanda
+DOMAIN-SUFFIX,dh-adtech.net
+DOMAIN,at-display-as.deliveryhero.io
+DOMAIN-SUFFIX,display-cdn.dh-adtech.net
+
+# ======= G ======= #
+# 高德地图
+DOMAIN,lnds.ossproxy.alibaba-inc.com
+
+# ======= H ======= #
+# 航旅纵横
+URL-REGEX,"^http?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native"
+DOMAIN,sensors.umetrip.com.cn
+DOMAIN,analytics.umetrip.com
+
+# 盒马
+AND,((DOMAIN,acs-m.freshippo.com),(PROTOCOL,UDP))
+
+# Hong Kong Toolbar
+URL-REGEX,"^https:\/\/a\.881903\.com\/live\/preroll\/.*\/.*"
+URL-REGEX,"^https:\/\/a\.881903\.com\/v\d\/app\/game\/.*"
+
+# 红果短剧
+DOMAIN-WILDCARD,v*-reading-ad.qznovelvod.com
+DOMAIN-WILDCARD,v*-bd-daily-reading-ad.qznovelvod.com
+DOMAIN-WILDCARD,v*-se-daily-reading-ad.qznovelvod.com
+DOMAIN-WILDCARD,v*-se-sjy-daily-reading-ad.qznovelvod.com
+DOMAIN-WILDCARD,p*-ad-sign.byteimg.com
+DOMAIN-WILDCARD,p*-mgsdk-sign.byteimg.com
+DOMAIN-WILDCARD,p*-luckycat*.byteimg.com
+DOMAIN-WILDCARD,p*-developer-sign.bytemaimg.com
+DOMAIN-KEYWORD,pangolin
+DOMAIN-KEYWORD,pglstatp-toutiao
+DOMAIN-SUFFIX,pangle.io
+DOMAIN-SUFFIX,ad.pangle.cn
+DOMAIN-SUFFIX,ad.pangolin.cn
+DOMAIN-SUFFIX,i18n-pglstatp.com
+DOMAIN-KEYWORD,ad-union-sdk
+DOMAIN-SUFFIX,hongguoapp.com
+DOMAIN-SUFFIX,hongguosdk.com
+DOMAIN-KEYWORD,hongguo.ad
+DOMAIN-WILDCARD,ads*-normal.zijieapi.com
+DOMAIN-WILDCARD,ads*-normal-*.zijieapi.com
+DOMAIN-WILDCARD,minigame*-normal.zijieapi.com
+DOMAIN-WILDCARD,minigame*-normal-*.zijieapi.com
+DOMAIN-KEYWORD,live-player-log.zijieapi.com
+DOMAIN-KEYWORD,be-pack
+DOMAIN-WILDCARD,tnc*-alisc*.zijieapi.com
+DOMAIN-WILDCARD,tnc*-aliec*.zijieapi.com
+DOMAIN-WILDCARD,tnc*-bjlgy*.zijieapi.com
+DOMAIN-WILDCARD,tnc*-alisc*.snssdk.com
+DOMAIN-WILDCARD,tnc*-aliec*.snssdk.com
+DOMAIN-WILDCARD,tnc*-bjlgy*.bytedance.com
+DOMAIN,tnc.snssdk.com
+DOMAIN-SUFFIX,praisewindow.ugsdk.cn
+DOMAIN-SUFFIX,chengzijianzhan.com
+DOMAIN,dig.zjurl.cn
+DOMAIN,sf3-ttcdn-tos.pstatp.com
+DOMAIN,l2-toutiao-quic-ipv6-ml.gslb.ksyuncdn.com
+DOMAIN-WILDCARD,webcast*-open*.douyin.com
+DOMAIN-WILDCARD,webcast*-open*.cdnbuild.net
+DOMAIN-WILDCARD,webcast*-open*.cdn.dsa.cdnbuild.net
+DOMAIN-SUFFIX,comfylink.com
+DOMAIN-SUFFIX,ydycdn.com
+DOMAIN-SUFFIX,qrstuvwxyzab.com
+DOMAIN-SUFFIX,wuchuyun.com
+DOMAIN-SUFFIX,xinqiucc.com
+DOMAIN-SUFFIX,jomoxc.com
+DOMAIN-SUFFIX,wmzfylgdsz.com
+DOMAIN,mon.zijieapi.com
+DOMAIN,applog.zijieapi.com
+DOMAIN-WILDCARD,log*-applog*.fqnovel.com
+DOMAIN-WILDCARD,rtlog*-applog*.fqnovel.com
+DOMAIN-WILDCARD,mon*-misc*.fqnovel.com
+DOMAIN-WILDCARD,log*-misc*.fqnovel.com
+
+# 虎嗅
+DOMAIN,api-ad-product.huxiu.com
+
+# ======= J ======= #
+# 京东
+URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com\/diagnose\?"
+AND,((DOMAIN,api.m.jd.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,beta-api.m.jd.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN-SUFFIX,jd.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,jddj.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,360buyimg.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,360buy.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,3.cn,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,jdcloud.com,extended-matching),(PROTOCOL,QUIC))
+DOMAIN,dns.jd.com
+DOMAIN,httpdns.jdcloud.com
+IP-CIDR,101.124.19.122/32,no-resolve
+IP-CIDR,103.224.222.208/32,no-resolve
+IP-CIDR,106.39.206.21/32,no-resolve
+IP-CIDR,106.39.206.25/32,no-resolve
+IP-CIDR,106.39.206.70/32,no-resolve
+IP-CIDR6,2402:db40:5100:1011::5/128,no-resolve
+URL-REGEX,^https?:\/\/dns\.jd\.com\/
+DOMAIN-SUFFIX,jddebug.com
+DOMAIN-SUFFIX,jd.local
+DOMAIN-SUFFIX,jzt.jd.com
+DOMAIN-SUFFIX,img-x.jd.com
+DOMAIN-SUFFIX,c-nfa.jd.com
+DOMAIN-SUFFIX,cm.jd.com
+DOMAIN-SUFFIX,ad.3.cn
+DOMAIN-SUFFIX,bdsp.x.jd.com
+DOMAIN-SUFFIX,bdsp-x.jd.com
+DOMAIN-SUFFIX,dsp-x.jd.com
+DOMAIN-SUFFIX,jd.c-ptsp.com.cn
+DOMAIN-SUFFIX,janapi.jd.com
+
+# Jump
+DOMAIN,zlsdk.1rtb.net
+DOMAIN,jp.ad.gameley.com
+DOMAIN,s3plus.meituan.net
+DOMAIN,images.pinduoduo.com
+DOMAIN,qh-material.taobao.com
+DOMAIN-SUFFIX,admobile.top
+
+# ======= K ======= #
+# Keep
+DOMAIN,kad.gotokeep.com
+
+# 肯德基
+DOMAIN,appprime.kfc.com.cn
+
+# 快对
+DOMAIN,adx.zuoyebang.com
+
+# 快看漫画
+DOMAIN,ad.v3mh.com
+DOMAIN,ipv6.kkmh.com
+DOMAIN,ipv4.kkmh.com
+
+# 酷狗音乐
+DOMAIN,ads.service.kugou.com
+DOMAIN,adstats.tencentmusic.com
+DOMAIN,adsmind.gdtimg.com
+DOMAIN,adserviceretry.kugou.com
+DOMAIN,adserviceretry.kglink.cn
+DOMAIN,ad.tencentmusic.com
+DOMAIN,adservice.kugou.com
+DOMAIN,splashimgretrybssdl.cloud.kugou.com
+URL-REGEX,"^http:\/\/log\.stat\.kugou\.com\/mobile\/ad\.html"
+
+# 酷我音乐
+URL-REGEX,"^http:\/\/rich\.kuwo\.cn\/AdService\/"
+URL-REGEX,"^http:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/user\/freeMode\/"
+URL-REGEX,"^http:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/app\/pasterAdvert\/"
+URL-REGEX,"^http:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/app\/startup\/config"
+URL-REGEX,"^http:\/\/rich\.kuwo\.cn\/EcomResourceServer\/"
+IP-CIDR,111.206.98.63/32,no-resolve
+URL-REGEX,"^http:\/\/searchrecterm\.kuwo\.cn\/recterm\.s"
+URL-REGEX,"^http:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/app\/newMenuList\/menuListInfo"
+URL-REGEX,"^http:\/\/vip\d\.kuwo\.cn\/vip\/v\d\/sysinfo\?op=getRePayAndDoPayBox"
+URL-REGEX,"^http:\/\/wapi\.kuwo\.cn\/openapi\/v\d\/album\/adBar\/"
+
+# ======= L ======= #
+# Line
+URL-REGEX,"^https:\/\/a\.line\.me\/er\/lads\/v\d\/ei\?"
+URL-REGEX,"^https:\/\/a\.line\.me\/er\/l.*\/v\d\/event\/image"
+URL-REGEX,"^https:\/\/a\.line\.me\/lass\/api\/v\d\/ads$"
+URL-REGEX,"^https:\/\/a\.line\.me\/oa\/v\d\/e$"
+URL-REGEX,"^https:\/\/a\.line\.me\/cs\/v\d\/oa$"
+URL-REGEX,"^https:\/\/w\.line\.me\/adp\/api\/ad\/v\d\/"
+URL-REGEX,"^https:\/\/crs-event\.line\.me\/v\d\/imp"
+URL-REGEX,"^https:\/\/sch\.line\.me\/api\/v\d\/ads$"
+URL-REGEX,"^https:\/\/uts-front\.line-apps\.com\/event$"
+URL-REGEX,"^https:\/\/uts-front\.line-apps\.com\/settings$"
+URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0h[a-zA-Z0-9_-]{50}[a-zA-Z0-9_-]*"
+URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0h.+\/(o|m)\d+x\d+$"
+URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0hGH\d"
+URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0h.+\/\d+p\.mp4$"
+URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/r\/linecrs\/.+\/m180x180$"
+URL-REGEX,"^https:\/\/ec-bot-obs\.line-scdn\.net\/0h[0-9a-zA-Z_-]{50}[0-9a-zA-Z_-]*"
+URL-REGEX,"^https:\/\/d\.line-scdn\.net\/lcp-prod-photo\/20.+\.(jpg|jpeg|png)"
+URL-REGEX,"^https:\/\/web-mmap-pay\.line-apps\.com\/tw\/liff\/campaign\/v\d\/aggregate\/ad\/banner\/"
+URL-REGEX,"^https:\/\/scdn\.line-apps\.com\/lan\/image\/line\/bannerImageEvent\/"
+URL-REGEX,"^https:\/\/scdn\.line-apps\.com\/lan\/document\/pageEvent\/line\/ios\/"
+
+# ======= M ======= #
+# 马蜂窝
+DOMAIN,advert.mafengwo.cn
+
+# 芒果TV
+DOMAIN,credits.bz.mgtv.com
+DOMAIN,credits2.bz.mgtv.com
+DOMAIN,credits3.bz.mgtv.com
+DOMAIN,dflow.bz.mgtv.com
+DOMAIN,encounter.bz.mgtv.com
+DOMAIN,floor.bz.mgtv.com
+DOMAIN,layer.bz.mgtv.com
+DOMAIN,mob.bz.mgtv.com
+DOMAIN,rc-topic-api.bz.mgtv.com
+DOMAIN,rprain.bz.mgtv.com
+DOMAIN,rprain.log.mgtv.com
+DOMAIN,vip.bz.mgtv.com
+DOMAIN-SUFFIX,da.mgtv.com
+
+# 猫眼
+DOMAIN,ad.maoyan.com
+DOMAIN,ad.meituan.com
+DOMAIN,shark-mt.meituan.com
+DOMAIN,shark-ps.meituan.com
+DOMAIN,shark-wm.sankuai.com
+IP-CIDR,203.76.217.243/32,no-resolve
+IP-CIDR,203.76.217.241/32,no-resolve
+IP-CIDR,119.29.48.215/32,no-resolve
+IP-CIDR,103.37.155.77/32,no-resolve
+IP-CIDR,103.63.160.69/32,no-resolve
+IP-CIDR,103.202.146.30/32,no-resolve
+IP-CIDR,203.76.217.51/32,no-resolve
+IP-CIDR,42.193.128.160/32,no-resolve
+IP-CIDR6,2405:1480:3000:303b::303b/128,no-resolve
+IP-CIDR6,2405:1480:1000:3::1e/128,no-resolve
+URL-REGEX,^https?:\/\/[^/]+\/api\/multi\/loadbalance
+
+# 美团外卖
+DOMAIN, mads.meituan.com, REJECT
+DOMAIN, shark.dianping.com, REJECT
+DOMAIN, shark-wm.meituan.com, REJECT
+DOMAIN, shark-wm.sankuai.com, REJECT
+DOMAIN, shark-mt.meituan.com, REJECT
+DOMAIN, shark-default.meituan.com, REJECT
+DOMAIN, mquic-mt.meituan.com, REJECT
+DOMAIN, mquic-default.meituan.com, REJECT
+AND,((DOMAIN-SUFFIX,meituan.com),(DOMAIN-KEYWORD,mquic-))
+AND,((DOMAIN-SUFFIX,meituan.com),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,waimai.meituan.com),(PROTOCOL,QUIC))
+AND,((DOMAIN,wmapi.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN-SUFFIX,waimai.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+DOMAIN, httpdns.meituan.com, REJECT
+DOMAIN, httpdnsvip.meituan.com, REJECT
+DOMAIN, httpdnsmultiapi.meituan.com, REJECT
+DOMAIN, httpdnsmultiapivip.meituan.com, REJECT
+DOMAIN, dnspod.meituan.httpdns.qcloud.com, REJECT
+DOMAIN, dnspod.meituan.httpdns.start.qcloud.com, REJECT
+IP-CIDR, 103.63.160.60/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 103.63.160.61/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 103.63.160.64/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 103.63.160.65/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 103.63.160.69/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 101.50.8.60/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 101.50.8.62/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 101.50.8.64/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 101.50.8.65/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 103.37.152.97/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 103.37.152.224/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 103.37.155.60/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 103.37.155.77/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 103.202.146.30/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 203.76.217.49/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 203.76.217.51/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 203.76.217.241/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 203.76.217.243/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 119.29.48.215/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 42.193.128.160/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 203.76.217.163/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 113.45.175.45/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 202.90.108.60/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 202.90.110.47/32, REJECT, no-resolve,no-resolve
+IP-CIDR, 119.29.126.181/32, REJECT, no-resolve,no-resolve
+IP-CIDR6, 2405:1480:3000:303b::303b/128, REJECT, no-resolve,no-resolve
+IP-CIDR6, 2405:1480:3000:303c::303c/128, REJECT, no-resolve,no-resolve
+IP-CIDR6, 2405:1480:3000:303f::303f/128, REJECT, no-resolve,no-resolve
+IP-CIDR6, 2405:1480:3000:400b::400b/128, REJECT, no-resolve,no-resolve
+IP-CIDR6, 2405:1480:1000:3::1e/128, REJECT, no-resolve,no-resolve
+IP-CIDR6, 2405:1480:2000:3::5/128, REJECT, no-resolve,no-resolve
+
+# 美图秀秀
+DOMAIN,adui.tg.meitu.com
+
+# 美柚
+DOMAIN,ad.seeyouyima.com
+DOMAIN,axxd.xmseeyouyima.com
+
+# ======= P ======= #
+# 拍机堂
+DOMAIN-SUFFIX,bi-log.aihuishou.com
+
+# 拼多多
+AND,((URL-REGEX,"^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\/d(\d)?"),(USER-AGENT,"*com.xunmeng.pinduoduo*"))
+AND,((URL-REGEX,"^http:\/\/\[[0-9a-fA-F:]+\]\/d(\d)?\?"),(USER-AGENT,"*com.xunmeng.pinduoduo*"))
+AND,((DOMAIN,api.pinduoduo.com),(PROTOCOL,QUIC))
+DOMAIN,titan.pinduoduo.com
+DOMAIN,xg.pinduoduo.com
+DOMAIN,cdl-1.pddpic.com
+DOMAIN,cdl-p2.pddpic.com
+DOMAIN,cd-1.pddpic.com
+DOMAIN,apm.pinduoduo.com
+DOMAIN,th-b.pinduoduo.com
+DOMAIN,ta.pinduoduo.com
+DOMAIN,th.pinduoduo.com
+DOMAIN,th-a.pinduoduo.com
+DOMAIN,ta-a.pinduoduo.com
+DOMAIN,meta.pinduoduo.com
+DOMAIN,apm-a.pinduoduo.com
+AND,((DOMAIN-SUFFIX,pinduoduo.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,yangkeduo.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,pinduoduo.net,extended-matching),(PROTOCOL,QUIC))
+DOMAIN,titan-mt.pinduoduo.com
+DOMAIN,titan.yangkeduo.com
+DOMAIN,titan-a.pinduoduo.com
+DOMAIN,titan-b.pinduoduo.com
+DOMAIN,titan-c.pinduoduo.com
+DOMAIN,titan-d.pinduoduo.com
+DOMAIN,titan-im.pinduoduo.com
+DOMAIN,titan-v2.pinduoduo.com
+DOMAIN,titan-ws.pinduoduo.com
+DOMAIN,titan-im.yangkeduo.com
+DOMAIN,titan-mt.yangkeduo.com
+DOMAIN,longlink.pinduoduo.com
+DOMAIN,longlink.yangkeduo.com
+DOMAIN,quic.pinduoduo.com
+DOMAIN,api-ipv6.pinduoduo.com
+DOMAIN,api-ipv6.yangkeduo.com
+DOMAIN,xg.yangkeduo.com
+URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/ngrtt\/
+URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/ngrtt\/
+IP-CIDR,114.110.96.0/23,no-resolve
+IP-CIDR,101.35.204.35/32,no-resolve
+IP-CIDR,101.35.212.35/32,no-resolve
+IP-CIDR,81.69.130.131/32,no-resolve
+IP-CIDR,81.69.130.121/32,no-resolve
+IP-CIDR,121.5.84.85/32,no-resolve
+AND,((URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/d\d?\?,extended-matching),(USER-AGENT,*pinduoduo*))
+AND,((URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?:\/v?\d+)?\/d\d?\?,extended-matching),(USER-AGENT,*pinduoduo*))
+URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/d[0-9]+(?:\?|$)
+URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/d[0-9]+(?:\?|$)
+AND,((IP-CIDR,36.152.46.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,117.185.242.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,117.185.244.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,183.194.214.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,114.110.98.0/23,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,49.235.102.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,81.69.104.17/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,81.69.104.33/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,81.69.105.47/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,81.69.105.56/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,81.69.116.33/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,81.69.204.21/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,111.231.95.17/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,111.231.130.223/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,212.129.232.162/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,81.69.208.23/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,49.234.252.81/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,175.24.144.100/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,101.226.73.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,101.226.147.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,101.226.152.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,180.163.214.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,58.217.134.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,116.128.184.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,220.196.137.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,223.167.252.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+AND,((IP-CIDR,58.240.182.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com,extended-matching))),(NOT,((DOMAIN-SUFFIX,net,extended-matching))),(NOT,((DOMAIN-SUFFIX,cn,extended-matching))))
+DOMAIN,th.yangkeduo.com
+DOMAIN,ta.yangkeduo.com
+DOMAIN,abtk.pinduoduo.com
+
+# ======= Q ======= #
+# 七猫小说
+DOMAIN,cdn-ad.wtzw.com
+DOMAIN,cdn-new-ad.wtzw.com
+DOMAIN-SUFFIX,gdt.qq.com
+DOMAIN,ad.wtzw.com
+DOMAIN,drs-ipv6.wtzw.com
+DOMAIN,ad-drs.52qumao.com
+DOMAIN,ad-drs-ipv6.52qumao.com
+DOMAIN,api-adx.52qumao.com
+DOMAIN,api-cfg.52qumao.com
+DOMAIN,t-adx.52qumao.com
+DOMAIN,t-cfg.52qumao.com
+DOMAIN,api-eas.52qumao.com
+DOMAIN,mkt.wtzw.com
+DOMAIN,tj-adc.wtzw.com
+DOMAIN,tjjs.wtzw.com
+DOMAIN,dig-cfg.wtzw.com
+DOMAIN,t-cfg.wtzw.com
+DOMAIN,a-qmad.qm989.com
+DOMAIN,a6-remad.qm989.com
+DOMAIN,t-remad.qm989.com
+DOMAIN,a-qmad.qimao.com
+DOMAIN,t-qmad.qimao.com
+DOMAIN,a-remad.qm989.com
+DOMAIN-SUFFIX,adxvip.com
+DOMAIN-SUFFIX,ad.xelements.cn
+DOMAIN-SUFFIX,yunxish.com
+DOMAIN-SUFFIX,iggrowth.cn
+DOMAIN-SUFFIX,58iclick.com
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com
+DOMAIN-SUFFIX,pstatp.com
+DOMAIN-SUFFIX,e.qq.com
+DOMAIN,qzs.gdtimg.com
+DOMAIN,pgdt.ugdtimg.com
+DOMAIN-SUFFIX,alimama.com
+DOMAIN-SUFFIX,mmstat.com
+DOMAIN-SUFFIX,1rtb.net
+DOMAIN,sdk-log.partner.sm.cn
+DOMAIN-SUFFIX,huichuan.sm.cn
+DOMAIN-SUFFIX,huichuan-mc.sm.cn
+DOMAIN-SUFFIX,c.sm.cn
+DOMAIN-SUFFIX,partner.sm.cn
+DOMAIN-SUFFIX,iflow.sm.cn
+DOMAIN,iflow.uczzd.cn
+DOMAIN,m.uczzd.cn
+DOMAIN,client.video.ucweb.com
+DOMAIN,cms.ucweb.com
+DOMAIN,dispatcher.upmc.uc.cn
+DOMAIN,log.cs.pp.cn
+DOMAIN,patriot.cs.pp.cn
+DOMAIN,server.m.pp.cn
+DOMAIN,u.uc123.com
+DOMAIN,hc-ssp.sm.cn
+DOMAIN,ai.advertisement.alibabacorp.sm.cn
+DOMAIN-SUFFIX,reachmax.cn
+DOMAIN-SUFFIX,ubixioe.com
+DOMAIN-SUFFIX,adukwai.com
+DOMAIN-SUFFIX,kwaix.com
+DOMAIN-SUFFIX,mobads.baidu.com
+DOMAIN-SUFFIX,adx.jd.com
+DOMAIN,dsp-x.jd.com
+
+# 亲宝宝
+DOMAIN,apimall.qbb6.com
+
+# 蜻蜓FM
+DOMAIN,ad.qtfm.cn
+DOMAIN,adlaunch.qtfm.cn
+
+# QQ音乐
+DOMAIN,adcdn.tencentmusic.com
+DOMAIN,adcdn6.tencentmusic.com
+DOMAIN,adexpo.tencentmusic.com
+DOMAIN,adclick.tencentmusic.com
+DOMAIN,mc.tencentmusic.com
+DOMAIN,monitor.music.qq.com
+DOMAIN,tmead.y.qq.com
+DOMAIN,tmeadbak.y.qq.com
+DOMAIN,tmeadquic.y.qq.com
+
+# 全民K歌
+DOMAIN,adsmind.ugdtimg.com
+DOMAIN,c2.gdt.qq.com
+DOMAIN,huatuocode.huatuo.qq.com
+DOMAIN,info4.video.qq.com
+DOMAIN,info6.video.qq.com
+DOMAIN,ios.bugly.qq.com
+DOMAIN,ios.video.mpush.qq.com
+DOMAIN,mi.gdt.qq.com
+DOMAIN,otheve.beacon.qq.com
+DOMAIN,pgdt.gtimg.cn
+DOMAIN,qzs.qq.com
+DOMAIN,rmonitor.qq.com
+DOMAIN,sdk.e.qq.com
+DOMAIN,sdkconfig.video.qq.com
+DOMAIN,t.gdt.qq.com
+DOMAIN,tmeadcomm.y.qq.com
+DOMAIN,tpns.qq.com
+DOMAIN,v.gdt.qq.com
+DOMAIN,v2.gdt.qq.com
+DOMAIN,win.gdt.qq.com
+DOMAIN,wup.imtt.qq.com
+DOMAIN,tpstelemetry.tencent.com
+DOMAIN-KEYWORD,trace.qq.com
+DOMAIN-KEYWORD,trace.video.qq.com
+DOMAIN-SUFFIX,l.qq.com
+DOMAIN-SUFFIX,ugdtimg.com
+IP-CIDR,47.110.187.87/32,no-resolve
+URL-REGEX,"^http:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_k_main_page_banner\/"
+
+# ======= R ======= #
+# 瑞幸咖啡
+DOMAIN,netmanager.lkcoffee.com
+IP-CIDR,119.29.29.87/32,no-resolve
+IP-CIDR,119.29.29.88/32,no-resolve
+IP-CIDR,119.29.29.89/32,no-resolve
+IP-CIDR,119.29.29.90/32,no-resolve
+IP-CIDR,119.29.29.91/32,no-resolve
+IP-CIDR,119.29.29.98/32,no-resolve
+IP-CIDR,119.29.29.99/32,no-resolve
+IP-CIDR,119.28.28.87/32,no-resolve
+IP-CIDR,119.28.28.88/32,no-resolve
+IP-CIDR,119.28.28.89/32,no-resolve
+IP-CIDR,119.28.28.90/32,no-resolve
+IP-CIDR,119.28.28.91/32,no-resolve
+IP-CIDR,119.28.28.98/32,no-resolve
+IP-CIDR,119.28.28.99/32,no-resolve
+URL-REGEX,^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/ad\/deviceReport
+
+# ======= S ======= #
+# 山姆
+AND,((DOMAIN,api-sams.walmartmobile.cn),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,api-sams.walmartmobile.cn),(PROTOCOL,QUIC))
+
+# 什么值得买
+DOMAIN,adx-api.zdmimg.com
+
+# 神州租车
+DOMAIN,lcweb.zuche.com
+DOMAIN,dualstack-logs.amap.com
+
+# 首旅如家
+DOMAIN,gator.volces.com
+DOMAIN,lf3-data.volccdn.com
+DOMAIN,wkdcm1v6.tingyun.com
+DOMAIN,wkrt.tingyun.com
+
+# 书旗小说
+DOMAIN,render-web.11222.cn
+
+# Soul
+DOMAIN,ad-h5-cdn.soulapp.cn
+DOMAIN,ad-h5-station-cdn.soulapp.cn
+DOMAIN,ad-r.soulapp.cn
+DOMAIN,soul-ad.soulapp.cn
+IP-CIDR,47.56.131.76/32,no-resolve
+IP-CIDR,47.97.215.55/32,no-resolve
+IP-CIDR,47.99.42.29/32,no-resolve
+IP-CIDR,47.243.147.125/32,no-resolve
+IP-CIDR,120.27.235.201/32,no-resolve
+IP-CIDR,121.196.197.147/32,no-resolve
+
+# Spotify
+AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC))
+
+# ======= T ======= #
+# 淘宝
+DOMAIN,ossgw.alicdn.com
+DOMAIN,ems.youku.com
+DOMAIN,hudong.alicdn.com
+DOMAIN,ut.taobao.com
+AND,((DOMAIN,poplayer.template.alibaba.com),(PROTOCOL,QUIC))
+AND,((DOMAIN,trade-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,trade-acs.m.taobao.com),(PROTOCOL,QUIC))
+AND,((DOMAIN,waimai-guide.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,waimai-guide.ele.me),(PROTOCOL,QUIC))
+AND,((PROTOCOL,QUIC),(OR,((IP-CIDR,59.82.0.0/16,no-resolve),(IP-CIDR,203.119.0.0/16,no-resolve),(IP-CIDR,106.11.0.0/16,no-resolve),(IP-CIDR,140.205.0.0/16,no-resolve))))
+AND,((DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(OR,((IP-CIDR,59.82.0.0/16,no-resolve),(IP-CIDR,203.119.0.0/16,no-resolve),(IP-CIDR,106.11.0.0/16,no-resolve),(IP-CIDR,140.205.0.0/16,no-resolve))))
+DOMAIN,mtl.alibaba-inc.com
+
+# 淘宝闪购
+AND,((DOMAIN-SUFFIX,ele.me,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,elemecdn.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,taobao.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,alicdn.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,aliyuncs.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN,waimai-guide.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,mtop.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,shopping.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,alsc-buy2.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,trade.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,rsc-api.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,alsc-config.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,guide-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,trade-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,openacs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+DOMAIN,o2oad.elemecdn.com
+DOMAIN,amdc.m.ele.me
+DOMAIN,amdc.alibabachengdun.com
+DOMAIN,httpdns.alicdn.com
+DOMAIN,tunion-api.m.taobao.com
+DOMAIN-SUFFIX,client-api.ele.me
+DOMAIN-SUFFIX,grand.ele.me
+DOMAIN-SUFFIX,mobile-pubt.ele.me
+DOMAIN-SUFFIX,newton-api.ele.me
+DOMAIN-SUFFIX,ut.ele.me
+DOMAIN,wgo.mmstat.com
+DOMAIN,loggw-ex.alipay.com
+DOMAIN,m-adash.m.taobao.com
+
+# 腾讯视频
+AND,((IP-CIDR,61.181.203.226/32,no-resolve),(PROTOCOL,QUIC))
+AND,((IP-CIDR,113.108.28.233/32,no-resolve),(PROTOCOL,QUIC))
+AND,((DOMAIN,i.video.qq.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN,iacc.qq.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN,pbaccess.video.qq.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN,tpbaccess.video.qq.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN,config.ab.qq.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN,rdelivery.qq.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,l.qq.com,extended-matching),(NOT,((DOMAIN,fairplay.l.qq.com,extended-matching))),(PROTOCOL,QUIC))
+DOMAIN,iacc.stgw.qq.com
+DOMAIN,tacc.video.qq.com
+DOMAIN,v6-accvideo.wns.qq.com
+DOMAIN,accvideo.wns.qq.com
+DOMAIN,disp-qryapi.3g.qq.com
+DOMAIN,iacc.rec.qq.com
+DOMAIN,dp3.qq.com
+DOMAIN,wa.gtimg.com
+DOMAIN,ugd.gtimg.com
+DOMAIN,review.gdtimg.com
+DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com
+DOMAIN-SUFFIX,miaozhen.com
+
+# TeraBox
+DOMAIN,ymg-api.terabox.com
+
+# 天气预报
+DOMAIN,adsys.nineton.cn
+DOMAIN,adcdn.ccqyj.com
+
+# ======= W ======= #
+# 网易有道词典
+DOMAIN,ad-sdk-config.youdao.com
+
+# 网易云音乐
+DOMAIN,iadmat.nosdn.127.net
+DOMAIN,iadmatapk.nosdn.127.net
+DOMAIN,iadmusicmat.music.126.net
+DOMAIN,iadmusicmatvideo.music.126.net
+DOMAIN,ipv4.music.163.com
+DOMAIN,ipv6.music.163.com
+
+# 微博
+DOMAIN,huodong.weibo.cn
+DOMAIN-SUFFIX,biz.weibo.com
+DOMAIN,gateway.im.weibo.cn
+DOMAIN,gw.im.weibo.cn
+DOMAIN,gw1.im.weibo.cn
+DOMAIN,gw2.im.weibo.cn
+DOMAIN,gw3.im.weibo.cn
+DOMAIN,kylin.im.weibo.cn
+DOMAIN,quicgateway.im.weibo.cn
+DOMAIN,quic.im.weibo.cn
+AND,((DOMAIN-SUFFIX,im.weibo.cn),(OR,((DEST-PORT,8080),(DEST-PORT,8070))),(NOT,((DOMAIN,api.im.weibo.cn))),(NOT,((DOMAIN,quicapi.im.weibo.cn))))
+AND,((IP-CIDR,116.133.8.132/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+AND,((IP-CIDR,111.13.225.45/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+AND,((IP-CIDR,49.7.37.32/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+AND,((IP-CIDR,125.94.246.102/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+AND,((IP-CIDR,36.51.224.17/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+AND,((IP-CIDR,202.108.0.32/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+AND,((IP-CIDR,36.51.224.90/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+AND,((IP-CIDR,111.13.89.162/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070))))
+DOMAIN,dns.weibo.cn
+DOMAIN,spotlight.sinaimg.cn
+URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?appkey=
+DOMAIN-SUFFIX,api.touch-moblie.com
+DOMAIN,adstrategy.biz.weibo.com
+DOMAIN,kadmimage.biz.weibo.com
+DOMAIN,brandvideo.biz.weibo.com
+DOMAIN,adimg.uve.weibo.com
+DOMAIN,adimg.vue.weibo.com
+DOMAIN,fastimage.uve.weibo.com
+DOMAIN,click.uve.weibo.com
+DOMAIN,datacollection.uve.weibo.com
+DOMAIN,preload-click.uve.weibo.com
+DOMAIN,preload-impression.uve.weibo.com
+DOMAIN,zymo.mps.weibo.com
+DOMAIN,alitui.weibo.com
+DOMAIN,alitui.weibo.com.cn
+DOMAIN,wax.weibo.com
+DOMAIN,wax.weibo.com.cn
+DOMAIN,tui.weibo.com
+DOMAIN,adpinpai.video.weibocdn.com
+DOMAIN,game.weibo.com
+DOMAIN,game.weibo.cn
+DOMAIN,sbeacon.sina.com.cn
+
+# 微信公众号
+DOMAIN-SUFFIX,wxs.qq.com
+
+# 微信小程序
+DOMAIN,wxsnsdy.wxs.qq.com
+DOMAIN,wxsmsdy.video.qq.com
+DOMAIN,wxsnsdythumb.wxs.qq.com
+DOMAIN,ads-shopping.shouqianba.com
+DOMAIN,e.jparking.cn
+
+# 沃尔玛
+AND,((DOMAIN,api-hyper.walmartmobile.cn),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,api-hyper.walmartmobile.cn),(PROTOCOL,QUIC))
+
+# 蜗牛睡眠
+DOMAIN,ad.snailsleep.net
+
+# ======= X ======= #
+# 香港抖音
+AND,((IP-CIDR,101.126.58.201/32,no-resolve),(DEST-PORT,6443))
+AND,((IP-CIDR,110.249.199.75/32,no-resolve),(DEST-PORT,6443))
+AND,((IP-CIDR,111.225.147.191/32,no-resolve),(DEST-PORT,6443))
+AND,((IP-CIDR,111.63.61.101/32,no-resolve),(DEST-PORT,6443))
+AND,((IP-CIDR,220.243.141.0/32,no-resolve),(DEST-PORT,6443))
+AND,((OR,((DOMAIN-SUFFIX,bytegecko.com),(DOMAIN-SUFFIX,byteeffecttos.com))),(DOMAIN-KEYWORD,ncdn))
+
+# 闲鱼
+AND,((DOMAIN-SUFFIX,goofish.com,extended-matching),(PROTOCOL,QUIC))
+AND,((DOMAIN,acs.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,g-acs.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,h5.m.goofish.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((IP-CIDR,59.82.113.36/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,59.82.9.241/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,59.82.121.221/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,59.82.9.241/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443))
+AND,((IP-CIDR,59.82.121.221/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443))
+AND,((IP-CIDR,223.242.32.2/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,223.242.32.3/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,221.231.83.17/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,221.231.83.18/32,no-resolve),(DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(NOT,((PROTOCOL,HTTP))))
+AND,((IP-CIDR,223.242.32.2/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443))
+AND,((IP-CIDR,223.242.32.3/32,no-resolve),(PROTOCOL,UDP),(DEST-PORT,443))
+DOMAIN,amdc.m.goofish.com
+IP-CIDR,47.246.103.9/32,no-resolve
+IP-CIDR,47.246.103.10/32,no-resolve
+IP-CIDR,59.82.113.10/32,no-resolve
+IP-CIDR,59.82.113.219/32,no-resolve
+IP-CIDR,59.82.14.161/32,no-resolve
+IP-CIDR,59.82.34.147/32,no-resolve
+URL-REGEX,^https?:\/\/(?:\d+\.\d+\.\d+\.\d+|\[[0-9a-fA-F:]+\])(?::\d+)?\/amdc\/mobileDispatch
+DOMAIN,fourier.taobao.com
+
+# 小白智慧打印
+DOMAIN,ad.lovefree.cc
+DOMAIN-SUFFIX,adwanji.com
+
+# 小蚕霸王餐
+AND,((DOMAIN,gw.xiaocantech.com,extended-matching),(PROTOCOL,QUIC))
+DOMAIN-SUFFIX,baihemob.com
+DOMAIN-SUFFIX,shunchangzhixing.com
+DOMAIN,adimage.bwton.com
+IP-CIDR,119.3.254.92/32,no-resolve
+DOMAIN-SUFFIX,beizi.biz
+DOMAIN-SUFFIX,sigmob.cn
+DOMAIN-SUFFIX,tobidad.cn
+DOMAIN-SUFFIX,etoolads.cn
+DOMAIN-SUFFIX,adbiding.com
+DOMAIN-SUFFIX,buluken.com
+DOMAIN,sdkquic.e.qq.com
+DOMAIN-SUFFIX,ad-scope.com.cn
+DOMAIN,open.e.kuaishou.com
+DOMAIN,open.e.kuaishou.cn
+DOMAIN,gdfp.gifshow.com
+DOMAIN-SUFFIX,adkwai.com
+DOMAIN,als.baidu.com
+DOMAIN,wn.pos.baidu.com
+DOMAIN,bgg.baidu.com
+DOMAIN-SUFFIX,fancyapi.com
+DOMAIN-SUFFIX,fancydsp.com
+DOMAIN,fancydsp.oss-cn-beijing.aliyuncs.com
+DOMAIN-SUFFIX,richmob.cn
+DOMAIN-SUFFIX,ad.gameley.com
+DOMAIN-SUFFIX,1rtb.com
+DOMAIN-SUFFIX,adn-plus.com.cn
+DOMAIN-SUFFIX,hubcloud.com.cn
+DOMAIN,sd.zhltech.net
+DOMAIN,nexorax.datads.cn
+DOMAIN,apmplus.volces.com
+DOMAIN,zxid-m.mobileservice.cn
+DOMAIN,tdid.m.qq.com
+DOMAIN,api-adservices.apple.com
+DOMAIN,ca.iadsdk.apple.com
+DOMAIN,h.trace.qq.com
+DOMAIN,analytics.oceanengine.com
+
+# 小红书
+AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,xiaohongshu.com))
+
+# 小象超市
+DOMAIN,mquic-mt.meituan.com
+DOMAIN,mquic-default.meituan.com
+AND,((DOMAIN,mall.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+AND,((DOMAIN,maicai.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS))))
+IP-CIDR,101.50.8.60/32,no-resolve
+IP-CIDR,101.50.8.65/32,no-resolve
+IP-CIDR,103.63.160.60/32,no-resolve
+IP-CIDR,103.63.160.65/32,no-resolve
+IP-CIDR6,2405:1480:3000:400b::400b/128,no-resolve
+
+# 喜马拉雅
+DOMAIN,adse.ximalaya.com
+DOMAIN,adsehera.ximalaya.com
+DOMAIN,adse.wsa.ximalaya.com
+DOMAIN,adbehavior.ximalaya.com
+DOMAIN,adbehavior.wsa.ximalaya.com
+
+# ======= Y ======= #
+# 优酷
+DOMAIN,amdc.m.youku.com
+DOMAIN,msgacs.youku.com
+IP-CIDR,203.119.169.134/32,no-resolve
+IP-CIDR,203.119.169.225/32,no-resolve
+IP-CIDR,39.98.22.144/32,no-resolve
+IP-CIDR,203.119.191.219/32,no-resolve
+IP-CIDR,203.119.169.70/32,no-resolve
+IP-CIDR,11.165.222.230/32,no-resolve
+IP-CIDR6,2408:4001:f00::19e/128,no-resolve
+IP-CIDR6,2408:4001:f10::1f2/128,no-resolve
+IP-CIDR6,2408:4001:f10::c6/128,no-resolve
+IP-CIDR6,2408:4001:f00::bc/128,no-resolve
+IP-CIDR6,2408:4001:f10::fe/128,no-resolve
+AND,((PROTOCOL,UDP),(DOMAIN,youku-acs.m.taobao.com))
+AND,((PROTOCOL,UDP),(DOMAIN,acs.youku.com))
+AND,((PROTOCOL,UDP),(DOMAIN,acs.youkuplay.com))
+AND,((DEST-PORT,80),(DOMAIN,youku-acs.m.taobao.com))
+AND,((DEST-PORT,80),(DOMAIN,acs.youku.com))
+AND,((DEST-PORT,80),(DOMAIN,acs.youkuplay.com))
+DOMAIN,adx-core.youku.com
+DOMAIN,adx-open-service.youku.com
+DOMAIN,cad.youku.com
+DOMAIN,ykad-data.youku.com
+DOMAIN,youku-dsp-cdn.youku.com
+DOMAIN,youku-crm-product.youku.com
+DOMAIN-SUFFIX,atm.youku.com
+DOMAIN-SUFFIX,innoads.cn
+DOMAIN,cpc-service-square.iggrowth.cn
+DOMAIN,cap-rta-toc.wldmarket.com
+DOMAIN,v2.reachmax.cn
+DOMAIN,tk2.vlion.cn
+DOMAIN,sdk.1rtb.net
+DOMAIN,impdsp.meituan.com
+DOMAIN,clickdsp.meituan.com
+DOMAIN,t-dsp.pinduoduo.com
+DOMAIN,origin-api.vryfh.top
+DOMAIN,rcv.aiclk.com
+DOMAIN,yktd.m.cn.miaozhen.com
+DOMAIN,pyk.in-neo.cn
+
+# 优酷视频
+DOMAIN,yk-ssp.ad.youku.com
+DOMAIN,nbsdk-baichuan.alicdn.com
+DOMAIN,dr-danmu.youku.com
+DOMAIN,group-ssl-danmu-ori.youku.com
+DOMAIN,m.atm.youku.com
+DOMAIN,mc.atm.youku.com
+DOMAIN,vali-g1.cp31.ott.cibntv.net
+DOMAIN,vali-ugc.cp31.ott.cibntv.net
+DOMAIN-SUFFIX,iyes.youku.com
+DOMAIN,pre-acs.youku.com
+DOMAIN,youku-acs.m.taobao.com
+
+# YouTube
+AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443))
+AND,((DOMAIN,youtubei-att.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443))
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC))
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,UDP),(DEST-PORT,443))
+
+# 阅友
+DOMAIN,ads.reader.yueyouxs.com
+
+# YY
+DOMAIN,splash.yy.com
+DOMAIN,dsp-ad.yy.com
+DOMAIN,ysad.yy.com
+
+# ======= Z ======= #
+# 知乎
+DOMAIN,sugar.zhihu.com
+
+# 智联招聘
+URL-REGEX,"^https:\/\/(ask|cgate)\.zhaopin\.com\/operation\/ad\/"
+
+# 中华万年历
+DOMAIN,sdk.ad.sfys365.com
+
+# 最右
+DOMAIN,adapi.izuiyou.com
+URL-REGEX,"^http:\/\/mercury-gateway\.ixiaochuan\.cn\/mercury\/v1\/ad\/"
+URL-REGEX,"^http:\/\/file-share\.izuiyou\.com\/octopus\/media\/templates\/search_home_page_(nv|nv_v2)\/search_home_page_nv"

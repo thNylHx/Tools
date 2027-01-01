@@ -1,0 +1,92 @@
+# ----------------------------------------
+# name   : Build-BlockAds-Ruleset.yml
+# desc   : 从四个模块目录的 [Rule] 段提取去广告规则生成 BlockAds 规则集
+# date   : 2027-01-01 16:55:18
+# author : Muse
+# ver    : 0.1.0
+# ----------------------------------------
+
+name: 生成 BlockAds 规则集
+
+on:
+  workflow_dispatch:
+  schedule:
+    # cron 是 UTC，对应香港 02:37，错开 Merge-Blockads 的 02:27
+    - cron: '37 18 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'Surge/ikelee/**'
+      - 'Surge/xingjiu29/**'
+      - 'Surge/Hey-sayiwanna/**'
+      - 'Surge/zhiaon/**'
+      - '.github/scripts/build-blockads-ruleset.py'
+      - '.github/workflows/Build-BlockAds-Ruleset.yml'
+
+permissions: {}
+
+# 与 Pull-Surge-Rules、Merge-Blockads 共用并发组，防同时推 main 冲突
+concurrency:
+  group: ruleset-sync
+  queue: max
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  TZ: Asia/Hong_Kong
+  TARGET_BRANCH: ${{ github.ref_name }}
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    timeout-minutes: 15
+    steps:
+      - name: 检出仓库
+        # 固定 SHA；行尾版本注释勿删，Dependabot 靠它识别
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TARGET_BRANCH }}
+          # 凭据不持久化到 .git/config，令牌只在提交步注入
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: 安装拼音库并生成 BlockAds
+        run: |
+          set -Eeuo pipefail
+          # pypinyin 精确版本 pin，与 Merge-Blockads 一致
+          pip install --quiet --only-binary=:all: pypinyin==0.55.0
+          python3 .github/scripts/build-blockads-ruleset.py
+
+      - name: 提交并推送更新
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -Eeuo pipefail
+          git_auth() {
+              git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 -w0)" "$@"
+          }
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- Ruleset/Surge/Block/BlockAds.list
+          if git diff --cached --quiet; then
+              echo "BlockAds 无变更，跳过提交"
+              exit 0
+          fi
+          git diff --cached --stat
+          git commit -m "Auto Build BlockAds Ruleset $(date +'%Y-%m-%d %H:%M:%S')"
+          pushed=0
+          for attempt in 1 2 3; do
+              git rebase --abort >/dev/null 2>&1 || true
+              if git_auth pull --rebase origin "${TARGET_BRANCH}" && git_auth push origin "HEAD:${TARGET_BRANCH}"; then
+                  pushed=1
+                  break
+              fi
+              echo "第 ${attempt} 次推送失败，$((attempt * 5))s 后重试"
+              sleep $((attempt * 5))
+          done
+          [[ "$pushed" -eq 1 ]]
