@@ -2,7 +2,7 @@
 #!desc = 自用去广告规则合集
 #!author = thNylHx 可莉🅥 杏九 Hey-sayiwanna zhiaon RuCu6 Sliverkiss SummerSun
 #!tag = 广告拦截插件
-#!date = 2027-01-01 20:23:27
+#!date = 2027-01-01 20:28:55
 
 [Argument]
 # ======= D ======= #
@@ -220,14 +220,14 @@ IT之家_removeAllBanners = switch, false, true, tag=IT之家-移除全部横幅
 优酷视频_cmtNotice = switch, true, tag = 优酷视频-讨论区-顶部滚动公告, desc = 隐藏讨论区顶部新剧与活动横幅公告
 优酷视频_cmtTopic = switch, true, tag = 优酷视频-讨论区-主创团建与热聊, desc = 隐藏讨论区主创团建及话题互动横卡
 # YouTube
-YouTube_background_playback=switch,false,true,tag=YouTube-background_playback, desc=background_playback
-YouTube_playback_region=input,"original",tag=YouTube-playback_region, desc=playback_region
-YouTube_translation_enabled=switch,false,true,tag=YouTube-translation_enabled, desc=translation_enabled
-YouTube_translation_target=input,"zh-CN",tag=YouTube-translation_target, desc=translation_target
-YouTube_hide_home_shorts=switch,false,true,tag=YouTube-hide_home_shorts, desc=hide_home_shorts
-YouTube_log_enabled=switch,false,true,tag=YouTube-log_enabled, desc=log_enabled
-YouTube_log_level=input,"info",tag=YouTube-log_level, desc=log_level
-YouTube_capture_budget=input,"32",tag=YouTube-capture_budget, desc=capture_budget
+YouTube_background_playback=switch,false,true,tag=YouTube-后台播放, desc=尝试保留后台播放，切换 App 或锁屏后继续播放音频
+YouTube_playback_region=input,"original",tag=YouTube-播放地区, desc=调整播放请求中的客户端地区字段，original 保持当前地区
+YouTube_translation_enabled=switch,false,true,tag=YouTube-字幕翻译, desc=改写已有字幕轨道的目标语言，视频没有字幕时不生成
+YouTube_translation_target=input,"zh-CN",tag=YouTube-字幕目标语言, desc=字幕翻译的目标语言，如 zh-CN、en-US
+YouTube_hide_home_shorts=switch,false,true,tag=YouTube-隐藏首页 Shorts, desc=尝试移除首页的 Shorts 栏
+YouTube_log_enabled=switch,false,true,tag=YouTube-记录日志, desc=记录请求日志用于排查问题，日常建议关闭
+YouTube_log_level=input,"info",tag=YouTube-日志级别, desc=日志详细程度：info / debug / warn / error
+YouTube_capture_budget=input,"32",tag=YouTube-日志容量上限, desc=日志记录的容量上限，单位 MB
 
 # ======= Z ======= #
 # 知乎
