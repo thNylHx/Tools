@@ -4,7 +4,9 @@
 # 每个软件取它对应的 Loon 插件：
 # ikelee/xingjiu29/Hey-sayiwanna 用原生插件，zhiaon 用转换好的插件，
 # 清单里的外链 Surge 模块经 Script-Hub beta 转成 Loon 插件再合并。
-# 参数统一加软件名前缀防重名，引用处（argument={}、${}、{{{}}}）同步改名；
+# 参数名一律保留原名：Loon 传给脚本的 $argument 键名就是参数名，
+# 脚本按原名读，加软件名前缀会读不到、只能用脚本默认值（开关失效）。
+# 显示名 tag 加软件名前缀区分；跨软件同名参数共用一个开关（见下）；
 # MitM 域名合并去重排序。任一来源取不到或结构变了就中止、保留旧插件；
 # 内容无变化时不改文件（含 #!date）。
 # 用法：先起 Script-Hub beta 服务，再运行 merge-myblockads-loon.py
@@ -50,11 +52,11 @@ SECTION_ALIASES = {"mitm": "MitM", "argument": "Argument", "rule": "Rule",
                    "rewrite": "Rewrite", "script": "Script", "host": "Host"}
 ARG_DEF_RE = re.compile(r"^(\w+)\s*=\s*(?:switch|input|select)\b")
 
-# 参数名不能加软件名前缀的软件：脚本按原名读 $argument.<参数名>，
-# 改名后读不到、只能用脚本默认值。YouTube 的 Maasea 脚本读
-# $argument.blockShorts 等原名，合并加前缀后隐藏 Shorts 开关失效
-# （屏蔽上传/选段靠默认值 true 没暴露）。显示名 tag 仍加前缀区分
-ARG_KEEP_ORIGINAL_NAME = {"YouTube"}
+# 跨软件同名参数（淘宝/天猫 tab_hide_guobu、mine_hide_coupon_card，
+# 优酷视频/知乎 sbCoin、sPreset、sRelSearch）不能各留一份定义，
+# Loon 参数名是全插件唯一的；类型与默认值一致时共用一个开关，
+# 只保留先出现的那份定义，tag 写明共用的软件，引用处不变。
+# 类型或默认值不一致的同名参数无法共用，直接中止合并。
 
 def atomic_write_bytes(dest, data):
     # 临时文件 + os.replace 原子落盘，写一半崩了也不毁旧文件
@@ -210,43 +212,52 @@ def argument_names(app, sections):
     return names
 
 
-def rename_references(line, app, names):
-    # 参数引用三种写法：argument={a,b}、argument=[{a},{b}]、${a}、{{{a}}}
-    if not names or app in ARG_KEEP_ORIGINAL_NAME:
-        return line
-    prefix = app + "_"
-    name_set = set(names)
+def argument_signature(line):
+    # 参数定义的类型与默认值/选项（不含 tag、desc），判断同名参数能否共用。
+    # switch 只看默认值：switch,true 与 switch,true,false 是同一个开关。
+    value = line.split("=", 1)[1]
+    value = re.split(r",\s*tag\s*=", value, maxsplit=1)[0]
+    fields = []
+    current = ""
+    quoted = False
+    for char in value:
+        if char == '"':
+            quoted = not quoted
+        if char == "," and not quoted:
+            fields.append(current.strip().strip('"'))
+            current = ""
+        else:
+            current += char
+    fields.append(current.strip().strip('"'))
+    if fields and fields[0] == "switch":
+        return tuple(fields[:2])
+    return tuple(fields)
 
-    def brace_list(match):
-        items = [item.strip() for item in match.group(2).split(",")]
-        return match.group(1) + "{" + ",".join(
-            prefix + item if item in name_set else item for item in items
-        ) + "}"
 
-    line = re.sub(r"(argument\s*=\s*)\{([^}]*)\}", brace_list, line)
-    line = re.sub(
-        r"\{\{\{\s*(\w+)\s*\}\}\}",
-        lambda m: "{{{" + prefix + m.group(1) + "}}}"
-        if m.group(1) in name_set else m.group(0),
-        line,
-    )
-    line = re.sub(
-        r"\$\{\s*(\w+)\s*\}",
-        lambda m: "${" + prefix + m.group(1) + "}"
-        if m.group(1) in name_set else m.group(0),
-        line,
-    )
-    def brace_array(match):
-        inner = re.sub(
-            r"\{\s*(\w+)\s*\}",
-            lambda m: "{" + prefix + m.group(1) + "}"
-            if m.group(1) in name_set else m.group(0),
-            match.group(2),
-        )
-        return match.group(1) + "[" + inner + "]"
-
-    line = re.sub(r"(argument\s*=\s*)\[([^\]]*)\]", brace_array, line)
-    return line
+def shared_arguments(apps, parsed):
+    # 跨软件同名参数 -> 共用它的软件名单（按清单顺序）；签名不一致中止。
+    owners = {}
+    signatures = {}
+    for app, _key, _source in apps:
+        sections, _names = parsed[app]
+        for line in sections.get("Argument", []):
+            match = ARG_DEF_RE.match(line.strip())
+            if not match:
+                continue
+            name = match.group(1)
+            owners.setdefault(name, []).append(app)
+            signatures.setdefault(name, set()).add(argument_signature(line))
+    shared = {}
+    for name, apps_of_name in owners.items():
+        if len(apps_of_name) < 2:
+            continue
+        if len(signatures[name]) > 1:
+            raise MergeError(
+                f"参数 {name} 在 {'、'.join(apps_of_name)} 类型或默认值不一致，"
+                "无法共用一个开关，中止"
+            )
+        shared[name] = apps_of_name
+    return shared
 
 
 def used_arguments(sections):
@@ -266,28 +277,23 @@ def used_arguments(sections):
     return used
 
 
-def transform(app, section, lines, names):
+def transform(app, section, lines, names, shared=None):
+    # 参数名与引用处一律保留原名，只给显示名 tag 加软件名前缀，
+    # 各软件的参数混在一个列表里能分清是谁的；共用开关的 tag
+    # 写明共用的全部软件。共用参数的重复定义在 build 里去掉。
     out = []
     for line in lines:
         if section == "Argument":
             match = ARG_DEF_RE.match(line.strip())
             if match:
-                if app not in ARG_KEEP_ORIGINAL_NAME:
-                    line = re.sub(
-                        r"^(\s*)" + re.escape(match.group(1)) + r"\b",
-                        r"\g<1>" + app + "_" + match.group(1),
-                        line,
-                        count=1,
-                    )
-                # 显示名加软件名前缀，各软件的参数混在一个列表里能分清是谁的
+                owners = (shared or {}).get(match.group(1), [app])
+                label = "/".join(owners)
                 line = re.sub(
-                    r"(tag\s*=\s*)(?!" + re.escape(app) + r")",
-                    r"\g<1>" + app + "-",
+                    r"(tag\s*=\s*)(?!" + re.escape(label) + r")",
+                    r"\g<1>" + label + "-",
                     line,
                     count=1,
                 )
-        else:
-            line = rename_references(line, app, names)
         out.append(line)
     while out and not out[-1].strip():
         out.pop()
@@ -318,6 +324,8 @@ def build(apps, parsed):
     removed = []
     body = []
     pinyin = {app: key for app, key, _source in apps}
+    shared = shared_arguments(apps, parsed)
+    seen_argument_names = set()
     argument_count = 0
     for section in SECTION_ORDER:
         if section == "MitM":
@@ -329,7 +337,7 @@ def build(apps, parsed):
             sections, names = parsed[app]
             if section not in sections:
                 continue
-            lines = transform(app, section, sections[section], names)
+            lines = transform(app, section, sections[section], names, shared)
             if not has_active(lines):
                 continue
             kept = []
@@ -342,6 +350,16 @@ def build(apps, parsed):
                     continue
                 if stripped and not stripped.startswith("#"):
                     total += 1
+                    if section == "Argument":
+                        match = ARG_DEF_RE.match(stripped)
+                        if match:
+                            # 跨软件同名参数共用一个开关，只留第一份定义
+                            if match.group(1) in seen_argument_names:
+                                removed.append(
+                                    (section, app, f"共用开关 {stripped}")
+                                )
+                                continue
+                            seen_argument_names.add(match.group(1))
                     if key in seen:
                         removed.append((section, app, stripped))
                         continue
@@ -352,7 +370,9 @@ def build(apps, parsed):
             if has_active(kept):
                 blocks.append((app, kept))
                 if section == "Argument":
-                    argument_count += len(names)
+                    argument_count += sum(
+                        1 for line in kept if ARG_DEF_RE.match(line.strip())
+                    )
         if not blocks:
             continue
         stats[section] = (total, len(seen))
@@ -400,15 +420,8 @@ def build(apps, parsed):
     if not text.endswith("\n"):
         text += "\n"
 
-    # 成品核对：参数不重名（去重会吞掉重复定义行，按来源名单先查），
+    # 成品核对：参数定义不重名（同名共用已在上面去掉重复定义），
     # 定义与引用一一对应（url 是内置变量）
-    defined_list = [
-        name if app in ARG_KEEP_ORIGINAL_NAME else f"{app}_{name}"
-        for app, _k, _s in apps for name in parsed[app][1]
-    ]
-    dup = sorted({n for n in defined_list if defined_list.count(n) > 1})
-    if dup:
-        raise MergeError(f"参数重名 {dup}，中止")
     final_sections = {}
     current = None
     for line in text.splitlines():
@@ -419,11 +432,15 @@ def build(apps, parsed):
             continue
         if current is not None:
             final_sections[current].append(line)
-    defined = set()
+    defined_list = []
     for line in final_sections.get("Argument", []):
         match = ARG_DEF_RE.match(line.strip())
         if match:
-            defined.add(match.group(1))
+            defined_list.append(match.group(1))
+    dup = sorted({n for n in defined_list if defined_list.count(n) > 1})
+    if dup:
+        raise MergeError(f"参数重名 {dup}，中止")
+    defined = set(defined_list)
     used = used_arguments(final_sections) - {"url"}
     if defined != used:
         raise MergeError(
