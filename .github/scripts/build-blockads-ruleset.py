@@ -37,6 +37,12 @@ SOURCES = [
     ("Surge/zhiaon", None),
 ]
 
+# 规则排除名单：误杀/自用要放行的域名，删过的不要加回来
+EXCLUDED_RULES = {
+    "DOMAIN-SUFFIX,jdjr.jd.com",  # 京东金融
+    "DOMAIN-SUFFIX,jr.jd.com",    # 京东金融
+}
+
 AD_NAME_RE = re.compile(r"去广告|净化|广告拦截|pure|adblock", re.I)
 ALLOWED_TYPES = {
     "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD",
@@ -100,6 +106,9 @@ def clean_rule(raw, stats):
             stats["direct"] += 1
             return None
         raw = raw[: m.start()]
+    if raw.lower() in {r.lower() for r in EXCLUDED_RULES}:
+        stats["excluded"] += 1
+        return None
     rtype = raw.split(",", 1)[0].strip().upper()
     if rtype not in ALLOWED_TYPES:
         stats["unknown_type"] += 1
@@ -110,7 +119,7 @@ def clean_rule(raw, stats):
 
 
 def main():
-    stats = {"direct": 0, "placeholder": 0, "unknown_type": 0, "dup": 0}
+    stats = {"direct": 0, "placeholder": 0, "unknown_type": 0, "dup": 0, "excluded": 0}
     apps = {}  # 应用名 -> [规则]
     used = []
     for src_dir, name_filter in SOURCES:
@@ -205,7 +214,7 @@ def main():
     print(f"来源：{'，'.join(used)}")
     print(f"BlockAds 已生成：{app_count} 个应用，{total} 条规则")
     print(f"跳过：DIRECT {stats['direct']}，占位符 {stats['placeholder']}，"
-          f"未知类型 {stats['unknown_type']}，重复 {stats['dup']}")
+          f"未知类型 {stats['unknown_type']}，重复 {stats['dup']}，排除名单 {stats['excluded']}")
     return 0
 
 
