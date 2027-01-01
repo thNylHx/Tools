@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 # 从 Ads_Block.list 提取小米相关域名，生成 AdGuard Home 格式规则
 # Ruleset/Surge/Block/XiaoMi-AdGuardHome.txt（||域名^，含子域名）。
-# 主体取小米生态后缀（xiaomi.com/.net、mi.com、hpplay 等），父子域名去重；
-# 电视统计与旧 XiaoMi.list 存活条目不在 Ads_Block 里，静态补充在下方常量，
-# 已被主体父域名覆盖的补充条目自动跳过。通用统计（bugly/umeng 等）不收。
+# 主体取小米生态后缀（xiaomi.com/.net、mi.com、miui.com、hpplay 等），父子域名去重；
+# 电视统计、旧 XiaoMi.list 存活条目与外部清单（AdRules、FTPrivacy、GoodbyeAds、
+# domain-list-community @ads）核对出的条目不在 Ads_Block 里，静态补充在下方常量，
+# 已被主体父域名覆盖的补充条目自动跳过。通用统计（bugly/umeng 等）不收，
+# 米家 IoT（api.io.mi.com）等功能域名不收。
 # 内容无变化时不改文件（含更新时间），避免无意义提交。
 
 import os
@@ -20,9 +22,15 @@ TARGET = Path("Ruleset/Surge/Block/XiaoMi-AdGuardHome.txt")
 MIN_MAIN = 30
 
 ECOSYSTEM_SUFFIXES = (
-    "xiaomi.com", "xiaomi.net", "mi.com", "mi-img.com",
+    "xiaomi.com", "xiaomi.net", "mi.com", "mi-img.com", "miui.com",
     "hpplay.cn", "hpplay.com.cn", "xiaomixiaoai.com", "huami.com",
 )
+# 外部清单确认的父域名：Ads_Block 只有其子域，合并进主体后子域自动去重
+PARENT_DOMAINS = {
+    "mistat.xiaomi.com",
+    "stat.xiaomi.com",
+    "xlmc.sec.miui.com",
+}
 # 不在生态后缀内、但确属小米电视/投屏的域名
 EXTRA_DOMAINS = {
     "ad.pandora.tv",
@@ -45,6 +53,33 @@ OLD_SUPPLEMENT = [
     "mishop.pandora.xiaomi.com",
     "rp.hpplay.com.cn",
     "userapi.hpplay.com.cn",
+]
+# 外部清单补充：2027-01-01 与 AdRules、FTPrivacy、GoodbyeAds Xiaomi、
+# domain-list-community @ads 及小米电视实测日志对账后，仍存活的广告/统计域名
+EXTERNAL_SUPPLEMENT = [
+    "activity.hybrid.xiaomi.com",
+    "ads.mi.com",
+    "analytics.ff.avast.sec.miui.com",
+    "api.sec.miui.com",
+    "api.vip.miui.com",
+    "app.znds.com",
+    "appstore.pandora.xiaomi.com",
+    "event.mi.com",
+    "events.miui.com",
+    "httpdns.browser.miui.com",
+    "info.analysis.kp.sec.miui.com",
+    "jupiter.sys.miui.com",
+    "log.youpin.mi.com",
+    "milink.pandora.xiaomi.com",
+    "misc.in.duokanbox.com",
+    "openapi.shafa.com",
+    "pandora.mi.com",
+    "ptmi.gitv.pandora.xiaomi.com",
+    "r.sg.sec.miui.com",
+    "sentry.sec.miui.com",
+    "stat.duokanbox.com",
+    "tjqonline.cn",
+    "wtradv.market.xiaomi.com",
 ]
 # 应用商店 CDN：旧清单条目，拦截可能影响应用下载，单独成段方便整段删除
 MARKET_CDN = [f"f{i}.market.mi-img.com" for i in range(1, 6)] + [
@@ -79,6 +114,7 @@ def build_sections(main):
     for title, supplement in (
         ("电视统计补充", TV_SUPPLEMENT),
         ("旧清单存活补充", OLD_SUPPLEMENT),
+        ("外部清单补充", EXTERNAL_SUPPLEMENT),
         ("应用商店 CDN（旧清单条目，拦截可能影响应用下载，不需要可删本段）", MARKET_CDN),
     ):
         kept = [d for d in supplement if d not in covered and not subsumed(d, covered)]
@@ -97,7 +133,7 @@ def render(sections, ts):
         "! 仓库地址: https://github.com/thNylHx/Tools",
         f"! 规则数量: {total}",
         f"! 更新时间: {ts}",
-        "! 来源: Ads_Block.list 小米相关规则提取，另补旧 XiaoMi.list 中仍存活的电视相关条目；已失效域名未收录",
+        "! 来源: Ads_Block.list 小米相关规则提取，另补旧 XiaoMi.list 存活条目与外部清单对账条目；已失效域名未收录",
     ]
     for title, domains in sections:
         lines += ["", f"! ===== {title} ====="]
@@ -116,7 +152,9 @@ def main(source=SOURCE, target=TARGET):
     if not source.is_file() or source.stat().st_size == 0:
         print(f"::error::缺少已清洗的 {source}", file=sys.stderr)
         return 1
-    main_domains = extract_main(source.read_text(encoding="utf-8"))
+    extracted = extract_main(source.read_text(encoding="utf-8"))
+    merged = set(extracted) | PARENT_DOMAINS
+    main_domains = sorted(d for d in merged if not subsumed(d, merged))
     if len(main_domains) < MIN_MAIN:
         print(
             f"::error::小米相关域名只提取到 {len(main_domains)} 条"

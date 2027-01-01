@@ -20,6 +20,7 @@ DOMAIN-SUFFIX,duomi.com
 DOMAIN-SUFFIX,hpplay.cn
 DOMAIN,sdkauth.hpplay.cn
 DOMAIN-SUFFIX,xiaomi-dtv.m.cn.miaozhen.com
+DOMAIN-SUFFIX,tracking.miui.com
 URL-REGEX,^https://ad\\.xiaomi\\.com/
 """
 
@@ -28,6 +29,7 @@ assert main == [
     "ad.mi.com",
     "ad.xiaomi.com",
     "hpplay.cn",
+    "tracking.miui.com",
     "xiaomi-dtv.m.cn.miaozhen.com",
 ], main
 

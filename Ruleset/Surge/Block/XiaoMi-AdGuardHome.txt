@@ -2,72 +2,110 @@
 ! 规则说明: 小米电视、智能家居及 MIUI 广告/统计域名，AdGuard Home 格式
 ! 仓库作者: thNylHx
 ! 仓库地址: https://github.com/thNylHx/Tools
-! 规则数量: 80
-! 更新时间: 2027-01-01 19:36:35
-! 来源: Ads_Block.list 小米相关规则提取，另补旧 XiaoMi.list 中仍存活的电视相关条目；已失效域名未收录
+! 规则数量: 141
+! 更新时间: 2027-01-01 19:41:30
+! 来源: Ads_Block.list 小米相关规则提取，另补旧 XiaoMi.list 存活条目与外部清单对账条目；已失效域名未收录
 
 ! ===== Ads_Block 提取 =====
 ||a.hl.mi.com^
 ||a.market.xiaomi.com^
 ||a0.app.xiaomi.com^
-||abtest.mistat.xiaomi.com^
+||activity.browser.intl.miui.com^
 ||ad.intl.xiaomi.com^
 ||ad.mi.com^
 ||ad.pandora.tv^
 ||ad.xiaomi.com^
 ||ad1.xiaomi.com^
 ||admob.xiaomi.com^
+||adv.sec.intl.miui.com^
+||adv.sec.miui.com^
+||api.brs.intl.miui.com^
+||api.collect.data.intl.miui.com^
 ||api.d.xiaomi.com^
 ||api.installer.xiaomi.com^
 ||api.miui.security.xiaomi.com^
+||api.newsfeed.intl.miui.com^
+||api.sec.intl.miui.com^
+||api.setting.intl.miui.com^
+||api.xk.miui.com^
 ||app-analytics-ru.huami.com^
+||auth.be.sec.miui.com^
+||authbe.sec.intl.miui.com^
 ||bss.pandora.xiaomi.com^
+||calopenupdate.comm.miui.com^
 ||cc.sys.intl.xiaomi.com^
+||cc.sys.miui.com^
 ||ccc.sys.intl.xiaomi.com^
+||ccc.sys.miui.com^
 ||cdn.hpplay.com.cn^
 ||d.g.mi.com^
 ||data.mistat.india.xiaomi.com^
 ||data.mistat.intl.xiaomi.com^
 ||data.mistat.rus.xiaomi.com^
-||data.mistat.xiaomi.com^
+||data.sec.intl.miui.com^
+||data.sec.miui.com^
 ||de.pandora.xiaomi.com^
 ||dvb.pandora.xiaomi.com^
+||fb.xk.miui.com^
+||flash.sec.intl.miui.com^
+||flash.sec.miui.com^
+||geofence.sys.miui.com^
 ||h5.hpplay.com.cn^
+||hot.browser.miui.com^
 ||hpplay.cdn.cibn.cc^
 ||hpplay.cn^
 ||image.box.xiaomi.com^
+||inf.miui.com^
+||info.sec.miui.com^
 ||jellyfish.pandora.xiaomi.com^
+||logupdate.avlyun.sec.miui.com^
 ||lxcdn.dl.files.xiaomi.net^
+||mazu.sec.miui.com^
+||metok.sys.miui.com^
 ||migc.g.mi.com^
 ||migcreport.g.mi.com^
 ||migrate.driveapi.micloud.xiaomi.net^
 ||mis.g.mi.com^
+||mistat.xiaomi.com^
 ||mivideo.g.mi.com^
 ||mlog.search.xiaomi.net^
 ||notice.game.xiaomi.com^
+||notify.sec.miui.com^
 ||o2o.api.xiaomi.com^
 ||ppurifier.game.xiaomi.com^
+||proxy.sec.miui.com^
+||r.browser.miui.com^
+||reader.browser.miui.com^
 ||resolver.msg.xiaomi.net^
 ||sdkconfig.ad.india.xiaomi.com^
 ||sec.resource.xiaomi.net^
+||security.browser.miui.com^
 ||sentry.d.mi.com^
 ||sentry.d.xiaomi.net^
 ||shenghuo.xiaomi.com^
+||staging-notify.sec.miui.com^
 ||staging.admin.e.mi.com^
 ||stat.pandora.xiaomi.com^
+||stat.xiaomi.com^
 ||stat.youpin.mi.com^
 ||stats.music.xiaomi.com^
 ||storeconfig.mistat.intl.xiaomi.com^
-||storeconfig.mistat.xiaomi.com^
 ||tc.vpubmi.com^
 ||tk.d.mi.com^
 ||tracker.ai.xiaomi.com^
 ||tracker.xiaomixiaoai.com^
+||tracking.eu.miui.com^
+||tracking.india.miui.com^
+||tracking.intl.miui.com^
+||tracking.miui.com^
+||tracking.rus.miui.com^
 ||tz.sec.xiaomi.com^
 ||union.mi.com^
+||update.avlyun.sec.miui.com^
 ||video.market.xiaomi.com^
 ||xiaomi-dtv.m.cn.miaozhen.com^
 ||xiaomiir.yaokantv.com^
+||xlmc.sec.miui.com^
 
 ! ===== 电视统计补充 =====
 ||g.dtv.cn.miaozhen.com^
@@ -81,6 +119,31 @@
 ||mishop.pandora.xiaomi.com^
 ||rp.hpplay.com.cn^
 ||userapi.hpplay.com.cn^
+
+! ===== 外部清单补充 =====
+||activity.hybrid.xiaomi.com^
+||ads.mi.com^
+||analytics.ff.avast.sec.miui.com^
+||api.sec.miui.com^
+||api.vip.miui.com^
+||app.znds.com^
+||appstore.pandora.xiaomi.com^
+||event.mi.com^
+||events.miui.com^
+||httpdns.browser.miui.com^
+||info.analysis.kp.sec.miui.com^
+||jupiter.sys.miui.com^
+||log.youpin.mi.com^
+||milink.pandora.xiaomi.com^
+||misc.in.duokanbox.com^
+||openapi.shafa.com^
+||pandora.mi.com^
+||ptmi.gitv.pandora.xiaomi.com^
+||r.sg.sec.miui.com^
+||sentry.sec.miui.com^
+||stat.duokanbox.com^
+||tjqonline.cn^
+||wtradv.market.xiaomi.com^
 
 ! ===== 应用商店 CDN（旧清单条目，拦截可能影响应用下载，不需要可删本段） =====
 ||f1.market.mi-img.com^
