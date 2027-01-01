@@ -2,8 +2,8 @@
 ! 规则说明: 小米电视、智能家居及 MIUI 广告/统计域名，AdGuard Home 格式
 ! 仓库作者: thNylHx
 ! 仓库地址: https://github.com/thNylHx/Tools
-! 规则数量: 200
-! 更新时间: 2027-01-01 22:15:25
+! 规则数量: 194
+! 更新时间: 2027-01-02 06:55:56
 ! 来源: Ads_Block.list 小米相关规则提取，另补电视统计、父域名、应用商店 CDN 段（可整段删）与外部清单对账条目；对账时已失效的未收录
 
 ! ===== Ads_Block 提取 =====
@@ -21,7 +21,6 @@
 ||adv.sec.miui.com^
 ||api.brs.intl.miui.com^
 ||api.collect.data.intl.miui.com^
-||api.d.xiaomi.com^
 ||api.installer.xiaomi.com^
 ||api.miui.security.xiaomi.com^
 ||api.newsfeed.intl.miui.com^
@@ -32,9 +31,7 @@
 ||auth.be.sec.miui.com^
 ||authbe.sec.intl.miui.com^
 ||calopenupdate.comm.miui.com^
-||cc.sys.intl.xiaomi.com^
 ||cc.sys.miui.com^
-||ccc.sys.intl.xiaomi.com^
 ||ccc.sys.miui.com^
 ||d.g.mi.com^
 ||data.mistat.india.xiaomi.com^
@@ -47,6 +44,7 @@
 ||flash.sec.miui.com^
 ||geofence.sys.miui.com^
 ||hot.browser.miui.com^
+||httpdns.browser.miui.com^
 ||image.box.xiaomi.com^
 ||inf.miui.com^
 ||info.sec.miui.com^
@@ -69,7 +67,6 @@
 ||r.browser.miui.com^
 ||reader.browser.miui.com^
 ||resolver.msg.xiaomi.net^
-||sdkconfig.ad.india.xiaomi.com^
 ||sec.resource.xiaomi.net^
 ||security.browser.miui.com^
 ||sentry.d.mi.com^
@@ -81,12 +78,10 @@
 ||stat.xiaomi.com^
 ||stat.youpin.mi.com^
 ||stats.music.xiaomi.com^
-||storeconfig.mistat.intl.xiaomi.com^
 ||tk.d.mi.com^
 ||tracker.ai.xiaomi.com^
 ||tracker.xiaomixiaoai.com^
 ||tracking.eu.miui.com^
-||tracking.india.miui.com^
 ||tracking.intl.miui.com^
 ||tracking.miui.com^
 ||tracking.rus.miui.com^
@@ -150,7 +145,6 @@
 ||gstat.pandora.xiaomi.com^
 ||hd.browser.miui.com^
 ||hot.browser.intl.miui.com^
-||httpdns.browser.miui.com^
 ||info.analysis.kp.sec.miui.com^
 ||invoice.netroam.mihome.xiaomi.net^
 ||jupiter.intl.sys.miui.com^
