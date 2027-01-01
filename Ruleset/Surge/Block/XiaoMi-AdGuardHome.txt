@@ -1,0 +1,95 @@
+! 规则名称: XiaoMi-AdGuardHome
+! 规则说明: 小米电视、智能家居及 MIUI 广告/统计域名，AdGuard Home 格式
+! 仓库作者: thNylHx
+! 仓库地址: https://github.com/thNylHx/Tools
+! 规则数量: 80
+! 更新时间: 2027-01-01 19:36:35
+! 来源: Ads_Block.list 小米相关规则提取，另补旧 XiaoMi.list 中仍存活的电视相关条目；已失效域名未收录
+
+! ===== Ads_Block 提取 =====
+||a.hl.mi.com^
+||a.market.xiaomi.com^
+||a0.app.xiaomi.com^
+||abtest.mistat.xiaomi.com^
+||ad.intl.xiaomi.com^
+||ad.mi.com^
+||ad.pandora.tv^
+||ad.xiaomi.com^
+||ad1.xiaomi.com^
+||admob.xiaomi.com^
+||api.d.xiaomi.com^
+||api.installer.xiaomi.com^
+||api.miui.security.xiaomi.com^
+||app-analytics-ru.huami.com^
+||bss.pandora.xiaomi.com^
+||cc.sys.intl.xiaomi.com^
+||ccc.sys.intl.xiaomi.com^
+||cdn.hpplay.com.cn^
+||d.g.mi.com^
+||data.mistat.india.xiaomi.com^
+||data.mistat.intl.xiaomi.com^
+||data.mistat.rus.xiaomi.com^
+||data.mistat.xiaomi.com^
+||de.pandora.xiaomi.com^
+||dvb.pandora.xiaomi.com^
+||h5.hpplay.com.cn^
+||hpplay.cdn.cibn.cc^
+||hpplay.cn^
+||image.box.xiaomi.com^
+||jellyfish.pandora.xiaomi.com^
+||lxcdn.dl.files.xiaomi.net^
+||migc.g.mi.com^
+||migcreport.g.mi.com^
+||migrate.driveapi.micloud.xiaomi.net^
+||mis.g.mi.com^
+||mivideo.g.mi.com^
+||mlog.search.xiaomi.net^
+||notice.game.xiaomi.com^
+||o2o.api.xiaomi.com^
+||ppurifier.game.xiaomi.com^
+||resolver.msg.xiaomi.net^
+||sdkconfig.ad.india.xiaomi.com^
+||sec.resource.xiaomi.net^
+||sentry.d.mi.com^
+||sentry.d.xiaomi.net^
+||shenghuo.xiaomi.com^
+||staging.admin.e.mi.com^
+||stat.pandora.xiaomi.com^
+||stat.youpin.mi.com^
+||stats.music.xiaomi.com^
+||storeconfig.mistat.intl.xiaomi.com^
+||storeconfig.mistat.xiaomi.com^
+||tc.vpubmi.com^
+||tk.d.mi.com^
+||tracker.ai.xiaomi.com^
+||tracker.xiaomixiaoai.com^
+||tz.sec.xiaomi.com^
+||union.mi.com^
+||video.market.xiaomi.com^
+||xiaomi-dtv.m.cn.miaozhen.com^
+||xiaomiir.yaokantv.com^
+
+! ===== 电视统计补充 =====
+||g.dtv.cn.miaozhen.com^
+||kuyun.com^
+||t7z.cupid.ptqy.gitv.tv^
+
+! ===== 旧清单存活补充 =====
+||api.hpplay.com.cn^
+||ftp.hpplay.com.cn^
+||leboapi.hpplay.com.cn^
+||mishop.pandora.xiaomi.com^
+||rp.hpplay.com.cn^
+||userapi.hpplay.com.cn^
+
+! ===== 应用商店 CDN（旧清单条目，拦截可能影响应用下载，不需要可删本段） =====
+||f1.market.mi-img.com^
+||f2.market.mi-img.com^
+||f3.market.mi-img.com^
+||f4.market.mi-img.com^
+||f5.market.mi-img.com^
+||f1.market.xiaomi.com^
+||f2.market.xiaomi.com^
+||f3.market.xiaomi.com^
+||f4.market.xiaomi.com^
+||f5.market.xiaomi.com^
