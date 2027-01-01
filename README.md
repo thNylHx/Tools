@@ -218,7 +218,7 @@ Actions 每 12 小时同步一次上游。同步成没成功看文首徽章，�
 <details>
 <summary>规则上游（工作流直接引用、上面名单没覆盖的）</summary>
 
-- [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)（GPL-3.0）
+- [thNylHx/rules-dat](https://github.com/thNylHx/rules-dat)（GPL-3.0）
 - [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules)（GPL-3.0）
 - [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters)（GPL-3.0）
 - [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（GPL-3.0）
