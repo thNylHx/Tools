@@ -99,7 +99,7 @@ def main():
         "# ikelee（iKeLee）Surge 模块",
         "",
         (
-            f"ikelee 的 {len(rows)} 个 Surge 模块，由 Actions 每天把 "
+            f"ikelee 的 {len(rows)} 个 Surge 模块，由 Actions 把 "
             "[kelee.one](https://kelee.one/) 的 Loon 插件经 Script-Hub **beta** "
             "转换成 Surge 模块。来源清单在 `.github/ikelee-sources.conf`，"
             "加删来源改清单；不要手动改本目录文件，改了会被下次同步覆盖。"

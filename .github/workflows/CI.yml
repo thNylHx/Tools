@@ -11,7 +11,7 @@ name: CI（只读检查）
 on:
   workflow_dispatch:
   push:
-    # push 只限 main，与四个同步 workflow 的 push 口径一致，不在功能分支上重复跑
+    # push 只限 main，与同步 workflow 的 push 口径一致，不在功能分支上重复跑
     branches: [main]
     paths:
       - '.github/**'

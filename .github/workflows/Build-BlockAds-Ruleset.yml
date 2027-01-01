@@ -11,7 +11,7 @@ name: 生成 BlockAds 规则集
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 02:37，错开 Merge-Blockads 的 02:27
+    # cron 是 UTC，对应香港 02:37，与 Merge-MyBlockads 同一分钟触发，靠并发组排队
     - cron: '37 18 * * *'
   push:
     branches: [main]
@@ -25,7 +25,7 @@ on:
 
 permissions: {}
 
-# 与 Pull-Surge-Rules、Merge-Blockads 共用并发组，防同时推 main 冲突
+# 与其他同步 workflow 共用并发组 ruleset-sync，防同时推 main 冲突
 concurrency:
   group: ruleset-sync
   queue: max

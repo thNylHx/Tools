@@ -1,6 +1,6 @@
 # ----------------------------------------
 # name   : Convert-Loon.yml
-# desc   : 四个来源同步 Surge 模块与 Loon 插件：ikelee 新插件自动发现加清单、转 Surge 并直拉 Loon 原插件，xingjiu29 新仓库自动加清单、原生模块优先并直拉 Loon 插件，Hey-sayiwanna 原生模块与插件直拉，zhiaon 原生模块直拉并转 Loon 插件
+# desc   : 四个来源同步 Surge 模块与 Loon 插件，ikelee/xingjiu29 新来源自动发现
 # date   : 2026-12-31 11:37:15
 # author : Muse
 # ver    : 0.2.0
@@ -31,7 +31,7 @@ on:
 
 permissions: {}
 
-# 与 Pull-Surge-Rules 共用并发组，防两个 workflow 同时推 main 冲突
+# 与其他同步 workflow 共用并发组 ruleset-sync，防同时推 main 冲突
 concurrency:
   group: ruleset-sync
   # queue: max：默认 single 只留 1 running + 1 pending，第三个运行会静默取消排队中的；max 最多 100 个 pending 排队依次跑。不可与 cancel-in-progress: true 同用（GitHub 校验报错）。
@@ -208,7 +208,7 @@ jobs:
         id: loon-ikelee
         run: |
           set +e -uo pipefail
-          python3 .github/scripts/pull-loon-plugins.py .github/ikelee-sources.conf Loon/ikelee 'ikelee（iKeLee）' '由 Actions 每天从 [kelee.one](https://kelee.one/) 拉取。'
+          python3 .github/scripts/pull-loon-plugins.py .github/ikelee-sources.conf Loon/ikelee 'ikelee（iKeLee）' '由 Actions 从 [kelee.one](https://kelee.one/) 拉取。'
           rc=$?
           echo "loon_ikelee_rc=${rc}" >> "$GITHUB_ENV"
           if [[ "$rc" -eq 1 ]]; then
@@ -220,7 +220,7 @@ jobs:
         id: loon-xj
         run: |
           set +e -uo pipefail
-          python3 .github/scripts/pull-loon-plugins.py .github/xingjiu29-sources.conf Loon/xingjiu29 'xingjiu29（杏九）' '由 Actions 每天从 xingjiu29 的 GitHub 仓库拉取。'
+          python3 .github/scripts/pull-loon-plugins.py .github/xingjiu29-sources.conf Loon/xingjiu29 'xingjiu29（杏九）' '由 Actions 从 xingjiu29 的 GitHub 仓库拉取。'
           rc=$?
           echo "loon_xj_rc=${rc}" >> "$GITHUB_ENV"
           if [[ "$rc" -eq 1 ]]; then

@@ -4,7 +4,7 @@
 
 自用的规则和配置仓库。Surge、Loon、Shadowrocket、Quantumult X、mihomo 都能用。
 
-规则不是我写的。GitHub Actions 每 12 小时从上游拉一次，合并、去重、排好序再提交进来。我只做整理和格式转换，版权归各上游作者，见文末[版权与授权](#版权与授权)。
+规则不是我写的。GitHub Actions 每天凌晨从上游拉一次，合并、去重、排好序再提交进来。我只做整理和格式转换，版权归各上游作者，见文末[版权与授权](#版权与授权)。
 
 只想加去广告规则的，跳到[使用方式](#使用方式)复制自己客户端那一行就行，不用看完。
 
@@ -132,7 +132,7 @@ rules:
 | [`Surge`](https://github.com/thNylHx/Tools/tree/main/Surge) | Surge 配置和去广告模块 |
 | [`Loon`](https://github.com/thNylHx/Tools/tree/main/Loon) | Loon 配置和四个来源的插件 |
 | [`Shadowrocket`](https://github.com/thNylHx/Tools/tree/main/Shadowrocket)、[`QuantumultX`](https://github.com/thNylHx/Tools/tree/main/QuantumultX) | 各客户端的完整配置 |
-| [`icon`](https://github.com/thNylHx/Tools/tree/main/icon) | 图标，Alpha、Color、Dark、mini 几种配色 |
+| [`icon`](https://github.com/thNylHx/Tools/tree/main/icon) | 图标，Alpha、Color、Dark、Othe、mini 几种 |
 | [`.github/workflows`](https://github.com/thNylHx/Tools/tree/main/.github/workflows) | 定时同步的工作流 |
 
 ## 常见问题
@@ -147,7 +147,7 @@ rules:
 
 **多久更新一次？**
 
-Actions 每 12 小时同步一次上游。同步成没成功看文首徽章，最后更新时间看提交记录。示例里的 `interval: 86400` 是客户端自己每 24 小时检查一次，和仓库的同步节奏是两回事。
+Actions 每天凌晨同步一次上游，规则集那轮 02:45（香港时间）。同步成没成功看文首徽章，最后更新时间看提交记录。示例里的 `interval: 86400` 是客户端自己每 24 小时检查一次，和仓库的同步节奏是两回事。
 
 ## 反馈
 
@@ -218,7 +218,7 @@ Actions 每 12 小时同步一次上游。同步成没成功看文首徽章，�
 <details>
 <summary>规则上游（工作流直接引用、上面名单没覆盖的）</summary>
 
-- [thNylHx/rules-dat](https://github.com/thNylHx/rules-dat)（GPL-3.0）
+- [thNylHx/rules-dat](https://github.com/thNylHx/rules-dat)（脚本 MIT，数据按各上游许可）
 - [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules)（GPL-3.0）
 - [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters)（GPL-3.0）
 - [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（GPL-3.0）

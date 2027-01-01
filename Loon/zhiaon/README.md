@@ -1,6 +1,6 @@
 # zhiaon Loon 插件
 
-zhiaon 的 48 个 Loon 插件。上游 [zhiaon/Modules](https://github.com/zhiaon/Modules) 只有 Surge 模块、没有 Loon 插件，由 Actions 每天经 Script-Hub **beta** 把 .sgmodule 转成 Loon 插件。上游新增、更新、删除会自动同步到这里，不要手动改本目录文件，改了会被下次同步覆盖或删除。
+zhiaon 的 48 个 Loon 插件。上游 [zhiaon/Modules](https://github.com/zhiaon/Modules) 只有 Surge 模块、没有 Loon 插件，由 Actions 经 Script-Hub **beta** 把 .sgmodule 转成 Loon 插件。上游新增、更新、删除会自动同步到这里，不要手动改本目录文件，改了会被下次同步覆盖或删除。
 
 | 插件 | 名称 | 上游模块 |
 |---|---|---|

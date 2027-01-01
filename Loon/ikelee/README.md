@@ -1,6 +1,6 @@
-# ikelee（iKeLee） Loon 插件
+# ikelee（iKeLee）Loon 插件
 
-ikelee（iKeLee） 的 275 个 Loon 插件，由 Actions 每天从 [kelee.one](https://kelee.one/) 拉取。来源清单与 Surge 版共用同一份，插件文件原样拉取、不转换；上游更新、删除会自动同步到这里，不要手动改本目录文件，改了会被下次同步覆盖或删除。
+ikelee（iKeLee）的 275 个 Loon 插件，由 Actions 从 [kelee.one](https://kelee.one/) 拉取。来源清单与 Surge 版共用同一份，插件文件原样拉取、不转换；上游更新、删除会自动同步到这里，不要手动改本目录文件，改了会被下次同步覆盖或删除。
 
 | 插件 | 名称 | 对应 Surge 模块 |
 |---|---|---|

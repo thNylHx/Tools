@@ -133,7 +133,7 @@ def render(sections, ts):
         "! 仓库地址: https://github.com/thNylHx/Tools",
         f"! 规则数量: {total}",
         f"! 更新时间: {ts}",
-        "! 来源: Ads_Block.list 小米相关规则提取，另补旧 XiaoMi.list 存活条目与外部清单对账条目；已失效域名未收录",
+        "! 来源: Ads_Block.list 小米相关规则提取，另补电视统计、父域名、应用商店 CDN 段（可整段删）与外部清单对账条目；对账时已失效的未收录",
     ]
     for title, domains in sections:
         lines += ["", f"! ===== {title} ====="]

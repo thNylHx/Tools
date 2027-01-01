@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # 从四个模块目录的 [Rule] 段提取去广告规则，生成 Ruleset/Surge/Block/BlockAds.list
 # 来源：Surge/ikelee（只要 *_ads.sgmodule）、Surge/xingjiu29、Surge/Hey-sayiwanna、
-# Surge/zhiaon（只取 #!name 含去广告/净化的模块）。除指定排除域名外不排除其他规则。
+# Surge/zhiaon（只取 #!name 含去广告/净化/adblock 的模块）。除指定排除域名外不排除其他规则。
 # 只收 REJECT 规则：剥策略后缀，DIRECT 放行规则不进规则集，SCRIPT/参数占位符跳过。
 # 按应用名拼音分组，全局去重（同一规则只留首个应用下）。
 # 内容无变化时不改文件（含更新时间），避免无意义提交。
@@ -19,7 +19,7 @@ from pypinyin import lazy_pinyin
 
 TARGET = Path("Ruleset/Surge/Block/BlockAds.list")
 
-# (目录, 文件名过滤)；ikelee 只取 *_ads，其余按模块名过滤
+# (目录, 文件名过滤)；ikelee 只取 *_ads，zhiaon 按模块名过滤，xingjiu29、Hey-sayiwanna 全取
 SOURCES = [
     ("Surge/ikelee", lambda name, mod_name: name.endswith("_ads.sgmodule")),
     ("Surge/xingjiu29", None),

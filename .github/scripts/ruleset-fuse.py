@@ -205,7 +205,7 @@ def main():
     warn = 0 if same else 1
     if not same:
         entries[args.dest] = (digest, args.today)
-    tail = "；".join(reasons) if reasons else "观察期满 3 天自动接受"
+    tail = "；".join(reasons) if reasons else f"观察满 {args.observe_days} 天后自动接受"
     emit(
         "skip",
         warn,

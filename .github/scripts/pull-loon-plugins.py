@@ -215,10 +215,10 @@ def write_readme(sources):
             )
     rows.sort(key=lambda row: row[0].lower())
     lines = [
-        f"# {DISPLAY} Loon 插件",
+        f"# {DISPLAY}Loon 插件",
         "",
         (
-            f"{DISPLAY} 的 {len(rows)} 个 Loon 插件，{SOURCE_DESC}"
+            f"{DISPLAY}的 {len(rows)} 个 Loon 插件，{SOURCE_DESC}"
             "来源清单与 Surge 版共用同一份，插件文件原样拉取、不转换；"
             "上游更新、删除会自动同步到这里，不要手动改本目录文件，"
             "改了会被下次同步覆盖或删除。"

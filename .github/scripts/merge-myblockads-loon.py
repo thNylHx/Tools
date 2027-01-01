@@ -272,7 +272,7 @@ def transform(app, section, lines, names):
                     line,
                     count=1,
                 )
-                # 显示名加软件名前缀，42 个软件的参数混在一个列表里能分清是谁的
+                # 显示名加软件名前缀，41 个软件的参数混在一个列表里能分清是谁的
                 line = re.sub(
                     r"(tag\s*=\s*)(?!" + re.escape(app) + r")",
                     r"\g<1>" + app + "-",
