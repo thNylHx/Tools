@@ -1,9 +1,9 @@
 # ----------------------------------------
 # name   : Pull-Surge-Rules.yml
 # desc   : 定时拉取上游 mihomo / Surge 规则，清洗后提交并推送
-# date   : 2027-01-01 21:47:08
+# date   : 2027-01-01 21:51:40
 # author : ChatGPT JK789
-# ver    : 0.1.48
+# ver    : 0.1.49
 # ----------------------------------------
 
 name: 拉取 Surge 上游规则
@@ -11,8 +11,8 @@ name: 拉取 Surge 上游规则
 on:
   workflow_dispatch:
   schedule:
-    # cron 是 UTC，对应香港 01:56，拉取规则排在合并之前，合并排最后
-    - cron: '56 17 * * *'
+    # cron 是 UTC，对应香港 01:47，夜间链第一轮拉取规则，合并排最后
+    - cron: '47 17 * * *'
   push:
     branches: [main]
     paths:

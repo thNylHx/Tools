@@ -44,5 +44,5 @@ xingjiu29（杏九）的 37 个 Loon 插件，由 Actions 从 xingjiu29 的 GitH
 
 说明：
 
-- 更新由 Actions 每日自动同步（`.github/workflows/Convert-Loon.yml`，每天香港时间 01:47，也可手动触发），单个下载失败保留旧版，上游确认删除才删本地；从清单删来源时手动删本目录对应的旧文件。
+- 更新由 Actions 每日自动同步（`.github/workflows/Convert-Loon.yml`，每天香港时间 01:53，也可手动触发），单个下载失败保留旧版，上游确认删除才删本地；从清单删来源时手动删本目录对应的旧文件。
 - 未真机测试。
