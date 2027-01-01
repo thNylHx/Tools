@@ -58,7 +58,8 @@ OLD_SUPPLEMENT = [
 # domain-list-community @ads、小米电视实测日志，及 HaGeZi Pro、anti-AD、
 # 217heidai、AdGuard SDNS、HaGeZi Native Xiaomi、miTVhosts 对账后，
 # 经 DNS 存活核对的广告/统计域名（电视 pandora/gitv 推广与统计为主）；
-# 账号、云服务、推送、聊天、应用下载等功能域名不收
+# 账号、云服务、推送、聊天、应用下载等功能域名不收；
+# 智能设备只收数据上传/统计域名，米家控制面 io.mi.com 不收
 EXTERNAL_SUPPLEMENT = [
     "a.union.xiaomi.com",
     "activity.hybrid.xiaomi.com",
@@ -76,8 +77,10 @@ EXTERNAL_SUPPLEMENT = [
     "api.ads.xiaomi.com",
     "api.aurogon.intl.miui.com",
     "api.comm.miui.com",
+    "api.device.xiaomi.net",
     "api.hybrid.xiaomi.com",
     "api.launcher.intl.miui.com",
+    "api.miwifi.com",
     "api.sec.miui.com",
     "api.vip.miui.com",
     "app-analytics-de.huami.com",
@@ -93,6 +96,7 @@ EXTERNAL_SUPPLEMENT = [
     "cdn-exp-sg-recommend.pt.xiaomi.com",
     "cupid.ptqy.gitv.tv",
     "data.game.xiaomi.com",
+    "eu.api.miwifi.com",
     "event.mi.com",
     "events.miui.com",
     "feed.browser.intl.miui.com",
@@ -104,11 +108,14 @@ EXTERNAL_SUPPLEMENT = [
     "hot.browser.intl.miui.com",
     "httpdns.browser.miui.com",
     "info.analysis.kp.sec.miui.com",
+    "invoice.netroam.mihome.xiaomi.net",
     "jupiter.intl.sys.miui.com",
     "jupiter.rus.sys.miui.com",
     "jupiter.sys.miui.com",
     "kan.znds.com",
     "log-abroad.avlyun.sec.miui.com",
+    "log.miwifi.com",
+    "log.xiaomixiaoai.com",
     "log.youpin.mi.com",
     "mi4crawler.pandora.xiaomi.com",
     "miaozhen.com",
@@ -136,6 +143,7 @@ EXTERNAL_SUPPLEMENT = [
     "secure.report.iss.xiaomi.com",
     "sentry.pay.xiaomi.com",
     "sentry.sec.miui.com",
+    "sg.api.miwifi.com",
     "shop.pandora.xiaomi.com",
     "ssp.xiaomi.com",
     "stat.duokanbox.com",

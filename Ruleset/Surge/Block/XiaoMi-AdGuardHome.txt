@@ -2,8 +2,8 @@
 ! 规则说明: 小米电视、智能家居及 MIUI 广告/统计域名，AdGuard Home 格式
 ! 仓库作者: thNylHx
 ! 仓库地址: https://github.com/thNylHx/Tools
-! 规则数量: 193
-! 更新时间: 2027-01-01 22:14:38
+! 规则数量: 200
+! 更新时间: 2027-01-01 22:15:25
 ! 来源: Ads_Block.list 小米相关规则提取，另补电视统计、父域名、应用商店 CDN 段（可整段删）与外部清单对账条目；对账时已失效的未收录
 
 ! ===== Ads_Block 提取 =====
@@ -121,8 +121,10 @@
 ||api.ads.xiaomi.com^
 ||api.aurogon.intl.miui.com^
 ||api.comm.miui.com^
+||api.device.xiaomi.net^
 ||api.hybrid.xiaomi.com^
 ||api.launcher.intl.miui.com^
+||api.miwifi.com^
 ||api.sec.miui.com^
 ||api.vip.miui.com^
 ||app-analytics-de.huami.com^
@@ -138,6 +140,7 @@
 ||cdn-exp-sg-recommend.pt.xiaomi.com^
 ||cupid.ptqy.gitv.tv^
 ||data.game.xiaomi.com^
+||eu.api.miwifi.com^
 ||event.mi.com^
 ||events.miui.com^
 ||feed.browser.intl.miui.com^
@@ -149,11 +152,14 @@
 ||hot.browser.intl.miui.com^
 ||httpdns.browser.miui.com^
 ||info.analysis.kp.sec.miui.com^
+||invoice.netroam.mihome.xiaomi.net^
 ||jupiter.intl.sys.miui.com^
 ||jupiter.rus.sys.miui.com^
 ||jupiter.sys.miui.com^
 ||kan.znds.com^
 ||log-abroad.avlyun.sec.miui.com^
+||log.miwifi.com^
+||log.xiaomixiaoai.com^
 ||log.youpin.mi.com^
 ||mi4crawler.pandora.xiaomi.com^
 ||miaozhen.com^
@@ -181,6 +187,7 @@
 ||secure.report.iss.xiaomi.com^
 ||sentry.pay.xiaomi.com^
 ||sentry.sec.miui.com^
+||sg.api.miwifi.com^
 ||shop.pandora.xiaomi.com^
 ||ssp.xiaomi.com^
 ||stat.duokanbox.com^
