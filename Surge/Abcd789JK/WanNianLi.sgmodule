@@ -31,6 +31,8 @@ DOMAIN,analytics.oceanengine.com,REJECT
 [Map Local]
 # 底栏中间播放/直播入口
 ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/auth\/voice_room_entrance\/list data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 黄历页居家布局、为你推荐
+^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/jujia\/flow data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # CAID 广告标识
 ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/caid\/fetch data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 

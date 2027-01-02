@@ -54,6 +54,8 @@ request if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/auth\/voice_ro
 response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/(life\/punch_in\/remind|msg\/checkV4)/i then response.json.jq(".data = {}")
 # 我的页会员推广卡
 response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/membership\/leveled\/boot/i then response.json.jq(".data.rec_title = [] | .data.card_info = {}")
+# 黄历页居家布局、为你推荐
+request if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/jujia\/flow/i then reject_dict(200)
 # CAID 广告标识
 request if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/caid\/fetch/i then reject_dict(200)
 
