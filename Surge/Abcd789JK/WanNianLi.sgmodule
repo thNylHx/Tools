@@ -3,7 +3,7 @@
 #!author = Abcd789JK
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2027-01-02 19:08:00
+#!date = 2027-01-02 19:13:01
 
 [Rule]
 DOMAIN-SUFFIX,weliads.com,REJECT
@@ -40,7 +40,7 @@ DOMAIN,analytics.oceanengine.com,REJECT
 # 首页模块全清，只显示日历
 http-response-jq ^https:\/\/v0-client-lz\.rili\.cn\/lizhi\/api\/zhwnl\/cal_module\/(datas|config) '.data = []'
 # 广告位池只留工具和天气、星座等功能入口
-http-response-jq ^https?:\/\/pc\.suishenyun\.net\/peacock\/api\/adspool '.data |= map(.layout |= map(select(.key_name as $n | ["天气页面_右上角图标","天气页面_24小时","天气页面_15日","节日节气图标","今日一览","星座Tab（黄历页）"] | index($n))) | select(.layout | length > 0))'
+http-response-jq ^https?:\/\/pc\.suishenyun\.net\/peacock\/api\/adspool '.data |= map(.layout |= map(select(.key_name as $n | ["节日节气图标","今日一览","星座Tab（黄历页）"] | index($n))) | select(.layout | length > 0))'
 # 下拉屏保推广
 http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/life\/circleV2 '.data.post.data = [] | .data.post.total = 0'
 # 好运页快速咨询、热门咨询
