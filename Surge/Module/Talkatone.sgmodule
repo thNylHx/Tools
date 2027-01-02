@@ -3,7 +3,7 @@
 #!author = thNylHx
 #!category = Block Ads
 #!tag = 去广告
-#!date = 2027-01-02 12:13:25
+#!date = 2027-01-02 12:23:25
 
 [Rule]
 DOMAIN-SUFFIX,doubleclick.net,REJECT
@@ -32,3 +32,6 @@ DOMAIN,cadmus.script.ac,REJECT
 DOMAIN-SUFFIX,kochava.com,REJECT
 DOMAIN-SUFFIX,impression.link,REJECT
 DOMAIN-SUFFIX,tktn.at,REJECT
+DOMAIN-SUFFIX,app-ads-services.com,REJECT
+DOMAIN-SUFFIX,app-analytics-services.com,REJECT
+DOMAIN-WILDCARD,lb-iad-*.tktn.be,REJECT
