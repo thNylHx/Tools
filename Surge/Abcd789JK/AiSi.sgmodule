@@ -1,0 +1,21 @@
+#!name = Block Ads | 爱思助手去广告模块
+#!desc = 爱思助手去广告。需开 MitM
+#!author = Abcd789JK
+#!category = Block Ads
+#!tag = 广告拦截模块
+#!date = 2027-01-02 17:25:22
+
+[URL Rewrite]
+# 开屏广告、广告上报
+^https:\/\/list-app-m\.i4\.cn\/(getopfstadinfo|adclickdescb)\.xhtml - reject-dict
+# 广告图
+^https?:\/\/(d\.image|d-image)\.i4\.cn\/adInfo\/ - reject-img
+
+[Body Rewrite]
+# 精选、应用、游戏三页空白
+http-response-jq ^https:\/\/list-app-m\.i4\.cn\/getAppList\.xhtml '.app = [] | .spappli = [] | .ad = [] | .adli = [] | .bannerMenuItem = []'
+# 搜索页热门搜索、热门推荐全清
+http-response-jq ^https:\/\/list-app-m\.i4\.cn\/getHotSearchList\.xhtml '.list = [] | .list2 = [] | .adli = [] | .spappli = []'
+
+[MITM]
+hostname = %APPEND% list-app-m.i4.cn

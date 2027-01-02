@@ -1,0 +1,23 @@
+#!name=Youtube (Music) Enhance
+#!desc=适用于 Youtube & Youtube Music，基于 Maasea 版增加隐藏订阅按钮。需要启用 MitM over HTTP/2 和 QUIC 回退保护。
+#!author=Maasea[https://github.com/Maasea]
+#!tag=去广告
+#!system=iOS, iPadOS, macOS
+
+[Argument]
+blockUpload=switch,true,false,tag=屏蔽上传按钮, desc=屏蔽上传按钮
+blockImmersive=switch,true,false,tag=屏蔽选段按钮, desc=屏蔽选段按钮
+blockShorts=switch,true,false,tag=屏蔽Shorts按钮, desc=屏蔽Shorts按钮
+blockSubscriptions=switch,true,false,tag=屏蔽订阅按钮, desc=屏蔽订阅按钮
+captionLang=input,"off",tag=字幕翻译语言, desc=字幕翻译语言，语言代码遵循 Google Translate Languages Codes，填 off 关闭翻译
+debug=switch,false,true,tag=启用调试模式, desc=启用调试模式
+
+[Script]
+response if ${url} ~= /^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$/i then script("https://raw.githubusercontent.com/Abcd789JK/Tools/main/Script/YouTube/youtube.response.js", {${captionLang}, ${blockUpload}, ${blockImmersive}, ${blockShorts}, ${blockSubscriptions}, ${debug}}) with tag="youtube.response", requires_body=true, binary_body_mode=true
+
+request if ${url} ~= /^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*/i then script("https://raw.githubusercontent.com/Abcd789JK/Tools/main/Script/YouTube/youtube.request.js", {${captionLang}}) with tag="youtube.request.init", requires_body=true, binary_body_mode=true
+
+request if ${url} ~= /^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event/i then script("https://raw.githubusercontent.com/Abcd789JK/Tools/main/Script/YouTube/youtube.request.js") with tag="youtube.request.log_event", requires_body=true, binary_body_mode=true
+
+[MitM]
+hostname=*.googlevideo.com, youtubei.googleapis.com

@@ -1,6 +1,6 @@
 # ----------------------------------------
 # name   : Convert-Loon.yml
-# desc   : 四个来源同步 Surge 模块与 Loon 插件，ikelee/xingjiu29 新来源自动发现
+# desc   : 五个来源同步 Surge 模块与 Loon 插件，ikelee/xingjiu29 新来源自动发现
 # date   : 2027-01-01 21:57:45
 # author : Muse
 # ver    : 0.2.5
@@ -205,6 +205,20 @@ jobs:
               echo "failure_reason=zhiaon 模块全部同步失败" >> "$GITHUB_ENV"
           fi
 
+      - name: 同步 Abcd789JK 模块
+        id: jk
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e -uo pipefail
+          python3 .github/scripts/sync-upstream-modules.py Abcd789JK/Tools Surge/Abcd789JK Abcd789JK
+          rc=$?
+          echo "jk_rc=${rc}" >> "$GITHUB_ENV"
+          if [[ "$rc" -eq 1 ]]; then
+              echo "::error::Abcd789JK 模块全部同步失败"
+              echo "failure_reason=Abcd789JK 模块全部同步失败" >> "$GITHUB_ENV"
+          fi
+
       - name: 拉取 ikelee Loon 插件
         id: loon-ikelee
         run: |
@@ -243,6 +257,20 @@ jobs:
               echo "failure_reason=Hey-sayiwanna Loon 插件全部同步失败" >> "$GITHUB_ENV"
           fi
 
+      - name: 同步 Abcd789JK Loon 插件
+        id: loon-jk
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e -uo pipefail
+          python3 .github/scripts/sync-upstream-modules.py Abcd789JK/Tools Loon/Abcd789JK Abcd789JK .plugin
+          rc=$?
+          echo "loon_jk_rc=${rc}" >> "$GITHUB_ENV"
+          if [[ "$rc" -eq 1 ]]; then
+              echo "::error::Abcd789JK Loon 插件全部同步失败"
+              echo "failure_reason=Abcd789JK Loon 插件全部同步失败" >> "$GITHUB_ENV"
+          fi
+
       - name: 转换 zhiaon Loon 插件
         id: loon-zhiaon
         env:
@@ -271,7 +299,7 @@ jobs:
           }
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- Surge/ikelee Surge/xingjiu29 Surge/Hey-sayiwanna Surge/zhiaon Loon/ikelee Loon/xingjiu29 Loon/Hey-sayiwanna Loon/zhiaon .github/xingjiu29-sources.conf .github/ikelee-sources.conf
+          git add -A -- Surge/ikelee Surge/xingjiu29 Surge/Hey-sayiwanna Surge/zhiaon Surge/Abcd789JK Loon/ikelee Loon/xingjiu29 Loon/Hey-sayiwanna Loon/zhiaon Loon/Abcd789JK .github/xingjiu29-sources.conf .github/ikelee-sources.conf
           if git diff --cached --quiet; then
               echo "模块无变更，跳过提交"
               {
@@ -287,7 +315,7 @@ jobs:
               echo '__FILES_EOF__'
           } >> "$GITHUB_ENV"
           git diff --cached --stat
-          git commit -m "Auto Sync ikelee + xingjiu29 + Hey-sayiwanna + zhiaon Surge modules + Loon plugins $(date +'%Y-%m-%d %H:%M:%S')"
+          git commit -m "Auto Sync ikelee + xingjiu29 + Hey-sayiwanna + zhiaon + Abcd789JK Surge modules + Loon plugins $(date +'%Y-%m-%d %H:%M:%S')"
           pushed=0
           for attempt in 1 2 3; do
               git rebase --abort >/dev/null 2>&1 || true
@@ -308,7 +336,7 @@ jobs:
           echo "转换结果已推送"
 
       - name: 有失败时标记运行失败
-        if: env.discover_rc != '0' || env.discover_ikelee_rc != '0' || env.ikelee_rc != '0' || env.ikelee_readme_rc != '0' || env.convert_rc != '0' || env.hey_rc != '0' || env.zhiaon_rc != '0' || env.loon_ikelee_rc != '0' || env.loon_xj_rc != '0' || env.loon_hey_rc != '0' || env.loon_zhiaon_rc != '0'
+        if: env.discover_rc != '0' || env.discover_ikelee_rc != '0' || env.ikelee_rc != '0' || env.ikelee_readme_rc != '0' || env.convert_rc != '0' || env.hey_rc != '0' || env.zhiaon_rc != '0' || env.loon_ikelee_rc != '0' || env.loon_xj_rc != '0' || env.loon_hey_rc != '0' || env.loon_zhiaon_rc != '0' || env.jk_rc != '0' || env.loon_jk_rc != '0'
         run: |
           if [[ -z "${failure_reason:-}" ]]; then
               echo "failure_reason=有同步失败（成功的已推送），详见步骤日志" >> "$GITHUB_ENV"
@@ -387,6 +415,22 @@ jobs:
           LOON_ZHIAON_UPDATED_FILES: ${{ steps.loon-zhiaon.outputs.updated_files }}
           LOON_ZHIAON_DELETED_FILES: ${{ steps.loon-zhiaon.outputs.deleted_files }}
           LOON_ZHIAON_FAILED_FILES: ${{ steps.loon-zhiaon.outputs.failed_files }}
+          JK_ADDED: ${{ steps.jk.outputs.added_count }}
+          JK_UPDATED: ${{ steps.jk.outputs.updated_count }}
+          JK_DELETED: ${{ steps.jk.outputs.deleted_count }}
+          JK_FAILURES: ${{ steps.jk.outputs.failures }}
+          JK_ADDED_FILES: ${{ steps.jk.outputs.added_files }}
+          JK_UPDATED_FILES: ${{ steps.jk.outputs.updated_files }}
+          JK_DELETED_FILES: ${{ steps.jk.outputs.deleted_files }}
+          JK_FAILED_FILES: ${{ steps.jk.outputs.failed_files }}
+          LOON_JK_ADDED: ${{ steps.loon-jk.outputs.added_count }}
+          LOON_JK_UPDATED: ${{ steps.loon-jk.outputs.updated_count }}
+          LOON_JK_DELETED: ${{ steps.loon-jk.outputs.deleted_count }}
+          LOON_JK_FAILURES: ${{ steps.loon-jk.outputs.failures }}
+          LOON_JK_ADDED_FILES: ${{ steps.loon-jk.outputs.added_files }}
+          LOON_JK_UPDATED_FILES: ${{ steps.loon-jk.outputs.updated_files }}
+          LOON_JK_DELETED_FILES: ${{ steps.loon-jk.outputs.deleted_files }}
+          LOON_JK_FAILED_FILES: ${{ steps.loon-jk.outputs.failed_files }}
         run: |
           set -Eeuo pipefail
           if [[ -n "${START_EPOCH:-}" ]] && (( START_EPOCH > 0 )); then
@@ -397,7 +441,7 @@ jobs:
           fi
           # 变更详细：哪个来源有新增/更新/失败才显示哪项，全为 0 的来源不显示
           detail_lines=()
-          for src in ikelee xingjiu29 Hey-sayiwanna zhiaon loon-ikelee loon-xingjiu29 loon-Hey-sayiwanna loon-zhiaon; do
+          for src in ikelee xingjiu29 Hey-sayiwanna zhiaon Abcd789JK loon-ikelee loon-xingjiu29 loon-Hey-sayiwanna loon-zhiaon loon-Abcd789JK; do
               label="$src"
               if [[ "$src" == "ikelee" ]]; then
                   a="${IKELEE_ADDED:-0}"; u="${IKELEE_UPDATED:-0}"; d="${IKELEE_DELETED:-0}"; f="${IKELEE_FAILURES:-0}"
@@ -407,6 +451,8 @@ jobs:
                   a="${HEY_ADDED:-0}"; u="${HEY_UPDATED:-0}"; d="${HEY_DELETED:-0}"; f="${HEY_FAILURES:-0}"
               elif [[ "$src" == "zhiaon" ]]; then
                   a="${ZHIAON_ADDED:-0}"; u="${ZHIAON_UPDATED:-0}"; d="${ZHIAON_DELETED:-0}"; f="${ZHIAON_FAILURES:-0}"
+              elif [[ "$src" == "Abcd789JK" ]]; then
+                  a="${JK_ADDED:-0}"; u="${JK_UPDATED:-0}"; d="${JK_DELETED:-0}"; f="${JK_FAILURES:-0}"
               elif [[ "$src" == "loon-ikelee" ]]; then
                   label="Loon ikelee"
                   a="${LOON_IKELEE_ADDED:-0}"; u="${LOON_IKELEE_UPDATED:-0}"; d="${LOON_IKELEE_DELETED:-0}"; f="${LOON_IKELEE_FAILURES:-0}"
@@ -416,6 +462,9 @@ jobs:
               elif [[ "$src" == "loon-Hey-sayiwanna" ]]; then
                   label="Loon Hey-sayiwanna"
                   a="${LOON_HEY_ADDED:-0}"; u="${LOON_HEY_UPDATED:-0}"; d="${LOON_HEY_DELETED:-0}"; f="${LOON_HEY_FAILURES:-0}"
+              elif [[ "$src" == "loon-Abcd789JK" ]]; then
+                  label="Loon Abcd789JK"
+                  a="${LOON_JK_ADDED:-0}"; u="${LOON_JK_UPDATED:-0}"; d="${LOON_JK_DELETED:-0}"; f="${LOON_JK_FAILURES:-0}"
               else
                   label="Loon zhiaon"
                   a="${LOON_ZHIAON_ADDED:-0}"; u="${LOON_ZHIAON_UPDATED:-0}"; d="${LOON_ZHIAON_DELETED:-0}"; f="${LOON_ZHIAON_FAILURES:-0}"

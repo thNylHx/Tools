@@ -1,0 +1,37 @@
+#!name = Block Ads | Talkatone去广告模块
+#!desc = Talkatone去广告。tktn.be别拦，拦了不能联网
+#!author = Abcd789JK
+#!category = Block Ads
+#!tag = 广告拦截模块
+#!date = 2027-01-02 17:16:50
+
+[Rule]
+DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,inmobi.com,REJECT
+DOMAIN-SUFFIX,inmobicdn.net,REJECT
+DOMAIN-SUFFIX,inner-active.mobi,REJECT
+DOMAIN-SUFFIX,verve.net,REJECT
+DOMAIN-SUFFIX,adsappier.com,REJECT
+DOMAIN-SUFFIX,appier.net,REJECT
+DOMAIN-SUFFIX,appiersig.com,REJECT
+DOMAIN-SUFFIX,1rx.io,REJECT
+DOMAIN-SUFFIX,bidmachine.io,REJECT
+DOMAIN-SUFFIX,pubmatic.com,REJECT
+DOMAIN-SUFFIX,mobilefuse.com,REJECT
+DOMAIN-SUFFIX,tappx.com,REJECT
+DOMAIN-SUFFIX,jampp.com,REJECT
+DOMAIN-SUFFIX,bidswitch.net,REJECT
+DOMAIN-SUFFIX,lazybumblebee.com,REJECT
+DOMAIN-SUFFIX,iteleserve.com,REJECT
+DOMAIN-SUFFIX,ipxserve.com,REJECT
+DOMAIN-SUFFIX,imptracking.com,REJECT
+DOMAIN-SUFFIX,serveteck.com,REJECT
+DOMAIN-SUFFIX,pubnative.net,REJECT
+DOMAIN,cadmus.script.ac,REJECT
+DOMAIN-SUFFIX,kochava.com,REJECT
+DOMAIN-SUFFIX,impression.link,REJECT
+DOMAIN-SUFFIX,tktn.at,REJECT
+DOMAIN-SUFFIX,app-ads-services.com,REJECT
+DOMAIN-SUFFIX,app-analytics-services.com,REJECT
+DOMAIN-WILDCARD,lb-iad-*.tktn.be,REJECT
