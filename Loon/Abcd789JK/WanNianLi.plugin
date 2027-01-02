@@ -59,5 +59,8 @@ request if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/jujia\/flow/i 
 # CAID 广告标识
 request if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/caid\/fetch/i then reject_dict(200)
 
+# 首页工具条养生推广、我的页好运值福币提问
+response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/(life\/punch_in\/home_bar|user\/stats)/i then response.json.jq(".data = {}")
+
 [MitM]
 hostname = client-lz.rili.cn, v0-client-lz.rili.cn, pc.suishenyun.net

@@ -65,5 +65,8 @@ http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/(life\/punch_in\/re
 # 我的页会员推广卡
 http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/membership\/leveled\/boot '.data.rec_title = [] | .data.card_info = {}'
 
+# 首页工具条养生推广、我的页好运值福币提问
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/(life\/punch_in\/home_bar|user\/stats) '.data = {}'
+
 [MITM]
 hostname = %APPEND% client-lz.rili.cn, v0-client-lz.rili.cn, pc.suishenyun.net
