@@ -37,7 +37,7 @@ DOMAIN,analytics.oceanengine.com,REJECT
 ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/caid\/fetch data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Body Rewrite]
-# 首页模块只留功能，广告、热议、活动、文章资讯清掉
+# 首页模块全清，只显示日历
 http-response-jq ^https:\/\/v0-client-lz\.rili\.cn\/lizhi\/api\/zhwnl\/cal_module\/(datas|config) '.data |= map(select(.module_type as $t | ["festival","today_history","limit_line"] | index($t)))'
 # 广告位池只留工具和天气、星座等功能入口
 http-response-jq ^https?:\/\/pc\.suishenyun\.net\/peacock\/api\/adspool '.data |= map(.layout |= map(select(.key_name as $n | ["常用工具","我的工具","天气页面_右上角图标","天气页面_24小时","天气页面_15日","节日节气图标","今日一览","星座Tab（黄历页）"] | index($n))) | select(.layout | length > 0))'
