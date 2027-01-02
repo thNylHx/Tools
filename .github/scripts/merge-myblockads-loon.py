@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 # 按 .github/myblockads-sources.conf 合并 Loon 版 My 合集，写 Loon/Plugin/MyBlockads.plugin
-# 与 Surge 版 MyBlockads 同一份来源清单，清单第四栏区分代理软件，只合并标了 loon 的软件；
-# 每个软件取它对应的 Loon 插件：
-# ikelee/xingjiu29/Hey-sayiwanna 用原生插件，zhiaon 用转换好的插件，
-# 清单第五栏写了 Loon 原生插件来源的（自写软件）直接用原版；
-# 其余外链 Surge 模块经 Script-Hub beta 转成 Loon 插件再合并。
+# 与 Surge 版 MyBlockads 同一份来源清单，每行平台|来源成对写，只合并写了 loon 的软件；
+# Loon 来源优先原生插件（本地 Loon/ 路径或 .plugin/.lpx 外链直用），
+# 没有原生版才写 Surge 模块来源（.sgmodule），经 Script-Hub beta 转换再合并。
 # 参数名一律保留原名：Loon 传给脚本的 $argument 键名就是参数名，
 # 脚本按原名读，加软件名前缀会读不到、只能用脚本默认值（开关失效）。
 # 显示名 tag 加软件名前缀区分；跨软件同名参数共用一个开关（见下）；
@@ -20,7 +18,7 @@ import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote, unquote
+from urllib.parse import quote
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -93,62 +91,15 @@ def parse_mitm_hosts(line):
 
 
 def load_sources():
-    # 清单第四栏区分代理软件，只取标了 loon（或 all / 空白 / -其他平台）的软件
+    # 只取清单里写了 loon 那一对的软件
     return _load_platform_sources(REPO, "loon")
 
 
-def conf_plugin_map(conf_name):
-    # 来源清单「Surge 模块名 | 上游插件地址」-> 模块名到插件文件名的映射
-    mapping = {}
-    conf = REPO / ".github" / conf_name
-    for raw in conf.read_text(encoding="utf-8-sig").splitlines():
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
-        module, url = [p.strip() for p in line.split("|")]
-        name = unquote(url.rsplit("/", 1)[-1])
-        if not name.lower().endswith((".plugin", ".lpx")):
-            name += ".plugin"
-        mapping[module] = name
-    return mapping
-
-
-IKELEE_PLUGINS = conf_plugin_map("ikelee-sources.conf")
-XINGJIU_PLUGINS = conf_plugin_map("xingjiu29-sources.conf")
-
-
-def loon_source(app, source):
-    # Surge 来源路径 -> 对应 Loon 插件的仓库内路径；外链返回 None，走转换。
-    # 清单第五栏的 Loon 原生来源：仓库内 Loon/ 路径直接用，
-    # 外链 .plugin/.lpx 在 fetch 里直拉，都不经 Script-Hub 转换。
-    if source.startswith("https://"):
-        return None
-    if Path(source).parts[0] == "Loon":
-        return REPO / source
-    parts = Path(source).parts
-    if len(parts) != 3 or parts[0] != "Surge":
-        raise MergeError(f"{app} 来源路径认不出对应的 Loon 插件：{source}")
-    _surge, origin, module = parts
-    if origin == "ikelee":
-        name = IKELEE_PLUGINS.get(module)
-        if not name:
-            raise MergeError(f"{app} 在 ikelee-sources.conf 里找不到 {module}")
-        return REPO / "Loon/ikelee" / name
-    if origin == "xingjiu29":
-        name = XINGJIU_PLUGINS.get(module)
-        if not name:
-            raise MergeError(f"{app} 在 xingjiu29-sources.conf 里找不到 {module}")
-        return REPO / "Loon/xingjiu29" / name
-    if origin in ("Hey-sayiwanna", "zhiaon"):
-        return REPO / "Loon" / origin / (Path(module).stem + ".plugin")
-    raise MergeError(f"{app} 来源路径认不出对应的 Loon 插件：{source}")
-
-
 def fetch(app, source):
-    local = loon_source(app, source)
-    if local is not None:
+    if not source.startswith("https://"):
+        local = REPO / source
         if not local.is_file():
-            raise MergeError(f"{app} 的 Loon 插件不存在：{local.relative_to(REPO)}")
+            raise MergeError(f"{app} 的 Loon 插件不存在：{source}")
         return local.read_bytes()
     if source.split("?")[0].lower().endswith((".plugin", ".lpx")):
         # Loon 原生插件外链直拉，不转换

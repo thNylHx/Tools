@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 # MyBlockads 来源清单共享解析：Surge / Loon 合并脚本共用一份
-# .github/myblockads-sources.conf，第四栏「代理软件」决定每个软件进哪些平台。
-# 新增代理软件只在这里的注册表登记，再加该平台的合并脚本；
-# 清单里已有的空白 / all / -平台名 标记不用逐行改。
+# .github/myblockads-sources.conf，每行：
+#   软件名 | 拼音排序键 | 平台 | 来源 [| 平台 | 来源 ...]
+# 平台 surge / loon 各写一份自己的来源，只进哪个平台就只写哪一对；
+# 只登记不合并写：软件名 | 拼音排序键 | skip
+# 新增代理软件只在这里的注册表登记，再加该平台的合并脚本。
 
 import re
 from pathlib import Path
 
-# 已实现平台注册表：清单第四栏只能写这里登记过的名字，写错中止合并
+# 已实现平台注册表：清单里只能写这里登记过的名字，写错中止合并
 PLATFORMS = ("surge", "loon")
 
 
@@ -15,50 +17,45 @@ class MergeError(Exception):
     pass
 
 
-def parse_platforms(mark, lineno):
-    # 第四栏 -> 该软件要进的平台集合
-    # 空白 / all：全部已实现平台；skip：只登记不合并；
-    # surge,loon 这类逗号列表：只进列出的；-loon：除 Loon 外都进
-    mark = mark.strip().lower()
-    if mark in ("", "all"):
-        return frozenset(PLATFORMS)
-    if mark == "skip":
-        return frozenset()
-    tokens = [t.strip() for t in mark.split(",")]
-    if any(not t for t in tokens):
-        raise MergeError(f"myblockads-sources.conf 第 {lineno} 行代理软件栏有空项：{mark}")
-    if any(t in ("all", "skip") for t in tokens):
+def parse_pairs(fields, lineno):
+    # fields[2:] -> {平台: 来源}；skip 返回空 dict
+    rest = fields[2:]
+    if rest == ["skip"]:
+        return {}
+    if len(rest) % 2 or not rest:
         raise MergeError(
-            f"myblockads-sources.conf 第 {lineno} 行 all / skip 不能和平台名混写：{mark}"
+            f"myblockads-sources.conf 第 {lineno} 行格式不对，"
+            f"应为 平台 | 来源 成对写：{' | '.join(fields)}"
         )
-    names = [t[1:] if t.startswith("-") else t for t in tokens]
-    unknown = [n for n in names if n not in PLATFORMS]
-    if unknown:
-        raise MergeError(
-            f"myblockads-sources.conf 第 {lineno} 行未知代理软件：{', '.join(unknown)}"
-            f"（已登记：{', '.join(PLATFORMS)}）"
-        )
-    if len(set(names)) != len(names):
-        raise MergeError(f"myblockads-sources.conf 第 {lineno} 行代理软件重复：{mark}")
-    excluded = [t.startswith("-") for t in tokens]
-    if any(excluded) and not all(excluded):
-        raise MergeError(
-            f"myblockads-sources.conf 第 {lineno} 行不能混写平台名和 -平台名：{mark}"
-        )
-    if all(excluded):
-        selected = frozenset(PLATFORMS) - frozenset(names)
-        if not selected:
+    pairs = {}
+    for i in range(0, len(rest), 2):
+        platform, source = rest[i].lower(), rest[i + 1]
+        if platform not in PLATFORMS:
             raise MergeError(
-                f"myblockads-sources.conf 第 {lineno} 行把全部平台都排除了，"
-                f"只登记不合并请写 skip：{mark}"
+                f"myblockads-sources.conf 第 {lineno} 行未知代理软件：{rest[i]}"
+                f"（已登记：{', '.join(PLATFORMS)}）"
             )
-        return selected
-    return frozenset(names)
+        if platform in pairs:
+            raise MergeError(
+                f"myblockads-sources.conf 第 {lineno} 行代理软件重复：{platform}"
+            )
+        if not source:
+            raise MergeError(
+                f"myblockads-sources.conf 第 {lineno} 行 {platform} 来源是空的"
+            )
+        if not source.startswith("https://"):
+            path = Path(source)
+            if path.is_absolute() or ".." in path.parts:
+                raise MergeError(
+                    f"myblockads-sources.conf 第 {lineno} 行来源路径不对：{source}"
+                )
+        pairs[platform] = source
+    return pairs
 
 
 def load_sources(repo, platform):
-    # 读清单，只返回选中 platform 的软件 [(软件名, 排序键, 来源), ...]
-    # 排序、重名、平台名对全部行校验；来源文件只在被本平台选中时才校验存在，
+    # 读清单，只返回写了 platform 那一对的软件 [(软件名, 排序键, 来源), ...]
+    # 排序、重名、平台名对全部行校验；本地来源文件只在被本平台选中时才校验存在，
     # 单平台软件的来源缺失不卡住其他平台合并
     if platform not in PLATFORMS:
         raise MergeError(f"未登记的代理软件：{platform}（已登记：{', '.join(PLATFORMS)}）")
@@ -75,41 +72,22 @@ def load_sources(repo, platform):
         if not line or line.startswith("#"):
             continue
         fields = [f.strip() for f in line.split("|")]
-        if len(fields) not in (3, 4, 5) or not all(fields[:3]):
+        if len(fields) < 3 or not all(fields[:2]):
             raise MergeError(f"{conf.name} 第 {lineno} 行格式不对：{raw}")
-        app, key, source = fields[:3]
-        platforms = parse_platforms(fields[3] if len(fields) >= 4 else "", lineno)
-        # 第五栏可选：Loon 原生插件来源（自写软件两边都有原版时写，
-        # Loon 合并直接用它，不经 Script-Hub 转换 Surge 模块）
-        loon_source = fields[4] if len(fields) == 5 else ""
-        if len(fields) == 5 and not loon_source:
-            raise MergeError(f"{conf.name} 第 {lineno} 行 Loon 来源是空的：{raw}")
-        if loon_source and "loon" not in platforms:
-            raise MergeError(
-                f"{conf.name} 第 {lineno} 行写了 Loon 来源但代理软件栏没选 loon：{raw}"
-            )
+        app, key = fields[:2]
+        pairs = parse_pairs(fields, lineno)
         if not re.fullmatch(r"[A-Za-z0-9]+", key):
             raise MergeError(f"{conf.name} 第 {lineno} 行排序键不对：{key}")
         if app in seen_apps or key.lower() in seen_keys:
             raise MergeError(f"{conf.name} 第 {lineno} 行软件名或排序键重复：{app}")
-        for src in (source, loon_source):
-            if src and not src.startswith("https://"):
-                path = Path(src)
-                if path.is_absolute() or ".." in path.parts:
-                    raise MergeError(f"{conf.name} 第 {lineno} 行来源路径不对：{src}")
-        if platform == "surge" and platform in platforms \
-                and not source.startswith("https://") \
-                and not (repo / source).is_file():
-            raise MergeError(f"{app} 的来源文件不存在：{source}")
-        if platform == "loon" and loon_source \
-                and not loon_source.startswith("https://") \
-                and not (repo / loon_source).is_file():
-            raise MergeError(f"{app} 的 Loon 来源文件不存在：{loon_source}")
         seen_apps.add(app)
         seen_keys.add(key.lower())
         keys.append(key.lower())
-        if platform in platforms:
-            apps.append((app, key, loon_source if platform == "loon" and loon_source else source))
+        if platform in pairs:
+            source = pairs[platform]
+            if not source.startswith("https://") and not (repo / source).is_file():
+                raise MergeError(f"{app} 的 {platform} 来源文件不存在：{source}")
+            apps.append((app, key, source))
     if keys != sorted(keys):
         raise MergeError(f"{conf.name} 没按拼音排序键排好，中止")
     if not apps:
