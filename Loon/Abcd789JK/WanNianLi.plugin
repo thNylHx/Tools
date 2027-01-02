@@ -31,7 +31,7 @@ DOMAIN,analytics.oceanengine.com,REJECT
 # 首页模块全清，只显示日历
 response if ${url} ~= /^https:\/\/v0-client-lz\.rili\.cn\/lizhi\/api\/zhwnl\/cal_module\/(datas|config)/i then response.json.jq(".data = []")
 # 广告位池只留工具和天气、星座等功能入口
-response if ${url} ~= /^https?:\/\/pc\.suishenyun\.net\/peacock\/api\/adspool/i then response.json.jq(".data |= map(.layout |= map(select(.key_name as $n | [\"常用工具\",\"我的工具\",\"天气页面_右上角图标\",\"天气页面_24小时\",\"天气页面_15日\",\"节日节气图标\",\"今日一览\",\"星座Tab（黄历页）\"] | index($n))) | select(.layout | length > 0))")
+response if ${url} ~= /^https?:\/\/pc\.suishenyun\.net\/peacock\/api\/adspool/i then response.json.jq(".data |= map(.layout |= map(select(.key_name as $n | [\"天气页面_右上角图标\",\"天气页面_24小时\",\"天气页面_15日\",\"节日节气图标\",\"今日一览\",\"星座Tab（黄历页）\"] | index($n))) | select(.layout | length > 0))")
 # 下拉屏保推广
 response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/life\/circleV2/i then response.json.jq(".data.post.data = [] | .data.post.total = 0")
 # 好运页快速咨询、热门咨询
@@ -54,7 +54,7 @@ request if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/auth\/voice_ro
 response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/life\/punch_in\/remind/i then response.json.jq(".data = {}")
 response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/msg\/checkV4/i then response.json.jq(".data = {}")
 # 我的页会员推广卡
-response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/membership\/leveled\/boot/i then response.json.jq(".data.rec_title = [] | .data.card_info = {}")
+response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/membership\/leveled\/boot/i then response.json.jq(".data = {}")
 # 黄历页居家布局、为你推荐
 request if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/jujia\/flow/i then reject_dict(200)
 # CAID 广告标识
