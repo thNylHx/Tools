@@ -2,92 +2,9 @@
 #!desc = 自用去广告规则合集
 #!author = thNylHx 可莉🅥 杏九 Hey-sayiwanna zhiaon RuCu6 Sliverkiss SummerSun
 #!tag = 广告拦截插件
-#!date = 2027-01-01 21:19:22
+#!date = 2027-01-02 17:23:34
 
 [Argument]
-# ======= D ======= #
-# 大众点评
-home_hide_feed = switch, false, tag = 大众点评-首页-隐藏信息流瀑布, desc = 默认保留首页瀑布流（自动过滤广告卡）；开启后彻底隐藏整个首页瀑布流
-hide_tab_city = switch, false, tag = 大众点评-首页-顶栏-城市频道, desc = 默认保留当前城市频道（全部隐藏时自动兜底保留城市频道）
-hide_tab_hottopic = switch, true, tag = 大众点评-首页-顶栏-热点, desc = 隐藏首页顶部「热点」频道
-hide_tab_nearby = switch, true, tag = 大众点评-首页-顶栏-附近, desc = 隐藏首页顶部「附近」频道
-hide_tab_follow = switch, true, tag = 大众点评-首页-顶栏-关注, desc = 隐藏首页顶部「关注」频道
-hide_tab_pocket = switch, true, tag = 大众点评-首页-顶栏-口袋专辑, desc = 隐藏首页顶部「口袋专辑」频道
-hide_tab_waimai = switch, true, tag = 大众点评-首页-顶栏-品质外卖, desc = 隐藏首页顶部「品质外卖」频道
-hide_tab_weekend = switch, true, tag = 大众点评-首页-顶栏-周末去哪, desc = 隐藏首页顶部「周末去哪」频道
-hide_tab_travel = switch, true, tag = 大众点评-首页-顶栏-旅行, desc = 隐藏首页顶部「旅行」频道
-hide_sidebar_float = switch, true, tag = 大众点评-首页-侧边栏小浮窗, desc = 隐藏首页/详情页右下角小熊猫「免费领」与发布气泡浮窗
-my_hide_wallet_row = switch, true, tag = 大众点评-我的-卡券与钱包行, desc = 隐藏我的页「卡券 / 钱包 / 免费试 / 大众评审」行
-hide_note_center = switch, true, tag = 大众点评-我的-笔记达人中心, desc = 隐藏我的页「笔记达人中心」及发布第一篇笔记引导
-hide_checkin_review_cards = switch, true, tag = 大众点评-我的-打卡足迹与评友中心, desc = 隐藏我的页「打卡足迹 / 评友中心」双卡
-hide_king_meishi = switch, false, tag = 大众点评-首页-金刚区-隐藏美食, desc = 开启后隐藏首页金刚区「美食」入口（默认保留）
-hide_king_xiuxian = switch, false, tag = 大众点评-首页-金刚区-隐藏休闲玩乐, desc = 开启后隐藏首页金刚区「休闲玩乐」入口（默认保留）
-hide_king_jiudian = switch, true, tag = 大众点评-首页-金刚区-隐藏酒店民宿, desc = 开启后隐藏首页金刚区「酒店民宿」入口（默认隐藏，关闭恢复）
-hide_king_jingdian = switch, true, tag = 大众点评-首页-金刚区-隐藏景点游玩, desc = 开启后隐藏首页金刚区「景点游玩」入口（默认隐藏，关闭恢复）
-hide_king_waimai = switch, true, tag = 大众点评-首页-金刚区-隐藏美团外卖, desc = 开启后隐藏首页金刚区「外卖 / 美团外卖」入口（默认隐藏，关闭恢复）
-hide_king_yiliao = switch, true, tag = 大众点评-首页-金刚区-隐藏医疗口腔, desc = 开启后隐藏首页金刚区「医疗口腔」入口（默认隐藏，关闭恢复）
-hide_king_tejia = switch, true, tag = 大众点评-首页-金刚区-隐藏特价团, desc = 开启后隐藏首页金刚区「特价团」入口（默认隐藏，关闭恢复）
-hide_king_shangchang = switch, true, tag = 大众点评-首页-金刚区-隐藏商场购物, desc = 开启后隐藏首页金刚区「商场购物」入口（默认隐藏，关闭恢复）
-hide_king_yangche = switch, true, tag = 大众点评-首页-金刚区-隐藏养车用车, desc = 开启后隐藏首页金刚区「养车用车」入口（默认隐藏，关闭恢复）
-hide_king_dianying = switch, false, tag = 大众点评-首页-金刚区-隐藏电影演出, desc = 开启后隐藏首页金刚区「电影演出」入口（默认保留）
-hide_king_shenghuo = switch, true, tag = 大众点评-首页-金刚区-隐藏生活服务, desc = 开启后隐藏首页金刚区「生活服务」入口（默认隐藏，关闭恢复）
-hide_king_shangou = switch, true, tag = 大众点评-首页-金刚区-隐藏闪购, desc = 开启后隐藏首页金刚区「闪购」入口（默认隐藏，关闭恢复）
-hide_king_xiaoxiang = switch, true, tag = 大众点评-首页-金刚区-隐藏小象超市, desc = 开启后隐藏首页金刚区「小象超市」入口（默认隐藏，关闭恢复）
-hide_king_kanbing = switch, true, tag = 大众点评-首页-金刚区-隐藏看病买药, desc = 开启后隐藏首页金刚区「看病买药」入口（默认隐藏，关闭恢复）
-hide_king_lifa = switch, true, tag = 大众点评-首页-金刚区-隐藏男士理发, desc = 开启后隐藏首页金刚区「男士理发」入口（默认隐藏，关闭恢复）
-hide_king_anmo = switch, true, tag = 大众点评-首页-金刚区-隐藏按摩足疗, desc = 开启后隐藏首页金刚区「按摩足疗」入口（默认隐藏，关闭恢复）
-hide_king_xiyu = switch, true, tag = 大众点评-首页-金刚区-隐藏洗浴汗蒸, desc = 开启后隐藏首页金刚区「洗浴汗蒸」入口（默认隐藏，关闭恢复）
-hide_king_ktv = switch, true, tag = 大众点评-首页-金刚区-隐藏KTV, desc = 开启后隐藏首页金刚区「KTV」入口（默认隐藏，关闭恢复）
-hide_king_yimei = switch, true, tag = 大众点评-首页-金刚区-隐藏医学美容, desc = 开启后隐藏首页金刚区「医学美容」入口（默认隐藏，关闭恢复）
-hide_king_jiuba = switch, true, tag = 大众点评-首页-金刚区-隐藏酒吧, desc = 开启后隐藏首页金刚区「酒吧」入口（默认隐藏，关闭恢复）
-hide_king_jianshen = switch, true, tag = 大众点评-首页-金刚区-隐藏游泳健身, desc = 开启后隐藏首页金刚区「游泳健身」入口（默认隐藏，关闭恢复）
-hide_king_qinzi = switch, true, tag = 大众点评-首页-金刚区-隐藏亲子乐园, desc = 开启后隐藏首页金刚区「亲子乐园」入口（默认隐藏，关闭恢复）
-hide_king_spa = switch, true, tag = 大众点评-首页-金刚区-隐藏美容SPA, desc = 开启后隐藏首页金刚区「美容SPA」入口（默认隐藏，关闭恢复）
-hide_king_zizhi = switch, true, tag = 大众点评-首页-金刚区-隐藏资质规则, desc = 开启后隐藏首页金刚区「资质规则」入口（默认隐藏，关闭恢复）
-hide_king_all = switch, false, tag = 大众点评-首页-金刚区-隐藏全部服务, desc = 开启后隐藏首页金刚区「全部服务」入口（默认保留；全部隐藏时自动兜底保留）
-hide_king_yuangongcan = switch, true, tag = 大众点评-首页-金刚区-隐藏员工餐, desc = 开启后隐藏首页金刚区「员工餐」入口（默认隐藏，关闭恢复）
-hide_king_yuangongchalv = switch, true, tag = 大众点评-首页-金刚区-隐藏员工差旅, desc = 开启后隐藏首页金刚区「员工差旅」入口（默认隐藏，关闭恢复）
-hide_king_chongwu = switch, true, tag = 大众点评-首页-金刚区-隐藏宠物, desc = 开启后隐藏首页金刚区「宠物」入口（默认隐藏，关闭恢复）
-hide_king_liren = switch, true, tag = 大众点评-首页-金刚区-隐藏丽人美发, desc = 开启后隐藏首页金刚区「丽人美发」入口（默认隐藏，关闭恢复）
-
-# ======= H ======= #
-# 盒马
-mine_hide_member_card = switch,true,tag=盒马-我的页隐藏「会员卡」,desc=默认移除我的页会员相关卡片，关闭后恢复显示
-mine_hide_toolbar = switch,true,tag=盒马-我的页隐藏「工具栏」,desc=默认移除客服小蜜/发票中心等，关闭后恢复显示
-
-# ======= I ======= #
-# IT之家
-removePinnedArticles = switch, false, true, tag=IT之家-移除置顶文章, desc=启用后将移除置顶文章
-removeAllBanners = switch, false, true, tag=IT之家-移除全部横幅, desc=启用后将移除全部横幅
-
-# ======= M ======= #
-# 猫眼
-homeBroadcast = switch, true, false, tag=猫眼-隐藏首页抢票播报站, desc=隐藏首页顶部金刚位下方的「抢票播报站」卡片
-homeDiscountCard = switch, true, false, tag=猫眼-隐藏首页金刚位爆款周边, desc=隐藏首页顶部金刚位下方的「爆款周边」卡片
-homeGoodsFloor = switch, true, false, tag=猫眼-隐藏首页中部爆款周边楼层, desc=隐藏首页中部「爆款周边」横滑楼层
-homeSightsFloor = switch, false, true, tag=猫眼-隐藏首页景点门票楼层, desc=隐藏首页中部「景点门票」横滑楼层（默认保留）
-homeMustSeeFloor = switch, false, true, tag=猫眼-隐藏首页必看演出楼层, desc=隐藏首页中部「必看演出 / 密室玩乐」楼层（默认保留）
-homeWaterfall = switch, true, false, tag=猫眼-隐藏首页底部瀑布流, desc=隐藏国内首页底部推荐瀑布流与分类栏（保留香港瀑布流 信息流广告仍屏蔽）
-showFeatured = switch, true, false, tag=猫眼-隐藏演出页精选专区, desc=隐藏演出页底部的「精选专区」双列瀑布流、品牌卡、榜单卡与限时团购卡
-mineWaterfall = switch, true, false, tag=猫眼-隐藏我的页底部瀑布流, desc=隐藏我的页底部的推荐瀑布流（关闭恢复 广告卡仍屏蔽）
-searchHotWords = switch, true, false, tag=猫眼-隐藏搜索框热词, desc=隐藏搜索框预设热词与大家都在搜
-searchRanking = switch, true, false, tag=猫眼-隐藏搜索页热搜榜单, desc=隐藏搜索页同城/全国猫眼热搜榜
-searchBoardSights = switch, true, false, tag=猫眼-隐藏搜索页景点玩乐榜, desc=隐藏搜索页热门景点与休闲玩乐推荐榜
-searchResultVideo = switch, true, false, tag=猫眼-隐藏搜索结果视频区块, desc=隐藏搜索结果「全部」中的视频列表及「视频」分类标签
-searchResultNews = switch, true, false, tag=猫眼-隐藏搜索结果资讯区块, desc=隐藏搜索结果「全部」中的资讯列表及「资讯」分类标签
-searchExtraTabs = switch, true, false, tag=猫眼-精简搜索页非核心标签, desc=隐藏搜索页「景点门票」「休闲玩乐」标签及对应综合结果
-movieHotTopic = switch, true, false, tag=猫眼-隐藏电影详情页热议话题, desc=隐藏电影详情页中的「热议话题」模块
-movieRelatedNews = switch, true, false, tag=猫眼-隐藏电影详情页相关快讯, desc=隐藏电影详情页底部的「相关快讯」模块
-movieRelatedMovies = switch, true, false, tag=猫眼-隐藏喜欢这部电影的人也喜欢, desc=隐藏电影详情页底部的「喜欢这部电影的人也喜欢 / 相关影片」模块
-# 美团外卖
-hide_tab_shenquan = switch, true, tag = 美团外卖-隐藏底栏神券, desc = 隐藏首页底部导航栏神券标签
-hide_mine_assets = switch, true, tag = 美团外卖-隐藏我的资产, desc = 隐藏我的页我的资产模块
-hide_mine_wallet = switch, true, tag = 美团外卖-隐藏我的钱包, desc = 隐藏我的页我的钱包模块
-hide_mine_recommend = switch, true, tag = 美团外卖-隐藏我的更多推荐, desc = 隐藏我的页更多推荐模块
-hide_mine_favorite = switch, false, tag = 美团外卖-隐藏我的收藏, desc = 隐藏我的页我的收藏模块
-hide_mine_functions = switch, false, tag = 美团外卖-隐藏我的功能, desc = 隐藏我的页我的功能模块
-hide_mine_services = switch, false, tag = 美团外卖-隐藏我的服务, desc = 隐藏我的页我的服务模块
-
 # ======= R ======= #
 # 瑞幸咖啡
 homePromoCards = switch, true, false, tag=瑞幸咖啡-首页-中部促销三卡片, desc=隐藏首页中部领券、联名抽奖与周边促销卡片组
@@ -99,54 +16,8 @@ mineGiftCard = switch, true, false, tag=瑞幸咖啡-我的-礼品卡, desc=隐�
 mineCalendar = switch, true, false, tag=瑞幸咖啡-我的-咖啡日历, desc=隐藏我的页「咖啡日历」打卡模块
 
 # ======= T ======= #
-# 淘宝
-hide_home_icon_bar = switch, true, tag = 淘宝-首页-金刚区图标栏, desc = 隐藏首页「新人特惠 / 淘宝秒杀 / 领淘金币 / 阿里拍卖」图标栏
-tab_hide_shangou = switch, false, tag = 淘宝-首页-顶栏-闪购, desc = 默认保留「闪购」频道 开启后隐藏
-tab_hide_guobu = switch, true, tag = 淘宝/天猫-首页-顶栏-国补, desc = 隐藏顶栏「国补」频道
-tab_hide_double12 = switch, true, tag = 淘宝-首页-顶栏-双12与大促, desc = 隐藏顶栏「双12 / 双11 / 大促」频道
-tab_hide_fliggy = switch, true, tag = 淘宝-首页-顶栏-飞猪, desc = 隐藏顶栏「飞猪」频道
-tab_hide_chuanda = switch, true, tag = 淘宝-首页-顶栏-穿搭, desc = 隐藏顶栏「穿搭」频道
-tab_hide_jujia = switch, true, tag = 淘宝-首页-顶栏-居家, desc = 隐藏顶栏「居家」频道
-tab_hide_meishi = switch, true, tag = 淘宝-首页-顶栏-美食, desc = 隐藏顶栏「美食」频道
-tab_hide_shuma = switch, true, tag = 淘宝-首页-顶栏-数码, desc = 隐藏顶栏「数码」频道
-tab_hide_xinpin = switch, true, tag = 淘宝-首页-顶栏-新品, desc = 隐藏顶栏「新品」频道
-tab_hide_yundong = switch, true, tag = 淘宝-首页-顶栏-运动, desc = 隐藏顶栏「运动」频道
-tab_hide_meizhuang = switch, true, tag = 淘宝-首页-顶栏-美妆, desc = 隐藏顶栏「美妆」频道
-tab_hide_huwai = switch, true, tag = 淘宝-首页-顶栏-户外, desc = 隐藏顶栏「户外」频道
-tab_hide_muying = switch, true, tag = 淘宝-首页-顶栏-母婴, desc = 隐藏顶栏「母婴」频道
-tab_hide_qiche = switch, true, tag = 淘宝-首页-顶栏-汽车, desc = 隐藏顶栏「汽车」频道
-tab_hide_yuanchandi = switch, true, tag = 淘宝-首页-顶栏-原产地, desc = 隐藏顶栏「原产地」频道
-tab_hide_shepin = switch, true, tag = 淘宝-首页-顶栏-奢品, desc = 隐藏顶栏「奢品」频道
-tab_hide_chaowan = switch, true, tag = 淘宝-首页-顶栏-潮玩, desc = 隐藏顶栏「潮玩」频道
-tab_hide_shuangdan = switch, true, tag = 淘宝-首页-顶栏-双旦礼遇, desc = 隐藏顶栏「双旦礼遇」频道
-tab_hide_chongwu = switch, true, tag = 淘宝-首页-顶栏-宠物, desc = 隐藏顶栏「宠物」频道
-tab_hide_chaojilijian = switch, true, tag = 淘宝-首页-顶栏-超级立减, desc = 隐藏顶栏「超级立减」频道
-tab_hide_shengqianzhou = switch, true, tag = 淘宝-首页-顶栏-省钱周, desc = 隐藏顶栏「省钱周」频道
-tab_hide_unknown = switch, true, tag = 淘宝-首页-顶栏-未知新频道, desc = 白名单兜底：永久自动屏蔽未来新增的任意未知/大促频道
-mine_hide_coupon_card = switch, true, tag = 淘宝/天猫-我的-领券中心, desc = 隐藏我的淘宝「领券中心」卡片
 # 腾讯视频
 tabbar = select,"自动","好片","首页+会员+我的","全部",tag=腾讯视频-底栏样式,desc=自动（默认）：9.04.66 及以前精简为三格，之后的版本把「好物」换成「好片」
-# 天猫
-home_hide_cash_icon = switch,true,tag=天猫-首页隐藏「领现金」,desc=开启后移除首页右上角「领现金」图标
-home_hide_hot_words = switch,true,tag=天猫-首页隐藏搜索框下方热词,desc=开启后移除首页搜索框下方热门搜索词条
-home_hide_icon_bar = switch,true,tag=天猫-首页隐藏金刚区图标栏,desc=开启后移除首页「免单 / 淘宝秒杀 / 天猫超市 / 猫猫币 / 福气红包」图标栏
-home_hide_promo_cards = switch,true,tag=天猫-首页隐藏促销/直播红包卡片,desc=开启后移除首页信息流中的消费券宫格、直播抢红包、活动 Banner 与推广广告卡
-tab_hide_alihealth = switch,true,tag=天猫-隐藏顶栏「阿里健康」,desc=开启后移除首页顶栏「阿里健康」频道
-tab_hide_baibu = switch,true,tag=天猫-隐藏顶栏「百补」,desc=开启后移除首页顶栏「百补」频道
-mine_hide_icon_bar = switch,true,tag=天猫-我的天猫隐藏功能图标栏,desc=开启后移除我的天猫「猫猫币 / 免单 / 免费兑鸡蛋 / 多买多返」图标栏
-
-# ======= W ======= #
-# 微博
-hide_home_hot = switch,false,tag=微博-隐藏顶栏推荐,desc=开启后主版首页顶栏彻底隐藏「推荐」仅留「关注」
-lock_hot_channels = input,"0",tag=微博-锁定推荐频道,desc=填 0 不锁定个人频道（自动推迟刷新60年并剔除微博大赏·精选等官方活动栏）；也可填 热门/实时/同城 强制固定
-block_vote = switch,true,tag=微博-屏蔽投票微博,desc=在双端关注、推荐、探索、搜索、超话与视频流中自动过滤带「微博投票」卡片的水帖
-single_col_hot = switch,false,tag=微博-热搜改单列,desc=开启后将原版双列热搜改为单列显示完整长标题
-clean_comment = switch,true,tag=微博-精简评论区,desc=主版评论区对齐轻享版极简样式，去掉首评角标与全部会员皇冠/等级挂件
-profile_grid = select,"保留两排8个图标","仅留首排4个图标",tag=微博-我的页宫格,desc=控制主版「我」页面常用图标保留完整两排8个还是仅留首排4个（相册·赞收藏·浏览记录·草稿箱）
-clean_profile = switch,true,tag=微博-精简我的页,desc=去除 VIP 横幅与每日签到排等不可关推广，完整保留你在「更多功能」里开启的模块
-clean_message = switch,true,tag=微博-精简消息页,desc=去掉消息页左上角「发现群」并隐藏钱包·活动·微博小秘书等营销通知夹
-clean_ai = switch,true,tag=微博-去除AI智搜,desc=移除帖子详情、视频半屏评论区左下角与搜索里的微博智搜/罗伯特 AI 图标及预载
-intl_msg_trends = switch,true,tag=微博-轻享消息动态,desc=轻享版初始默认开启消息动态模式（后续在轻享版「我 → 设置 → 极简模式」里拨动任意开关均由 Loon 本地持久化接管）
 
 # ======= Y ======= #
 # 优酷视频
@@ -177,10 +48,10 @@ chLexue = switch, true, tag = 优酷视频-顶栏频道-乐学, desc = 隐藏首
 chHealth = switch, true, tag = 优酷视频-顶栏频道-健康, desc = 隐藏首页顶栏健康频道
 chAuto = switch, true, tag = 优酷视频-顶栏频道-汽车, desc = 隐藏首页顶栏汽车频道
 chOther = switch, true, tag = 优酷视频-顶栏频道-其他与新增频道, desc = 拦截未来新增的未知频道
-sbCoin = switch, true, tag = 优酷视频/知乎-侧边栏-酷金币兑好礼, desc = 隐藏首页左侧边栏酷金币签到与任务模块
+sbCoin = switch, true, tag = 优酷视频-侧边栏-酷金币兑好礼, desc = 隐藏首页左侧边栏酷金币签到与任务模块
 sbBuy = switch, true, tag = 优酷视频-侧边栏-周边好物, desc = 隐藏首页左侧边栏优酷购/小卡/周边模块
 sbGame = switch, true, tag = 优酷视频-侧边栏-即点即玩, desc = 隐藏首页左侧边栏小游戏与抽奖模块
-sPreset = switch, true, tag = 优酷视频/知乎-搜索-搜索框预设热词, desc = 隐藏首页与搜索框默认填充推荐词
+sPreset = switch, true, tag = 优酷视频-搜索-搜索框预设热词, desc = 隐藏首页与搜索框默认填充推荐词
 sHomeAIIcon = switch, true, tag = 优酷视频-搜索-主页左上角AI图标, desc = 隐藏搜索主页顶部左侧AI入口图标
 sHomeAIBubble = switch, true, tag = 优酷视频-搜索-欢迎使用AI搜索气泡, desc = 隐藏搜索主页AI提示气泡与提问推荐词
 sResultAI = switch, true, tag = 优酷视频-搜索-结果页问AI入口, desc = 隐藏搜索结果页右上角问AI按钮
@@ -188,7 +59,7 @@ sDiscover = switch, true, tag = 优酷视频-搜索-搜索发现, desc = 隐藏�
 sRankList = switch, true, tag = 优酷视频-搜索-榜单, desc = 隐藏搜索主页热搜/电视剧/动漫等榜单区
 sFilterMovie = switch, true, tag = 优酷视频-搜索-筛选找片, desc = 隐藏搜索主页筛选找片入口块
 sShortVideoTab = switch, true, tag = 优酷视频-搜索-短视频Tab, desc = 隐藏搜索结果顶部短视频分类标签
-sRelSearch = switch, true, tag = 优酷视频/知乎-搜索-相关搜索, desc = 隐藏搜索结果信息流中的相关搜索词卡
+sRelSearch = switch, true, tag = 优酷视频-搜索-相关搜索, desc = 隐藏搜索结果信息流中的相关搜索词卡
 sRelWorks = switch, false, tag = 优酷视频-搜索-相关作品, desc = 隐藏搜索结果中的相关作品推荐块（默认保留）
 sRelShortVideo = switch, true, tag = 优酷视频-搜索-短视频, desc = 隐藏搜索结果中的相关短视频与底部短视频块
 sMoreWorks = switch, true, tag = 优酷视频-搜索-更多影视作品, desc = 隐藏搜索结果底部更多影视作品推荐流
@@ -224,66 +95,6 @@ blockShorts=switch,true,false,tag=YouTube-屏蔽Shorts按钮, desc=屏蔽Shorts�
 blockSubscriptions=switch,true,false,tag=YouTube-屏蔽订阅按钮, desc=屏蔽订阅按钮
 captionLang=input,"off",tag=YouTube-字幕翻译语言, desc=字幕翻译语言
 debug=switch,false,true,tag=YouTube-启用调试模式, desc=启用调试模式
-
-# ======= Z ======= #
-# 知乎
-homeClub = switch, true, tag = 知乎-首页-活动Tab(CLUB), desc = 隐藏首页顶部 CLUB 等活动标签
-homeFollow = switch, false, tag = 知乎-首页-关注Tab, desc = 隐藏首页顶部关注标签（默认保留）
-homeHot = switch, true, tag = 知乎-首页-热榜Tab, desc = 隐藏首页顶部热榜标签
-hotWatching = switch, true, tag = 知乎-热榜-底部大家都在看, desc = 隐藏热榜页底部的大家都在看推荐流
-homeAudio = switch, true, tag = 知乎-首页-右上角听, desc = 关闭顶栏右上角听书入口
-homeBubble = switch, true, tag = 知乎-首页-底部悬浮气泡, desc = 隐藏首页底部的活动与话题推广悬浮气泡
-homeSbRing = switch, false, tag = 知乎-首页侧边栏-常逛圈子, desc = 隐藏首页左侧边栏中的常逛圈子（默认保留）
-sGuess = switch, true, tag = 知乎-搜索-猜你想搜, desc = 隐藏搜索页猜你想搜并关闭缓存骨架屏
-sHot = switch, true, tag = 知乎-搜索-大家都在搜, desc = 隐藏搜索页热搜榜并关闭缓存骨架屏
-sAI = switch, true, tag = 知乎-搜索-AI搜索Tab与卡片, desc = 隐藏搜索结果页 AI 标签与 AI 卡片
-sVoiceHold = switch, true, tag = 知乎-搜索-按住提问, desc = 关闭搜索主页语音按住提问按钮
-sVoiceBar = switch, true, tag = 知乎-搜索-继续提问或按住说话, desc = 关闭搜索结果底部继续提问栏
-sAlsoSearch = switch, true, tag = 知乎-搜索-大家还搜了, desc = 隐藏搜索结果页点击返回后插入的大家还搜了
-sRelAnswer = switch, true, tag = 知乎-搜索-回答流相关搜索, desc = 隐藏回答流插页中的相关搜索模块
-flContact = switch, true, tag = 知乎-关注-通讯录朋友横幅, desc = 隐藏关注页通讯录朋友引导横幅
-flRecFollow = switch, true, tag = 知乎-关注-推荐关注列表, desc = 隐藏关注页推荐关注答主列表
-flRecFeed = switch, true, tag = 知乎-关注-为你推荐, desc = 隐藏关注页非关注答主推荐卡片
-ansClub = switch, true, tag = 知乎-回答-相关圈子, desc = 隐藏回答底部相关圈子推荐
-ansSearch = switch, true, tag = 知乎-回答-底部搜索词, desc = 隐藏回答下方热门搜索词胶囊
-ansFloatSearch = switch, true, tag = 知乎-回答-右下角悬浮搜索词, desc = 隐藏回答与文章右下角悬浮搜索胶囊
-ansGift = switch, true, tag = 知乎-回答-送礼物, desc = 隐藏回答底部礼物打赏按钮
-ansCol = switch, true, tag = 知乎-回答-内容所属专栏, desc = 隐藏回答底部所属专栏推荐卡片
-ansHotCmt = switch, true, tag = 知乎-回答-底部悬浮热评, desc = 隐藏回答底部悬浮热评条
-ansAudio = switch, true, tag = 知乎-回答-语音听过条, desc = 隐藏回答与文章内的播客听过朗读入口
-ansAISummary = switch, true, tag = 知乎-回答-AI总结与划重点, desc = 关闭正文划词/段评/AI 助手总结提示
-ansNext = switch, true, tag = 知乎-回答-其他问题与推荐文章, desc = 保留原问题全部回答，仅隐藏往下翻出现的其他问题与推荐文章
-ansNextAll = switch, false, tag = 知乎-回答-隐藏下方全部回答与推荐, desc = 开启后只看当前回答或文章 隐藏下方所有其他回答与推荐（默认保留）
-pinSearch = switch, true, tag = 知乎-想法-底部搜索词, desc = 隐藏想法详情页底部的热门搜索词胶囊
-pinRelRec = switch, true, tag = 知乎-内容-底部相关推荐, desc = 隐藏想法等内容底部的双列相关推荐瀑布流
-cmtDiscuss = switch, true, tag = 知乎-评论-大家在讨论, desc = 隐藏评论区顶部大家在讨论引导条
-cmtAuthor = switch, true, tag = 知乎-评论-作者关注卡, desc = 隐藏评论区顶部作者信息卡片
-cmtSurvey = switch, true, tag = 知乎-评论-评论氛围调查, desc = 隐藏评论区底部满意度表情调查
-mcSvip = switch, true, tag = 知乎-我的-开通盐选会员卡, desc = 隐藏我的页横滑盐选会员卡片
-mcKvip = switch, true, tag = 知乎-我的-开通知识会员卡, desc = 隐藏我的页横滑知识会员卡片
-mcRecent = switch, true, tag = 知乎-我的-横滑卡最近浏览, desc = 隐藏我的页横滑区最近浏览
-mcBookshelf = switch, true, tag = 知乎-我的-横滑卡我的书架, desc = 隐藏我的页横滑区我的书架
-mcGalaxy = switch, true, tag = 知乎-我的-横滑卡社交星系, desc = 隐藏我的页横滑区知乎社交星系
-mcRing = switch, true, tag = 知乎-我的-横滑卡圈子广场, desc = 隐藏我的页横滑区圈子广场
-mineInsp = switch, true, tag = 知乎-我的-灵感Tab, desc = 隐藏个人主页中的灵感标签
-mineCreate = switch, false, tag = 知乎-我的-创作Tab, desc = 隐藏创作标签（默认保留）
-mineComment = switch, false, tag = 知乎-我的-评论Tab, desc = 隐藏评论标签（默认保留）
-mineVote = switch, false, tag = 知乎-我的-赞同Tab, desc = 隐藏赞同标签（默认保留）
-mineFav = switch, false, tag = 知乎-我的-收藏Tab, desc = 隐藏收藏标签（默认保留）
-mineFollow = switch, false, tag = 知乎-我的-关注Tab, desc = 隐藏关注标签（默认保留）
-sbChallenge = switch, true, tag = 知乎-侧边栏-打卡挑战, desc = 隐藏我的侧边栏顶部「打卡挑战」
-sbCreator = switch, true, tag = 知乎-侧边栏-创作中心, desc = 隐藏我的侧边栏顶部「创作中心」
-sbShelf = switch, true, tag = 知乎-侧边栏-我的书架, desc = 隐藏我的侧边栏「我的书架」
-sbWallet = switch, true, tag = 知乎-侧边栏-我的钱包, desc = 隐藏我的侧边栏「我的钱包」
-sbCourse = switch, true, tag = 知乎-侧边栏-我的课程, desc = 隐藏我的侧边栏「我的课程」
-sbYanxuan = switch, true, tag = 知乎-侧边栏-盐言作者助手, desc = 隐藏我的侧边栏「盐言作者助手」
-sbCoupon = switch, true, tag = 知乎-侧边栏-超赞包, desc = 隐藏我的侧边栏「超赞包」
-sbMall = switch, true, tag = 知乎-侧边栏-商城, desc = 隐藏我的侧边栏「商城」
-sbVipGift = switch, true, tag = 知乎-侧边栏-会员好礼, desc = 隐藏我的侧边栏「会员好礼」
-sbConsult = switch, true, tag = 知乎-侧边栏-付费咨询, desc = 隐藏我的侧边栏「付费咨询」
-sbAIWorks = switch, true, tag = 知乎-侧边栏-AI Works, desc = 隐藏我的侧边栏「AI Works」
-sbYearly = switch, true, tag = 知乎-侧边栏-年度盘点, desc = 隐藏我的侧边栏「年度盘点」
-sbCloud = switch, true, tag = 知乎-侧边栏-云空间, desc = 隐藏我的侧边栏「云空间」
 
 [Rule]
 # ======= 0 ======= #
@@ -347,37 +158,6 @@ DOMAIN, mobilegw.alipay.com, DIRECT
 DOMAIN, mobilegw-sibling.alipay.com, DIRECT
 
 # ======= D ======= #
-# 大众点评
-DOMAIN, shark-dp.meituan.com, REJECT
-DOMAIN, shark.dianping.com, REJECT
-DOMAIN, shark-default.meituan.com, REJECT
-AND,((DOMAIN-SUFFIX,dianping.com),(DOMAIN-KEYWORD,mquic-)),REJECT
-AND,((DOMAIN-SUFFIX,dianping.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,mapi.dianping.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
-DOMAIN, httpdns.meituan.com, REJECT
-DOMAIN, httpdnsvip.meituan.com, REJECT
-DOMAIN, httpdnsmultiapi.meituan.com, REJECT
-DOMAIN, httpdnsmultiapivip.meituan.com, REJECT
-DOMAIN, dnspod.meituan.httpdns.qcloud.com, REJECT
-DOMAIN, dnspod.meituan.httpdns.start.qcloud.com, REJECT
-IP-CIDR, 202.90.108.68/32, REJECT, no-resolve
-IP-CIDR, 202.90.110.48/32, REJECT, no-resolve
-IP-CIDR, 103.63.160.63/32, REJECT, no-resolve
-IP-CIDR, 101.50.8.36/32, REJECT, no-resolve
-IP-CIDR, 103.63.160.27/32, REJECT, no-resolve
-IP-CIDR, 101.50.8.64/32, REJECT, no-resolve
-IP-CIDR, 103.63.160.64/32, REJECT, no-resolve
-IP-CIDR, 103.37.152.92/32, REJECT, no-resolve
-IP-CIDR, 103.37.152.97/32, REJECT, no-resolve
-IP-CIDR, 103.37.152.224/32, REJECT, no-resolve
-IP-CIDR, 103.37.155.60/32, REJECT, no-resolve
-IP-CIDR, 101.236.69.43/32, REJECT, no-resolve
-IP-CIDR6, 2405:1480:3000:303d::303d/128, REJECT, no-resolve
-IP-CIDR6, 2405:1480:3000:3044::3044/128, REJECT, no-resolve
-IP-CIDR6, 2405:1480:3000:300f::300f/128, REJECT, no-resolve
-IP-CIDR6, 2405:1480:3000:400c::400c/128, REJECT, no-resolve
-IP-CIDR6, 2405:1480:3000:303f::303f/128, REJECT, no-resolve
-IP-CIDR6, 2405:1480:2000:3::5/128, REJECT, no-resolve
 # 滴滴
 DOMAIN, gwp.xiaojukeji.com, REJECT
 DOMAIN, gwpgz.diditaxi.com.cn, REJECT
@@ -475,9 +255,6 @@ DOMAIN,lnds.ossproxy.alibaba-inc.com,REJECT-NO-DROP
 # 航旅纵横
 DOMAIN,sensors.umetrip.com.cn,REJECT
 DOMAIN,analytics.umetrip.com,REJECT
-# 盒马
-AND,((DOMAIN,acs-m.freshippo.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
-AND,((DOMAIN,acs-m.freshippo.com),(PROTOCOL,QUIC)),REJECT
 # 红果短剧
 DOMAIN-WILDCARD,v*-reading-ad.qznovelvod.com,REJECT
 DOMAIN-WILDCARD,v*-bd-daily-reading-ad.qznovelvod.com,REJECT
@@ -604,46 +381,6 @@ DOMAIN, rprain.bz.mgtv.com, REJECT
 DOMAIN, rprain.log.mgtv.com, REJECT
 DOMAIN, vip.bz.mgtv.com, REJECT
 DOMAIN-SUFFIX, da.mgtv.com, REJECT
-# 猫眼
-DOMAIN, ad.maoyan.com, REJECT
-DOMAIN, ad.meituan.com, REJECT
-DOMAIN, shark-mt.meituan.com, REJECT
-DOMAIN, shark-ps.meituan.com, REJECT
-DOMAIN, shark-wm.sankuai.com, REJECT
-IP-CIDR, 203.76.217.243/32, REJECT, no-resolve
-IP-CIDR, 203.76.217.241/32, REJECT, no-resolve
-IP-CIDR, 119.29.48.215/32, REJECT, no-resolve
-IP-CIDR, 103.37.155.77/32, REJECT, no-resolve
-IP-CIDR, 103.63.160.69/32, REJECT, no-resolve
-IP-CIDR, 103.202.146.30/32, REJECT, no-resolve
-IP-CIDR, 203.76.217.51/32, REJECT, no-resolve
-IP-CIDR, 42.193.128.160/32, REJECT, no-resolve
-IP-CIDR6, 2405:1480:3000:303b::303b/128, REJECT, no-resolve
-IP-CIDR6, 2405:1480:1000:3::1e/128, REJECT, no-resolve
-# 美团外卖
-DOMAIN, mads.meituan.com, REJECT
-DOMAIN, shark-wm.meituan.com, REJECT
-DOMAIN, mquic-mt.meituan.com, REJECT
-DOMAIN, mquic-default.meituan.com, REJECT
-AND,((DOMAIN-SUFFIX,meituan.com),(DOMAIN-KEYWORD,mquic-)),REJECT
-AND,((DOMAIN-SUFFIX,meituan.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,waimai.meituan.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,wmapi.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
-AND,((DOMAIN-SUFFIX,waimai.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
-IP-CIDR, 103.63.160.60/32, REJECT, no-resolve
-IP-CIDR, 103.63.160.61/32, REJECT, no-resolve
-IP-CIDR, 103.63.160.65/32, REJECT, no-resolve
-IP-CIDR, 101.50.8.60/32, REJECT, no-resolve
-IP-CIDR, 101.50.8.62/32, REJECT, no-resolve
-IP-CIDR, 101.50.8.65/32, REJECT, no-resolve
-IP-CIDR, 203.76.217.49/32, REJECT, no-resolve
-IP-CIDR, 203.76.217.163/32, REJECT, no-resolve
-IP-CIDR, 113.45.175.45/32, REJECT, no-resolve
-IP-CIDR, 202.90.108.60/32, REJECT, no-resolve
-IP-CIDR, 202.90.110.47/32, REJECT, no-resolve
-IP-CIDR, 119.29.126.181/32, REJECT, no-resolve
-IP-CIDR6, 2405:1480:3000:303c::303c/128, REJECT, no-resolve
-IP-CIDR6, 2405:1480:3000:400b::400b/128, REJECT, no-resolve
 # 美柚
 DOMAIN, ad.seeyouyima.com, REJECT
 DOMAIN, axxd.xmseeyouyima.com, REJECT
@@ -744,26 +481,6 @@ IP-CIDR, 119.28.28.98/32, REJECT, no-resolve
 IP-CIDR, 119.28.28.99/32, REJECT, no-resolve
 
 # ======= T ======= #
-# 淘宝
-AND,((DOMAIN,poplayer.template.alibaba.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,waimai-guide.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
-AND,((DOMAIN,waimai-guide.ele.me),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,guide-acs.m.taobao.com.gds.alibabadns.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,guide-acs.m.taobao.com.gds.alibabadns.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
-AND,((DOMAIN,trade-acs.m.taobao.com.gds.alibabadns.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,trade-acs.m.taobao.com.gds.alibabadns.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
-AND,((DOMAIN,acs.m.taobao.com.gds.alibabadns.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,acs.m.taobao.com.gds.alibabadns.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
-AND,((PROTOCOL,QUIC),(OR,((IP-CIDR,59.82.0.0/16,no-resolve),(IP-CIDR,203.119.0.0/16,no-resolve),(IP-CIDR,106.11.0.0/16,no-resolve),(IP-CIDR,140.205.0.0/16,no-resolve)))),REJECT
-AND,((DEST-PORT,443),(PROTOCOL,TCP),(NOT,((PROTOCOL,HTTPS))),(OR,((IP-CIDR,59.82.0.0/16,no-resolve),(IP-CIDR,203.119.0.0/16,no-resolve),(IP-CIDR,106.11.0.0/16,no-resolve),(IP-CIDR,140.205.0.0/16,no-resolve)))),REJECT
-DOMAIN,atoken.m.taobao.com,DIRECT
-DOMAIN,ossgw.alicdn.com,DIRECT
-DOMAIN,hudong.alicdn.com,DIRECT
-DOMAIN,adashx.m.taobao.com,REJECT
-DOMAIN,h-adashx.ut.taobao.com,REJECT
-DOMAIN,adashbc.ut.taobao.com,REJECT
-DOMAIN,adashxgc.ut.taobao.com,REJECT
-DOMAIN,mtl.alibaba-inc.com,REJECT
 # 腾讯视频
 AND,((DOMAIN,i.video.qq.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
 AND,((DOMAIN,iacc.qq.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
@@ -801,62 +518,6 @@ DOMAIN,amsweb-cdn-gz-1258344696.file.myqcloud.com,REJECT-NO-DROP
 DOMAIN-SUFFIX,tanx.com,REJECT-NO-DROP
 DOMAIN-SUFFIX,reachmax.cn,REJECT-NO-DROP
 DOMAIN-SUFFIX,miaozhen.com,REJECT-NO-DROP
-
-# ======= W ======= #
-# 微博
-DOMAIN,gateway.im.weibo.cn,REJECT
-DOMAIN,gw.im.weibo.cn,REJECT
-DOMAIN,gw1.im.weibo.cn,REJECT
-DOMAIN,gw2.im.weibo.cn,REJECT
-DOMAIN,gw3.im.weibo.cn,REJECT
-DOMAIN,kylin.im.weibo.cn,REJECT
-DOMAIN,quicgateway.im.weibo.cn,REJECT
-DOMAIN,quic.im.weibo.cn,REJECT
-AND,((DOMAIN-SUFFIX,im.weibo.cn),(OR,((DEST-PORT,8080),(DEST-PORT,8070))),(NOT,((DOMAIN,api.im.weibo.cn))),(NOT,((DOMAIN,quicapi.im.weibo.cn)))),REJECT
-AND,((IP-CIDR,116.133.8.132/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
-AND,((IP-CIDR,111.13.225.45/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
-AND,((IP-CIDR,49.7.37.32/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
-AND,((IP-CIDR,125.94.246.102/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
-AND,((IP-CIDR,36.51.224.17/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
-AND,((IP-CIDR,202.108.0.32/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
-AND,((IP-CIDR,36.51.224.90/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
-AND,((IP-CIDR,111.13.89.162/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
-AND,((DOMAIN-SUFFIX,weibo.cn),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,weibo.com),(PROTOCOL,QUIC)),REJECT
-DOMAIN,dns.weibo.cn,REJECT
-DOMAIN,spotlight.sinaimg.cn,REJECT
-URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?appkey=,REJECT
-DOMAIN-SUFFIX,api.touch-moblie.com,REJECT
-DOMAIN,huodong.weibo.cn,REJECT
-DOMAIN,adstrategy.biz.weibo.com,REJECT
-DOMAIN,kadmimage.biz.weibo.com,REJECT
-DOMAIN,brandvideo.biz.weibo.com,REJECT
-DOMAIN,adimg.uve.weibo.com,REJECT
-DOMAIN,adimg.vue.weibo.com,REJECT
-DOMAIN,fastimage.uve.weibo.com,REJECT
-DOMAIN,click.uve.weibo.com,REJECT
-DOMAIN,datacollection.uve.weibo.com,REJECT
-DOMAIN,preload-click.uve.weibo.com,REJECT
-DOMAIN,preload-impression.uve.weibo.com,REJECT
-DOMAIN,zymo.mps.weibo.com,REJECT
-DOMAIN,alitui.weibo.com,REJECT
-DOMAIN,alitui.weibo.com.cn,REJECT
-DOMAIN,wax.weibo.com,REJECT
-DOMAIN,wax.weibo.com.cn,REJECT
-DOMAIN,tui.weibo.com,REJECT
-DOMAIN,adpinpai.video.weibocdn.com,REJECT
-DOMAIN,game.weibo.com,REJECT
-DOMAIN,game.weibo.cn,REJECT
-DOMAIN,sbeacon.sina.com.cn,REJECT
-DOMAIN-SUFFIX,uve.weibo.com,DIRECT
-DOMAIN-SUFFIX,weibo.com,DIRECT
-DOMAIN-SUFFIX,weibocdn.com,DIRECT
-DOMAIN-SUFFIX,weibo.cn,DIRECT
-DOMAIN-SUFFIX,sinaimg.cn,DIRECT
-DOMAIN-SUFFIX,sina.cn,DIRECT
-DOMAIN-SUFFIX,sinajs.cn,DIRECT
-DOMAIN-SUFFIX,xdrun.com,DIRECT
-DOMAIN-SUFFIX,connect.qq.com,DIRECT
 
 # ======= X ======= #
 # 闲鱼
@@ -947,8 +608,6 @@ DOMAIN, yktd.m.cn.miaozhen.com, REJECT
 DOMAIN, pyk.in-neo.cn, REJECT
 
 # ======= Z ======= #
-# 知乎
-DOMAIN, sugar.zhihu.com, REJECT
 # 中华万年历
 DOMAIN, sdk.ad.sfys365.com, REJECT
 
@@ -981,6 +640,9 @@ response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_swit
 response if ${url} ~= /^https?:\/\/(kjp|t7z)\.cupid\.iqiyi\.com\/mixer\?/i then response.json.delete("adSlots")
 response if ${url} ~= /^https?:\/\/search\.video\.iqiyi\.com\/q\?/i then response.json.delete("data")
 response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/aggregate\/3\.0\/getMyMenus\?/i then response.json.jq(".data |= map(select(.statistic.block != \"wd_liebiao_2\") | select(all(.menuList[]?.statistic2.block; . != \"wd_liebiao_3\")))")
+# 爱思助手
+request if ${url} ~= /^https:\/\/list-app-m\.i4\.cn\/(getopfstadinfo|adclickdescb)\.xhtml/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/(d\.image|d-image)\.i4\.cn\/adInfo\//i then reject_img(200)
 # 阿里云盘
 request if ${url} ~= /^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle/i then reject_dict(200)
 request if ${url} ~= /^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders/i then reject_dict(200)
@@ -1035,13 +697,6 @@ request if ${url} ~= /^https:\/\/bd-api\.kuwo\.cn\/api\/pay\/h5\/common\/popup\?
 ^https?:\/\/(?:netflow-mtop\.cainiao\.com|guide-acs\.m\.taobao\.com)\/(?:gw|h5)\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.show(?:\.login)?(?:\.cn)?\/.*(?:%22|")pit(?:%22|")(?:%3A|:)(?:%22|")(?:10|52|177|205|328|366|469|481|498|615|618|629|690|894|899|958|1018|1028|1137|1140|1162|1235|1273|1275|1308|1332|1354|1371|1372|1391|1431|1471|1498|1555|1562|1788|1827|1852|1856|1893|1933|1938|2008|2069|2090|2114|2115|2117|2121|2125|2163|2166|2189|2190|2241|2253|2260|2288|2351|2364|2373|2415|2461|2466|2467|2468|2485|2491|2506|2575|2621|2656|2660|2714|2719|2721|2740|2741|2748|2756|2787|2788|2794|2823|2832|2833)(?:%22|") mock-response-body data-type=text data={"api":"mtop.cainiao.guoguo.nbnetflow.ads.show","data":{"result":[]},"ret":["SUCCESS::调用成功"],"v":"1.0"} status-code=200 header="Content-Type: application/json; charset=utf-8"
 
 # ======= D ======= #
-# 大众点评
-^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\/ reject
-^http:\/\/103\.37\.155\.60\/fetch reject
-^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin reject
-^https?:\/\/mapi\.dianping\.com\/mapi\/useroperation\/activity\/visualpage\/ reject
-^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/(?:index|oversea)feeds\.bin header-replace pragma-compress gzip
-^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/(?:index|oversea)feeds\.bin header-del zstd-v
 # 滴答出行
 request if ${url} ~= /^https:\/\/capis\.didapinche\.com\/adbase\//i then reject_dict(200)
 # 滴滴
@@ -1125,16 +780,9 @@ request if ${url} ~= /mtop\.trip\.hotel\.recommend/ then reject_dict(200)
 # 航旅纵横
 ^https?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native - reject
 ^https?:\/\/oss\.umetrip\.com\/fs\/advert\/polite - reject-dict
-# 盒马
-^https?:\/\/acs-m\.freshippo\.com\/ header-replace Accept-Encoding gzip
-^https?:\/\/acs-m\.freshippo\.com\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
 # 红果短剧
 response if ${url} ~= /^https:\/\/[^\/]*\.snssdk\.com\/api\/ad\//i then response.body.mock("text", "{}", 200)
 response if ${url} ~= /^https:\/\/[^\/]*pangolin-sdk-toutiao[^\/]*\/api\/ad\/union\/sdk\//i then response.body.mock("text", "{}", 200)
-
-# ======= I ======= #
-# IT之家
-request if ${url} ~= /^https?:\/\/dat\.ruanmei\.com\/ithome\/money\/acd\.json$/i then reject(404)
 
 # ======= J ======= #
 # 京东
@@ -1179,12 +827,6 @@ response if ${url} ~= /^https:\/\/mobile-thor\.api\.mgtv\.com\/v\d+\/vod\/info\?
 response if ${url} ~= /^https:\/\/mobile-thor\.api\.mgtv\.com\/v\d+\/vod\/info\?/i then response.json.jq(".data.tabs |= map(select(.name == \"视频\" or .name == \"讨论\")) | .data.template.modules |= map(if .clipInfo.ext?.ipPublishEntrance then .clipInfo |= del(.ext) else . end) | .data.template.modules |= map(select(.dataType == 101 or .dataType == 201)) | .data.template.modules |= map(.media.list |= (if type == \"array\" then map(select(.type != 0)) else . end))")
 response if ${url} ~= /^https:\/\/comment\.mgtv\.com\/v\d\/comment\/getCommentList\?/i then response.json.jq(".data.list |= map(select(.type == 0))")
 request if ${url} ~= /^https?:\/\/mobileso\.bz\.mgtv\.com\/mobile\/recommend\/v\d\?/i then reject_dict(200)
-# 猫眼
-^https?:\/\/[^/]+\/api\/multi\/loadbalance reject
-# 美团外卖
-^http:\/\/httpdns\.baidubce\.com\/v4\/resolve\?.*account_id=123697 reject
-^http:\/\/resolvers-cn\.httpdns\.aliyuncs\.com\/185740\/ reject
-^https?:\/\/mads\.meituan\.com\/mtwmadlog reject-200
 # 美柚
 request if ${url} ~= /^https:\/\/circle\.(xm)?seeyouyima\.com\/v\d\/article_recommend\?/i then reject(404)
 response if ${url} ~= /^https:\/\/common\.seeyouyima\.com\/v2\/conf_list$/i then response.json.delete("data.confList.Minor_mode_card")
@@ -1211,51 +853,11 @@ response if ${url} ~= /^https:\/\/ucmp(-static)?\.sf-express\.com\/proxy\/ccspBa
 response if ${url} ~= /^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/appHomeConfig\/query$/i then response.json.jq(".obj |= map(select(.position != 2))")
 
 # ======= T ======= #
-# 淘宝
-^https?:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=21380790 reject
-^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?|waimai-guide\.ele\.me)\/gw\/ header-replace Accept-Encoding gzip
-^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?|waimai-guide\.ele\.me)\/gw\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
-^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.) header-replace Accept-Encoding gzip
-^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.) header-del available-dictionary Available-Dictionary x-zstd X-Zstd
-^https?:\/\/poplayer\.template\.alibaba\.com\/ reject-dict
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get\/ reject-dict
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.homepage\.miniapp\.secondfloor\.getconfig\/ reject-dict
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.auge\.delivery\.private\.popup\.control\/ reject-dict
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.social\.pop\.get\/ reject-dict
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.detail\.assistant\.float\.get\/ reject-dict
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.wireless\.home\.pop\.fatigue\.record\/ reject-dict
-^https?:\/\/waimai-guide\.ele\.me\/gw\/mtop\.alsc\.upp\.tbet\.(?:send|floatrodassetquery)\/ reject-dict
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cainiao\.pickup\.xy\.query\.user\.growth\/ reject-dict
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cnmd\.pickup\.ads\.show\.queryadvertisement\/ reject-dict
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cnmd\.cnt\.netflow\.ads\.show\/ reject-dict
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cnmd\.pickup\.ads\.reply\.replyexpose\.batch\/ reject-dict
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:cnt|cainiao\.nbnetflow)\.reply\.taouser\.expose\.mreply\/ reject-dict
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cainiao\.pickup\.(?:identity\.popup\.getnextpopupforidentitycode|popup\.getnextpickuppopup|xiaoyuan\.queryorderawardpopup|xy\.resource\.home\.footer)\/ reject-dict
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.com\.cainiao\.pickup\.user\.queryusergrowthadvertise\/ reject-dict
 # 腾讯视频
 ^http:\/\/119\.29\.29\.98(?::[0-9]+)?\/ reject
 ^https?:\/\/(?!fairplay\.)[^\/]+\.l\.qq\.com\/ reject-dict
 ^https?:\/\/ossgw\.alicdn\.com\/creatives-assets\/ reject
 ^https?:\/\/video-(?:mobile-tech|public)-1258344701\.shiply-cdn\.qq\.com\/reshub\/qqvideo\/(?:app_cold_launch_home_splash_|ams_immediate_wns\/) reject
-# 天猫
-^http:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=12615387 header-replace Accept-Encoding gzip
-^http:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=12615387 header-del available-dictionary Available-Dictionary x-zstd X-Zstd
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:infinity\.gateway\.execute|recommend\.trade\.rec\.feeds)|tmallx\.search\.(?:placeholder|searchsign|hq|hotsalelist4xservice)|fc\.(?:resource\.(?:tacdata|data|float\.protocol)\.get|touch\.msgbox(?:frontfacade\.querymodulesconfig|\.topcard\.get)))\/ header-replace Accept-Encoding gzip
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:infinity\.gateway\.execute|recommend\.trade\.rec\.feeds)|tmallx\.search\.(?:placeholder|searchsign|hq|hotsalelist4xservice)|fc\.(?:resource\.(?:tacdata|data|float\.protocol)\.get|touch\.msgbox(?:frontfacade\.querymodulesconfig|\.topcard\.get)))\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.tmall\.rpm\.splash\.query\/ reject-dict
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.tmall\.fc\.resource\.fatigue\.expose\/ reject-dict
-^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.alibaba\.tmall\.app\.ad\.event\.report\/ reject-dict
-
-# ======= W ======= #
-# 微博
-^https?:\/\/m\.weibo\.cn\/c\/checkin(?:\?|#|$) reject-200
-^https?:\/\/m\.weibo\.cn\/c\/checkin\/ reject-dict
-^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?appkey= reject
-^https?:\/\/sdkmonitor\.biz\.weibo\.com\/common-resource(?:\?|$) reject-dict
-^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:ad\/[\w\/]*|comments\/bullet_screens|statuses\/(?:container_positive|push_info|friends\/bubble)|ug\/(?:checkin\/(?:list|stream)|read\/redpacket\/config)|push\/(?:daily|info)|!\/multimedia\/video\/red_package\/[\w\/]*|video\/(?:redpacket|tiny_video_info_show)|photo\/info|vote\/get_vote_detail|account\/recommend_interesttags|profile\/recommend_popuser)(?:\?|$) reject-dict
-^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:!\/chaohua\/discovery\/home_bottom\/switch|!\/huati\/(?:discovery_home_bottom_getdotinfo|mobile_discovery_searchchange)|!\/wbox\/\w+\/(?:home_bottom_modal|home_bottom_toast|interest_category)|!\/(?:search\/finder_nav_polling|sug\/list\/finderchange|was\/finder\/searchbarchange)|search\/finder_nav_polling|hot\/hours_spotlight|!\/mi\/api\/sap)(?:\?|$) reject-dict
-^https?:\/\/tqt\.weibo\.cn\/(?:api\/fortune\/decisionMaker|data\/collect\.php|sdk\/v\d+\/conf) reject-dict
-^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/(?:get-lbs-cell-info\.php|sdkconfig\.php) reject-dict
 
 # ======= X ======= #
 # 闲鱼
@@ -1327,6 +929,8 @@ response if ${url} ~= /^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofi
 
 [Script]
 # ======= A ======= #
+# 爱思助手
+response if ${url} ~= /^https:\/\/list-app-m\.i4\.cn\/(getAppList|getHotSearchList)\.xhtml/i then script("https://raw.githubusercontent.com/Abcd789JK/Tools/main/Script/AiSi/aisi.js") with tag="aisi", requires_body=true
 # 阿里云盘
 response if ${url} ~= /^https:\/\/(biz)?api\.alipan\.com\/apps\/v\d\/users?\/home\/(news|widgets)/i then script("https://kelee.one/Resource/JavaScript/AliYunDrive/AliYunDrive_remove_ads.js") with tag="移除阿里云盘广告", requires_body=true
 response if ${url} ~= /^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list/i then script("https://kelee.one/Resource/JavaScript/AliYunDrive/AliYunDrive_remove_ads.js") with tag="移除阿里云盘广告", requires_body=true
@@ -1338,12 +942,6 @@ http-request ^https?:\/\/mobilegw(?:-sibling)?\.alipay\.com\/mgw\.htm(\?|$) scri
 http-response ^https?:\/\/dorangesource\.alicdn\.com\/im[a-z0-9]+\.json(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, requires-body=true, timeout=10, tag=菜鸟-云控索引接管
 http-response ^https?:\/\/(cn-acs\.m\.cainiao\.com|e2e-mtop\.cainiao\.com|netflow-mtop\.cainiao\.com|home-bff-mtop\.cainiao\.com|cn-lde-mtop\.cainiao\.com|acs-m\.conso\.cainiao\.com|guide-acs\.m\.taobao\.com)\/(gw|h5)\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(mshow|show(\.login)?|batch\.show(\.v2)?)(\.cn)?|mtop\.cainiao\.guoguo\.tdwxgateway\.ads\.show(\.cn)?|mtop\.cainiao\.global\.cngcf\.(nbnetflow\.(customer\.)?ads\.m?show|poplayer\.pull|ad\.render)(\.cn)?|mtop\.cainiao\.pickup\.alipay\.yz(\.tabthree)?\.resource\.home\.(header|footer)(\.cn)?|mtop\.cainiao\.app\.e2e\.engine\.page\.fetch(\.cn)?|mtop\.cainiao\.bff\.engine\.home\.main(\.cn)?|mtop\.cainiao\.tdbuyer\.cvr\.user\.strategy(\.cn)?|mtop\.cainiao\.tdservicedisplay\.service\.list\.discount(\.cn)?|mtop\.cainiao\.tdbuyer\.cusmer\.group\.international\.get\.global(\.cn)?|mtop\.cainiao\.lde\.detail\.ordercode\.mailno\.rescode\.get(\.cn)?)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, requires-body=true, timeout=10, tag=菜鸟-全场景去广告与净化
 http-response ^https?:\/\/page\.cainiao\.com\/mcn\/union-post(\/index\.html)?(\?|#|$) script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, requires-body=true, timeout=10, tag=菜鸟-寄件页AI与营销模块净化
-
-# ======= D ======= #
-# 大众点评
-http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/(?:dphomepage\/(?:homeframe|operationcomponents)|mytabfeedpromote(?:v2)?|getmytabelements(?:v2|v3)?|noble\/mytablifeartistcard|friendship\/mynobleuser|user|searchindexprompt|hotsuggest|searchdirectsuggest|guesslike\/(?:index|oversea)feeds)\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.js, requires-body=true, binary-body-mode=true, timeout=15, argument={home_hide_feed,hide_tab_city,hide_tab_hottopic,hide_tab_nearby,hide_tab_follow,hide_tab_pocket,hide_tab_waimai,hide_tab_weekend,hide_tab_travel,hide_sidebar_float,my_hide_wallet_row,hide_note_center,hide_checkin_review_cards}, tag=点评-去广告与界面净化
-http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.js, requires-body=true, binary-body-mode=true, timeout=15, argument={hide_king_meishi,hide_king_xiuxian,hide_king_jiudian,hide_king_jingdian,hide_king_waimai,hide_king_yiliao,hide_king_tejia,hide_king_shangchang,hide_king_yangche,hide_king_dianying,hide_king_shenghuo,hide_king_shangou,hide_king_xiaoxiang,hide_king_kanbing,hide_king_lifa,hide_king_anmo,hide_king_xiyu,hide_king_ktv,hide_king_yimei,hide_king_jiuba,hide_king_jianshen,hide_king_qinzi,hide_king_spa,hide_king_zizhi,hide_king_all,hide_king_yuangongcan,hide_king_yuangongchalv,hide_king_chongwu,hide_king_liren}, tag=点评-首页金刚区与运营位净化
-http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/halo\/halo\.newparam script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping.js, requires-body=true, binary-body-mode=false, timeout=10, tag=点评-去收藏浏览区
 
 # ======= F ======= #
 # 飞猪
@@ -1364,20 +962,6 @@ http-response ^https:\/\/superapp\.kiwa-tech\.com\/activity\/wxapp\/member\/task
 http-response ^https:\/\/superapp-public\.kiwa-tech\.com\/activity\/wxapp\/offline\/activity\/list script-path=https://raw.githubusercontent.com/xingjiu29/Haidilao/refs/heads/main/Haidilao.js, requires-body=true, timeout=30, tag=海底捞参与活动
 # 航旅纵横
 response if ${url} ~= /^https?:\/\/(bkclient|umerp|home|umehome|sns|appmsg)\.umetrip\.com(\.cn)?\/gateway\/api\/umetrip\/native(?:\?.*)?$/i then script("https://raw.githubusercontent.com/xingjiu29/Umetrip/refs/heads/main/umetrip.js?v=4") with timeout=30, requires_body=true, binary_body_mode=true
-# 盒马
-http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysinglepage\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, tag=盒马开屏
-http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.queryindexpage\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, argument=[{mine_hide_member_card},{mine_hide_toolbar}], tag=盒马首页
-http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysearchpage\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, argument=[{mine_hide_member_card},{mine_hide_toolbar}], tag=盒马搜索页
-http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.sg\.querysinglescene\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, argument=[{mine_hide_member_card},{mine_hide_toolbar}], tag=盒马搜索底纹词
-http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querymypage\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, argument=[{mine_hide_member_card},{mine_hide_toolbar}], tag=盒马我的页
-http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querytabfeedstream\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, argument=[{mine_hide_member_card},{mine_hide_toolbar}], tag=盒马底部瀑布流
-http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.queryChannelPage\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, argument=[{mine_hide_member_card},{mine_hide_toolbar}], tag=盒马新版首页
-http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querychannelfeedstream\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, argument=[{mine_hide_member_card},{mine_hide_toolbar}], tag=盒马新版瀑布流
-http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querynoshopbanner\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, tag=盒马无店banner
-
-# ======= I ======= #
-# IT之家
-response if ${url} ~= /^https:\/\/napi\.ithome\.com\/api\/(news\/indexv2\/iphone\/\d+|topmenu\/getfeeds\?)/i then script("https://kelee.one/Resource/JavaScript/IThome/IThome_remove_ads.js", {${removeAllBanners}, ${removePinnedArticles}}) with tag="IT之家去广告", requires_body=true
 
 # ======= J ======= #
 # 京东
@@ -1392,22 +976,6 @@ http-response ^https?:\/\/storage\.jd\.com\/mpaas2-public\/[^?#]+\.zip\?hey=1$ s
 # 酷安
 response if ${url} ~= /^https:\/\/api\.coolapk\.com\/v6\/(?:main\/(?:dataList|indexV8)|page\/dataList)(?:\?[^#]*)?$/i then script("https://raw.githubusercontent.com/zhiaon/Modules/main/surge_scripts/coolapk-clean.js") with tag="酷安列表去广告", timeout=10, requires_body=true
 
-# ======= M ======= #
-# 猫眼
-http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/networktunnel\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js, requires-body=true, binary-body-mode=true, timeout=10, tag=猫眼Tunnel降级
-http-response ^https?:\/\/portal-portm\.meituan\.com\/horn_ios(\/mergeRequest)?(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js, requires-body=true, timeout=10, tag=猫眼Shark配置降级
-http-response ^https?:\/\/api\.maoyan\.com\/(intelligent\/opening-popup\/query|operation\/(v[23]\/queryAd|reservation\/list)|asset\/integration\/user\/coupon\/queryUserAsset|media\/activity\/ad\/.+|avitrade\/gateway\/(tag\/popus\/cinemapoint|attractions\/homes\/sights|resk\/project\/list)|goods\/queryItemForHomePage|market\/user\/coupon\/couponReceive|mmdb\/support\/entrance\/(notification|boardSights)|sns\/user\/mine\/tip|sns\/common\/feed\/(channel\/(type|v3\/type|v3\/list|list|recommend)|overseas\/list)|mmdb\/core\/(movie\/hotWords(V2)?|hot\/search\/ranking)|mmdb\/search\/integrated\/(tabs(V2)?|keyword\/(v1\/)?list))\.json script-path=https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js, requires-body=true, timeout=10, argument={homeBroadcast,homeDiscountCard,homeGoodsFloor,homeSightsFloor,homeMustSeeFloor,homeWaterfall,mineWaterfall,searchHotWords,searchRanking,searchBoardSights,searchResultVideo,searchResultNews,searchExtraTabs}, tag=猫眼核心净化
-http-response ^https?:\/\/api\.maoyan\.com\/(mmdb\/support\/hotTopic\/list|review\/topic\/hotList|review\/v2\/comments\/movie\/(commentsTopic|tagAndTopic)|sns\/news\/v3\/type\/\d+\/target\/\d+(\/top)?|mmdb\/movie\/(like\/list|v5\/\d+|\d+\/feature\/(v2\/list|related[^\/]*)))\.json script-path=https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js, requires-body=true, timeout=10, argument={movieHotTopic,movieRelatedNews,movieRelatedMovies}, tag=猫眼电影详情页净化
-http-response ^https?:\/\/config\.maoyan\.com\/api\/(alert\/getUpdates|config\/getOperates)\.json script-path=https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js, requires-body=true, timeout=10, tag=猫眼广告配置净化
-http-response ^https?:\/\/yanchu\.maoyan\.com\/(myshow\/ajax\/(ad\/detail|position\/detail|recommend\/(performances|groupPurchase\/list|brand\/query|algoBillBoard\/list)|tx\/yellowStrip\/query)|my\/ianvs\/(categoryChannel\/giantFloor|movie\/mustSeeShows\/v2)) script-path=https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.js, requires-body=true, timeout=10, argument={homeMustSeeFloor,showFeatured}, tag=猫眼演出页净化
-# 美团外卖
-http-response ^https?:\/\/(?:portal-portm|h)\.meituan\.com\/horn_ios\/mergeRequest script-path=https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/refs/heads/main/Meituan%20Waimai.js, requires-body=true, tag=美团外卖协议降级
-http-response ^https?:\/\/wmapi\.meituan\.com\/api\/(?:v7\/(?:openscreen|startpicture|loadInfo|poi\/search\/home\/hotlabelandhistory|poi\/order\/recommedproduct)|v6\/(?:home\/(?:bottom\/(?:tabs|resources)|topbuoy|sidebar|second\/floor|feeds\/(?:rcmdboard|tabs|mainlist)|pickup\/(?:header|list))|channel\/feeds\/(?:rcmd|tabs|list)|task\/mvpcoupon\/valid)|dsp\/getwindows|home\/message\/entrance|chat\/v1\/chatbot|search\/guide\/ranks|v13\/search\/promotionwords|v12\/order\/status|v1\/wmorder\/wmOrderDetailFeed|crossShopPurchase\/detailPage|v8\/(?:act\/getinfo|order\/getuserorders)|v10\/user\/functions\/list|shop\/common\/feed)(?:\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/refs/heads/main/Meituan%20Waimai.js, requires-body=true, argument=[{hide_tab_shenquan},{hide_mine_assets},{hide_mine_wallet},{hide_mine_recommend},{hide_mine_favorite},{hide_mine_functions},{hide_mine_services}], tag=美团外卖主接口净化
-http-response ^https?:\/\/scapi\.waimai\.meituan\.com\/api\/(?:v1\/(?:vision\/(?:page|modules)\/sc-native-home2|activity\/(?:banner|dialog))|v12\/poi\/supermarket\/channelpage)(?:\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/refs/heads/main/Meituan%20Waimai.js, requires-body=true, tag=美团外卖闪购净化
-http-response ^https?:\/\/hcapi\.waimai\.meituan\.com\/storm\/bridge\/drug-home-page\/(?:vision-v2|feeds|poi-list-v2)(?:\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/refs/heads/main/Meituan%20Waimai.js, requires-body=true, tag=美团外卖买药净化
-http-response ^https?:\/\/i\.waimai\.meituan\.com\/i\/must-try\/(?:poi_list|common_info)(?:\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/refs/heads/main/Meituan%20Waimai.js, requires-body=true, tag=美团外卖必点榜净化
-http-response ^https?:\/\/sqt\.meituan\.com\/(?:s\/gateway\/mweb\/api\/(?:marketingPopup\/takeout|marketingResource\/show)|booking\/api\/marketing\/rewardBanner)(?:\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/refs/heads/main/Meituan%20Waimai.js, requires-body=true, tag=美团外卖神抢手净化
-
 # ======= P ======= #
 # 拼多多
 http-request ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/(?:growth\/nagato\/app\/index\/gather(?:\?|$)|light\/live_tab\/query\/live_red_dot(?:\?|$)|(?:aquarius|flow)\/hungary\/(?:window\/)?global\/) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js, requires-body=false, timeout=8, tag=拼多多弹窗与红点本地秒空
@@ -1420,30 +988,10 @@ http-request ^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/(?:sys\/(?:(?:homePag
 http-response ^https?:\/\/(?:e?capi|capisk)\.lkcoffee\.com\/resource\/(m\/(gatekeeper\/batchmodulecontrol|sys\/(config\/value|app\/(adposNew|carousel)|(homePage|menu)\/contactor\/modules|(homePage\/)?common\/modules|visual\/effect\/modules|base\/myLittleLuck)|aigc\/showAIButton|eorder\/product\/popHomepageFeedList|activity\/newDormantUser|promotion\/giftCard\/topPage|growUp\/calendarList)|core\/(v3\/product\/menuAdditional|v2\/menu\/recommenderScene)|user\/task\/taskMenuPushBar|seckill\/ar\/campaignBaseInfo)(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.js, requires-body=true, timeout=10, argument={homePromoCards,homeRecommend,homeMallFeed,aiLuckyFloat,mineLittleLuck,mineGiftCard,mineCalendar}, tag=瑞幸咖啡净化
 
 # ======= T ======= #
-# 淘宝
-http-request ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.relationrecommend\.newfacerecommend\.recommend\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js, requires-body=true, timeout=5, tag=淘宝非首页推荐流0ms拦截
-http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.wireless\.home\.(?:newface\.(?:awesome|stream)\.(?:get|newget)|awesome\.(?:get|recommend|homepage\.recommend|update)|refresh)|relationrecommend\.newfacerecommend\.recommend)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js, requires-body=true, timeout=30, argument={hide_home_icon_bar,tab_hide_shangou,tab_hide_chaojilijian,tab_hide_shengqianzhou,tab_hide_unknown,tab_hide_guobu,tab_hide_double12,tab_hide_fliggy,tab_hide_chuanda,tab_hide_jujia,tab_hide_meishi,tab_hide_shuma,tab_hide_xinpin,tab_hide_yundong,tab_hide_meizhuang,tab_hide_huwai,tab_hide_muying,tab_hide_qiche,tab_hide_yuanchandi,tab_hide_shepin,tab_hide_chaowan,tab_hide_shuangdan,tab_hide_chongwu,mine_hide_coupon_card}, tag=淘宝首页精简
-http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.(?:reborn\.mclaren(?:\.(?:async|stream|pageback\.stream))?|mclaren\.menue\.(?:get|general\.view)|volvo\.mytaobao)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js, requires-body=true, timeout=15, argument={hide_home_icon_bar,tab_hide_shangou,tab_hide_chaojilijian,tab_hide_shengqianzhou,tab_hide_unknown,tab_hide_guobu,tab_hide_double12,tab_hide_fliggy,tab_hide_chuanda,tab_hide_jujia,tab_hide_meishi,tab_hide_shuma,tab_hide_xinpin,tab_hide_yundong,tab_hide_meizhuang,tab_hide_huwai,tab_hide_muying,tab_hide_qiche,tab_hide_yuanchandi,tab_hide_shepin,tab_hide_chaowan,tab_hide_shuangdan,tab_hide_chongwu,mine_hide_coupon_card}, tag=我的淘宝精简
-http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:trade\.(?:(?:query|update)\.bag|receipt\.rendersimplepaysuccess)|relationrecommend\.wirelessrecommend\.recommend\/(?:1|2)\.0|taobao\.(?:detail\.data\.get|newbuy\.data\.(?:adjust|build)|bentley\.plugin\.account\.batch|wireless\.amp\.imba\.sync\.rebase|alimp\.bentley\.msg\.deliver|shot\.resources\.load|upp\.service\.gateway|mp\.ucp\.forward\.gateway|regera\.searchbar\.get)|trade\.order\.build|guge\.guangguang\.redpoint)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js, requires-body=true, timeout=15, tag=淘宝全站去广告与净化
-http-response ^https?:\/\/waimai-guide\.ele\.me\/gw\/mtop\.alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev1(?:\.meishi)?|channel\.eat\.homepagev1|card\.carddatarecallfacade|newretail\.drug\.channelv1(?:\.collection)?)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js, requires-body=true, timeout=15, tag=淘宝闪购精简
 # 腾讯视频
 http-request ^https?:\/\/(?:i|t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js, requires-body=true, binary-body-mode=true, timeout=10, argument=[{tabbar}], tag=腾讯视频请求去广告
 http-response ^https?:\/\/(?:i\.video\.qq\.com\/|(?:t?pbaccess)\.video\.qq\.com\/(?:$|trpc\.[^?]*)|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/(?:GetTabRemoteConfig|GetTabToggle))(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js, requires-body=true, binary-body-mode=true, timeout=10, argument=[{tabbar}], tag=腾讯视频二进制去广告
 http-response ^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js, requires-body=true, timeout=10, argument=[{tabbar}], tag=腾讯视频配置去广告
-# 天猫
-http-response ^http:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=12615387 script-path=https://raw.githubusercontent.com/xingjiu29/Tmall/refs/heads/main/Tmall.js, requires-body=true, timeout=5, tag=天猫AMDC清洗
-http-request ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:fc\.resource\.popplayer\.precheck|recommend\.trade\.rec\.feeds)|fc\.(?:resource\.(?:float\.protocol|data)\.get|touch\.msgbox\.topcard\.get)|tmallx\.search\.(?:searchsign|hq|hotsalelist4xservice))\/ script-path=https://raw.githubusercontent.com/xingjiu29/Tmall/refs/heads/main/Tmall.js, requires-body=true, timeout=5, argument=[{home_hide_cash_icon},{home_hide_hot_words},{home_hide_icon_bar},{home_hide_promo_cards},{tab_hide_alihealth},{tab_hide_guobu},{tab_hide_baibu},{mine_hide_coupon_card},{mine_hide_icon_bar}], tag=天猫0ms直截弹窗热搜资源与推荐流
-http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:infinity\.gateway\.execute|recommend\.trade\.rec\.feeds)|tmallx\.search\.(?:placeholder|searchsign|hq|hotsalelist4xservice)|fc\.(?:resource\.(?:tacdata|data|float\.protocol)\.get|touch\.msgbox(?:frontfacade\.querymodulesconfig|\.topcard\.get)))\/ script-path=https://raw.githubusercontent.com/xingjiu29/Tmall/refs/heads/main/Tmall.js, requires-body=true, timeout=15, argument=[{home_hide_cash_icon},{home_hide_hot_words},{home_hide_icon_bar},{home_hide_promo_cards},{tab_hide_alihealth},{tab_hide_guobu},{tab_hide_baibu},{mine_hide_coupon_card},{mine_hide_icon_bar}], tag=天猫精简
-
-# ======= W ======= #
-# 微博
-http-request ^https?:\/\/ai\.s\.weibo\.com\/api\/chat\/pm\/preload\.json script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=false, timeout=5, tag=微博智搜预载秒空
-http-request ^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:direct_messages\/ai_may_be_ask_(?:show|generate)(?:\?|$)|statuses\/container_timeline_topic\?(?:.*&)?(?:fid|flowId|fromlog)=232590_-_left_discovery|(?:!\/)?live\/media_homelist(?:\?|$)|(?:!\/(?:task|ug)\/[\w\/]*|checkin\/(?:add|show|list|stream|popup|task|reward|info)|ug\/(?:checkin|task|gold|coin|incentive|welfare)\/[\w\/]*)(?:\?|$)) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=false, timeout=5, tag=微博抽屉直播与任务秒空
-http-request ^https?:\/\/(?:weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=(?:get_coopen_ads|get_searching_info|hot_search_users|treehole)(?:&|$)|bootrealtime\.uve\.weibo\.com\/v\d+\/ad\/realtime) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=false, timeout=5, tag=微博轻享版开屏与推广秒空
-http-response ^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:push\/active|account\/login|users\/show|device\/get|remind\/unread_count|client\/(?:publisher_list|abserver_list|get_grayfeature|interrupt|skin)|!\/client\/light_skin|checkin\/[\w\/]*|groups\/(?:allgroups(?:\/v\d+)?|timeline)|cardlist|page|0?flowpage|flowlist|searchall|search\/(?:finder|container_discover|container_timeline)|!\/huati\/discovery_home_bottom_channels|container\/(?:asyn|get_item)|statuses\/(?:(?!.*[?&]c=weicoabroad)(?:container_detail(?=\?|$)|extend|show|longtext_show_batch)|container_detail_(?:comment|mix|forward)|container_timeline(?:_hot|_topic|_topicpage|_unread)?|unread_hot_timeline|unread_friends_timeline|unread_topic_timeline|friends\/timeline|friends_timeline|repost_timeline|video_mixtimeline)|\w{5}\/(?:statuses_unread_hot_timeline|timeline|cardlist)|comments\/(?:build_comments|mix_comments)|(?!.*[?&]c=weicoabroad)profile\/(?:me|userinfo|container_timeline|statuses\/tab|dealatt)|(?!.*[?&]c=weicoabroad)like\/set_like|friendships\/(?:create|destroy)|direct_messages\/user_list|messageflow\/notice|video\/(?:remind_info|home_channels|detail_frame|comment_half_screen|flow_video_list|flow_stream|flow_stream_cache|tiny_stream_video_list|full_screen_stream|tiny_stream_mid_detail|community_tab))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=true, timeout=8, argument=[{hide_home_hot},{lock_hot_channels},{block_vote},{single_col_hot},{clean_comment},{profile_grid},{clean_profile},{clean_message},{clean_ai},{intl_msg_trends}], tag=微博主版与双端核心净化
-http-response ^https?:\/\/(?:weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=(?!(?:get_coopen_ads|get_searching_info|hot_search_users|treehole|get_feedback|show|user_footprint_new|forbid_footprint)(?:&|$))\w+|new\.vip\.weibo\.cn\/(?:aj\/(?:appicon|iconstyle)\/\w+|littleskin\/preview)|dp\.im\.weibo\.cn\/entrance(?:\?|$)) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=true, timeout=8, argument=[{hide_home_hot},{lock_hot_channels},{block_vote},{single_col_hot},{clean_comment},{profile_grid},{clean_profile},{clean_message},{clean_ai},{intl_msg_trends}], tag=微博轻享版与个性图标净化
-http-response ^https?:\/\/(?:bootpreload\.uve\.weibo\.com\/v\d+\/ad\/preload|sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkad\.php|wbapp\.uve\.weibo\.com\/(?:preload\/get_ad|wbapplua\/wbpullad\.lua))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=true, timeout=8, tag=微博开屏预下载清理
-http-response ^https?:\/\/m\.weibo\.cn\/c\/(?:checkin\/ug\/v2\/signin\/signin|mecard\/cardv3) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=true, timeout=8, tag=微博任务中心去弹窗
 
 # ======= X ======= #
 # 闲鱼
@@ -1478,15 +1026,6 @@ request if ${url} ~= /^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*
 request if ${url} ~= /^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event/i then script("https://raw.githubusercontent.com/Abcd789JK/Tools/main/Script/YouTube/youtube.request.js") with tag="youtube.request.log_event", requires_body=true, binary_body_mode=true
 
 # ======= Z ======= #
-# 知乎
-http-request ^https:\/\/www\.zhihu\.com\/zhihu-clean-settings script-path=https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js, timeout=10, tag=知乎-开关面板, argument={homeClub,homeFollow,homeHot,hotWatching,homeAudio,homeBubble,homeSbRing,sPreset,sGuess,sHot,sAI,sVoiceHold,sVoiceBar,sRelSearch,sAlsoSearch,sRelAnswer,flContact,flRecFollow,flRecFeed,ansClub,ansSearch,ansFloatSearch,ansGift,ansCol,ansHotCmt,ansAudio,ansAISummary,ansNext,ansNextAll,pinSearch,pinRelRec,cmtDiscuss,cmtAuthor,cmtSurvey,mcSvip,mcKvip,mcRecent,mcBookshelf,mcGalaxy,mcRing,mineInsp,mineCreate,mineComment,mineVote,mineFav,mineFollow,sbChallenge,sbCreator,sbShelf,sbWallet,sbCourse,sbYanxuan,sbCoupon,sbMall,sbVipGift,sbConsult,sbAIWorks,sbYearly,sbCoin,sbCloud}
-http-request ^https:\/\/api\.zhihu\.com\/people\/sidebar_card(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js, timeout=10, tag=知乎-侧边栏响应, argument={sbChallenge,sbCreator,sbShelf,sbWallet,sbCourse,sbYanxuan,sbCoupon,sbMall,sbVipGift,sbConsult,sbAIWorks,sbYearly,sbCoin,sbCloud}
-http-request ^https:\/\/(api|page-info|www|billboard-er)\.zhihu\.com\/(content-distribution-core\/bubble\/common\/show|commercial_api\/(launch_v2|real_time_launch_v2|real_time_second_floor_v2|real_time_pull_refresh_v2|app_float_layer|search_eggs|reward_video|sdk\/prefetch|banners_v3\/[^\/\?]+|(answer|article|question|pin)\/\d+\/[^\/\?]+)|ad-style-service\/request|me\/guides|guide_center\/strategy|slytherin\/(plus_panel_v2|scene\/coupon_countdown|scenes\/material)|event-center\/recommend\/window|content-promotion\/super-coupon\/remind|members\/[^\/]+\/medal_windows|unlimited\/go\/my_card\/all|related_recommend\/feed\/waterfall|(v\d+\/)?topstory\/hot-lists?\/everyone-seeing|rhea\/qa_ad_card\/.+|(?:api\/v\d+\/)?brand\/questions?\/\d+\/(?:activity\/.+|card|brand_info)|brand\/question\/lottery\/answer\/\d+\/info|api\/v1\/(?:blue_page\/(?:superquestion\/\d+\/answer\/\d+\/coupon|blue_box(?:\/.+)?)|coin_center\/client\/content_config)|api\/v4\/(answers|articles|pins)\/\d+\/recommendations|api\/v4\/(answers|articles)\/\d+\/included-column|api\/v4\/search\/related_queries\/(answer|article|pin)\/\d+|api\/v4\/crm\/(answer|article|question|pin)\/\d+\/advisor_cards|api\/v4\/creator\/people\/[^\/]+\/promotion|search\/(preset_words|recommend_query\/v2(\/tabs)?|hot_search))(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js, timeout=10, tag=知乎-去广告与搜索, argument={homeBubble,hotWatching,sPreset,sGuess,sHot,mcSvip,mcKvip,pinRelRec,ansSearch,ansCol}
-http-response ^https:\/\/api\.zhihu\.com\/unify-consumption\/convenient_entrance_panel(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js, requires-body=true, timeout=10, tag=知乎-首页侧边栏, argument={homeSbRing}
-http-response ^https:\/\/api\.zhihu\.com\/lab\/api\/config(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js, requires-body=true, binary-body-mode=true, timeout=10, tag=知乎-实验配置, argument={sAI,sVoiceHold,sVoiceBar,flRecFeed,ansAISummary}
-http-response ^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/zhihu\/config\/all(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js, requires-body=true, timeout=10, tag=知乎-云端配置, argument={homeAudio,sPreset,sGuess,sHot,sAI,sVoiceBar,ansGift,ansHotCmt,ansAISummary}
-http-response ^https:\/\/api\.zhihu\.com\/(unlimited\/go\/my_card\/all|people\/[^\/]+\/profile(\/tab)?)(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js, requires-body=true, timeout=10, tag=知乎-我的页面, argument={mcSvip,mcKvip,mcRecent,mcBookshelf,mcGalaxy,mcRing,mineInsp,mineCreate,mineComment,mineVote,mineFav,mineFollow}
-http-response ^https:\/\/(api|page-info|www|billboard-er)\.zhihu\.com\/((v\d+\/)?topstory\/(recommend|hot-lists?\/[^\/\?]+)|root\/tab\/v2|search\/tabs|api\/v4\/search\/clicked_recommendation|search_v3|moments\/contacts|moments_v3|(v4\/)?questions\/\d+\/(feeds|answers)|v5\.1\/topics\/\d+\/feeds\/[^\/\?]+|rings\/v1\/\d+\/feeds\/[^\/\?]+|(answers|articles|pins)\/v2\/\d+|appview\/v2\/(answer|article)\/\d+|(simple-)?next-render|comment_v5\/[^\/]+\/\d+\/(list-headers|root_comment))(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Zhihu/refs/heads/main/Zhihu.js, requires-body=true, timeout=10, tag=知乎-内容净化, argument={homeClub,homeFollow,homeHot,hotWatching,sAI,sRelSearch,sAlsoSearch,sRelAnswer,flContact,flRecFollow,flRecFeed,ansClub,ansSearch,ansFloatSearch,ansGift,ansCol,ansHotCmt,ansAudio,ansAISummary,ansNext,ansNextAll,pinSearch,cmtDiscuss,cmtAuthor,cmtSurvey}
 # 中国人保
 response if ${url} ~= /^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/a\/config\/homeInit\/v3/i then script("https://kelee.one/Resource/JavaScript/PICC_Insurance/PICC_Insurance_remove_ads.js") with tag="移除主页推广", requires_body=true
 response if ${url} ~= /^https:\/\/zgrb\.epicc\.com\.cn\/G-HAPP\/mpageconfig\/myPageConfigList\/v3/i then script("https://kelee.one/Resource/JavaScript/PICC_Insurance/PICC_Insurance_remove_ads.js") with tag="移除我的页面推广", requires_body=true
@@ -1514,4 +1053,4 @@ hongguosdk.com = 127.0.0.1
 *.jddebug.com = 0.0.0.0
 
 [MitM]
-hostname = -fairplay.l.qq.com, -i.vip.iqiyi.com, acs-m.conso.cainiao.com, acs-m.freshippo.com, acs.m.goofish.com, acs.m.taobao.com, acs.youku.com, acs.youkuplay.com, activity.youku.com, ad.12306.cn, ad.maoyan.com, ai.amap.com, ai.s.weibo.com, amap-aos-info-nogw.amap.com, anti-sdk-report.m.jd.com, api-access.pangolin-sdk-toutiao.com, api-ai.jd.com, api.alipan.com, api.coolapk.com, api.m.jd.com, api.maoyan.com, api.pinduoduo.com, api.udache.com, api.weibo.cn, api.xiaoheihe.cn, api.yangkeduo.com, api.zhihu.com, api.zuihuimai.com, app.zhuanzhuan.com, appmsg.umetrip.com, as.xiaojukeji.com, bd-api.kuwo.cn, beta-api.m.jd.com, billboard-er.zhihu.com, bizapi.alipan.com, bkclient.umetrip.com.cn, cactus.jd.com, capi.lkcoffee.com, capis.didapinche.com, capisk.lkcoffee.com, ccc-x.jd.com, ccsp-egmas.sf-express.com, cdn.jin10.com, ci.xiaohongshu.com, circle.seeyouyima.com, circle.xmseeyouyima.com, client-lz.rili.cn, cltm.jd.com, cn-acs.m.cainiao.com, cn-lde-mtop.cainiao.com, cnactivitycenter-mtop.cainiao.com, color.jddj.com, common-open-api.jin10.com, common.diditaxi.com.cn, common.seeyouyima.com, conf.diditaxi.com.cn, config.ab.qq.com, config.maoyan.com, daijia.kuaidadi.com, damang.api.mgtv.com, dat.ruanmei.com, dc?.bz.mgtv.com, discardrp.umetrip.com, dorangesource.alicdn.com, dp.im.weibo.cn, dsap.jd.com, e2e-mtop.cainiao.com, ecapi.lkcoffee.com, edith.xiaohongshu.com, ex.m.jd.com, freight.xiaojukeji.com, g-acs.m.goofish.com, *.gds.alibabadns.com, *.googlevideo.com, gslbali.ximalaya.com, guide-acs.m.taobao.com, h.meituan.com, h5.m.goofish.com, h5speed.m.jd.com, h5static.m.jd.com, hb-boom.api.mgtv.com, hcapi.waimai.meituan.com, home-bff-mtop.cainiao.com, home.umetrip.com, httpdns.meituan.com, httpdnsmultiapi.meituan.com, httpdnsmultiapivip.meituan.com, httpdnsvip.meituan.com, htwkop-st.xiaojukeji.com, htwkop.xiaojukeji.com, i.video.qq.com, i.waimai.meituan.com, iacc.qq.com, ichannel.snssdk.com, *.iqiyi.com, jad-api.jin10.com, *.l.qq.com, m-cloud.zhihu.com, m.pinduoduo.net, m.weibo.cn, m.ximalaya.com, m5-zb.amap.com, m5.amap.com, mads.meituan.com, mapi.dianping.com, mapi.weibo.com, mars.jd.com, me.bz.mgtv.com, member.alipan.com, mllog.jd.com, mobile-thor.api.mgtv.com, mobile.api.hunantv.com, mobile.api.mgtv.com, mobile.ximalaya.com, mobile.yangkeduo.com, mobilegw-sibling.alipay.com, mobilegw.alipay.com, mobilehera.ximalaya.com, mobileso.bz.mgtv.com, mobwsa.ximalaya.com, mwsa.ximalaya.com, napi.ithome.com, nbpushcenter-mtop.cainiao.com, netflow-mtop.cainiao.com, netflow-reply-mtop.cainiao.com, new.vip.weibo.cn, oss.umetrip.com, ossgw.alicdn.com, p.kuaidi100.com, page-info.zhihu.com, page.cainiao.com, *.pangolin-sdk-toutiao-b.com, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao1.com, pbaccess.video.qq.com, perf-lite.m.jd.com, perf.m.jd.com, *.pglstatp-toutiao.com, poi.map.xiaojukeji.com, policy.jd.com, poplayer.template.alibaba.com, portal-portm.meituan.com, pro.m.jd.com, *.pstatp.com, rdelivery.qq.com, reading.snssdk.com, rec.xiaohongshu.com, res.xiaojukeji.com, saturn.jd.com, scapi.waimai.meituan.com, sdkmonitor.biz.weibo.com, search-open-api.jin10.com, search.ximalaya.com, searchwsa.ximalaya.com, sgm-w.jd.com, sh.jd.com, sns.umetrip.com, *.snssdk.com, sqt.meituan.com, startup.umetrip.com, storage.360buyimg.com, storage.jd.com, superapp-public.kiwa-tech.com, superapp.kiwa-tech.com, talos-transfer.jd.com, tpbaccess.video.qq.com, tqt.weibo.cn, trade-acs.m.taobao.com, ucmp-static.sf-express.com, ucmp.sf-express.com, umehome.umetrip.com, umerp.umetrip.com, umerp.umetrip.com.cn, un-acs.youku.com, ups.youku.com, uranus.jd.com, *.uve.weibo.com, v0-client-lz.rili.cn, video-mobile-tech-1258344701.shiply-cdn.qq.com, video-public-1258344701.shiply-cdn.qq.com, waimai-guide.ele.me, weibointl.api.weibo.cn, wmapi.meituan.com, www.123pan.com, www.xiaohongshu.com, www.zhihu.com, yanchu.maoyan.com, yk-ssp.ad.youku.com, youku-acs.m.taobao.com, youtubei.googleapis.com, *.z3c.jin10.com, zgrb.epicc.com.cn
+hostname = -fairplay.l.qq.com, -i.vip.iqiyi.com, acs-m.conso.cainiao.com, acs.m.goofish.com, acs.m.taobao.com, acs.youku.com, acs.youkuplay.com, activity.youku.com, ad.12306.cn, ai.amap.com, amap-aos-info-nogw.amap.com, anti-sdk-report.m.jd.com, api-access.pangolin-sdk-toutiao.com, api-ai.jd.com, api.alipan.com, api.coolapk.com, api.m.jd.com, api.pinduoduo.com, api.udache.com, api.xiaoheihe.cn, api.yangkeduo.com, app.zhuanzhuan.com, appmsg.umetrip.com, as.xiaojukeji.com, bd-api.kuwo.cn, beta-api.m.jd.com, bizapi.alipan.com, bkclient.umetrip.com.cn, cactus.jd.com, capi.lkcoffee.com, capis.didapinche.com, capisk.lkcoffee.com, ccc-x.jd.com, ccsp-egmas.sf-express.com, cdn.jin10.com, ci.xiaohongshu.com, circle.seeyouyima.com, circle.xmseeyouyima.com, client-lz.rili.cn, cltm.jd.com, cn-acs.m.cainiao.com, cn-lde-mtop.cainiao.com, cnactivitycenter-mtop.cainiao.com, color.jddj.com, common-open-api.jin10.com, common.diditaxi.com.cn, common.seeyouyima.com, conf.diditaxi.com.cn, config.ab.qq.com, daijia.kuaidadi.com, damang.api.mgtv.com, dc?.bz.mgtv.com, discardrp.umetrip.com, dorangesource.alicdn.com, dsap.jd.com, e2e-mtop.cainiao.com, ecapi.lkcoffee.com, edith.xiaohongshu.com, ex.m.jd.com, freight.xiaojukeji.com, g-acs.m.goofish.com, *.googlevideo.com, gslbali.ximalaya.com, guide-acs.m.taobao.com, h5.m.goofish.com, h5speed.m.jd.com, h5static.m.jd.com, hb-boom.api.mgtv.com, home-bff-mtop.cainiao.com, home.umetrip.com, htwkop-st.xiaojukeji.com, htwkop.xiaojukeji.com, i.video.qq.com, iacc.qq.com, ichannel.snssdk.com, *.iqiyi.com, jad-api.jin10.com, *.l.qq.com, list-app-m.i4.cn, m.pinduoduo.net, m.ximalaya.com, m5-zb.amap.com, m5.amap.com, mars.jd.com, me.bz.mgtv.com, member.alipan.com, mllog.jd.com, mobile-thor.api.mgtv.com, mobile.api.hunantv.com, mobile.api.mgtv.com, mobile.ximalaya.com, mobile.yangkeduo.com, mobilegw-sibling.alipay.com, mobilegw.alipay.com, mobilehera.ximalaya.com, mobileso.bz.mgtv.com, mobwsa.ximalaya.com, mwsa.ximalaya.com, nbpushcenter-mtop.cainiao.com, netflow-mtop.cainiao.com, netflow-reply-mtop.cainiao.com, oss.umetrip.com, ossgw.alicdn.com, p.kuaidi100.com, page.cainiao.com, *.pangolin-sdk-toutiao-b.com, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao1.com, pbaccess.video.qq.com, perf-lite.m.jd.com, perf.m.jd.com, *.pglstatp-toutiao.com, poi.map.xiaojukeji.com, policy.jd.com, pro.m.jd.com, *.pstatp.com, rdelivery.qq.com, reading.snssdk.com, rec.xiaohongshu.com, res.xiaojukeji.com, saturn.jd.com, search-open-api.jin10.com, search.ximalaya.com, searchwsa.ximalaya.com, sgm-w.jd.com, sh.jd.com, sns.umetrip.com, *.snssdk.com, startup.umetrip.com, storage.360buyimg.com, storage.jd.com, superapp-public.kiwa-tech.com, superapp.kiwa-tech.com, talos-transfer.jd.com, tpbaccess.video.qq.com, ucmp-static.sf-express.com, ucmp.sf-express.com, umehome.umetrip.com, umerp.umetrip.com, umerp.umetrip.com.cn, un-acs.youku.com, ups.youku.com, uranus.jd.com, v0-client-lz.rili.cn, video-mobile-tech-1258344701.shiply-cdn.qq.com, video-public-1258344701.shiply-cdn.qq.com, www.123pan.com, www.xiaohongshu.com, yk-ssp.ad.youku.com, youku-acs.m.taobao.com, youtubei.googleapis.com, *.z3c.jin10.com, zgrb.epicc.com.cn
