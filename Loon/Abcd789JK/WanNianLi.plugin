@@ -2,7 +2,7 @@
 #!desc = 中华万年历净化，去广告清推广入口。需开 MitM
 #!author = Abcd789JK
 #!tag = 广告拦截插件
-#!date = 2027-01-02 19:55:28
+#!date = 2027-01-02 19:58:04
 
 [Rule]
 DOMAIN-SUFFIX,weliads.com,REJECT
@@ -69,6 +69,10 @@ response if ${url} ~= /^https:\/\/v2-zhwnlapi\.etouch\.cn\/Ecalender\/api\/sign\
 
 # 黄历页好运
 response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/fortune\//i then response.json.jq("del(.data)")
+
+# 语音话题、灰度推广提示
+response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/post\/voice/i then response.json.jq("del(.data)")
+response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/grayscale\//i then response.json.jq("del(.data)")
 
 [MitM]
 hostname = client-lz.rili.cn, v0-client-lz.rili.cn, pc.suishenyun.net, v2-zhwnlapi.etouch.cn

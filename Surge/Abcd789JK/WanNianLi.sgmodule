@@ -3,7 +3,7 @@
 #!author = Abcd789JK
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2027-01-02 19:55:28
+#!date = 2027-01-02 19:58:04
 
 [Rule]
 DOMAIN-SUFFIX,weliads.com,REJECT
@@ -75,6 +75,10 @@ http-response-jq ^https:\/\/v2-zhwnlapi\.etouch\.cn\/Ecalender\/api\/sign\/weath
 
 # 黄历页好运
 http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/fortune\/ 'del(.data)'
+
+# 语音话题、灰度推广提示
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/post\/voice 'del(.data)'
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/grayscale\/ 'del(.data)'
 
 [MITM]
 hostname = %APPEND% client-lz.rili.cn, v0-client-lz.rili.cn, pc.suishenyun.net, v2-zhwnlapi.etouch.cn
