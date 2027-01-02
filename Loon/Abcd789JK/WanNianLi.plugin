@@ -2,7 +2,7 @@
 #!desc = 中华万年历净化，去广告清推广入口。需开 MitM
 #!author = Abcd789JK
 #!tag = 广告拦截插件
-#!date = 2027-01-02 19:48:33
+#!date = 2027-01-02 19:55:28
 
 [Rule]
 DOMAIN-SUFFIX,weliads.com,REJECT
@@ -51,24 +51,24 @@ response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/v1\/tradition
 # 底栏中间播放/直播入口
 request if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/auth\/voice_room_entrance\/list/i then reject_dict(200)
 # 我的页提醒、消息红点
-response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/life\/punch_in\/remind/i then response.json.jq(".data = {}")
-response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/msg\/checkV4/i then response.json.jq(".data = {}")
+response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/life\/punch_in\/remind/i then response.json.jq("del(.data)")
+response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/msg\/checkV4/i then response.json.jq("del(.data)")
 # 我的页会员推广卡
-response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/membership\/leveled\/boot/i then response.json.jq(".data = {}")
+response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/membership\/leveled\/boot/i then response.json.jq("del(.data)")
 # 黄历页居家布局、为你推荐
 request if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/jujia\/flow/i then reject_dict(200)
 # CAID 广告标识
 request if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/caid\/fetch/i then reject_dict(200)
 
 # 首页工具条养生推广、我的页好运值福币提问
-response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/life\/punch_in\/home_bar/i then response.json.jq(".data = {}")
-response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/user\/stats/i then response.json.jq(".data = {}")
+response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/life\/punch_in\/home_bar/i then response.json.jq("del(.data)")
+response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/user\/stats/i then response.json.jq("del(.data)")
 
 # 天气页未来40天、生活服务、周报
 response if ${url} ~= /^https:\/\/v2-zhwnlapi\.etouch\.cn\/Ecalender\/api\/sign\/weather/i then response.json.jq("del(.forecast40, .forecast40_v2, .life_indexes, .all_life_indexes, .basic_life_indexes, .weather_life_indexes, .weeklyDto, .future_remind)")
 
 # 黄历页好运
-response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/fortune\//i then response.json.jq(".data = {}")
+response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/fortune\//i then response.json.jq("del(.data)")
 
 [MitM]
 hostname = client-lz.rili.cn, v0-client-lz.rili.cn, pc.suishenyun.net, v2-zhwnlapi.etouch.cn
