@@ -3,7 +3,7 @@
 #!author = Abcd789JK
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2027-01-02 19:42:26
+#!date = 2027-01-02 19:42:35
 
 [Rule]
 DOMAIN-SUFFIX,weliads.com,REJECT
@@ -71,7 +71,7 @@ http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/life\/punch_in\/hom
 http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/user\/stats '.data = {}'
 
 # 天气页未来40天、生活服务、周报
-http-response-jq ^https:\/\/v2-zhwnlapi\.etouch\.cn\/Ecalender\/api\/sign\/weather$ '.forecast40 = [] | .forecast40_v2 = {} | .life_indexes = [] | .all_life_indexes = [] | .basic_life_indexes = [] | .weather_life_indexes = "" | .weeklyDto = {}'
+http-response-jq ^https:\/\/v2-zhwnlapi\.etouch\.cn\/Ecalender\/api\/sign\/weather '.forecast40 = [] | .forecast40_v2 = {} | .life_indexes = [] | .all_life_indexes = [] | .basic_life_indexes = [] | .weather_life_indexes = "" | .weeklyDto = {}'
 
 # 黄历页好运
 http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/fortune\/ '.data = {}'
