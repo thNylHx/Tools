@@ -3,7 +3,8 @@
 # 与 Surge 版 MyBlockads 同一份来源清单，清单第四栏区分代理软件，只合并标了 loon 的软件；
 # 每个软件取它对应的 Loon 插件：
 # ikelee/xingjiu29/Hey-sayiwanna 用原生插件，zhiaon 用转换好的插件，
-# 清单里的外链 Surge 模块经 Script-Hub beta 转成 Loon 插件再合并。
+# 清单第五栏写了 Loon 原生插件来源的（自写软件）直接用原版；
+# 其余外链 Surge 模块经 Script-Hub beta 转成 Loon 插件再合并。
 # 参数名一律保留原名：Loon 传给脚本的 $argument 键名就是参数名，
 # 脚本按原名读，加软件名前缀会读不到、只能用脚本默认值（开关失效）。
 # 显示名 tag 加软件名前缀区分；跨软件同名参数共用一个开关（见下）；
@@ -117,9 +118,13 @@ XINGJIU_PLUGINS = conf_plugin_map("xingjiu29-sources.conf")
 
 
 def loon_source(app, source):
-    # Surge 来源路径 -> 对应 Loon 插件的仓库内路径；外链返回 None，走转换
+    # Surge 来源路径 -> 对应 Loon 插件的仓库内路径；外链返回 None，走转换。
+    # 清单第五栏的 Loon 原生来源：仓库内 Loon/ 路径直接用，
+    # 外链 .plugin/.lpx 在 fetch 里直拉，都不经 Script-Hub 转换。
     if source.startswith("https://"):
         return None
+    if Path(source).parts[0] == "Loon":
+        return REPO / source
     parts = Path(source).parts
     if len(parts) != 3 or parts[0] != "Surge":
         raise MergeError(f"{app} 来源路径认不出对应的 Loon 插件：{source}")
@@ -145,11 +150,15 @@ def fetch(app, source):
         if not local.is_file():
             raise MergeError(f"{app} 的 Loon 插件不存在：{local.relative_to(REPO)}")
         return local.read_bytes()
-    # 外链 Surge 模块经 Script-Hub beta 转 Loon 插件
-    hub_url = (
-        f"{SCRIPT_HUB_URL}/file/_start_/{source}/_end_/{quote(app + '.plugin')}"
-        "?type=surge-module&target=loon-plugin"
-    )
+    if source.split("?")[0].lower().endswith((".plugin", ".lpx")):
+        # Loon 原生插件外链直拉，不转换
+        hub_url = source
+    else:
+        # 外链 Surge 模块经 Script-Hub beta 转 Loon 插件
+        hub_url = (
+            f"{SCRIPT_HUB_URL}/file/_start_/{source}/_end_/{quote(app + '.plugin')}"
+            "?type=surge-module&target=loon-plugin"
+        )
     last_error = None
     for attempt in range(3):
         try:
@@ -159,7 +168,7 @@ def fetch(app, source):
             last_error = exc
             if attempt < 2:
                 time.sleep(5 * (attempt + 1))
-    raise MergeError(f"{app} 外链模块转换失败（{source}）：{last_error}")
+    raise MergeError(f"{app} 外链来源取不到（{source}）：{last_error}")
 
 
 def parse(app, data):

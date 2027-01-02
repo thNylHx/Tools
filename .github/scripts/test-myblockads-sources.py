@@ -58,4 +58,19 @@ with tempfile.TemporaryDirectory() as tmp:
     else:
         raise AssertionError("未知平台名应中止")
 
+    # 第五栏 Loon 原生来源：Loon 拿原版插件，Surge 仍拿模块
+    write_conf(repo, """甲 | jia | https://example.com/a.sgmodule | surge,loon | https://example.com/a.plugin
+乙 | yi | Surge/a.sgmodule | surge
+""")
+    assert mod.load_sources(repo, "surge")[0][2].endswith("a.sgmodule")
+    assert mod.load_sources(repo, "loon")[0][2].endswith("a.plugin")
+    # 写了 Loon 来源但没选 loon，中止
+    write_conf(repo, "甲 | jia | Surge/a.sgmodule | surge | https://example.com/a.plugin\n")
+    try:
+        mod.load_sources(repo, "surge")
+    except mod.MergeError as exc:
+        assert "没选 loon" in str(exc), exc
+    else:
+        raise AssertionError("Loon 来源与平台栏不一致应中止")
+
 print("myblockads_sources 测试通过")

@@ -75,25 +75,41 @@ def load_sources(repo, platform):
         if not line or line.startswith("#"):
             continue
         fields = [f.strip() for f in line.split("|")]
-        if len(fields) not in (3, 4) or not all(fields[:3]):
+        if len(fields) not in (3, 4, 5) or not all(fields[:3]):
             raise MergeError(f"{conf.name} 第 {lineno} 行格式不对：{raw}")
         app, key, source = fields[:3]
-        platforms = parse_platforms(fields[3] if len(fields) == 4 else "", lineno)
+        platforms = parse_platforms(fields[3] if len(fields) >= 4 else "", lineno)
+        # 第五栏可选：Loon 原生插件来源（自写软件两边都有原版时写，
+        # Loon 合并直接用它，不经 Script-Hub 转换 Surge 模块）
+        loon_source = fields[4] if len(fields) == 5 else ""
+        if len(fields) == 5 and not loon_source:
+            raise MergeError(f"{conf.name} 第 {lineno} 行 Loon 来源是空的：{raw}")
+        if loon_source and "loon" not in platforms:
+            raise MergeError(
+                f"{conf.name} 第 {lineno} 行写了 Loon 来源但代理软件栏没选 loon：{raw}"
+            )
         if not re.fullmatch(r"[A-Za-z0-9]+", key):
             raise MergeError(f"{conf.name} 第 {lineno} 行排序键不对：{key}")
         if app in seen_apps or key.lower() in seen_keys:
             raise MergeError(f"{conf.name} 第 {lineno} 行软件名或排序键重复：{app}")
-        if not source.startswith("https://"):
-            path = Path(source)
-            if path.is_absolute() or ".." in path.parts:
-                raise MergeError(f"{conf.name} 第 {lineno} 行来源路径不对：{source}")
-            if platform == "surge" and platform in platforms and not (repo / path).is_file():
-                raise MergeError(f"{app} 的来源文件不存在：{source}")
+        for src in (source, loon_source):
+            if src and not src.startswith("https://"):
+                path = Path(src)
+                if path.is_absolute() or ".." in path.parts:
+                    raise MergeError(f"{conf.name} 第 {lineno} 行来源路径不对：{src}")
+        if platform == "surge" and platform in platforms \
+                and not source.startswith("https://") \
+                and not (repo / source).is_file():
+            raise MergeError(f"{app} 的来源文件不存在：{source}")
+        if platform == "loon" and loon_source \
+                and not loon_source.startswith("https://") \
+                and not (repo / loon_source).is_file():
+            raise MergeError(f"{app} 的 Loon 来源文件不存在：{loon_source}")
         seen_apps.add(app)
         seen_keys.add(key.lower())
         keys.append(key.lower())
         if platform in platforms:
-            apps.append((app, key, source))
+            apps.append((app, key, loon_source if platform == "loon" and loon_source else source))
     if keys != sorted(keys):
         raise MergeError(f"{conf.name} 没按拼音排序键排好，中止")
     if not apps:
