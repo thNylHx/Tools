@@ -1,0 +1,67 @@
+#!name = Block Ads | 中华万年历去广告模块
+#!desc = 中华万年历去广告，大精简推广入口。需开 MitM
+#!author = Abcd789JK
+#!category = Block Ads
+#!tag = 广告拦截模块
+#!date = 2027-01-02 18:00:00
+
+[Rule]
+DOMAIN-SUFFIX,weliads.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN,open.e.kuaishou.com,REJECT
+DOMAIN,gdfp.gifshow.com,REJECT
+DOMAIN,mobads.baidu.com,REJECT
+DOMAIN-SUFFIX,beizi.biz,REJECT
+DOMAIN,sdk.ad.sfys365.com,REJECT
+DOMAIN,log-dmp.suishenyun.cn,REJECT
+DOMAIN-SUFFIX,adn-plus.com.cn,REJECT
+DOMAIN-SUFFIX,iytcdn.com,REJECT
+DOMAIN,mssdk.volces.com,REJECT
+DOMAIN,apmplus.volces.com,REJECT
+DOMAIN,toblog.ctobsnssdk.com,REJECT
+DOMAIN,ulogs.umeng.com,REJECT
+DOMAIN,utoken.umeng.com,REJECT
+DOMAIN,analytics.oceanengine.com,REJECT
+
+[Map Local]
+# 底栏中间播放/直播入口
+^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/auth\/voice_room_entrance\/list data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# CAID 广告标识
+^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/caid\/fetch data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[Body Rewrite]
+# 首页模块只留功能，广告、热议、活动、文章资讯清掉
+http-response-jq ^https:\/\/v0-client-lz\.rili\.cn\/lizhi\/api\/zhwnl\/cal_module\/(datas|config) '.data |= map(select(.module_type as $t | ["daily_fortune","shichen_wellness","festival","health_calendar","today_history","limit_line"] | index($t)))'
+# 广告位池只留工具和天气、星座等功能入口
+http-response-jq ^https?:\/\/pc\.suishenyun\.net\/peacock\/api\/adspool '.data |= map(.layout |= map(select(.key_name as $n | ["常用工具","我的工具","天气页面_右上角图标","天气页面_24小时","天气页面_15日","节日节气图标","今日一览","星座Tab（黄历页）"] | index($n))) | select(.layout | length > 0))'
+# 下拉屏保推广
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/life\/circleV2 '.data.post.data = [] | .data.post.total = 0'
+# 好运页快速咨询、热门咨询
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/fortune\/(overview|question_spots\/panel) '.data = if (.data | type) == "array" then [] else {} end'
+# 黄历卡片、视频推荐
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/album\/(hl_card|hl-recent-videos) '.data = if (.data | type) == "array" then [] else (.data.list = []) end'
+# 我的页热门组件推荐
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/v1\/desktop_widget\/mine_recommendation '.data.groups = []'
+# 悬浮广告和引导弹窗
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/v1\/popup_config '.data.show_floating_ad = 0 | .data.login_guide.cycle_days = 36500 | .data.notification_permission_guide.cycle_days = 36500 | .data.desktop_widget_guide.cycle_days = 36500'
+# 广告开关
+http-response-jq ^https:\/\/v0-client-lz\.rili\.cn\/lizhi\/api\/zhwnl\/v1\/settings\/ab '.data.zhwnl_ads.is_open = 0 | .data.zhwnl_ad_config.is_open = 0 | .data.insert_ad.is_open = 0 | .data.zhwnl_interstitial_ad_cd.is_open = 0 | .data.clean_background_splash_ad.is_open = 0 | .data.zhwnl_full_caid_toggle.is_open = 0 | .data.ios_small_video.is_open = 0 | .data.small_video.is_open = 0'
+# 语音房入口弹窗
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/auth\/voice_room_entrance\/ 'if .data.home_popup_show_count then .data.home_popup_show_count = 0 else . end'
+
+# 黄历页传统智慧
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/v1\/traditional_wisdom\/ '.data = if (.data | type) == "array" then [] else (.data.list = [] | .data.has_more = false) end'
+
+# 我的页提醒、消息红点
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/(life\/punch_in\/remind|msg\/checkV4) '.data = {}'
+
+# 我的页会员推广卡
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/membership\/leveled\/boot '.data.rec_title = [] | .data.card_info = {}'
+
+[MITM]
+hostname = %APPEND% client-lz.rili.cn, v0-client-lz.rili.cn, pc.suishenyun.net
