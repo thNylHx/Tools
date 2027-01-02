@@ -14,3 +14,5 @@ Loon 配置和插件。配置是 `loon.conf`，插件按来源分成四个目录
 | [zhiaon/](zhiaon/README.md) | [zhiaon/Modules](https://github.com/zhiaon/Modules) | 上游只有 Surge 模块，经 Script-Hub beta 转成 Loon 插件，面板类功能会缺失 |
 
 成品合集在 `Plugin/` 下：[MyBlockads.plugin](Plugin/MyBlockads.plugin) 是自用去广告合集，与 Surge 版 MyBlockads 同一份来源清单、同样的软件，由 Actions 在同一轮合并里一起生成（每天香港时间 02:37）。Surge 的 Blockads、Ads_Block 等其他成品没有对应的 Loon 版。
+
+[TalkMe.plugin](Plugin/TalkMe.plugin) 是 TalkMe 去广告插件，与 Surge 版 TalkMe 同一份规则，抓包分析加真机二分验证；`tktn.be` 不能拦，拦了 TalkMe 不能联网。

@@ -11,6 +11,7 @@ Surge 配置和去广告模块。配置是 `surge.conf`，模块分成成品和�
 | [Ads_Block.sgmodule](Module/Ads_Block.sgmodule) | 广告拦截规则合集 |
 | [Blockads.sgmodule](Module/Blockads.sgmodule) | 软件去广告合集，ikelee 来源合并 |
 | [youjia.sgmodule](Module/youjia.sgmodule) | 实时油价面板 |
+| [TalkMe.sgmodule](Module/TalkMe.sgmodule) | TalkMe 去广告，抓包分析加真机二分验证 |
 
 ## 上游同步
 

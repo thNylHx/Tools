@@ -1,0 +1,33 @@
+#!name = TalkMe去广告
+#!desc = TalkMe去广告：2027-01-02抓包分析+真机二分验证，拦截26条广告/追踪域名；tktn.be放行（拦了TalkMe不能联网），app-ads-services.com、app-analytics-services.com未单独验证先放行
+#!author = thNylHx
+#!tag = 去广告
+#!date = 2027-01-02 12:09:59
+
+[Rule]
+DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,inmobi.com,REJECT
+DOMAIN-SUFFIX,inmobicdn.net,REJECT
+DOMAIN-SUFFIX,inner-active.mobi,REJECT
+DOMAIN-SUFFIX,verve.net,REJECT
+DOMAIN-SUFFIX,adsappier.com,REJECT
+DOMAIN-SUFFIX,appier.net,REJECT
+DOMAIN-SUFFIX,appiersig.com,REJECT
+DOMAIN-SUFFIX,1rx.io,REJECT
+DOMAIN-SUFFIX,bidmachine.io,REJECT
+DOMAIN-SUFFIX,pubmatic.com,REJECT
+DOMAIN-SUFFIX,mobilefuse.com,REJECT
+DOMAIN-SUFFIX,tappx.com,REJECT
+DOMAIN-SUFFIX,jampp.com,REJECT
+DOMAIN-SUFFIX,bidswitch.net,REJECT
+DOMAIN-SUFFIX,lazybumblebee.com,REJECT
+DOMAIN-SUFFIX,iteleserve.com,REJECT
+DOMAIN-SUFFIX,ipxserve.com,REJECT
+DOMAIN-SUFFIX,imptracking.com,REJECT
+DOMAIN-SUFFIX,serveteck.com,REJECT
+DOMAIN-SUFFIX,pubnative.net,REJECT
+DOMAIN,cadmus.script.ac,REJECT
+DOMAIN-SUFFIX,kochava.com,REJECT
+DOMAIN-SUFFIX,impression.link,REJECT
+DOMAIN-SUFFIX,tktn.at,REJECT
