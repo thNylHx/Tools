@@ -60,13 +60,15 @@ http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/auth\/voice_room_en
 http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/v1\/traditional_wisdom\/ '.data = if (.data | type) == "array" then [] else (.data.list = [] | .data.has_more = false) end'
 
 # 我的页提醒、消息红点
-http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/(life\/punch_in\/remind|msg\/checkV4) '.data = {}'
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/life\/punch_in\/remind '.data = {}'
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/msg\/checkV4 '.data = {}'
 
 # 我的页会员推广卡
 http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/membership\/leveled\/boot '.data.rec_title = [] | .data.card_info = {}'
 
 # 首页工具条养生推广、我的页好运值福币提问
-http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/(life\/punch_in\/home_bar|user\/stats) '.data = {}'
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/life\/punch_in\/home_bar '.data = {}'
+http-response-jq ^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/user\/stats '.data = {}'
 
 [MITM]
 hostname = %APPEND% client-lz.rili.cn, v0-client-lz.rili.cn, pc.suishenyun.net
