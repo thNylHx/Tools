@@ -43,7 +43,7 @@ response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/v1\/desktop_w
 # 悬浮广告和引导弹窗
 response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/v1\/popup_config/i then response.json.jq(".data.show_floating_ad = 0 | .data.login_guide.cycle_days = 36500 | .data.notification_permission_guide.cycle_days = 36500 | .data.desktop_widget_guide.cycle_days = 36500")
 # 广告开关
-response if ${url} ~= /^https:\/\/v0-client-lz\.rili\.cn\/lizhi\/api\/zhwnl\/v1\/settings\/ab/i then response.json.jq(".data.zhwnl_ads.is_open = 0 | .data.zhwnl_ad_config.is_open = 0 | .data.insert_ad.is_open = 0 | .data.zhwnl_interstitial_ad_cd.is_open = 0 | .data.clean_background_splash_ad.is_open = 0 | .data.zhwnl_full_caid_toggle.is_open = 0 | .data.ios_small_video.is_open = 0 | .data.small_video.is_open = 0")
+response if ${url} ~= /^https:\/\/v0-client-lz\.rili\.cn\/lizhi\/api\/zhwnl\/v1\/settings\/ab/i then response.json.jq(".data.zhwnl_ads.is_open = 0 | .data.zhwnl_ad_config.is_open = 0 | .data.insert_ad.is_open = 0 | .data.zhwnl_interstitial_ad_cd.is_open = 0 | .data.clean_background_splash_ad.is_open = 0 | .data.zhwnl_full_caid_toggle.is_open = 0 | .data.ios_small_video.is_open = 0 | .data.small_video.is_open = 0 | .data |= with_entries(if (.key | test(\"wellness|yangsheng|health|shichen|record_voice\")) then .value.is_open = 0 else . end)")
 # 语音房入口弹窗
 response if ${url} ~= /^https:\/\/client-lz\.rili\.cn\/lizhi\/api\/auth\/voice_room_entrance\//i then response.json.jq("if .data.home_popup_show_count then .data.home_popup_show_count = 0 else . end")
 # 黄历页传统智慧
