@@ -15,4 +15,4 @@ Loon 配置和插件。配置是 `loon.conf`，插件按来源分成四个目录
 
 成品合集在 `Plugin/` 下：[MyBlockads.plugin](Plugin/MyBlockads.plugin) 是自用去广告合集，与 Surge 版 MyBlockads 同一份来源清单、同样的软件，由 Actions 在同一轮合并里一起生成（每天香港时间 02:37）。Surge 的 Blockads、Ads_Block 等其他成品没有对应的 Loon 版。
 
-[Talkatone.plugin](Plugin/Talkatone.plugin) 是 Talkatone 去广告插件，与 Surge 版 Talkatone 同一份规则，抓包分析加真机二分验证；`tktn.be` 不能拦，拦了 Talkatone 不能联网。
+[Talkatone.plugin](Plugin/Talkatone.plugin) 是 Talkatone 去广告，和 Surge 版同一份规则。`tktn.be` 别拦，拦了不能联网。

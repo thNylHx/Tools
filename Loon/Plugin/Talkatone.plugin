@@ -1,8 +1,8 @@
 #!name = Talkatone去广告
-#!desc = Talkatone去广告：2027-01-02抓包分析+真机二分验证，拦截26条广告/追踪域名；tktn.be放行（拦了Talkatone不能联网），app-ads-services.com、app-analytics-services.com未单独验证先放行
+#!desc = Talkatone去广告。tktn.be别拦，拦了不能联网
 #!author = thNylHx
 #!tag = 去广告
-#!date = 2027-01-02 12:12:30
+#!date = 2027-01-02 12:13:25
 
 [Rule]
 DOMAIN-SUFFIX,doubleclick.net,REJECT
