@@ -2,7 +2,7 @@
 #!desc = 自用去广告规则合集
 #!author = thNylHx 可莉🅥 杏九 Hey-sayiwanna zhiaon RuCu6 Sliverkiss SummerSun
 #!tag = 广告拦截插件
-#!date = 2027-01-02 17:25:53
+#!date = 2027-01-02 17:28:10
 
 [Argument]
 # ======= R ======= #
@@ -93,7 +93,7 @@ blockUpload=switch,true,false,tag=YouTube-屏蔽上传按钮, desc=屏蔽上传�
 blockImmersive=switch,true,false,tag=YouTube-屏蔽选段按钮, desc=屏蔽选段按钮
 blockShorts=switch,true,false,tag=YouTube-屏蔽Shorts按钮, desc=屏蔽Shorts按钮
 blockSubscriptions=switch,true,false,tag=YouTube-屏蔽订阅按钮, desc=屏蔽订阅按钮
-captionLang=input,"off",tag=YouTube-字幕翻译语言, desc=字幕翻译语言
+captionLang=input,"off",tag=YouTube-字幕翻译语言, desc=字幕翻译语言，语言代码遵循 Google Translate Languages Codes，填 off 关闭翻译
 debug=switch,false,true,tag=YouTube-启用调试模式, desc=启用调试模式
 
 [Rule]
@@ -641,10 +641,11 @@ response if ${url} ~= /^https?:\/\/(kjp|t7z)\.cupid\.iqiyi\.com\/mixer\?/i then 
 response if ${url} ~= /^https?:\/\/search\.video\.iqiyi\.com\/q\?/i then response.json.delete("data")
 response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/aggregate\/3\.0\/getMyMenus\?/i then response.json.jq(".data |= map(select(.statistic.block != \"wd_liebiao_2\") | select(all(.menuList[]?.statistic2.block; . != \"wd_liebiao_3\")))")
 # 爱思助手
-request if ${url} ~= /^https:\/\/list-app-m\.i4\.cn\/(getopfstadinfo|adclickdescb)\.xhtml/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/(d\.image|d-image)\.i4\.cn\/adInfo\//i then reject_img(200)
+request if ${url} ~= /^https:\/\/list-app-m\.i4\.cn\/getopfstadinfo\.xhtml/i then reject_dict(200)
 response if ${url} ~= /^https:\/\/list-app-m\.i4\.cn\/getAppList\.xhtml/i then response.json.jq(".app = [] | .spappli = [] | .ad = [] | .adli = [] | .bannerMenuItem = []")
 response if ${url} ~= /^https:\/\/list-app-m\.i4\.cn\/getHotSearchList\.xhtml/i then response.json.jq(".list = [] | .list2 = [] | .adli = [] | .spappli = []")
+request if ${url} ~= /^https:\/\/list-app-m\.i4\.cn\/adclickdescb\.xhtml/i then reject_dict(200)
+^https?:\/\/(?:d\.image|d-image)\.i4\.cn\/adInfo\/ reject-img
 # 阿里云盘
 request if ${url} ~= /^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle/i then reject_dict(200)
 request if ${url} ~= /^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders/i then reject_dict(200)
