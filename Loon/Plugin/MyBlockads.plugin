@@ -2,7 +2,7 @@
 #!desc = 自用去广告规则合集
 #!author = thNylHx 可莉🅥 杏九 Hey-sayiwanna zhiaon RuCu6 Sliverkiss SummerSun
 #!tag = 广告拦截插件
-#!date = 2027-01-02 17:23:34
+#!date = 2027-01-02 17:25:53
 
 [Argument]
 # ======= R ======= #
@@ -643,6 +643,8 @@ response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/aggregate\/3\.0\/getMyMen
 # 爱思助手
 request if ${url} ~= /^https:\/\/list-app-m\.i4\.cn\/(getopfstadinfo|adclickdescb)\.xhtml/i then reject_dict(200)
 request if ${url} ~= /^https?:\/\/(d\.image|d-image)\.i4\.cn\/adInfo\//i then reject_img(200)
+response if ${url} ~= /^https:\/\/list-app-m\.i4\.cn\/getAppList\.xhtml/i then response.json.jq(".app = [] | .spappli = [] | .ad = [] | .adli = [] | .bannerMenuItem = []")
+response if ${url} ~= /^https:\/\/list-app-m\.i4\.cn\/getHotSearchList\.xhtml/i then response.json.jq(".list = [] | .list2 = [] | .adli = [] | .spappli = []")
 # 阿里云盘
 request if ${url} ~= /^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle/i then reject_dict(200)
 request if ${url} ~= /^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders/i then reject_dict(200)
@@ -929,8 +931,6 @@ response if ${url} ~= /^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofi
 
 [Script]
 # ======= A ======= #
-# 爱思助手
-response if ${url} ~= /^https:\/\/list-app-m\.i4\.cn\/(getAppList|getHotSearchList)\.xhtml/i then script("https://raw.githubusercontent.com/Abcd789JK/Tools/main/Script/AiSi/aisi.js") with tag="aisi", requires_body=true
 # 阿里云盘
 response if ${url} ~= /^https:\/\/(biz)?api\.alipan\.com\/apps\/v\d\/users?\/home\/(news|widgets)/i then script("https://kelee.one/Resource/JavaScript/AliYunDrive/AliYunDrive_remove_ads.js") with tag="移除阿里云盘广告", requires_body=true
 response if ${url} ~= /^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list/i then script("https://kelee.one/Resource/JavaScript/AliYunDrive/AliYunDrive_remove_ads.js") with tag="移除阿里云盘广告", requires_body=true
