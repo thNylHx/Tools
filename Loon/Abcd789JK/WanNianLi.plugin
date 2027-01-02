@@ -29,7 +29,7 @@ DOMAIN,analytics.oceanengine.com,REJECT
 
 [Rewrite]
 # 首页模块全清，只显示日历
-response if ${url} ~= /^https:\/\/v0-client-lz\.rili\.cn\/lizhi\/api\/zhwnl\/cal_module\/(datas|config)/i then response.json.jq(".data |= map(select(.module_type as $t | [\"festival\",\"today_history\",\"limit_line\"] | index($t)))")
+response if ${url} ~= /^https:\/\/v0-client-lz\.rili\.cn\/lizhi\/api\/zhwnl\/cal_module\/(datas|config)/i then response.json.jq(".data = []")
 # 广告位池只留工具和天气、星座等功能入口
 response if ${url} ~= /^https?:\/\/pc\.suishenyun\.net\/peacock\/api\/adspool/i then response.json.jq(".data |= map(.layout |= map(select(.key_name as $n | [\"常用工具\",\"我的工具\",\"天气页面_右上角图标\",\"天气页面_24小时\",\"天气页面_15日\",\"节日节气图标\",\"今日一览\",\"星座Tab（黄历页）\"] | index($n))) | select(.layout | length > 0))")
 # 下拉屏保推广
